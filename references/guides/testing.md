@@ -1,0 +1,432 @@
+# Testing your app
+
+> Drive a real Skathi window from bun test with @skathi-native/test. Launch an app, find elements, click and type, assert text, evaluate code in the app, check its logs, test a packaged build and pop-out windows, and run it all without taking over your desktop.
+
+Source: https://skathi.land/guides/testing/
+
+
+`@skathi-native/test` runs end-to-end tests against your app in a real Skathi host. It builds the app, starts it in its own window, connects to it over the local devtools port and gives `bun test` a Playwright-style API: locators that wait for an element, actions that click and type into it, and assertions that retry until they pass or time out.
+
+Every gesture goes through the devtools connection, not the operating system. The tests do not move your mouse, type into other windows or bring their window to the front, so they can run while you keep working.
+
+## What you need
+
+Install it in your app beside `@skathi-native/cli`, at the same version:
+
+```sh
+bun add -d @skathi-native/test @types/bun
+```
+
+- **Bun 1.4.0 or later.** Older versions can crash the test runner while it stops the app, so the harness refuses to start on them.
+- **The dev host** that `sk dev` runs. The harness uses the same one, downloaded once per version into the host cache. `SK_DEV_HOST` names another.
+- **Or a packaged build** of your app from `sk build`. Then you don't need the dev host; see [Testing a packaged build](#testing-a-packaged-build).
+
+Keep the tests outside `src/`, with a tsconfig of their own that has `"types": ["bun"]`: the app's code runs in Skathi, not in Bun.
+
+In a checkout of the Skathi repository the harness runs the checkout's debug host instead, built with `cargo build -p sk-app` (with `--target` on macOS and Linux), and `app` can name a folder under `apps/`. `SK_TEST_HOST=<path>` runs another dev host instead of either.
+
+### What works where
+
+| Feature                                              | Windows             | macOS                    | Linux                    |
+| ---------------------------------------------------- | ------------------- | ------------------------ | ------------------------ |
+| Launch, locators, assertions, `eval`, logs           | Yes                 | Yes                      | Yes                      |
+| Screenshots on failure                               | Yes                 | Yes                      | Yes                      |
+| Test window stays out of your way                    | Opens behind others | Opens without activating | Opens without activating |
+| `uiaTree()`, what a screen reader sees               | Yes                 | No                       | No                       |
+| Clipboard helpers (`clipboardSnapshot()` and others) | Yes                 | No                       | No                       |
+
+## Where tests live
+
+A test file is an ordinary `bun test` file that imports from `@skathi-native/test`.
+
+`launch({ app })` takes the app to test, relative to the directory `bun test` runs in:
+
+- the app's directory, such as `"."`, whose `sk.config.json` names the entry module;
+- or a path to the app's entry module.
+
+The build goes to `.sk-test/` and failure screenshots to `.sk-test-artifacts/`, both in that directory.
+
+## A first test
+
+This guide tests a small to-do list. You type a task and press Enter or click **Add**, click a task to mark it done, and the window title shows how many are left.
+
+```vue title="TodoApp.vue"
+<script setup lang="ts">
+import { computed, ref, watchEffect } from "vue";
+
+type Todo = { id: number; text: string; done: boolean };
+
+const draft = ref("");
+const todos = ref<Todo[]>([]);
+let nextId = 1;
+const left = computed(() => todos.value.filter((t) => !t.done).length);
+
+function add() {
+  const text = draft.value.trim();
+  if (!text) return;
+  todos.value.push({ id: nextId++, text, done: false });
+  draft.value = "";
+}
+
+watchEffect(() => {
+  document.title = `Todos (${left.value})`;
+});
+</script>
+
+<template>
+  <main class="app">
+    <div class="composer">
+      <input v-model="draft" class="new-todo" placeholder="What needs doing?" @keydown.enter="add" />
+      <button class="add" @click="add">Add</button>
+    </div>
+    <ul class="todos">
+      <li v-for="todo in todos" :key="todo.id">
+        <button class="todo" :class="{ done: todo.done }" @click="todo.done = !todo.done">{{ todo.text }}</button>
+      </li>
+    </ul>
+    <p class="count">{{ left }} {{ left === 1 ? "item" : "items" }} left</p>
+  </main>
+</template>
+
+<style scoped>
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  color: #f3f3f3;
+}
+.composer {
+  display: flex;
+  gap: 8px;
+}
+.new-todo {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #ffffff14;
+}
+.add {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #ffffff24;
+}
+.todo {
+  padding: 6px 0;
+}
+.todo.done {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+.count {
+  font-size: 12px;
+  color: #ffffffb0;
+}
+</style>
+```
+
+```svelte title="TodoApp.svelte"
+<script lang="ts">
+  type Todo = { id: number; text: string; done: boolean };
+
+  let draft = $state("");
+  let todos = $state<Todo[]>([]);
+  let nextId = 1;
+  const left = $derived(todos.filter((t) => !t.done).length);
+
+  function add() {
+    const text = draft.trim();
+    if (!text) return;
+    todos.push({ id: nextId++, text, done: false });
+    draft = "";
+  }
+
+  $effect(() => {
+    document.title = `Todos (${left})`;
+  });
+</script>
+
+<main class="app">
+  <div class="composer">
+    <input
+      bind:value={draft}
+      class="new-todo"
+      placeholder="What needs doing?"
+      onkeydown={(e) => e.key === "Enter" && add()}
+    />
+    <button class="add" onclick={add}>Add</button>
+  </div>
+  <ul class="todos">
+    {#each todos as todo (todo.id)}
+      <li>
+        <button class="todo" class:done={todo.done} onclick={() => (todo.done = !todo.done)}>{todo.text}</button>
+      </li>
+    {/each}
+  </ul>
+  <p class="count">{left} {left === 1 ? "item" : "items"} left</p>
+</main>
+
+<style>
+  .app {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    color: #f3f3f3;
+  }
+  .composer {
+    display: flex;
+    gap: 8px;
+  }
+  .new-todo {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #ffffff14;
+  }
+  .add {
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #ffffff24;
+  }
+  .todo {
+    padding: 6px 0;
+  }
+  .todo.done {
+    opacity: 0.5;
+    text-decoration: line-through;
+  }
+  .count {
+    font-size: 12px;
+    color: #ffffffb0;
+  }
+</style>
+```
+
+The test file starts the app once, at the top level, and closes it after the last test:
+
+```ts title="todo.spec.ts"
+import { afterAll, describe, setDefaultTimeout, test } from "bun:test";
+import { expect, launch } from "@skathi-native/test";
+
+setDefaultTimeout(30_000);
+
+const app = await launch({
+  app: "docs/samples/testing/todo/src/main.ts",
+  label: "todo",
+  window: [480, 360],
+});
+afterAll(() => app.close());
+```
+
+`launch()` builds the app if any of its sources changed since the last build, copies the build into a private folder, starts a host on it and waits until the app has mounted. `window` sets the size of the window in CSS pixels. `label` names the files the harness writes for this app, such as screenshots and the host log.
+
+Locators wait up to 10 seconds for an element, but `bun test` gives a test only 5 seconds by default. `setDefaultTimeout(30_000)` gives a slow assertion time to fail with its own message, which says what it was waiting for, instead of a bare timeout.
+
+The first test types a task, presses Enter and checks the result:
+
+```ts title="todo.spec.ts"
+test("adds a todo from the keyboard", async () => {
+  const field = app.locator(".new-todo");
+  await field.type("Buy milk");
+  await field.press("Enter");
+
+  await expect(app.locator(".todo")).toHaveCount(1);
+  await expect(app.locator(".todo").first()).toHaveText("Buy milk");
+  await expect(field).toHaveText("");
+  await expect(app.locator(".count")).toHaveText("1 item left");
+});
+```
+
+Run it from the app's directory:
+
+```sh
+bun test ./path/to/todo.spec.ts
+```
+
+The tests in a file run in order and share one app, so the second test starts with the task the first one added.
+
+### Finding elements
+
+`app.locator(selector)` takes a CSS selector: classes, ids, attributes such as `[role=dialog]` and `[data-state=checked]`, and combinators. The selector is resolved again each time the locator is used, so a locator stays valid when the app re-renders.
+
+An action waits until the selector matches exactly one element that was painted in the last frame. If it matches several, the action fails and lists them; pick one with `.first()` or `.nth(i)`. An element that is not painted, such as a page inside a `<KeepAlive>` cache, counts as hidden.
+
+| Method                            | What it does                                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `click()`                         | Dispatches a click to the element. `{ button: 2 }` for a right click.                                  |
+| `click({ real: true })`           | Sends a mouse press and release through the window's hit test, so whatever covers the element gets it. |
+| `hover()`, `unhover()`            | Moves the app's pointer onto the element, or away from everything.                                     |
+| `type(text)`                      | Focuses the element and sends one keystroke per character.                                             |
+| `press(key)`                      | Sends one key to the element: `"Enter"`, `"Escape"`, `"Shift+Tab"`, `"ArrowDown"`.                     |
+| `focus()`                         | Focuses the element.                                                                                   |
+| `scroll(dy, dx?)`                 | Scrolls the element and fires `scroll`. Returns the new `scrollTop` and `scrollLeft`.                  |
+| `textContent()`                   | The element's text. For an `<input>` or `<textarea>`, its current value.                               |
+| `boundingBox()`, `classes()`      | The element's box in window coordinates, and its class list.                                           |
+| `count()`, `all()`, `isVisible()` | Read the current state without waiting.                                                                |
+| `waitFor()`                       | Waits until the element is there and painted.                                                          |
+
+Keystrokes go through the same handlers as a person's, so a `keydown` listener that calls `preventDefault()` stops the character. `app.press(key)` sends a key to whatever has focus.
+
+### Clicking and asserting
+
+```ts title="todo.spec.ts"
+test("clicking a todo marks it done", async () => {
+  await app.locator(".new-todo").type("Walk the dog");
+  await app.locator(".add").click();
+  await expect(app.locator(".todo")).toHaveCount(2);
+
+  const first = app.locator(".todo").first();
+  await first.click();
+
+  await expect(first).toHaveClass("done");
+  await expect(app.locator(".todo").nth(1)).not.toHaveClass("done");
+  await expect(app.locator(".count")).toHaveText("1 item left");
+});
+```
+
+Pass a locator to `expect` and you get matchers that retry until they pass or the locator's timeout runs out. Anything else goes to `bun:test`'s own `expect`, so one import covers both.
+
+| Matcher                         | Passes when                                                                                     |
+| ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `toBeVisible()`, `toBeHidden()` | The element was painted with a non-empty box in the last frame, or was not.                     |
+| `toHaveCount(n)`                | The selector matches `n` elements.                                                              |
+| `toHaveText(text)`              | The text, with whitespace collapsed and trimmed, equals `text` or matches a regular expression. |
+| `toContainText(text)`           | The text contains `text` or matches a regular expression.                                       |
+| `toHaveClass(name)`             | The class list contains `name`, or every name of an array, or matches a regular expression.     |
+| `toBeHovered()`                 | The pointer is over the element.                                                                |
+
+`.not` inverts any of them, and each takes `{ timeout }` in milliseconds. `launch({ timeout })` changes the default for every locator of that app.
+
+To check how something looks, assert on the class or attribute that drives the style, as the test above does with `done`, rather than on the style itself.
+
+When an assertion fails, its message shows what it expected, what it last saw and the app's last log lines, with the path to a screenshot of the window and to the host's full log. Screenshots go to `.sk-test-artifacts/`; each run clears what finished runs left there. `app.screenshot(path?)` takes one yourself.
+
+## Evaluating code in the app
+
+`app.eval(js)` runs JavaScript in the app's global scope and returns the result:
+
+```ts title="todo.spec.ts"
+test("the window title follows the count", async () => {
+  expect(await app.eval("document.title")).toBe("Todos (1)");
+});
+```
+
+The result crosses over as JSON, so it can be a string, number, boolean, array or plain object. A promise is not awaited and comes back as `{}`. If the code throws, `app.eval` rejects with the exception's message.
+
+Variables declared inside your modules are not globals, so `eval` cannot see them. To reach app state from a test, put a hook on `globalThis` in a development build, or read what the app already exposes: `document.title`, `localStorage`, `location`.
+
+## Logs and error checks
+
+The host keeps the app's last 500 log lines. `app.logs()` returns them as `{ entries, next }`; pass `next` to the following call to get only newer lines. Each entry has a `kind` and a `text`:
+
+| Kind       | Comes from                                                                       |
+| ---------- | -------------------------------------------------------------------------------- |
+| `log`      | `console.log`                                                                    |
+| `warn`     | `console.warn`, and the host's own warnings                                      |
+| `error`    | `console.error`, and uncaught exceptions, whose text starts with `[js uncaught]` |
+| `advisory` | [Performance advisories](performance-advisories.md)                        |
+| `css`      | CSS the engine ignored or does not support                                       |
+| `dev`      | Messages from the development host                                               |
+
+`app.expectNoErrors()` fails if the log holds any `error` entry, and lists them with a screenshot. It makes a good last test in a file:
+
+```ts title="todo.spec.ts"
+test("the app logged no errors", async () => {
+  await app.expectNoErrors();
+});
+```
+
+- `ignore: [/ResizeObserver/]` skips lines that match.
+- `advisories: true` also fails on performance advisories and CSS warnings.
+
+An exception thrown by code you run with `app.eval` is logged as uncaught too, so `expectNoErrors()` reports it.
+
+## Dialogs and permission prompts
+
+A test never opens a real file dialog. The app's file pickers wait for the test to answer instead:
+
+```ts
+await app.locator(".open").click();
+const dialog = await app.waitForDialog();
+await app.answerDialog(dialog.id, "C:/fixtures/notes.txt");
+```
+
+`dialog.kind` is `"open"`, `"folder"` or `"save"`, and `dialog.filters` and `dialog.suggestedName` show what the app asked for. `answerDialog` takes one path or an array, and `cancelDialog(id)` dismisses the dialog as Esc would.
+
+A permission prompt waits the same way. `app.waitForQuestion()` returns it with its `buttons`, `app.chooseDialog(id, "Allow")` answers it, `app.permissions()` lists the app's permission states and stored answers, and `app.resetPermissions(name?)` forgets the stored answers so the app asks again.
+
+Microphone capture is refused in tests unless you launch with `env: { SK_MEDIA_CAPTURE: "fake" }`, which provides a fake device. Pointer lock is refused unless you pass `SK_POINTER_LOCK: "fake"`, which simulates the lock without capturing your cursor.
+
+## Pop-out windows
+
+A [pop-out window](pop-out-windows.md) paints part of the same element tree as the main window, so locators find elements in every window of the app, and you test a pop-out the way you test the main window:
+
+```ts
+test("the palette pops out", async () => {
+  await app.locator(".pop").click();
+  await expect(app.locator(".palette input")).toBeVisible();
+
+  await app.locator(".palette input").type("charcoal");
+  await expect(app.locator(".brush-name")).toHaveText("charcoal");
+
+  const { windows } = await app.send("windows");
+  expect(windows.map((w: { kind: string }) => w.kind)).toEqual(["main", "popout"]);
+});
+```
+
+`app.send("windows")` lists the app's windows with their `id`, `kind` (`"main"` or `"popout"`), `title`, `viewport` size and `focused` state. Screenshots, including the ones taken when an assertion fails, show the main window only.
+
+An open color picker or `<select>` list is a window of its own: it is listed with `kind: "popup"`, the `owner` window that opened it, and the `margin` of transparent room around its content. Every window has a `screen` rectangle, its position and size on the screen. Pass a popup's `id` as `window` to `screenshot` or `mouse` to see or click into it, as `app.send("mouse", { window: id, x, y, kind: "click" })`.
+
+## Testing a packaged build
+
+To test the executable you ship, build it with `sk build`, then pass it to `launch()` with the `name` from its `sk.config.json`:
+
+```ts
+const app = await launch({
+  app: "notes-packaged",
+  exe: "C:/src/notes/dist/debug/Notes.exe",
+  packaged: "notes",
+});
+```
+
+With `packaged`, the harness builds nothing and does not need the debug host. `app` is only a label here. The packaged app finds its own bundle, and the harness connects to it through the file it writes in the system's temporary folder.
+
+The test needs the devtools port. `sk build` makes a debug build, which always has it. `sk publish` makes a release build without devtools unless `sk.config.json` has `"publishDevtools": true`, and such a build cannot be tested this way. An app that turns devtools off at startup with `appDevtools.disable()` cannot be tested either; see [Turning devtools off](../devtools/release-builds.md).
+
+`packagedExe({ app })` runs `sk build` for you and returns `{ exe, name }` to pass to `launch()`. It needs the host `sk build` would use; in a Skathi checkout it may otherwise build one with Cargo, which takes minutes.
+
+A packaged app keeps its storage between runs, like any installed app: localStorage, IndexedDB and cookies written by one run are there in the next. Start each test file from a known state instead of assuming an empty store.
+
+## Running without taking over your desktop
+
+`launch()` starts every host with settings that keep it out of your way. You can override any of them with `env`:
+
+| Variable             | Set to     | Effect                                                                                                                              |
+| -------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `SK_WINDOW_FOCUS`    | `never`    | The window never takes the foreground, and `window.focus()` does not raise it. Focus and keyboard events inside the app still work. |
+| `SK_DIALOGS`         | `scripted` | File dialogs and permission prompts wait for the test instead of opening.                                                           |
+| `SK_LAUNCH_RAISE`    | `off`      | A second launch does not raise the running window.                                                                                  |
+| `SK_SINGLE_INSTANCE` | `0`        | Each launch is its own process, even with `"singleInstance": true`.                                                                 |
+| `SK_MEDIA_CAPTURE`   | `deny`     | Microphone capture is refused. Only `fake` overrides it.                                                                            |
+| `SK_POINTER_LOCK`    | `deny`     | Pointer lock is refused. Only `fake` overrides it.                                                                                  |
+
+On Windows the test window opens behind your other windows. On macOS and Linux it opens without activating, but the window manager decides where it is stacked, so it can appear on top of your work.
+
+There is no headless mode: the host opens a real window and draws every frame. The window can be behind others or on another desktop.
+
+Each `launch()` gets its own copy of the build and its own port, so several apps, or several `bun test` processes, can run at the same time.
+
+If the test runner is killed, its hosts notice and exit. Pass `keepAlive: true` to `launch()` to leave a host running after the test, to inspect it by hand.
+
+## Continuous integration
+
+- **A desktop session.** The machine needs a session that can open windows, with working graphics: Direct3D on Windows, Metal on macOS, Vulkan on Linux. A CI agent running as a background service with no desktop cannot open the window.
+- **Cache the host.** The dev host is downloaded on the first run of a version; cache the host cache folder, or test a packaged build from an earlier step of the pipeline.
+- **Keep the evidence.** On failure, upload `.sk-test-artifacts/` (screenshots) and `.sk-test/logs/` (a full log per host).
+- **Leave time.** The first `launch()` of a run builds the app. A test that waits for animations or network needs more than the default timeouts.
+
+## Unit tests
+
+`@skathi-native/test` tests the whole app in a real window. There is no supported way yet to mount a single component outside the host. Test logic that does not use Skathi APIs, such as formatting, parsing and state transitions, with plain `bun test`, and test components through the app.

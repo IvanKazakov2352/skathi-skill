@@ -1,0 +1,7 @@
+# Skathi offline skill
+
+Extract the entire `skathi/` folder into your project's `.claude/skills/` directory. The entry point should be `.claude/skills/skathi/SKILL.md`, with `references/` beside it. For another agent that can read local files, use `SKILL.md` as its entry instructions. To check the installation, ask the agent to explain the limitations of `appWindow.restore()` on Wayland and cite the local file it used: `references/window-api/restore.md`.
+
+The snapshot includes 75 main documentation pages and 1,317 individual reference entries across seven sections: Getting started, Guides, Elements, Embedding, Devtools, Reference, and Contributing. The main pages come from the official `llms-full.txt` export; individual entries come from the Markdown reference exports. The blog and promotional home page are not part of the documentation. The instructions, navigation, and reference prose are in English. The index, catalog, and links between articles work locally. Source URLs, external resources, and URLs in code examples are retained for reference. `manifest.json` records the source URL and SHA-256 digest of each bundled article.
+
+This is a knowledge base, not an SDK distribution. Package installation, the initial Rust build, and toolchain downloads may require a network connection. To build entirely offline, prepare the necessary dependency versions, SDKs, and system tools in advance. The package does not install services, run an updater, or contain an executable agent.

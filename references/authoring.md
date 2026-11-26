@@ -1,0 +1,235 @@
+# Writing documentation
+
+> Add Markdown pages, Vue examples, highlighted code, and documentation that agents can read.
+
+Source: https://skathi.land/authoring/
+
+
+Documentation is source code you can read. Add a Markdown file, describe it in frontmatter, and Astro turns it into a page with navigation, an outline, and a Markdown version for agents.
+
+## Add a page
+
+Create a `.md` or `.mdx` file inside `docs/pages/`. Nested directories become nested URLs. The existing `docs/css.md` and `docs/web-platform.md` are also part of the collection.
+
+```yaml
+---
+title: Your page title
+description: A concise explanation of what the reader will learn.
+section: Getting started
+order: 3
+---
+```
+
+Use `Getting started`, `Guides`, `Reference`, or `Contributing` for the section. The `order` field controls placement inside that section; an optional `label` sets a shorter sidebar title. Write level-two and level-three headings to populate the outline.
+
+A new page carries the minor version it arrived in as `since: "0.4"` in its frontmatter. It wears a **New** badge in the sidebar and the title while that minor release is the current one, and loses it with the next, so nothing needs removing. Do not write version marks such as "(since 0.4)" or "Since 0.4, …" in headings or text: the site describes the released version.
+
+Paths keep their name: `pages/guides/windows.md` becomes `/guides/windows/`. Its source is available at `/guides/windows.md`.
+
+## Write ordinary Markdown
+
+Use paragraphs, headings, lists, tables, blockquotes, and fenced code blocks. Link to documentation with its site path, for example `[CSS coverage](css.md)`. You do not need to write a layout or update a separate navigation file.
+
+Keep examples runnable and call out platform limitations. A code sample is more useful when a reader can tell which runtime it belongs to.
+
+## Highlight code
+
+Code is highlighted at build time with Shiki. JavaScript, TypeScript, Rust, Slang, Vue, shell commands, JSON, CSS, and TOML are configured. Standard Shiki aliases such as `js` and `ts` also work.
+
+### JavaScript
+
+```js
+const platform = "desktop";
+console.log(`Hello from ${platform}`);
+```
+
+### TypeScript
+
+```ts
+type Platform = "windows" | "macos" | "linux";
+const target: Platform = "windows";
+```
+
+### Rust
+
+```rust
+fn main() {
+    let greeting = "Hello from the native host";
+    println!("{greeting}");
+}
+```
+
+### Slang
+
+The following is an illustrative compute shader, independent of the SDK’s application API.
+
+```slang
+RWStructuredBuffer<float> values;
+
+[shader("compute")]
+[numthreads(64, 1, 1)]
+void computeMain(uint3 threadId : SV_DispatchThreadID)
+{
+    values[threadId.x] *= 2.0;
+}
+```
+
+### Titles, focus, highlights and diffs
+
+Add `title="…"` after the language to name the file in the toolbar. `focus=2-3` keeps those lines sharp and blurs the rest until the pointer is over the block; `{2}` highlights a line. Inside the code, a trailing `// [!code focus]`, `// [!code highlight]`, `// [!code ++]` or `// [!code --]` comment marks its line and is removed from the output.
+
+```ts title="window.ts" focus=4-5
+import { appWindow } from "skathi:app";
+
+appWindow.addEventListener("resize", () => {
+  const { width, height } = appWindow.getBounds();
+  console.log(`${width}x${height}`);
+});
+```
+
+```ts title="close.ts"
+appWindow.addEventListener("close-requested", (event) => {
+  event.preventDefault();
+  appWindow.close(); // [!code --]
+  appWindow.hide(); // [!code ++]
+});
+```
+
+## Write samples as files
+
+A sample longer than a few lines belongs in `docs/samples/` as a real `.vue`, `.svelte` or `.ts` file. `bun run check` type-checks every sample against the runtime, so a renamed API breaks the docs build instead of the reader's copy of it. Show one with the `Sample` component:
+
+```mdx
+import Sample from "../../src/components/Sample.astro";
+
+<Sample src="windows/WindowState" focus="state" />
+```
+
+Without an extension, `src` picks up every framework variant beside it: `WindowState.vue` and `WindowState.svelte` become one block with a Vue and a Svelte tab. A TypeScript module that differs per framework works the same way: `draft.vue.ts` and `draft.svelte.ts` become `draft.ts` in the Vue tab and `draft.svelte.ts`, the name Svelte needs for runes, in the Svelte tab. Svelte samples import from `@skathi-native/runtime/svelte`, as a Svelte app does. The reader's choice applies to every block on every page.
+
+```vue title="WindowState.vue"
+<script setup lang="ts">
+import { computed } from "vue";
+import { appWindow } from "skathi:app";
+
+const state = computed(() => {
+  if (appWindow.isFullscreen()) return "fullscreen";
+  if (appWindow.isMinimized()) return "minimized";
+  return appWindow.isMaximized() ? "maximized" : "normal";
+});
+</script>
+
+<template>
+  <div class="toolbar">
+    <button class="btn" @click="appWindow.minimize()">Minimize</button>
+    <button class="btn" @click="appWindow.maximize()">Maximize</button>
+    <button class="btn" @click="appWindow.unmaximize()">Restore</button>
+    <button class="btn" @click="appWindow.toggleMaximize()">Toggle</button>
+    <span class="state">State: {{ state }}</span>
+  </div>
+</template>
+
+<style scoped>
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+.btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #ffffff14;
+  color: #f3f3f3;
+}
+.state {
+  margin-left: auto;
+  font-size: 12px;
+  color: #ffffffb0;
+}
+</style>
+```
+
+```svelte title="WindowState.svelte"
+<script lang="ts">
+  import { appWindow } from "skathi:app";
+
+  const state = $derived.by(() => {
+    if (appWindow.isFullscreen()) return "fullscreen";
+    if (appWindow.isMinimized()) return "minimized";
+    return appWindow.isMaximized() ? "maximized" : "normal";
+  });
+</script>
+
+<div class="toolbar">
+  <button class="btn" onclick={() => appWindow.minimize()}>Minimize</button>
+  <button class="btn" onclick={() => appWindow.maximize()}>Maximize</button>
+  <button class="btn" onclick={() => appWindow.unmaximize()}>Restore</button>
+  <button class="btn" onclick={() => appWindow.toggleMaximize()}>Toggle</button>
+  <span class="state">State: {state}</span>
+</div>
+
+<style>
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+  }
+  .btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #ffffff14;
+    color: #f3f3f3;
+  }
+  .state {
+    margin-left: auto;
+    font-size: 12px;
+    color: #ffffffb0;
+  }
+</style>
+```
+
+Mark parts of a sample with region comments in the file's own comment syntax, `// #region name` … `// #endregion name` or `<!-- #region name -->` … `<!-- #endregion name -->`. The markers never reach the page. `region="name"` shows only that part; `focus` and `highlight` take line numbers or region names.
+
+```vue title="WindowState (template)"
+<button class="btn" @click="appWindow.minimize()">Minimize</button>
+<button class="btn" @click="appWindow.maximize()">Maximize</button>
+<button class="btn" @click="appWindow.unmaximize()">Restore</button>
+<button class="btn" @click="appWindow.toggleMaximize()">Toggle</button>
+```
+
+```svelte title="WindowState (template)"
+<button class="btn" onclick={() => appWindow.minimize()}>Minimize</button>
+<button class="btn" onclick={() => appWindow.maximize()}>Maximize</button>
+<button class="btn" onclick={() => appWindow.unmaximize()}>Restore</button>
+<button class="btn" onclick={() => appWindow.toggleMaximize()}>Toggle</button>
+```
+
+The Markdown copy of a page for agents replaces each `Sample` with its code as plain fenced blocks.
+
+## Add a Vue example
+
+Use an `.mdx` page to import a Vue component and hydrate it with an Astro client directive. Plain `.md` pages stay static.
+
+<CounterDemo client:visible />
+
+```mdx
+import CounterDemo from "../src/components/CounterDemo.vue";
+
+<CounterDemo client:visible />
+```
+
+This example runs in the documentation website’s browser. A native application uses the Skathi runtime and its supported platform APIs.
+
+## Make it readable by agents
+
+Each collection entry is exported as a Markdown source page and included in [/llms.txt](../INDEX.md) and [/llms-full.txt](../INDEX.md). Descriptive titles, self-contained examples, and explicit limitations help both readers and agents.
+
+The **Copy page** button copies the text source. The adjacent menu opens or downloads it. MDX sources also contain their component imports and markup, so explain an interactive example in prose as well.
+
+## Preview and publish
+
+From `crates/vue-native`, run `bun run docs:dev`. From this package, run `bun run check`, `bun fmt`, and `bun run build` before publishing.
+
+Set `SITE_URL` to the final public origin so canonical URLs, social previews, the sitemap, and agent links all point at the right host. Then use `bun run deploy` to build and upload static assets through Wrangler.

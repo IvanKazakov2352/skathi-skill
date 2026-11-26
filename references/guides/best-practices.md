@@ -1,0 +1,559 @@
+# Best practices
+
+> What to do and what to avoid so a Skathi app stays fast and behaves as you expect, from rendering cost and animation to layout reads, CSS support and platform APIs.
+
+Source: https://skathi.land/guides/best-practices/
+
+
+A Skathi app is written like a web app, but nothing runs in a browser. Your Vue or Svelte code runs in JavaScriptCore, every element is a node in a native element tree, and CSS is styled, laid out and painted by Skathi's own engine. Most web habits carry over. The ones in this guide do not, or cost more here than they would in a browser.
+
+Each section says what to do, what to avoid, and why. Under `sk dev` the runtime also catches several of these mistakes as they happen: see [Performance advisories](performance-advisories.md).
+
+## How rendering cost adds up
+
+Every element you render is a JavaScript object on one side and a node in the native tree on the other. It is created, styled and kept in the tree whether or not it is in view; elements outside a scroll container's viewport are only skipped when painting. Each style, class, attribute or text change that reaches an element is a call into the native tree.
+
+In Vue, a component that updates re-runs its whole render function and diffs the result against the previous one. The cost grows with the number of elements the template produces, not with how many of them changed. Child components whose props did not change are skipped. Svelte 5 updates only the expressions that read the state that changed, so the template-wide re-render below is Vue's; the advice about element counts and per-frame writes applies to both.
+
+From this follow three rules:
+
+- **Do** render only what can be seen, and keep the elements in a list cheap.
+- **Do** keep state that only a few elements show (a selection, a hover, the scroll offset) out of templates that render many elements.
+- **Avoid** writing to many elements per frame. Change one shared parent instead.
+
+## Virtualize long lists
+
+**Avoid** a `v-for` or `{#each}` over thousands of rows inside a scroll container. All of them are created and kept in the tree, and in Vue every update of the component diffs all of them.
+
+**Do** render the slice in view: a spacer as tall as the whole list, holding the visible rows at their offsets.
+
+```vue title="VirtualList.vue"
+<script setup lang="ts">
+import { computed, ref } from "vue";
+
+const ROW = 28;
+const HEIGHT = 420;
+const OVERSCAN = 4;
+const rows = Array.from({ length: 10_000 }, (_, i) => ({ id: i, text: `Row ${i + 1}` }));
+
+const first = ref(0);
+const visible = computed(() => rows.slice(first.value, first.value + Math.ceil(HEIGHT / ROW) + 2 * OVERSCAN));
+
+function onScroll(e: Event) {
+  const top = (e.currentTarget as HTMLElement).scrollTop;
+  first.value = Math.max(0, Math.floor(top / ROW) - OVERSCAN);
+}
+</script>
+
+<template>
+  <div class="viewport" @scroll="onScroll">
+    <div class="spacer" :style="{ height: `${rows.length * ROW}px` }">
+      <div v-for="row in visible" :key="row.id" class="row" :style="{ top: `${row.id * ROW}px` }">
+        {{ row.text }}
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.viewport {
+  height: 420px;
+  overflow-y: auto;
+}
+.spacer {
+  position: relative;
+}
+.row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28px;
+  padding: 0 12px;
+  line-height: 28px;
+}
+</style>
+```
+
+```svelte title="VirtualList.svelte"
+<script lang="ts">
+  const ROW = 28;
+  const HEIGHT = 420;
+  const OVERSCAN = 4;
+  const rows = Array.from({ length: 10_000 }, (_, i) => ({ id: i, text: `Row ${i + 1}` }));
+
+  let first = $state(0);
+  const visible = $derived(rows.slice(first, first + Math.ceil(HEIGHT / ROW) + 2 * OVERSCAN));
+
+  function onScroll(e: Event) {
+    const top = (e.currentTarget as HTMLElement).scrollTop;
+    first = Math.max(0, Math.floor(top / ROW) - OVERSCAN);
+  }
+</script>
+
+<div class="viewport" onscroll={onScroll}>
+  <div class="spacer" style:height="{rows.length * ROW}px">
+    {#each visible as row (row.id)}
+      <div class="row" style:top="{row.id * ROW}px">{row.text}</div>
+    {/each}
+  </div>
+</div>
+
+
+<style>
+  .viewport {
+    height: 420px;
+    overflow-y: auto;
+  }
+  .spacer {
+    position: relative;
+  }
+  .row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 28px;
+    padding: 0 12px;
+    line-height: 28px;
+  }
+</style>
+```
+
+The scroll handler sets `first`, and the template reads `first`, not `scrollTop`. Setting a Vue `ref` or a Svelte `$state` to the value it already holds triggers nothing, so the list re-renders only when a new row comes into view, not on every scroll event. Rows that stay in view keep their key and the same `top`, so they cost no native call.
+
+A virtual-list component from npm does the same.
+
+## Draw per-item state once
+
+A selection, a hover or the item being edited usually changes one or two elements. If every row or cell reads it, every row or cell re-renders when it changes.
+
+```vue
+<!-- Every cell's class expression reads the selection, so the whole grid re-renders when it moves -->
+<div v-for="(text, c) in row" :key="c" :class="{ selected: r === sel.row && c === sel.col }">{{ text }}</div>
+```
+
+**Do** draw the state as one overlay element positioned over the list:
+
+```vue title="SelectionGrid.vue"
+<script setup lang="ts">
+import { reactive } from "vue";
+import SelectionBox from "./SelectionBox.vue";
+
+const ROWS = 40;
+const COLS = 12;
+const cells = Array.from({ length: ROWS }, (_, r) => Array.from({ length: COLS }, (_, c) => `${r + 1}:${c + 1}`));
+
+const sel = reactive({ row: 0, col: 0 });
+
+function onKey(e: KeyboardEvent) {
+  if (e.key === "ArrowDown") sel.row = Math.min(ROWS - 1, sel.row + 1);
+  else if (e.key === "ArrowUp") sel.row = Math.max(0, sel.row - 1);
+  else if (e.key === "ArrowRight") sel.col = Math.min(COLS - 1, sel.col + 1);
+  else if (e.key === "ArrowLeft") sel.col = Math.max(0, sel.col - 1);
+}
+</script>
+
+<template>
+  <div class="grid" role="grid" aria-label="Cells" tabindex="0" @keydown="onKey">
+    <div v-for="(row, r) in cells" :key="r" class="row" role="row">
+      <div v-for="(text, c) in row" :key="c" class="cell" role="gridcell">{{ text }}</div>
+    </div>
+    <SelectionBox :sel="sel" />
+  </div>
+</template>
+
+<style scoped>
+.grid {
+  position: relative;
+}
+.row {
+  display: flex;
+}
+.cell {
+  width: 80px;
+  height: 24px;
+  padding: 0 6px;
+  line-height: 24px;
+}
+</style>
+```
+
+```svelte title="SelectionGrid.svelte"
+<script lang="ts">
+  const ROWS = 40;
+  const COLS = 12;
+  const cells = Array.from({ length: ROWS }, (_, r) => Array.from({ length: COLS }, (_, c) => `${r + 1}:${c + 1}`));
+
+  const sel = $state({ row: 0, col: 0 });
+
+  function onKey(e: KeyboardEvent) {
+    if (e.key === "ArrowDown") sel.row = Math.min(ROWS - 1, sel.row + 1);
+    else if (e.key === "ArrowUp") sel.row = Math.max(0, sel.row - 1);
+    else if (e.key === "ArrowRight") sel.col = Math.min(COLS - 1, sel.col + 1);
+    else if (e.key === "ArrowLeft") sel.col = Math.max(0, sel.col - 1);
+  }
+</script>
+
+<div class="grid" role="grid" aria-label="Cells" tabindex="0" onkeydown={onKey}>
+  {#each cells as row, r (r)}
+    <div class="row" role="row">
+      {#each row as text, c (c)}
+        <div class="cell" role="gridcell">{text}</div>
+      {/each}
+    </div>
+  {/each}
+  <div class="selection" style:transform="translate({sel.col * 80}px, {sel.row * 24}px)"></div>
+</div>
+
+<style>
+  .grid {
+    position: relative;
+  }
+  .row {
+    display: flex;
+  }
+  .cell {
+    width: 80px;
+    height: 24px;
+    padding: 0 6px;
+    line-height: 24px;
+  }
+  .selection {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80px;
+    height: 24px;
+    border: 2px solid #4c8dff;
+    pointer-events: none;
+  }
+</style>
+```
+
+In Vue, the overlay is its own component, and the grid passes it the reactive `sel` object without reading its fields. The grid's render function never reads `sel.row` or `sel.col`, so a key press re-renders only the overlay:
+
+```vue title="SelectionBox.vue"
+<script setup lang="ts">
+const props = defineProps<{ sel: { row: number; col: number } }>();
+</script>
+
+<template>
+  <div class="selection" :style="{ transform: `translate(${props.sel.col * 80}px, ${props.sel.row * 24}px)` }" />
+</template>
+
+<style scoped>
+.selection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 24px;
+  border: 2px solid #4c8dff;
+  pointer-events: none;
+}
+</style>
+```
+
+In Svelte, the overlay can stay inline: only its `style:transform` reads `sel`, so only it updates.
+
+When an overlay does not fit, for example when the selected row changes its own content, move the repeated element into a child component that receives only what it shows, such as `:selected="..."`. Vue then skips every child whose props did not change. [Performance advisories](performance-advisories.md#wasted-re-render) shows that version.
+
+## Keep the scroll position out of templates
+
+A template that reads `scrollTop`, or a ref set from it, re-renders on every scroll event.
+
+**Do** keep a header in view with `position: sticky`. Its offset is applied when the frame is painted, from that frame's scroll position, with no scroll listener and no re-render:
+
+```css
+.table-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+```
+
+**Do** move an element that sits outside the scroll container, such as a header synced to a horizontally scrolling body, with a transform set through a template ref in the scroll handler:
+
+```vue title="SyncedHeader.vue"
+<script setup lang="ts">
+import { useTemplateRef } from "vue";
+
+const columns = Array.from({ length: 30 }, (_, i) => `Column ${i + 1}`);
+const rows = Array.from({ length: 40 }, (_, r) => columns.map((_, c) => `${r + 1}:${c + 1}`));
+
+const header = useTemplateRef<HTMLElement>("header");
+
+function onScroll(e: Event) {
+  const left = (e.currentTarget as HTMLElement).scrollLeft;
+  if (header.value) header.value.style.transform = `translateX(${-left}px)`;
+}
+</script>
+
+<template>
+  <div class="table">
+    <div class="header-clip">
+      <div ref="header" class="header">
+        <div v-for="name in columns" :key="name" class="cell">{{ name }}</div>
+      </div>
+    </div>
+    <div class="body" @scroll="onScroll">
+      <div v-for="(row, r) in rows" :key="r" class="row">
+        <div v-for="(text, c) in row" :key="c" class="cell">{{ text }}</div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.header-clip {
+  overflow: hidden;
+}
+.header,
+.row {
+  display: flex;
+}
+.body {
+  height: 360px;
+  overflow: auto;
+}
+.cell {
+  flex: none;
+  width: 100px;
+  height: 24px;
+  padding: 0 6px;
+  line-height: 24px;
+}
+</style>
+```
+
+```svelte title="SyncedHeader.svelte"
+<script lang="ts">
+  const columns = Array.from({ length: 30 }, (_, i) => `Column ${i + 1}`);
+  const rows = Array.from({ length: 40 }, (_, r) => columns.map((_, c) => `${r + 1}:${c + 1}`));
+
+  let header = $state<HTMLElement>();
+
+  function onScroll(e: Event) {
+    const left = (e.currentTarget as HTMLElement).scrollLeft;
+    if (header) header.style.transform = `translateX(${-left}px)`;
+  }
+</script>
+
+<div class="table">
+  <div class="header-clip">
+    <div bind:this={header} class="header">
+      {#each columns as name (name)}
+        <div class="cell">{name}</div>
+      {/each}
+    </div>
+  </div>
+  <div class="body" onscroll={onScroll}>
+    {#each rows as row, r (r)}
+      <div class="row">
+        {#each row as text, c (c)}
+          <div class="cell">{text}</div>
+        {/each}
+      </div>
+    {/each}
+  </div>
+</div>
+
+<style>
+  .header-clip {
+    overflow: hidden;
+  }
+  .header,
+  .row {
+    display: flex;
+  }
+  .body {
+    height: 360px;
+    overflow: auto;
+  }
+  .cell {
+    flex: none;
+    width: 100px;
+    height: 24px;
+    padding: 0 6px;
+    line-height: 24px;
+  }
+</style>
+```
+
+The handler writes one style on one element; the template is not involved. See [`position`](../css/position.md) for how `sticky` resolves its scroll container.
+
+## Do not put v-memo in a nested v-for
+
+Vue gives each `v-memo` in a template one cache. When the `v-memo` is on an inner `v-for`, every iteration of the outer `v-for` shares it: the inner list reuses the cached vnodes of the previous row whenever their keys and memo values match. That happens all the time in a grid, where the inner keys are column ids that repeat in every row. The same vnodes end up mounted in two rows, elements disappear from the screen, and a later update throws `TypeError: null is not an object (evaluating 'el.__vnode = n2')`.
+
+```vue title="Grid.vue"
+<!-- Avoid: one cache for the inner list of every row -->
+<div v-for="row in rows" :key="row.id" class="row">
+  <div v-for="col in cols" :key="col.id" v-memo="[row.cells[col.id]]" class="cell">
+    {{ row.cells[col.id] }}
+  </div>
+</div>
+```
+
+**Do** put the inner list in its own component. Each component instance has its own cache:
+
+```vue title="Grid.vue"
+<div v-for="row in rows" :key="row.id" class="row">
+  <GridRow :row="row" :cols="cols" />
+</div>
+```
+
+```vue title="GridRow.vue"
+<script setup lang="ts">
+defineProps<{ row: { id: number; cells: Record<string, string> }; cols: { id: string }[] }>();
+</script>
+
+<template>
+  <div v-for="col in cols" :key="col.id" v-memo="[row.cells[col.id]]" class="cell">
+    {{ row.cells[col.id] }}
+  </div>
+</template>
+```
+
+`v-memo` on a single-level `v-for` is fine. Svelte has no `v-memo`.
+
+## :style, classes and direct style writes
+
+In Vue, an object `:style` is compared with the previous render's value before anything reaches the native tree:
+
+- A re-render that produces the same values makes no native call, even though the object is new.
+- When any value differs, the element gets one native call with every entry, and the native side writes only what changed.
+- A string `:style` replaces the element's whole inline style when the string changes.
+
+As in React, `:style` and direct `el.style` writes can disagree. If your code writes `el.style.opacity` and the template also binds `:style="{ opacity }"`, the direct write stays while the bound object's values stay the same. When any value in that `:style` changes, the element gets the whole binding again, and `opacity` goes back to the bound value. Pick one owner per property: the template, or code holding a template ref.
+
+**Avoid** binding the same changing value on every element. Resizing a column here re-renders every cell with a new width:
+
+```vue
+<div v-for="c in cols" :key="c.id" class="cell" :style="{ width: `${c.width}px` }">{{ row[c.id] }}</div>
+```
+
+**Do** set it once on a shared parent, as a class or a CSS variable the children read. Each cell's `:style` is then the same on every render and never reaches the native tree again; only the parent changes:
+
+```vue
+<script setup lang="ts">
+import { computed } from "vue";
+
+const tableVars = computed(() => Object.fromEntries(cols.value.map((c) => [`--col-${c.id}`, `${c.width}px`])));
+</script>
+
+<template>
+  <div class="table" :style="tableVars">
+    <div v-for="c in cols" :key="c.id" class="cell" :style="{ width: `var(--col-${c.id})` }">{{ row[c.id] }}</div>
+  </div>
+</template>
+```
+
+The same goes for a theme, a density or a hover mode: toggle one class on the root instead of a value on each item.
+
+## Animate natively
+
+CSS transitions, `@keyframes` and `element.animate()` run in Skathi's native animator. Once an animation has started, nothing crosses between JavaScript and the native tree per frame: the animator samples it every frame from the keyframes and timing it was given.
+
+**Avoid** driving a fixed animation from `requestAnimationFrame` with style writes. Each write is a native call and a restyle, every frame:
+
+```ts
+function tick(t: number) {
+  panel.style.transform = `translateX(${offsetAt(t)}px)`; // [!code --]
+  requestAnimationFrame(tick); // [!code --]
+}
+```
+
+**Do** describe it once:
+
+```ts
+panel.animate([{ transform: "translateX(0)" }, { transform: "translateX(240px)" }], {
+  duration: 200,
+  easing: "ease-out",
+  fill: "forwards",
+});
+```
+
+- **Prefer** CSS transitions and `@keyframes` for motion that follows state: hover, open and closed, enter and leave. Toggling a class starts them with no JavaScript beyond the class write, and the keyframes are parsed once with the stylesheet. `element.animate()` creates an `Animation` object and converts its keyframes on every call; keep it for what needs imperative control: a computed path, scrubbing with `currentTime`, or waiting on `finished`. Once running, both cost the same per frame.
+- **Avoid** calling `element.animate()` every frame or on every pointer move. Creating an animation sends its keyframes and timing to the native side each time. Create it once and control it with `play()`, `pause()`, `reverse()`, `currentTime` or `updatePlaybackRate()`.
+- Motion that follows input, such as a drag, is fine as one `transform` write per event on the element being dragged.
+- Prefer `transform` and `opacity`. Only some properties interpolate (the list is under [Transitions and animations](../css.md#transitions-and-animations) in the CSS reference); any other property snaps to its end value.
+- **Avoid** `getComputedStyle()` in a per-frame loop. Each property read applies pending style changes first, then asks the native tree. It also answers a fixed set of properties (`display`, `position`, `transform`, `opacity`, sizes, margins, paddings, border widths, `color`, `font-size`, the `transition-*` and `animation-*` properties and the like, plus every custom property); others read `""` with an advisory. Read once, or keep the value in your own state.
+- **Avoid** move animations (`<TransitionGroup>` with a `-move` class, Svelte's `animate:flip`) on a list that changes every frame or holds thousands of items. Each update measures every item before and after it, and the second pass forces a layout.
+- `v-show` inside `<Transition>` switches `display` without the enter and leave phases. Use `v-if` for an animated show and hide.
+
+## Measure layout at the right time
+
+Geometry reads behave differently from a browser's, and the difference affects correctness as well as speed.
+
+- `getBoundingClientRect()`, `offsetWidth`, `offsetHeight`, `clientWidth`, `clientHeight`, `scrollTop`, `scrollLeft`, `scrollWidth`, `scrollHeight`, `scrollTo()`, `scrollBy()`, `scrollIntoView()` and writes to `scrollTop` draw the window once when the tree holds changes that no frame has laid out yet, as a browser's forced layout does. In `keydown`, `keyup`, `mousedown`, `wheel`, clipboard, `focus` and `blur` handlers they cannot, and answer from the last painted frame: change an element's size there and read it, and you get the old size; `list.scrollTop = list.scrollHeight` right after appending a row stops one row short.
+- For an element that has never been painted, such as one mounted in this update, Skathi draws the window once so it has a rectangle. Inside a mouse or keyboard event it cannot, so the element reads `0` and the console shows an advisory.
+- `offsetTop` and `offsetLeft` are measured from the window, not from an offset parent. Use `getBoundingClientRect()`.
+
+**Do** measure where the layout is current: in a `ResizeObserver` callback, which runs when an element's size changes, or in `requestAnimationFrame()`.
+
+```ts
+list.append(row);
+list.scrollTop = list.scrollHeight; // [!code --]
+requestAnimationFrame(() => (list.scrollTop = list.scrollHeight)); // [!code ++]
+```
+
+**Avoid** alternating writes and geometry reads in a loop. Each read after a write draws the window again. Make all the writes, then read once. Every forced layout shows up in the devtools Performance tab as a **Forced layout** span in that frame, with the hint "Geometry reads forced synchronous layout"; writes between two of them add "DOM writes occurred after a forced layout".
+
+## Check CSS support instead of assuming it
+
+Stylesheets are compiled by lightningcss, laid out by taffy and painted natively. Many properties match a browser; some are partial, some are planned, and a few will not be supported. Look features up in the [CSS reference](../css.md), which lists each one's status per platform and how it differs from a browser, rather than assuming browser parity. Some boundaries worth knowing before you design around them:
+
+| Feature                                                                                 | Status                                                                                                                              |
+| --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [`float`](../css/float.md), `clear`                                                         | Not planned. Use flex or grid.                                                                                                      |
+| [`direction`](../css/direction.md), `unicode-bidi`                                          | Not planned. Text is left-to-right and horizontal only.                                                                             |
+| [`filter`](../css/filter.md)                                                                | Partial: `blur()`, `drop-shadow()` and `url(#id)` to an SVG `feColorMatrix`, each with limits. The color functions are not planned. |
+| `backdrop-filter`                                                                       | `blur()` only.                                                                                                                      |
+| [`mask`](../css/mask.md) and the `mask-*` properties                                        | Partial.                                                                                                                            |
+| [`text-shadow`](../css/text-shadow.md)                                                      | Supported.                                                                                                                          |
+| [`perspective`](../css/perspective.md), `rotateX()`, `translateZ()` and other 3D transforms | Planned. `translate3d()` and `scale3d()` work with a zero Z.                                                                        |
+
+`sk check` reports unsupported properties, values, selectors and at-rules in your stylesheets before you run anything (codes SK4001 to SK4005), with the file and line. `sk build` and `sk publish` print the same warnings for the CSS they bundle, and `sk dev` prints them at startup and then only the new ones in a file you edit; neither fails on them, and `check.allow` in sk.config.json silences them as it does for `sk check`. Most unsupported declarations also print an advisory while the app runs, in the console and next to the rule in the devtools Styles panel. With a root Vite config, packaged Vue apps use their installed style preprocessors. The native hot-reload builder reports SK5011 for these blocks. For CSS module support and other style diagnostics, see [Vue support](vue-support.md#styles).
+
+CSS warnings use the native stylesheet checker bundled with the CLI. They cover unsupported properties (SK4001), values (SK4002), selectors (SK4003) and at-rules (SK4004). Dependency warnings are grouped under SK4005. SK4006 identifies a conditional rendering difference such as an auto-width inline-flex box among block siblings or a drop shadow on text without an opaque background. SK4007 marks a feature that needs a 0.6 host, including percentage comparisons in sizes, generated boxes selected by an interaction state, transitions with variables, SVG stop paint and relative paint order. A project distributing only 0.6 or newer hosts can allow SK4007 for its app files.
+
+## Use the platform's APIs
+
+Some browser behaviors have nothing to act on in a desktop app. Skathi keeps the API and prints a one-time advisory that says what to use instead. The common ones:
+
+- **Links.** A relative `<a href>` has no document to navigate, so it does nothing; use the router's link component for in-app navigation. Links and `window.open()` hand only `http`, `https` and `mailto` URLs to the system. To open another scheme the app trusts, call `appShell.openExternal(url)`. `appShell` also has `openPath()`, `showItemInFolder()` and `trashItem()`.
+- **Forms.** A submission never navigates, and constraint validation (`required`, `pattern`, `type=email`) is not run: the `submit` event fires anyway. Cancel the submission (`@submit.prevent` in Vue) and validate in the handler.
+- **Context menu.** There is no built-in context menu, not even in a text field. Call `preventDefault()` in a `contextmenu` handler and show your own.
+- **Stylesheets.** A `<link rel="stylesheet">` added to `document.head` is not loaded. Import the CSS from your code.
+- **The window.** Use [`appWindow`](../window-api/app-window.md) for the window's state. Its reads such as `isMaximized()` are reactive in templates, `computed`, `$derived` and effects, so never poll them. The [Windows guide](windows.md) covers the rest.
+- **Storage.** [`localStorage`](../web-platform/local-storage.md) and [IndexedDB](../web-platform/indexed-db.md) are saved to disk. To move them to another folder or encrypt them at rest, call `appStorage.setStorageFolder(path, { encrypted: true })` before the first `indexedDB` call, which fixes the folder for the run. `localStorage` reaches the disk at most once per frame and when the app quits; `appStorage.flush()` writes the pending change at once.
+- **Events the host does not deliver.** Adding a listener for one, or an `@event` handler, prints an advisory that the handler will never fire. Treat that advisory as a bug in your code, not as noise.
+
+## Choose how much locale data to ship
+
+On Windows and Linux, `Intl`, `toLocaleString()`, `localeCompare()` and `Intl.Segmenter` read ICU's locale data. A published app carries only the root locale in its exe, and `sk build` and `sk publish` put the rest beside it as `icu.skpk`, about 12 MB. An app that shows no locale-formatted text, or formats it itself, can leave that file out with `"intl": "invariant"` in [sk.config.json](../sk-config.md#intl). `sk dev` and macOS apps always have every locale.
+
+In invariant mode nothing throws, and anything that does not depend on a locale works as before: time zones, plural rules, `normalize()`, case mapping (`"i".toLocaleUpperCase("tr")` is still `"İ"`) and grapheme segmentation. Everything else answers from the root locale, whatever locale is asked for:
+
+| Call                                                                    | Every locale         | Invariant             |
+| ----------------------------------------------------------------------- | -------------------- | --------------------- |
+| `new Intl.DateTimeFormat("de", { dateStyle: "long" }).format(date)`     | `15. Januar 2024`    | `2024 M01 15`         |
+| `date.toLocaleString("ja-JP")`                                          | `2024/1/15 12:30:00` | `2024-01-15 12:30:00` |
+| `(1234.5).toLocaleString("de")`                                         | `1.234,5`            | `1,234.5`             |
+| `new Intl.ListFormat("de").format(["a", "b", "c"])`                     | `a, b und c`         | `a, b, c`             |
+| `new Intl.RelativeTimeFormat("de").format(-1, "day")`                   | `vor 1 Tag`          | `-1 d`                |
+| `["z", "ä", "a"].sort(new Intl.Collator("sv").compare)`                 | `a z ä`              | `a ä z`               |
+| `new Intl.DisplayNames("en", { type: "region" }).of("DE")`              | `Germany`            | `DE`                  |
+| `Intl.Segmenter("ja", { granularity: "word" })` over `日本語の文章です` | 4 words              | 1 segment             |
+
+Dates come out ISO-like, numbers use `,` and `.` the English way, sorting follows the Unicode root order, display names are the codes you pass, and Chinese, Japanese, Thai, Khmer, Lao and Burmese text is not split into words. `resolvedOptions().locale` still reports the locale you asked for. Use invariant mode when the text the app formats is technical (logs, ISO timestamps, byte counts) or when the app brings its own formatting; keep the default when people read dates, numbers or sorted names in their own language.
+
+## Trade allocation speed for memory
+
+An app that sits in the tray or stays open all day can run with `"memory": "low"` in [sk.config.json](../sk-config.md#memory): the allocators keep nothing in reserve, which took a small app from 119 MB to 79 MB of RAM and makes bursts of allocation about 1.3 times slower. [Memory use](memory.md) has the numbers, where the memory goes and how to measure your own app.
+
+## Tools
+
+- **Performance advisories.** Under `sk dev`, the runtime warns about wasted re-renders, long lists without virtualization and too many native writes in one frame, naming the component and suggesting a fix. See [Performance advisories](performance-advisories.md).
+- **The devtools Performance tab.** Open devtools with F12, select **Performance**, press **Record interaction**, use the app, stop, and select a frame. Its calls, forced layouts and hints are listed there: a JavaScript callback that held the main thread for more than 8 ms, forced synchronous layouts, and many nodes created and removed in the same frame, which usually points at unstable list keys or components that remount.
+- **The console and the Styles panel.** Compatibility advisories are printed once per cause. CSS advisories also appear next to the rule they came from.

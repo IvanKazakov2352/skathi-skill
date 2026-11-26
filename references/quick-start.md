@@ -1,0 +1,229 @@
+# Your first native app
+
+> Create a Vue or Svelte application with Bun and run it in the native desktop host.
+
+Source: https://skathi.land/quick-start/
+
+
+Go from a fresh directory to a native window using Bun and the Skathi CLI. Write the app in Vue 3 or Svelte 5: both run in the same host, with the same CSS, web APIs and window API. The code blocks on this page have a Vue and a Svelte tab, and the choice you make applies to every page.
+
+## Before you begin
+
+Skathi runs on Windows x64, macOS on Apple silicon and Linux x64. Its CLI needs [Bun](https://bun.sh/) 1.4 or later:
+
+```powershell title="Windows" os="windows"
+powershell -c "irm bun.sh/install.ps1 | iex"
+```
+
+```bash title="macOS and Linux" os="unix"
+curl -fsSL https://bun.sh/install | bash
+```
+
+Open a new terminal afterwards so `bun` is on the `PATH`. If Bun is already installed, `bun upgrade` brings it up to date, and `bun --version` shows the version.
+
+## Create an application
+
+```bash
+bun create skathi my-app
+```
+
+It asks for the app's name, a template, the platforms to package for, whether published builds keep devtools, and the package manager. `minimal` then asks for Vue or Svelte; every other template is written in one of them:
+
+| Template    | Framework       | What it is                                                              |
+| ----------- | --------------- | ----------------------------------------------------------------------- |
+| `showcase`  | Vue             | every SDK feature, one page each, with `vue-router` and `pinia`         |
+| `minimal`   | Vue or Svelte 5 | one window, one component                                               |
+| `player`    | Svelte 5        | a music player dressed in shaders                                       |
+| `weather`   | Vue             | a weather app whose sky and rain are drawn by shaders                   |
+| `draw`      | Vue             | an infinite canvas for pens, drawn with WebGPU                          |
+| `chip8`     | Vue             | a CHIP-8 emulator with a debugger beside the screen                     |
+| `sequencer` | Svelte 5        | a drum machine whose dials, keys and meter are drawn by shaders         |
+| `rv32`      | Vue             | a RISC-V emulator with a debugger, running the Doom engine as its guest |
+| `git`       | Vue             | a git client: stage hunks and lines, commit, a timeline of every branch |
+
+`player`, `weather`, `draw`, `chip8`, `sequencer`, `rv32` and `git` are downloaded from [skathi-templates](https://github.com/argon-chat/skathi-templates). To skip the questions, pass them as options:
+
+```bash
+bun create skathi my-app --template minimal --yes
+bun create skathi my-app --template minimal --framework svelte --yes
+```
+
+Then install the dependencies:
+
+```bash
+cd my-app
+bun install
+```
+
+The app depends on `@skathi-native/cli`, so its `bun run` scripts and `bunx sk` use that version of `sk`. A Svelte app also depends on `svelte`, and its own `svelte/compiler` compiles the components, so keep it on version 5.
+
+The framework is the app's own dependency, and nothing of the other one is installed. A Vue app depends on `vue` 3.5, whose `vue/compiler-sfc` compiles its `.vue` files; the `showcase` template also depends on `vue-router` and `pinia`. A Svelte app has no Vue package at all. `tailwindcss` is installed only by an app that uses it.
+
+An app created before 0.4.0 got `@vue/runtime-core`, `vue-router` and `pinia` from the runtime and `tailwindcss` from the CLI. Add what it uses:
+
+```bash
+bun add vue@^3.5           # a Vue app
+bun add vue-router pinia   # if it imports them
+bun add -d tailwindcss@3   # if it has a tailwind.config.*
+```
+
+A Svelte app's `tsconfig.json` now extends `@skathi-native/runtime/tsconfig.svelte.json`, which types the runtime without Vue. `sk dev`, `sk build`, `sk publish` and `sk check` stop with the command to run when a Vue app has no `vue`, or a `tailwind.config.*` has no `tailwindcss` 3 beside it.
+
+## What is in the app
+
+| File                            | What it does                                                                         |
+| ------------------------------- | ------------------------------------------------------------------------------------ |
+| `src/main.ts`                   | the entry: mounts the root component                                                 |
+| `src/App.vue`, `src/App.svelte` | the root component                                                                   |
+| `assets/`                       | files packaged with the app; a relative `fetch("assets/hello.txt")` reads them       |
+| `sk.config.json`                | name, platforms, the [`window` block](window-api/config-window.md), packaging options |
+| `vite.config.ts`                | Vite+ configuration with the template's Vue or Svelte plugin                         |
+| `tsconfig.json`                 | type-checks against the runtime                                                      |
+
+The entry mounts the root component. A Vue app calls `createApp(App).mount()` with no selector; a Svelte app calls `mount(App)` from `@skathi-native/runtime/svelte`. Both mount on the window's document root.
+
+```ts title="src/main.ts (Vue)"
+import { createApp } from "vue";
+import App from "./App.vue";
+
+createApp(App).mount();
+```
+
+```ts title="src/main.ts (Svelte)"
+import { mount } from "@skathi-native/runtime/svelte";
+import App from "./App.svelte";
+
+mount(App);
+```
+
+## Open a native window
+
+Start the development host:
+
+```bash
+bun run dev
+```
+
+Edit the root component and save to see it update; the window stays open. In Vue, a template edit re-renders in place and keeps the component's state. In Svelte, the edited component is hot-updated in place.
+
+A component reads the window through `appWindow`. Its reads are reactive: in a Vue template or `computed`, and in Svelte markup, `$derived` or `$effect`. The button label below follows the window when you maximize it by double-clicking the title bar.
+
+```vue title="App.vue"
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import { appWindow } from "skathi:app";
+
+const count = ref(0);
+const label = computed(() => (appWindow.isMaximized() ? "Restore" : "Maximize"));
+</script>
+
+<template>
+  <main class="page">
+    <h1>{{ appWindow.title }}</h1>
+    <button @click="count++">Clicked {{ count }} times</button>
+    <button @click="appWindow.toggleMaximize()">{{ label }}</button>
+  </main>
+</template>
+
+<style scoped>
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px;
+  color: #f4f4f5;
+}
+</style>
+```
+
+```svelte title="App.svelte"
+<script lang="ts">
+  import { appWindow } from "skathi:app";
+
+  let count = $state(0);
+  const label = $derived(appWindow.isMaximized() ? "Restore" : "Maximize");
+</script>
+
+<main class="page">
+  <h1>{appWindow.title}</h1>
+  <button onclick={() => count++}>Clicked {count} times</button>
+  <button onclick={() => appWindow.toggleMaximize()}>{label}</button>
+</main>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 32px;
+    color: #f4f4f5;
+  }
+</style>
+```
+
+Press **F12** in the running app to open the inspector. The [devtools section](devtools/overview.md) covers it.
+
+## Coming from Vue: what differs in Svelte
+
+The template uses Svelte's DOM renderer. Svelte 5.59+ applications can opt into the experimental native renderer with `"svelte": { "renderer": "native" }` in `sk.config.json`. Form bindings, transitions and global event components need the DOM renderer. [Renderer comparison](guides/svelte-support.md#choose-a-renderer)
+
+Skathi renders both frameworks into one element tree with the same renderer, so styling, layout, web APIs and the window API are the same. What differs is how the app plugs into Skathi:
+
+- **Import from `@skathi-native/runtime/svelte`.** It exports `mount`, `unmount` and `SkWindow`, and importing it is what makes `appWindow` reads reactive in runes. The `app*` objects (`appWindow`, `appTray`, `appHotkeys`, `appStorage` and the rest) are the same in every framework: import them from `skathi:app`. Importing them from `@skathi-native/runtime` or from `/svelte` still works but is deprecated.
+- **Mount with `mount(App)`.** Pass `props` as in Svelte's own `mount`. The target defaults to the document root. A later `mount(Component, { target })`, for example into a pop-out window, is unmounted together with the app when the dev host reloads the app.
+- **`<SkWindow>` takes callback props and bindings.** Events are `onopen`, `onclose`, `onfocus`, `onblur`, `onresize`, `onshow` and `onhide`. `bind:el`, `bind:windowId`, `bind:width`, `bind:height` and `bind:scale` read its values, and `bind:this` gives `mapFromMain()`. The [pop-out guide](guides/pop-out-windows.md) has both versions of every example.
+- **There is no `<Teleport>`.** Put a pop-out's content in the `<SkWindow>` children, or `mount` a component into the element `bind:el` gives you.
+- **Transitions are Svelte's.** Svelte runs `transition:`, `in:` and `out:` through `element.animate()`, which the host supports. Vue's `<Transition>` and `<TransitionGroup>` are part of the Vue entry only.
+- **Type checking uses `svelte-check`** instead of `vue-tsc`, through `bun run typecheck`.
+
+[Svelte support](guides/svelte-support.md) lists which Svelte features work in Skathi, and [Vue support](guides/vue-support.md) does the same for Vue.
+
+Some parts are Vue-only:
+
+- `createApp`, `<Teleport>`, `<Transition>`, `useCssModule()`, `useCssVars()` and the rest of the Vue API are exported from `@skathi-native/runtime` in an app that has `vue` installed. Without it, `@skathi-native/runtime` is the DOM layer only.
+- The `showcase`, `weather`, `draw`, `chip8`, `rv32` and `git` templates use Vue. The showcase also uses the Vue libraries `vue-router` and `pinia`.
+- Of the [performance advisories](guides/performance-advisories.md), the wasted re-render and long list advisories watch Vue component updates. In a Svelte app only the host-writes advisory is reported, with a total instead of component names.
+
+## Check compatibility
+
+Run the CLI checker when adding dependencies or porting browser-oriented code:
+
+```bash
+bun run check
+```
+
+It reports what in the app's code and its `node_modules` breaks or slows down under ahead-of-time compilation, and how well it is typed, for `.vue`, `.svelte` and `.ts` files alike. `bun run typecheck` runs `vue-tsc` or `svelte-check`.
+
+Use the [CSS reference](css.md) and [web platform reference](web-platform.md) to check individual features. A familiar API name does not imply that every browser behavior is available.
+
+## Build and package
+
+Create a debug build with devtools, in `dist/debug`:
+
+```bash
+bun run build
+```
+
+Produce the release build, one executable to ship, in `dist/release`:
+
+```bash
+bun run publish
+```
+
+The release build has no devtools unless `"publishDevtools": true` is set in `sk.config.json`. Files such as `icu.skpk` ship beside the exe; `"publishSingleFile": true` puts them inside it. Run `bunx sk build --help` or `bunx sk publish --help` for packaging options.
+
+### Vite+ and plugins in packaged builds
+
+Starting with 0.7, `sk create` includes Vite+ and a `vite.config.ts`. Skathi uses the Vite+ version declared by the application. Existing projects can also use a regular Vite config with the Vite engine included in the CLI. Place the config beside `sk.config.json` to enable the builder. Skathi recognizes the standard JS and TS config extensions. Projects without a config keep the previous builder.
+
+`sk build`, `sk run`, `sk publish` and `sk check` load that config from the application root. Add your module transforms, aliases and CSS plugins there. Skathi configures the native renderer automatically and reuses the application's Vue or Svelte plugin. It selects the application entry and packages one script, styles and assets into SKPK. The web build keeps its own output directory.
+
+For a custom Vite integration, import `nativeVitePlugins` from `@skathi-native/cli/vite`. Pass the application root and the existing plugin list to `await nativeVitePlugins({ appRoot }, plugins)`. The returned plugins resolve the native runtime, compile components and handle `native:` imports. The `sk` commands already install them.
+
+Config functions receive `command: "build"` and `mode: "production"`. To enable a plugin only for web builds, check `process.env.SKATHI_BUILD !== "1"` in the config. Application code can use `import.meta.env.SK`. The `sk dev` command still uses Skathi's native hot-reload pipeline. Test plugins that generate application code with `sk build` or `sk run`.
+
+## Keep exploring
+
+Read the [runtime model](concepts.md) before adapting an existing web application. It explains the renderer, host services, and why native CSS coverage differs from a browser. The [windows guide](guides/windows.md) follows the main window from launch to quit.

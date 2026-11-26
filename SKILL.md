@@ -1,0 +1,60 @@
+---
+name: skathi
+description: Build, port, diagnose, and ship native Skathi desktop apps with Vue 3, Svelte 5, TypeScript, and Rust. Use for sk.config.json, @skathi-native/runtime, sk check, native windows, GPU effects, embedding, testing, and packaging. Check APIs and platform limitations in the bundled offline reference.
+---
+
+# Develop with Skathi offline
+
+Start with the user's workflow. Make the smallest change that addresses it, then verify the result in a native window. Use the `references/` directory beside this file. The `Source:` URLs identify the original documentation; you do not need to open them. Load only the relevant guide and the entry for the specific API. If the name is missing from the [index](INDEX.md), use the [full catalog](CATALOG.md) or search the text. Resolve the links and run the search commands below from the skill directory. Run build commands from the application project.
+
+## Establish the project context
+
+1. Read `package.json`, the lockfile, `sk.config.json`, the entry point, and a nearby component. For a Rust host, also check `Cargo.toml`, enabled features, and module registration. Do not upgrade dependencies just to match the reference.
+2. Identify the framework (Vue or Svelte), build mode (development or release), target OS, and window owner (the standard host or a Rust application). Where support differs within an OS, such as between Wayland and X11, do not generalize a test result from one environment to the other.
+3. For an unfamiliar call, check its support status, platforms, first supported version, limitations, and example. A declared name does not prove the behavior works. If the snapshot and the installed version disagree, use the installed version: check local `.d.ts` files, `sk --help`, and project configuration, then run a minimal test. Do not invent a method, fallback, or permission.
+
+## Start a project or port a screen
+
+For a new project with the standard host, follow the [quick start](references/quick-start.md): run `bun create skathi my-app`, then `bun run dev` in the application directory. Do not bootstrap offline unless the template and dependencies are cached. Never scaffold over an existing project's working files. See [Architecture](references/architecture.md) for where code runs and which component renders each frame.
+
+When porting a screen, separate state and components from Node.js, the browser DOM, IPC, and system operations. Port one complete workflow at a time, such as opening a file, editing it, saving it, and reopening it. Check its dependencies against the [porting guide](references/guides/porting.md), the [Vue](references/guides/vue-support.md) or [Svelte](references/guides/svelte-support.md) guide, and [Web API coverage](references/web-platform.md). A working browser example is not evidence of Skathi support. Use an iframe only for a separate web document; check platform support, origins, and messaging rules in the [iframe reference](references/elements/iframe.md).
+
+## Choose an implementation
+
+| Task | Implementation and checks |
+|---|---|
+| Windows, tray, and exit | Distinguish [startup configuration](references/sk-config.md) from actions on an [open window](references/window-api.md). For a palette that shares application state, see [pop-out windows](references/guides/pop-out-windows.md). For a background app, distinguish closing the window, hiding it, and exiting the process in the [background operation guide](references/guides/closing-and-background.md). Check how the user restores a hidden window. |
+| Layout, input, and forms | Choose a [native element](references/elements/overview.md). Use `input` or `textarea` for plain text and [sk-editor](references/elements/sk-editor.md) for rich text. Check the [CSS property](references/css.md) and the specific value you need. Test focus, keyboard input, and input method editors (IMEs) where relevant. |
+| Images, video, and effects | Choose `img`, `video`, `canvas`, `sk-surface`, or `sk-layer` based on where frames originate and who owns them. For GPU sharing, read the guide for the actual backend. Check the [shader contract and color space](references/shaders.md); plan for [lower quality settings](references/guides/adaptive-effects.md) for expensive effects. |
+| Platform features | Start with the [App APIs](references/app-api.md) and [Skathi modules](references/std.md), then check the required permissions in the configuration. If the app launches an external program, allow only the command and arguments it needs. Do not broaden access to work around a configuration error. |
+| Custom Rust functionality | Check registration and `native:<name>` imports in [Native modules](references/embedding/native-modules.md). Keep blocking work off the UI thread; see [Errors and tasks](references/embedding/native-modules/errors-and-tasks.md). For events, account for both subscription and initial state. Generate declarations from the actual executable as described in [Types and testing](references/embedding/native-modules/types-and-testing.md). |
+
+## Diagnose the symptom
+
+- **A style has no effect:** Open the F12 inspector. Inspect the [element tree and styles](references/devtools/elements.md), check whether the selector matches, identify the winning declaration, then consult the property entry. Do not change the state model before isolating the cause.
+- **Frames are slow:** Reproduce one interaction and record a [performance profile](references/devtools/performance.md). Distinguish forced layout and unnecessary repaints from the cost of drawing. Fix one cause at a time and repeat the same interaction. For memory issues, use the [memory guide](references/guides/memory.md).
+- **`sk check` reports a diagnostic:** Find the exact code in the [diagnostics catalog](references/sk-check.md) and compare its example with the project code. Do not disable warnings globally for one call.
+- **A problem appears only in the Rust host:** Follow [Embedding troubleshooting](references/embedding/troubleshooting.md). Check the payload build, payload location, enabled features, and host version separately. Use the [network and storage inspector](references/devtools/network-and-storage.md) for requests and persisted state.
+
+## Verify and ship
+
+Run the project's type checks and `sk check`. For user-visible behavior, write a [native test](references/guides/testing.md) that performs the action and checks its result. For persistence, restart the application and read the saved data. For a pop-out window, close the secondary window and check the state of the main one. If a graphical environment or the target OS is unavailable, state which step remains untested.
+
+Distinguish a release build from an [installer](references/guides/packaging.md). For a Rust host, follow the [shipping guide](references/embedding/shipping.md). Launch the built application outside the source directory to verify that the payload and resources ship with it. [AOT](references/guides/aot.md) is a separate experimental path, not the default. Report the changes, target OS, checks actually run, and remaining limitations.
+
+## Search locally
+
+Open `INDEX.md` directly; no search tool is required. If ripgrep is installed, run these commands from the skill directory:
+
+```sh
+rg -in -F 'appWindow.restore' references/window-api
+rg -il -F 'AudioWorkletProcessor' references
+```
+
+In PowerShell without ripgrep:
+
+```powershell
+Get-ChildItem references -Recurse -Filter *.md | Select-String -SimpleMatch 'AudioWorkletProcessor'
+```
+
+Read the specific reference entry first, then the lifecycle guide or integration example. None of these steps requires access to the website.

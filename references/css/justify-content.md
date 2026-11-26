@@ -1,0 +1,49 @@
+# justify-content
+
+> Distributes flex items or grid tracks along the main or inline axis.
+
+Source: https://skathi.land/css/justify-content/
+
+- Kind: Property (Layout)
+- Status in Skathi: Partial since 0.2.0
+- Platforms: Windows: partial, macOS: partial, Linux: partial
+- MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/justify-content
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `left` | Not planned | 0.2.0 |  |
+| `right` | Not planned | 0.2.0 |  |
+| `normal` | Not planned | 0.2.0 |  |
+
+## Examples
+
+### Spread a title bar's title and window buttons apart
+
+```css
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+}
+```
+
+### Center an empty state
+
+```css
+.empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+```
+
+## Related
+
+- [justify-items](justify-items.md)
+- [justify-self](justify-self.md)
+- [place-content](place-content.md)

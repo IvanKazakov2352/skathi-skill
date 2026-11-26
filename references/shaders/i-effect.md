@@ -1,0 +1,55 @@
+# IEffect
+
+> The interface an effect struct implements: `shade`, and optionally `straightAlpha` and `update`.
+
+Source: https://skathi.land/shaders/i-effect/
+
+- Kind: Interface (sk)
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
+- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+
+## Syntax
+
+```slang
+interface IEffect
+{
+    float4 shade(EffectInput input);
+    static bool straightAlpha();        // false unless overridden
+    float4 update(EffectInput input);   // [SkHistory]; defaults to shade
+};
+```
+
+## Behavior
+
+- `shade` returns this pixel's colour, premultiplied and sRGB-encoded, unless `straightAlpha` says otherwise.
+- `static override bool straightAlpha() { return true; }` makes the engine premultiply what `shade` returns; it is resolved at compile time and costs nothing.
+- `update` computes the next `[SkHistory]` state for a texel; it runs with `input.historyPass` set and never reads the backdrop.
+- After `shade` the engine clamps the colour to valid premultiplied 0..1, applies the element's coverage, opacity and clip, and for a backdrop effect restores the untouched backdrop outside the coverage. An effect cannot skip it.
+
+## Examples
+
+### Author in straight alpha
+
+```slang
+import sk;
+import sk.color;
+
+[SkEffect("wash")]
+struct Wash : IEffect
+{
+    [SkColor] [SkDefault("#ff8a3d80")] float4 color;
+
+    static override bool straightAlpha() { return true; }
+
+    float4 shade(EffectInput input)
+    {
+        return Color.fromSrgb(color).lighten(input.local.y * 0.3).toSrgb();
+    }
+};
+```
+
+## Related
+
+- [EffectInput](effect-input.md)
+- [[SkEffect]](sk-effect.md)

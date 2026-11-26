@@ -1,0 +1,32 @@
+# text-underline-offset
+
+> Sets how far an underline sits from its text.
+
+Source: https://skathi.land/css/text-underline-offset/
+
+- Kind: Property (Typography and text)
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
+- MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-underline-offset
+
+## Examples
+
+### Lower a link's underline clear of descenders
+
+```css
+.article a {
+  color: #0969da;
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+```
+
+## Edge cases
+
+- `auto` keeps the default position; a percentage logs an advisory.
+- Declared without a line in the same rule, it moves an underline that another rule draws.
+
+## Related
+
+- [text-decoration](text-decoration.md)
+- [text-underline-position](text-underline-position.md)

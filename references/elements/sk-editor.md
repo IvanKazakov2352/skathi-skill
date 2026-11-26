@@ -1,0 +1,417 @@
+# <sk-editor>
+
+> A native rich text editor for chat composers and small documents. Marks, atoms backed by real elements, line blocks, decorations, transactions, undo, IME and the clipboard, styled with ::mark(), ::line() and ::decoration().
+
+Source: https://skathi.land/elements/sk-editor/
+
+
+A chat composer with bold and links, mentions shown as chips, custom emoji in the line, a quote block: that is what `<sk-editor>` is for. It is not `contenteditable`. The editor owns the text, the layout, the caret, IME input and the undo history, and your app decides what each piece of formatting means.
+
+<Demo
+  id="elements/sk-editor"
+  caption="A composer: typing, a mention chip, a spelling squiggle, bold and a colour mark, then undo back to empty."
+  label="A chat composer: text is typed, a mention of Mira is inserted as a chip, a misspelled word gets a wavy underline, two words are made bold and pink, and undo steps back to the empty field"
+/>
+
+A document has four layers:
+
+| Layer       | What it is                                                            | Examples                       | In the value and the clipboard |
+| ----------- | --------------------------------------------------------------------- | ------------------------------ | ------------------------------ |
+| Text        | One string; offsets are UTF-16 code units, as in JavaScript strings   | `Hi, ￼!`                       | yes                            |
+| Marks       | Named ranges with optional data that move with the text               | `bold`, `code`, `link {href}`  | yes                            |
+| Atoms       | One U+FFFC character where a real child element is drawn              | a mention chip, a custom emoji | yes                            |
+| Decorations | Ranges and lines the app paints, such as syntax colors or search hits | `kw`, `string`, `match`        | no                             |
+
+Each hard line (between two `\n`) can also have a block name, such as `quote`, `code`, `h1` or `li`. There is no nested block tree and no tables.
+
+## A message composer
+
+Bind the document with `v-model`, or with `value` and `input` in Svelte. Enter sends here: cancel the `beforeinput` whose `inputType` is `insertParagraph`. Shift+Enter still inserts a line break.
+
+```vue title="Composer.vue" framework="vue"
+<script setup lang="ts">
+import { ref } from "vue";
+
+const draft = ref<SkEditorValue>({ text: "", marks: [], atoms: [] });
+const emit = defineEmits<{ send: [value: SkEditorValue] }>();
+
+function onBeforeInput(e: InputEvent) {
+  if (e.inputType === "insertParagraph") {
+    e.preventDefault();
+    emit("send", draft.value);
+    draft.value = { text: "", marks: [], atoms: [] };
+  }
+}
+</script>
+
+<template>
+  <sk-editor v-model="draft" class="composer" placeholder="Message" @beforeinput="onBeforeInput" />
+</template>
+
+<style scoped>
+.composer {
+  max-height: 160px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--field);
+}
+.composer::mark(bold) {
+  font-weight: 700;
+}
+.composer::mark(code) {
+  font-family: var(--mono);
+  background: var(--code-bg);
+}
+</style>
+```
+
+```svelte title="Composer.svelte" framework="svelte"
+<script lang="ts">
+  let { onsend }: { onsend: (value: SkEditorValue) => void } = $props();
+  let draft = $state<SkEditorValue>({ text: "", marks: [], atoms: [] });
+
+  function onbeforeinput(e: InputEvent) {
+    if (e.inputType === "insertParagraph") {
+      e.preventDefault();
+      onsend(draft);
+      draft = { text: "", marks: [], atoms: [] };
+    }
+  }
+</script>
+
+<sk-editor
+  class="composer"
+  placeholder="Message"
+  value={draft}
+  oninput={(e) => (draft = (e.currentTarget as SkEditorElement).value)}
+  {onbeforeinput}
+></sk-editor>
+
+<style>
+  .composer {
+    max-height: 160px;
+    padding: 8px 12px;
+  }
+  .composer::mark(bold) {
+    font-weight: 700;
+  }
+</style>
+```
+
+The editor grows with its text. With a `max-height` it stops growing there and scrolls, keeping the caret in view. A long document costs what is on screen: only the lines in view, and a margin around them, are laid out. See [Code and long documents](#code-and-long-documents).
+
+## Formatting
+
+Marks are names; what they look like is CSS. Toggle one over the selection with a transaction, and with no selection set `typingMarks` so the next typed character gets it, as Ctrl+B does in a word processor. The editor has no formatting shortcuts of its own.
+
+```ts
+function toggleBold(editor: SkEditorElement) {
+  const [{ anchor, head }] = editor.selections;
+  const from = Math.min(anchor, head);
+  const to = Math.max(anchor, head);
+  const on = editor.marksAt(from).includes("bold");
+  if (from === to) {
+    editor.typingMarks = on ? editor.typingMarks.filter((m) => m !== "bold") : [...editor.typingMarks, "bold"];
+  } else if (on) {
+    editor.dispatch({ removeMarks: [{ type: "bold", from, to }] });
+  } else {
+    editor.dispatch({ addMarks: [{ type: "bold", from, to }] });
+  }
+}
+```
+
+A mark grows when you type at its end, so a bold word stays bold as you continue it. List the marks that should not grow, such as links and inline code, in `exclusiveMarks`. Typing just after a mark's end never extends a mark of a type listed there.
+
+Typed Markdown can become marks too: listen to `input`, and when a pair of `**` closes, dispatch one transaction that removes the asterisks and adds the mark.
+
+## Atoms: mentions, custom emoji, stickers
+
+An atom is one U+FFFC character in `text` with an entry in `atoms`. Give the editor a child element with `atom="<id>"` for each atom: the editor measures it like any box, puts it on its U+FFFC in the line, and the line grows to fit it. The arrow keys step over an atom and Backspace deletes it whole. An atom's `text` is what plain-text copies get, such as `@Ann` or `:party:`.
+
+```vue title="ComposerWithMentions.vue" framework="vue"
+<script setup lang="ts">
+import { ref } from "vue";
+
+const draft = ref<SkEditorValue>({
+  text: "Hi ￼!",
+  marks: [],
+  atoms: [{ id: "m1", at: 3, type: "mention", text: "@Ann", data: { userId: 42 } }],
+});
+</script>
+
+<template>
+  <sk-editor v-model="draft">
+    <span v-for="a in draft.atoms" :key="a.id" :atom="a.id" class="chip">{{ a.text }}</span>
+  </sk-editor>
+</template>
+
+<style scoped>
+.chip {
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+}
+</style>
+```
+
+```svelte title="ComposerWithMentions.svelte" framework="svelte"
+<script lang="ts">
+  let draft = $state<SkEditorValue>({
+    text: "Hi ￼!",
+    marks: [],
+    atoms: [{ id: "m1", at: 3, type: "mention", text: "@Ann", data: { userId: 42 } }],
+  });
+</script>
+
+<sk-editor value={draft} oninput={(e) => (draft = (e.currentTarget as SkEditorElement).value)}>
+  {#each draft.atoms as a (a.id)}
+    <span atom={a.id} class="chip">{a.text}</span>
+  {/each}
+</sk-editor>
+```
+
+To insert an atom at the caret, insert a value with one U+FFFC and the atom in it:
+
+```ts
+const [{ anchor, head }] = editor.selections;
+editor.dispatch({
+  changes: [
+    {
+      from: Math.min(anchor, head),
+      to: Math.max(anchor, head),
+      insert: { text: "￼", marks: [], atoms: [{ id: crypto.randomUUID(), at: 0, type: "emoji", text: ":party:" }] },
+    },
+  ],
+});
+```
+
+An atom's bottom edge sits on the text's baseline. `vertical-align` on its element moves it as it moves an inline image on the web: `middle` centres it on the lowercase letters, `text-top` and `text-bottom` line it up with the text, `top` and `bottom` with its row, `sub`, `super`, a length or a percentage of its line height shift it. The row grows to hold it. A child without `atom` is not shown, and an atom with no child takes no space.
+
+```css
+.chip {
+  vertical-align: middle;
+}
+```
+
+To open a mention popup at the caret, read `caretRect()`; it is in window coordinates, like `getBoundingClientRect()`.
+
+## Decorations: syntax colors and search hits
+
+Decorations are ranges painted by name. They are not part of the value, never enter the undo history and never change the layout: `::decoration()` takes color, background, `border-radius` and text decoration only. They are kept in layers, so a syntax highlighter and a search can set theirs independently, and they move with edits until you replace them.
+
+```ts
+editor.setDecorations("syntax", [
+  { from: 0, to: 3, name: "kw" },
+  { from: 8, to: 15, name: "string" },
+]);
+editor.setDecorations("search", [{ from: 20, to: 26, name: "match" }]);
+editor.setLineDecorations("diff", [{ line: 2, name: "added", gutter: "+" }]);
+```
+
+```css
+sk-editor::decoration(kw) {
+  color: var(--syntax-keyword);
+}
+sk-editor::decoration(match) {
+  background: var(--search-hit);
+  border-radius: 3px;
+}
+sk-editor::decoration(added) {
+  background: var(--diff-added);
+}
+```
+
+A rounded background that wraps onto another row is one box cut at the break: only its first and last ends are rounded. The same goes for `border-radius` on `::mark()`.
+
+A line decoration paints its line's background, and its `gutter` text is drawn in the [gutter](#the-gutter). Highlighting is the app's job; the editor only paints what it is given.
+
+## Code and long documents
+
+`<sk-editor>` lays out only the lines on screen and a margin around them. The other lines have an estimated height until they come into view, when they are measured; the line at the top of the view stays where it is while estimates above it are corrected. A 100,000-line document scrolls at the cost of the 50 lines it shows. Geometry reads about lines off screen (`rectsFor()`, `caretRect()`, `positionAt()`) lay those lines out first, as a forced reflow does in a browser.
+
+<Demo
+  id="elements/sk-editor-code"
+  caption="A 100,000-line file: line numbers and diff markers in the gutter, a long line scrolled sideways, search hits with rounded corners, a fast scroll and a jump to the last line."
+  label="A code editor with line numbers, green and blue diff lines and a breakpoint dot in the gutter; a long line scrolls sideways while the gutter stays, a search highlights every match, the view scrolls fast through thousands of lines and jumps to line 100,000 and back"
+/>
+
+An editor as tall as its text, inside a scroll container of your own, does the same with the part of it that container shows. Give long wrapped documents an editor with its own height, though: the editor cannot move your container's scroll position when estimated lines above the view turn out taller or shorter, so they can shift the text a little as you scroll up to them. Lines that do not wrap in a monospace font have exact estimates and never shift.
+
+### Wrapping
+
+The editor wraps lines by default (`white-space: pre-wrap`, as a `<textarea>`). `white-space: pre` or `nowrap` on the editor turns soft wrapping off: long lines run past the edge and the text scrolls sideways, with Shift and the wheel, a horizontal wheel or a touchpad, and to follow the caret. Spaces are kept whatever the value, and an ancestor's `white-space` does not reach the editor.
+
+```css
+.code {
+  white-space: pre;
+  font-family: var(--mono);
+  tab-size: 4;
+}
+```
+
+[`tab-size`](../css/tab-size.md) sets how far a tab advances, in spaces or as a length.
+
+### The gutter
+
+A `::line-number` rule numbers the lines in a gutter at the editor's left edge, and a `::gutter` rule styles that column. Line decorations with `gutter` text show it there too, after the number, styled by `::gutter(name)`. The gutter stays put when the text scrolls sideways; its width fits the widest number and gutter text unless `width` or `min-width` sets it.
+
+```css
+.code::gutter {
+  padding: 0 8px;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+}
+.code::line-number {
+  color: var(--faint);
+}
+.code::gutter(added) {
+  color: var(--diff-added-text);
+  background: var(--diff-added);
+}
+```
+
+`display: none` on `::gutter` hides the gutter, and on `::line-number` the numbers.
+
+### Scrolling
+
+`scrollTop` and `scrollLeft` read and set the editor's own scroll position, and `scrollHeight` and `scrollWidth` give the size of its content, as on any scroll container. The `viewportchange` event and the `viewport` property say which lines are on screen.
+
+## Styling
+
+| Selector                      | What it styles                                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `sk-editor::mark(name)`       | Text under the mark: font family, weight, style and size, color, background, underline, line-through.  |
+| `sk-editor::line(name)`       | Lines with the block: the same text properties, plus padding, border and background of the line's box. |
+| `sk-editor::decoration(name)` | Text under the decoration: color, background, `border-radius`, underline and line-through only.        |
+| `sk-editor::gutter`           | The gutter column: background, color, font, horizontal padding, `border-right`, `width`, `min-width`.  |
+| `sk-editor::gutter(name)`     | The gutter of lines with that line decoration: background, color, font weight and style.               |
+| `sk-editor::line-number`      | Shows the line numbers: color, font and `text-align` (right by default).                               |
+| `sk-editor::placeholder`      | The placeholder text.                                                                                  |
+| `sk-editor::selection`        | The selection's `background-color`.                                                                    |
+
+`border-radius` on `::mark()` and `::decoration()` rounds their background. `width` and `min-width` on `::gutter` are the whole column, padding and border included. A mark with a larger `font-size` makes its row taller, and so does a tall atom. When marks and decorations overlap, the line's style is applied first, then marks, then decorations. Inherited text properties of the editor itself, such as `font-size` and `color`, are the base.
+
+## The value
+
+```ts
+interface SkEditorValue {
+  text: string;
+  marks: { type: string; from: number; to: number; data?: unknown }[];
+  atoms: { id: string; at: number; type: string; text?: string; data?: unknown }[];
+  lines?: { line: number; type: string; data?: unknown }[];
+}
+```
+
+Assigning `value` replaces the document, clears the undo history and puts the caret at the end. Assigning a value equal to the current one does nothing, which is what keeps `v-model` cheap: each keystroke reads the value and writes it back. Before it is stored a value is cleaned up: `\r\n` becomes `\n`, control characters other than `\n` and `\t` are dropped, a U+FFFC with no atom is dropped, as is an atom not on a U+FFFC, marks are clipped to the text, and touching marks of one type with equal data are merged. An inserted atom whose id is already in the document is renamed `id~2`, `id~3` and so on.
+
+`data` can be any JSON value; it is stored as JSON, so functions, `undefined` and class instances do not survive.
+
+## Transactions
+
+`dispatch()` applies changes, selection and formatting as one step that undo reverses as a whole.
+
+```ts
+interface SkEditorTransaction {
+  changes?: { from: number; to?: number; insert?: string | SkEditorValue }[];
+  selections?: { anchor: number; head?: number }[];
+  addMarks?: { type: string; from: number; to: number; data?: unknown }[];
+  removeMarks?: { type?: string; from: number; to: number }[];
+  setLines?: { from: number; to: number; type: string | null; data?: unknown }[];
+  history?: boolean;
+  scrollIntoView?: boolean;
+}
+```
+
+- `changes` are positions in the document before the transaction and must not overlap; overlapping changes throw a `RangeError`. `to` defaults to `from`, an insert.
+- `selections`, `addMarks`, `removeMarks` and `setLines` are positions after the changes. Without `selections` the selection is mapped through the changes.
+- `addMarks` replaces marks of the same type over its range. `removeMarks` without `type` removes every mark in the range.
+- `setLines` gives every hard line touching `from`..`to` the block `type`; `null` clears it.
+- `history: false` keeps the step out of undo. A text change made that way clears the undo history, since the steps before it no longer apply.
+
+## Events
+
+| Event                                                     | When                                                                                                                                                                         |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `beforeinput`                                             | Before a user edit. Cancellable, except during IME composition. `inputType`, `data`, and `getTargetRanges()` with the UTF-16 range it replaces as `startOffset`/`endOffset`. |
+| `input`                                                   | After a user edit, with the same `inputType` and `data`.                                                                                                                     |
+| `change`                                                  | After any edit, the user's, `dispatch()`'s, `undo()`'s or `redo()`'s, with `changes`: `{ from, to, insert }` in the document before it. Assigning `value` fires none.        |
+| `selectionchange`                                         | After the selection moves; one per burst of moves. Does not bubble.                                                                                                          |
+| `viewportchange`                                          | When the lines on screen change. Does not bubble.                                                                                                                            |
+| `compositionstart`, `compositionupdate`, `compositionend` | Around IME input, as on a text field.                                                                                                                                        |
+| `copy`, `cut`, `paste`                                    | Before the clipboard is used; cancel to handle it yourself.                                                                                                                  |
+| `keydown`, `keyup`                                        | Before the editor handles the key; cancelling `keydown` stops it.                                                                                                            |
+
+A `change` event's `changes` are sorted and do not overlap, and every `from` and `to` is a position in the text before the edit, as in a transaction. Applying them from the last to the first turns the old text into the new one, which is how a copy of the text elsewhere stays in step:
+
+```ts
+editor.addEventListener("change", (e) => {
+  for (const { from, to, insert } of [...e.changes].reverse()) {
+    mirror = mirror.slice(0, from) + insert + mirror.slice(to);
+  }
+});
+```
+
+An undo or redo reports the text it put back, not the whole document, and a merged run of typing comes back as one change.
+
+The `inputType` values are the web's: `insertText`, `insertParagraph` (Enter), `insertLineBreak` (Shift+Enter), `insertFromPaste`, `insertCompositionText`, `deleteContentBackward`, `deleteContentForward`, `deleteWordBackward`, `deleteWordForward`, `deleteSoftLineBackward`, `deleteSoftLineForward`, `deleteByCut`, `historyUndo` and `historyRedo`.
+
+## Properties and methods
+
+| Member                                 | What it does                                                                                       |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `value`                                | The whole document. See [The value](#the-value).                                                   |
+| `length`, `lineCount`                  | Text length in UTF-16 code units, and the number of hard lines.                                    |
+| `slice(from, to?)`                     | Text between two positions; atoms are U+FFFC.                                                      |
+| `line(n)`, `lineAt(pos)`               | `{ from, to, text }` of hard line `n`, and the line a position is on.                              |
+| `selections`                           | `[{ anchor, head }]`; always one selection.                                                        |
+| `dispatch(tr)`                         | Applies a transaction.                                                                             |
+| `undo()`, `redo()`                     | `true` if there was a step. Typing runs undo as one step.                                          |
+| `typingMarks`                          | The marks the next typed character gets. Reset when the selection moves.                           |
+| `exclusiveMarks`                       | Mark types that do not grow when typing at their end.                                              |
+| `marksAt(pos)`                         | Mark types the character before `pos` has; at a line start, the character after.                   |
+| `setDecorations(layer, ranges)`        | Replaces a layer of `{ from, to, name }` decorations.                                              |
+| `setLineDecorations(layer, lines)`     | Replaces a layer of `{ line, name, gutter? }` line decorations; `gutter` is text for the gutter.   |
+| `rectsFor(from, to)`, `caretRect()`    | `DOMRect`s in window coordinates, one per visual row, for popups and tooltips.                     |
+| `positionAt(x, y)`                     | The position nearest a point in window coordinates.                                                |
+| `viewport`                             | `{ fromLine, toLine }`: the hard lines on screen, `toLine` exclusive.                              |
+| `scrollTop`, `scrollLeft`              | The editor's own scroll position; assigning one scrolls.                                           |
+| `scrollHeight`, `scrollWidth`          | The size of the content, gutter included in the width.                                             |
+| `readOnly`, `placeholder`, `maxLength` | Reflect the `readonly`, `placeholder` and `maxlength` attributes. `maxLength` counts UTF-16 units. |
+
+Geometry is from the last frame, so read it after the editor has been shown. A read about lines off screen lays them out first; a span of more than 512 lines answers from estimated boxes past the ones on screen.
+
+## Keys
+
+The editing keys are a text field's (arrows, Home and End, word moves with Ctrl or Alt, Ctrl+A, Ctrl+Z and Ctrl+Y or Ctrl+Shift+Z, Ctrl+C, X and V), with Cmd on macOS. Up and Down move by visual row and keep the column across short lines.
+
+| Key                          | Windows and Linux           | macOS                     |
+| ---------------------------- | --------------------------- | ------------------------- |
+| Start or end of the document | Ctrl+Home, Ctrl+End         | Cmd+Up, Cmd+Down          |
+| A page up or down            | PageUp, PageDown            | PageUp, PageDown          |
+| Start or end of the row      | Home, End                   | Cmd+Left, Cmd+Right       |
+| Word left or right           | Ctrl+Left, Ctrl+Right       | Alt+Left, Alt+Right       |
+| Delete a word                | Ctrl+Backspace, Ctrl+Delete | Alt+Backspace, Alt+Delete |
+
+Shift with any of the moves extends the selection. PageUp and PageDown move the caret by the visible height less one line and scroll by the same distance, so the caret keeps its place in the view. On a long document the jump to either end lays out only the lines it lands on. A `<textarea>` takes the same keys.
+
+A double click selects a word, a triple click a line. Enter inserts a paragraph and Shift+Enter a line break; both are `\n` in the text and differ only in `inputType`.
+
+## Clipboard
+
+A copy writes the plain text, with each atom as its `text`, and the selection as an `SkEditorValue` in JSON under `application/x-skathi-editor`. A paste into an editor takes the JSON when it is there, so marks and atoms survive a copy between editors of one app, and the plain text otherwise. Other apps see the plain text only; no HTML is written.
+
+## Things to watch for
+
+- **Bring your own child for each atom.** Without one the atom is a zero-width character.
+- **Positions are UTF-16.** An emoji outside the Basic Multilingual Plane is two units, as in a JavaScript string.
+- **There is no spell check and no right-to-left text.** Paint squiggles with decorations if you check spelling yourself.
+- **Accessibility is not exposed**, as with the rest of Skathi.
+
+## Platforms
+
+`<sk-editor>` is tested on Windows. The model and layout are shared code; IME input goes through the same gpui text input as `<textarea>` on macOS and Linux.
+
+## See also
+
+- [`<input>` and `<textarea>`](text-fields.md): plain text fields.
+- [`<sk-sticker>`](sk-sticker.md): animated stickers, which can be atoms.
