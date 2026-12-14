@@ -1,18 +1,19 @@
 # safeAtan2
 
-> The angle of the point (x, y) in radians, as `atan2(y, x)`, but 0 at the origin and the same on every GPU.
+> `atan2(y, x)` in [-π, π] that is 0 at (0, 0) and ignores the sign of a zero, where the built-in is undefined or differs between GPUs.
 
 Source: https://skathi.land/shaders/safe-atan2/
 
 - Kind: Function (sk.math)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.math;
+
 float safeAtan2(float y, float x);
 ```
 

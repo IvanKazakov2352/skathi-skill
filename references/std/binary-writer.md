@@ -8,21 +8,29 @@ Source: https://skathi.land/std/binary-writer/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/binary.rs)
 
 ## Syntax
 
 ```ts
 import { BinaryWriter } from "skathi:binary";
 
-new BinaryWriter(options?: { endian?: "little" | "big"; initialCapacity?: number })
-
-readonly writer.length: number
-readonly writer.view: DataView
-
-writer.writeAll(values: ArrayLike<number>, type: "u8" | "i8" | "u16" | "i16" | "u32" | "i32" | "f32" | "f64"): this
-writer.writeStruct<L extends StructLayout>(layout: L, value: { [K in keyof L]: number | bigint }): this
-writer.bytes(source: BufferSource): this
-writer.finish(): Uint8Array
+export interface BinaryWriter {
+    /** What is written so far, for patching a header. Take it again after writing more. */
+    readonly view: DataView;
+    readonly length: number;
+    /** Each value as `type`; integers wrap as they do in a typed array. */
+    writeAll(values: ArrayLike<number>, type: "u8" | "i8" | "u16" | "i16" | "u32" | "i32" | "f32" | "f64"): this;
+    /** The layout's fields of `value`, one after another, with no padding between them. */
+    writeStruct<L extends StructLayout>(layout: L, value: {
+        [K in keyof L]: number | bigint;
+    }): this;
+    bytes(source: Bytes): this;
+    /** The bytes written, handed over without a copy; the writer is empty again. */
+    finish(): Uint8Array;
+}
+new BinaryWriter(options?: { endian?: Endian; initialCapacity?: number; }): BinaryWriter
 ```
 
 | Parameter | Type | Description |
@@ -101,6 +109,16 @@ writer.length; // 0
 - `writeStruct` with a `u64` or `i64` field given a `number` that is not an integer, or one beyond ±2^53, throws a `RangeError`.
 - `bytes` with a `source` that is not an `ArrayBuffer`, a typed array or a `DataView` throws a `TypeError`.
 - An `endian` other than `"little"` or `"big"` throws a `TypeError`. An `initialCapacity` that is negative or not an integer throws a `RangeError`.
+
+## Types
+
+### Bytes
+
+Bytes read in place: a `NativeBuffer` freed by then throws `InvalidStateError`.
+
+```ts
+export type Bytes = BufferSource | NativeBuffer;
+```
 
 ## Related
 

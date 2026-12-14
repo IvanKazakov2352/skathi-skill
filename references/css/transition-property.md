@@ -9,6 +9,13 @@ Source: https://skathi.land/css/transition-property/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-property
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `opacity` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Animate a chip's colours and let its size snap

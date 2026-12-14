@@ -9,6 +9,16 @@ Source: https://skathi.land/css/clear/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clear
 
+## Behavior
+
+- Use flex or grid.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `both` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: start a footer on its own row with flex

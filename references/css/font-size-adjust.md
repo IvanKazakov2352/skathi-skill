@@ -13,6 +13,7 @@ Source: https://skathi.land/css/font-size-adjust/
 
 - Inherited. The computed `font-size` and `em` stay as declared; `line-height: normal` is that of the font at its adjusted size, and a fallback font's taller box grows the line from there.
 - The size is applied per run: a stretch of text the first font has no glyphs for is shaped again at its font's adjusted size.
+- `ic-height` is refused; text fields and `<sk-editor>` draw without it.
 
 ## Values
 
@@ -26,6 +27,9 @@ Source: https://skathi.land/css/font-size-adjust/
 | `ch-width` | Supported | 0.2.0 | The advance of "0"; 0.5 where the font has none. |
 | `ic-width` | Supported | 0.2.0 | The advance of "水"; 1 where the font has none. |
 | `ic-height` | Not planned | 0.2.0 | Use `ic-width`, which is the same for most CJK fonts. |
+| `0.5` | Supported | 0.2.0 |  |
+| `cap-height 0.7` | Supported | 0.2.0 |  |
+| `ic-height 1` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

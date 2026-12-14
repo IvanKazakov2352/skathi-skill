@@ -9,6 +9,10 @@ Source: https://skathi.land/css/mask-mode/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-mode
 
+## Behavior
+
+- `match-source` is treated as `alpha`; one mode for all layers.
+
 ## Values
 
 | Value | Status | Since | Notes |

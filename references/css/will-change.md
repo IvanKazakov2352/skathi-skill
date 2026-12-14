@@ -14,6 +14,14 @@ Source: https://skathi.land/css/will-change/
 - `transform` (or `translate`, `scale`, `rotate`) makes the text of the element and its descendants move as one layer: under a moving translation it is resampled between pixels and keeps its place against the box, instead of stepping by whole device pixels down and by subpixel steps across. Once the transform has been still for 200 ms the text is drawn sharp at its new place.
 - Every other value is a hint and changes nothing.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `transform` | Supported | 0.2.0 |  |
+| `auto` | Supported | 0.2.0 |  |
+| `opacity` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Slide a toast in without its text stepping

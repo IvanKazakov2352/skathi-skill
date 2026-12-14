@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/local-storage/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/localStorage
 
+## Syntax
+
+```ts
+localStorage: Storage
+```
+
 ## Behavior
 
 - `localStorage` can be encrypted (`appStorage`).

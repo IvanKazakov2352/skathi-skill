@@ -1,20 +1,25 @@
 # ReinhardExtended
 
-> Reinhard with a white point, `x (1 + x / white²) / (1 + x)`: `white` maps to exactly 1.
+> Reinhard with a white point: `x (1 + x / white²) / (1 + x)`, 0 to 0 and `white` to exactly 1; light above `white` goes above 1. `white` > 0.
 
 Source: https://skathi.land/shaders/reinhard-extended/
 
 - Kind: Struct (sk.tone)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-ReinhardExtended(float white);
-float at(float x);
+import sk.tone;
+
+struct ReinhardExtended : ITone
+{
+    float white;
+    __init(float white);
+    float at(float x);
+}
 ```
 
 | Parameter | Type | Description |

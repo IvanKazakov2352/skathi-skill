@@ -12,12 +12,16 @@ Source: https://skathi.land/css/grid-area/
 ## Behavior
 
 - Line numbers and `span` are supported.
+- Named areas are not mapped.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `named areas` | Not planned | 0.2.0 | Place items by line number. |
+| `auto` | Supported | 0.2.0 |  |
+| `1 / 2` | Supported | 0.2.0 |  |
+| `a` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

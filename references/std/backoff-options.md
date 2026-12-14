@@ -8,17 +8,22 @@ Source: https://skathi.land/std/backoff-options/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
-import type { BackoffOptions } from "skathi:time";
+import { type BackoffOptions } from "skathi:time";
 
-interface BackoffOptions {
-  initial?: number | TimeSpan;
-  max?: number | TimeSpan;
-  factor?: number;
-  jitter?: "full" | "equal" | "none";
+export interface BackoffOptions {
+    /** The first delay, 100 ms by default. */
+    initial?: number | TimeSpan;
+    /** The cap, 30 s by default. */
+    max?: number | TimeSpan;
+    /** What each delay is multiplied by, 2 by default. */
+    factor?: number;
+    /** `"full"` (default) picks from 0 to the delay, `"equal"` from half of it, `"none"` returns it. */
+    jitter?: "full" | "equal" | "none";
 }
 ```
 

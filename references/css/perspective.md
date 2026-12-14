@@ -9,6 +9,12 @@ Source: https://skathi.land/css/perspective/
 - Platforms: Windows: planned, macOS: planned, Linux: planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/perspective
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `100px` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - A declaration prints an advisory and changes nothing; `CSS.supports("perspective", "100px")` returns `false`.

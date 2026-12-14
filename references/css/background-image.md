@@ -19,6 +19,8 @@ Source: https://skathi.land/css/background-image/
 | `cross-fade()` | Not planned | 0.2.0 | Write one `url()` or a standard gradient. |
 | `element()` | Not planned | 0.2.0 | Write one `url()` or a standard gradient. |
 | `-webkit-gradient()` | Not planned | 0.2.0 | Write one `url()` or a standard gradient. |
+| `none` | Supported | 0.2.0 |  |
+| `url(a.png)` | Supported | 0.2.0 |  |
 
 ## Examples
 

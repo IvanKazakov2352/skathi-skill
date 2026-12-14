@@ -9,6 +9,13 @@ Source: https://skathi.land/web-platform/create-image-bitmap/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/createImageBitmap
 
+## Syntax
+
+```ts
+createImageBitmap(image: ImageBitmapSource): Promise<ImageBitmap>
+createImageBitmap(image: ImageBitmapSource, sx: number, sy: number, sw: number, sh: number): Promise<ImageBitmap>
+```
+
 ## Examples
 
 ### Cut a sprite sheet into frames
@@ -42,6 +49,14 @@ async function loadPhoto(file: File) {
 
 - The options argument (`resizeWidth`, `resizeHeight`, `imageOrientation`, `premultiplyAlpha` and the rest) is ignored. Scale with `drawImage` on an `OffscreenCanvas`.
 - Images are decoded on the UI thread. A picked file and a `blob:` URL are read off it; a Blob in memory, an `ArrayBuffer` or an `<img>` is read on it too.
+
+## Types
+
+### ImageBitmapSource
+
+```ts
+type ImageBitmapSource = HTMLImageElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | ImageData | Blob;
+```
 
 ## Related
 

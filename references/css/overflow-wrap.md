@@ -9,6 +9,13 @@ Source: https://skathi.land/css/overflow-wrap/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-wrap
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `normal` | Supported | 0.2.0 |  |
+| `break-word` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Wrap long links inside a chat bubble

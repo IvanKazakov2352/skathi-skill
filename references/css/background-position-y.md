@@ -9,6 +9,13 @@ Source: https://skathi.land/css/background-position-y/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-position-y
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `center` | Supported | 0.2.0 |  |
+| `10px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Swap a toggle's icon from a vertical sprite

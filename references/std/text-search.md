@@ -8,6 +8,8 @@ Source: https://skathi.land/std/text-search/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/text.rs)
 
 ## Syntax
 
@@ -23,7 +25,7 @@ search.test(text: string): boolean
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `patterns` | `string[]` | The strings to look for, taken literally. None may be empty. An empty list matches nothing. |
-| `options.ignoreCase` | `boolean` | Compare without regard to case, for any script: `CAFÉ` finds `café`. |
+| `options.ignoreCase` | `boolean` | Compare without regard to case, for any script: `КОТ` finds `кот`. |
 | `options.wholeWord` | `boolean` | Accept a match only when no letter, digit or `_` touches it on either side. |
 
 ## Behavior
@@ -63,7 +65,32 @@ if (blocked.test(input.value)) showWarning();
 - `TypeError`: `patterns` is not an array, a pattern is not a string, or a pattern is empty.
 - `TypeError`: the text is not a string.
 
+## Types
+
+### TextMatch
+
+```ts
+export interface TextMatch {
+    /** In UTF-16 code units, as `String.prototype.indexOf` answers. */
+    index: number;
+    length: number;
+    /** The position of the pattern in the list the search was made from. */
+    pattern: number;
+}
+```
+
+### TextSearchOptions
+
+```ts
+export interface TextSearchOptions {
+    ignoreCase?: boolean;
+    /** A match must not touch a letter, a digit or `_` on either side. */
+    wholeWord?: boolean;
+}
+```
+
 ## Related
 
+- [FuzzyMatcher](fuzzy-matcher.md)
 - [Glob](glob.md)
 - [TextDiff](text-diff.md)

@@ -9,6 +9,12 @@ Source: https://skathi.land/css/column-count/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-count
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `2` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: split a list into two grid columns

@@ -7,14 +7,18 @@ Source: https://skathi.land/shaders/ease-bounce/
 - Kind: Function (sk.ease)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.ease;
+
+/// Bounces up to 1 from below, like a ball dropped in reverse.
 float easeInBounce(float t);
+/// Falls to 1 and bounces three times, each lower.
 float easeOutBounce(float t);
+/// Bounce in, then out.
 float easeInOutBounce(float t);
 ```
 

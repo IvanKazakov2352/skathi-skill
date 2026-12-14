@@ -7,18 +7,28 @@ Source: https://skathi.land/shaders/sk-pointer/
 - Kind: Attribute (sk)
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-[SkPointer] float2 pointer;
+import sk;
+
+[SkPointer]
 ```
 
 ## Behavior
 
 - 0..1 across the element, beyond that outside it, anywhere in the window. The last position stays when the pointer leaves.
 - The element repaints when the pointer moves, and only elements whose effect has a pointer parameter do.
+
+## Examples
+
+### Usage
+
+```slang
+[SkPointer] float2 pointer;
+```
 
 ## Related
 

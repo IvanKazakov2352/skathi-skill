@@ -9,6 +9,13 @@ Source: https://skathi.land/css/scrollbar-color/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scrollbar-color
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `red blue` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Match scrollbars to a dark log panel

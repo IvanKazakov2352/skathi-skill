@@ -13,6 +13,13 @@ Source: https://skathi.land/css/order/
 
 - Works in flex and grid containers.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.2.0 |  |
+| `-1` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Move the primary action first in narrow windows

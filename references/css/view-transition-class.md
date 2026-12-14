@@ -9,6 +9,13 @@ Source: https://skathi.land/css/view-transition-class/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-class
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `card` | Supported | 0.2.0 |  |
+| `a b` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Time every card's move with one rule

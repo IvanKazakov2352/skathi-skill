@@ -48,7 +48,7 @@ function openInspector() {
 
 ## Limitations
 
-- On macOS, the position is relative to the screen the window is on, and it is the content bounds.
+- On macOS, it is the content bounds.
 - On Linux under Wayland, the position is not reported reliably.
 
 ## Related

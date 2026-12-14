@@ -1,18 +1,19 @@
 # worleyEdge
 
-> The exact distance from a point to the nearest edge of its Voronoi cell, in cells: 0 on an edge.
+> Distance from p to the nearest edge of its Voronoi cell, in cells: 0 on an edge. Exact bisector distance, not F2 - F1. 18 `pcg3d` (two 3x3 searches).
 
 Source: https://skathi.land/shaders/worley-edge/
 
 - Kind: Function (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.noise;
+
 float worleyEdge(float2 p, float jitter = 1.0);
 ```
 

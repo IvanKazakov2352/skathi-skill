@@ -8,14 +8,16 @@ Source: https://skathi.land/std/crc32/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { CRC32 } from "skathi:binary";
 
-CRC32.compute(bytes: BufferSource, seed?: number): number
-CRC32.create(): { update(bytes: BufferSource): void; digest(): number }
+/** CRC-32 as zlib and PNG compute it. `seed` is the CRC of the bytes before these. */
+CRC32.compute(bytes: Bytes, seed?: number): number
+CRC32.create(): { update(bytes: Bytes): void; digest(): number; }
 ```
 
 | Parameter | Type | Description |
@@ -65,6 +67,16 @@ export async function checksum(chunks: AsyncIterable<Uint8Array>): Promise<numbe
 ## Edge cases
 
 - A `bytes` argument that is not an `ArrayBuffer`, a typed array, a `DataView` or a `NativeBuffer` throws a `TypeError`; a freed `NativeBuffer` throws `InvalidStateError`.
+
+## Types
+
+### Bytes
+
+Bytes read in place: a `NativeBuffer` freed by then throws `InvalidStateError`.
+
+```ts
+export type Bytes = BufferSource | NativeBuffer;
+```
 
 ## Related
 

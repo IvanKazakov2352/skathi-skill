@@ -176,6 +176,16 @@ A switch recreates the swap chain or reconfigures the layer, once each way; on m
 
 On an SDR display, with HDR off, on Linux, and while no element needs it, a window draws exactly as before. The wgpu renderer can switch where its surface offers extended linear sRGB, but Linux windows stay SDR.
 
+### Asking for HDR without a surface
+
+A window can be asked to draw HDR whatever the page shows, for HDR content that is not a surface: a native layer under the page, for one. The request counts as a visible half-float element under `no-limit`: the window switches on a display in HDR, stays 8-bit on any other, and goes back two seconds after the request is withdrawn and no element needs HDR.
+
+```rust
+ui.request_hdr_output(true); // the main window; `request_hdr_output_for(id, true)` for another
+```
+
+The page asks with [`appWindow.hdrOutput`](../window-api/hdr-output.md), and [`window.hdrOutput`](../window-api/config-window-hdr-output.md) in `sk.config.json` starts the main window that way. All three set the same request for the main window, so the last one wins. The window then pays the [cost of an HDR window](#hdr-windows) for as long as it is asked, so withdraw it when the HDR content goes.
+
 ### Whether a window draws HDR
 
 [`output_headroom`](#the-display) and the `(dynamic-range: high)` media query say whether a window can show HDR; [`output_hdr`](#the-display) says whether it does now. A switch either way fires `SurfaceEvent::DisplayChanged` and `surfacedisplaychange` (`outputHdr`), and `SK_LOG=info` logs it. A player that sets `dynamic-range-limit: standard` on SDR content to keep the window out of HDR sees `output_hdr` turn false two seconds later.
@@ -409,9 +419,11 @@ How much the start matters depends on the machine. At 240 Hz, one user measured 
 
 Set `"window": { "lowLatencySurface": true }` in `sk.config.json` for the main window. For a separate player window, pass `lowLatencySurface={true}` to the Svelte `<SkWindow>` or `:low-latency-surface="true"` to the Vue component. Each window reads the option when it opens.
 
-With the option enabled, the first ready surface frame after a pause wakes its window immediately. For a Metal texture or IOSurface, this happens when the GPU copy completes. The window draws with `nextDrawable`, keeps display sync enabled, and resumes its display link. UI animation and continuous video follow `CAMetalDisplayLink` on macOS 14 and later, or `CVDisplayLink` on earlier systems.
+With the default Metal frame source and the option enabled, the first ready surface frame after a pause wakes its window immediately. For a Metal texture or IOSurface, this happens when the GPU copy completes. The window draws with `nextDrawable`, keeps display sync enabled, and resumes its display link. UI animation and continuous video follow `CAMetalDisplayLink` on macOS 14 and later, or `CVDisplayLink` on earlier systems.
 
 The first frame is immediate. Subsequent frames less than 64 ms apart use the display link. After two consecutive gaps below 64 ms, a gap of at least 125 ms starts a new immediate frame. This keeps a single late decoded frame from switching the pacing of the window. Only ready frames from visible surfaces count. An unshown frame replaced by a later redraw still receives `Dropped(Superseded)`, including when both pictures have identical pixels. With the option off, the display link paces every frame.
+
+An embedder that pins `NextDrawable` keeps paced frames on the layer's drawables and presents them with their Core Animation transaction, including during native fullscreen transitions. [Frame sources on macOS](desktop.md#the-frame-source-on-macos)
 
 To compare modes on your display, run the macOS surface example test in `packages/test/specs/surface.spec.ts`. It plays at 24 and 60 fps, pauses for 250 ms and reports playback cadence and exact present-to-`shown_at` times after each pause. For individual frames, `SK_LOG=sk_tree::surface::feedback=trace,gpui_macos::surface_pacing=trace` logs producer frame IDs, pacing decisions and Metal display-link target timestamps on the same monotonic clock.
 

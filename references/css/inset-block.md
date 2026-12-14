@@ -13,6 +13,13 @@ Source: https://skathi.land/css/inset-block/
 
 - Mapped left-to-right, top-to-bottom.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `0` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Run a side panel the full height of its parent

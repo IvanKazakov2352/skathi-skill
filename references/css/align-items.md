@@ -9,11 +9,17 @@ Source: https://skathi.land/css/align-items/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-items
 
+## Behavior
+
+- `normal` is not mapped; `stretch` is the default.
+
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `normal` | Not planned | 0.2.0 | Prints an advisory; `stretch` is already the default. |
+| `center` | Supported | 0.2.0 |  |
+| `baseline` | Supported | 0.2.0 |  |
 
 ## Examples
 

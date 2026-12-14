@@ -11,17 +11,21 @@ Source: https://skathi.land/css/max-block-size/
 
 ## Behavior
 
-- Mapped left-to-right, top-to-bottom. Lengths, percentages, `auto`, `none` and `calc()` are supported.
+- Mapped left-to-right, top-to-bottom. Lengths, percentages, `auto`, `none` and `calc()` are supported. Bare intrinsic sizing keywords are skipped without an advisory.
+- Intrinsic sizing keywords are ignored; use flex or grid sizing.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `min-content` | Not planned | 0.4.0 | Ignored without an advisory; use flex or grid sizing. |
-| `max-content` | Not planned | 0.4.0 | Ignored without an advisory; use flex or grid sizing. |
-| `fit-content` | Not planned | 0.4.0 | Ignored without an advisory; use flex or grid sizing. |
-| `stretch` | Not planned | 0.4.0 | Ignored without an advisory; use flex or grid sizing. |
 | `calc-size()` | Supported | 0.4.0 | Sizes the box from its `auto`, `min-content`, `max-content`, `fit-content` or `content` size; see `calc-size()`. |
+| `none` | Supported | 0.4.0 |  |
+| `10px` | Supported | 0.4.0 |  |
+| `calc-size(fit-content, size)` | Supported | 0.4.0 |  |
+| `min-content` | Unsupported | 0.4.0 | Not applied by the app stylesheet mapper. |
+| `max-content` | Unsupported | 0.4.0 | Not applied by the app stylesheet mapper. |
+| `fit-content` | Unsupported | 0.4.0 | Not applied by the app stylesheet mapper. |
+| `stretch` | Unsupported | 0.4.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

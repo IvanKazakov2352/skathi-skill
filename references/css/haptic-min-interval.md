@@ -12,3 +12,11 @@ Source: https://skathi.land/css/haptic-min-interval/
 ## Behavior
 
 - Defaults to 0ms. The interval applies to the entire sequence and leaves the timing between its pulses intact.
+- Minimum time between requests for each element, trigger and target.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0ms` | Supported | 0.6.0 |  |
+| `30ms, 0.2s` | Supported | 0.6.0 |  |

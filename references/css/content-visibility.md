@@ -12,6 +12,7 @@ Source: https://skathi.land/css/content-visibility/
 ## Behavior
 
 - Hidden ordinary boxes keep their own background and borders while omitting their content.
+- Skips ordinary box content when hidden.
 
 ## Values
 

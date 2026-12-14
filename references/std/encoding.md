@@ -8,15 +8,19 @@ Source: https://skathi.land/std/encoding/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { Encoding } from "skathi:encoding";
 
+/** `label` is any `TextDecoder` label. A byte order mark of that encoding is dropped. */
 Encoding.decode(bytes: BufferSource, label: string): string
+/** A character the encoding has no bytes for becomes `?`. UTF-16 is written without a byte order mark. */
 Encoding.encode(text: string, label: string): Uint8Array
 Encoding.isSupported(label: string): boolean
+/** `"utf-8"`, `"utf-16le"` or `"utf-16be"` by the byte order mark, or `null` without one. */
 Encoding.detect(bytes: BufferSource): string | null
 ```
 
@@ -43,8 +47,8 @@ Encoding.detect(bytes: BufferSource): string | null
 ```ts
 import { Encoding } from "skathi:encoding";
 
-const bytes = Encoding.encode("\u0414\u0430€日", "windows-1251"); // Uint8Array [0xc4, 0xe0, 0x88, 0x3f]
-Encoding.decode(bytes, "windows-1251"); // "\u0414\u0430€?"
+const bytes = Encoding.encode("Да€日", "windows-1251"); // Uint8Array [0xc4, 0xe0, 0x88, 0x3f]
+Encoding.decode(bytes, "windows-1251"); // "Да€?"
 
 Encoding.isSupported("shift_jis"); // true
 Encoding.isSupported("nope"); // false

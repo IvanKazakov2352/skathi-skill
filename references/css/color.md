@@ -10,6 +10,14 @@ Source: https://skathi.land/css/color/
 - Animates: interpolated.
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/color
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `red` | Supported | 0.2.0 |  |
+| `oklch(70% 0.1 200)` | Supported | 0.2.0 |  |
+| `light-dark(black, white)` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Theme text with custom properties

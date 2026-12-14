@@ -8,6 +8,24 @@ Source: https://skathi.land/web-platform/media-stream/
 - Status in Skathi: Partial since 0.2.0
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/MediaStream
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/mediastream/surface.rs)
+
+## Syntax
+
+```ts
+interface MediaStream extends EventTarget {
+    getAudioTracks(): MediaStreamTrack[];
+    getTracks(): MediaStreamTrack[];
+}
+```
+
+## Additional instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `getVideoTracks`, `getTrackById`, `addTrack`, `removeTrack`, `clone` |
+| Read-only properties | `id`, `active` |
+| Writable properties | `onaddtrack`, `onremovetrack` |
 
 ## Behavior
 
@@ -45,6 +63,19 @@ track.addEventListener("ended", () => {
 ## Limitations
 
 - No camera yet.
+
+## Types
+
+### MediaTrackSettings
+
+```ts
+interface MediaTrackSettings {
+    readonly echoCancellation?: boolean;
+    readonly noiseSuppression?: boolean;
+    readonly autoGainControl?: boolean;
+    readonly channelCount?: number;
+}
+```
 
 ## Related
 

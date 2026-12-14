@@ -7,19 +7,37 @@ Source: https://skathi.land/shaders/gaussian/
 - Kind: Function (sk.sample)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-float4 gaussian<K : IGaussian, S : ISampler>(S src, float2 px, float scale = 1.0);
-float4 gaussianLine<K : IGaussian, S : ISampler>(S src, float2 px, float2 direction, float scale = 1.0);
-float gaussianReach<K : IGaussian>(float scale = 1.0);
+import sk.sample;
 
-struct Gaussian5 : IGaussian;   // 1 4 6 4 1, sigma 1 px, 3 reads per axis
-struct Gaussian9 : IGaussian;   // binomial 8, sigma 1.41 px, 5 reads per axis
-struct Gaussian13 : IGaussian;  // binomial 12, sigma 1.73 px, 7 reads per axis
+/// A Gaussian blur of `src` around `px`: `K` is `Gaussian5`, `Gaussian9` or `Gaussian13` (9, 25 or 49 reads). Exact on a texel centre at `scale` 1 (`input.px` is one); `scale` spreads the reads for a wider, sparser blur. For radii past a few pixels, blur a smaller copy: `[SkBackdropRadius]` in an effect, a pyramid from `sk.gpu.sample` in a window.gpu pass.
+float4 gaussian<K : IGaussian, S : ISampler>(S src, float2 px, float scale = 1.0);
+/// A one-dimensional Gaussian along `direction` (unit, in pixels): `K.taps` reads. Two of them at right angles are not the 2D blur in one pass; it is a streak, for motion or anamorphic glare.
+float4 gaussianLine<K : IGaussian, S : ISampler>(S src, float2 px, float2 direction, float scale = 1.0);
+/// How far `gaussian<K>` and `gaussianLine<K>` read from `px` at this scale, in pixels.
+float gaussianReach<K : IGaussian>(float scale = 1.0);
+/// A small Gaussian kernel: binomial weights with neighbouring taps merged into one bilinear read (the linear-sampling trick), `taps` reads per axis.
+interface IGaussian
+{
+    /// Bilinear reads per axis; the 2D kernel reads taps x taps.
+    static const int taps;
+    /// The i-th read's offset in texels, symmetric about 0.
+    static float offset(int i);
+    /// The i-th read's weight; the weights sum to 1.
+    static float weight(int i);
+    /// The farthest texel read, in texels at scale 1.
+    static const int extent;
+}
+/// Binomial 1 4 6 4 1 (sigma 1 px): 3 reads per axis, 9 in all, reach 2 px.
+struct Gaussian5 : IGaussian {}
+/// Binomial row 8 (sigma 1.41 px): 5 reads per axis, 25 in all, reach 4 px.
+struct Gaussian9 : IGaussian {}
+/// Binomial row 12 (sigma 1.73 px): 7 reads per axis, 49 in all, reach 6 px.
+struct Gaussian13 : IGaussian {}
 ```
 
 | Parameter | Type | Description |

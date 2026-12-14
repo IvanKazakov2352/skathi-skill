@@ -9,6 +9,13 @@ Source: https://skathi.land/css/word-break/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/word-break
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `normal` | Supported | 0.2.0 |  |
+| `break-all` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Break commit hashes anywhere in a narrow column

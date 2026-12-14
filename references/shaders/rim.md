@@ -1,18 +1,19 @@
 # rim
 
-> Rim light: (1 − n·v)^power, bright where the surface turns away from the viewer.
+> Rim light: (1 - n . v)^power, bright where the surface turns away from the viewer. Range [0, 1].
 
 Source: https://skathi.land/shaders/rim/
 
 - Kind: Function (sk.light)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.light;
+
 float rim(float3 normal, float power, float3 toViewer = SK_VIEW);
 ```
 

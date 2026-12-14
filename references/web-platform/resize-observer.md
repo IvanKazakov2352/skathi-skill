@@ -9,6 +9,17 @@ Source: https://skathi.land/web-platform/resize-observer/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/ResizeObserver
 
+## Syntax
+
+```ts
+interface ResizeObserver {
+    observe(target: Element): void;
+    unobserve(target: Element): void;
+    disconnect(): void;
+}
+new ResizeObserver(callback: ResizeObserverCallback): ResizeObserver
+```
+
 ## Behavior
 
 - Callbacks run after layout, before paint, as in a browser.
@@ -47,6 +58,14 @@ onBeforeUnmount(() => observer.disconnect());
 ## Limitations
 
 - `contentRect`, `contentBoxSize` and `borderBoxSize` all report the border box, and `contentRect` is at `(0, 0)`.
+
+## Types
+
+### ResizeObserverCallback
+
+```ts
+type ResizeObserverCallback = (entries: ResizeObserverEntry[], observer: ResizeObserver) => void;
+```
 
 ## Related
 

@@ -9,6 +9,12 @@ Source: https://skathi.land/css/column-width/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-width
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `100px` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: make as many 200px columns as fit

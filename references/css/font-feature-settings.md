@@ -9,6 +9,13 @@ Source: https://skathi.land/css/font-feature-settings/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-feature-settings
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `"tnum"` | Supported | 0.2.0 |  |
+| `normal` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Pick a font's alternate glyphs

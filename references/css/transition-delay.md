@@ -14,6 +14,9 @@ Source: https://skathi.land/css/transition-delay/
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `negative values` | Supported | 0.3.0 | The transition starts part-way through. |
+| `1s` | Supported | 0.2.0 |  |
+| `-1s` | Supported | 0.2.0 |  |
+| `calc(sibling-index() * 40ms)` | Supported | 0.2.0 |  |
 
 ## Examples
 

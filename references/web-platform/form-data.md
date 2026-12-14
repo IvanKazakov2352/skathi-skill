@@ -8,6 +8,13 @@ Source: https://skathi.land/web-platform/form-data/
 - Status in Skathi: Partial since 0.2.0
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/FormData
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/formdata.rs)
+
+## Instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `append`, `set`, `get`, `getAll`, `has`, `delete`, `forEach`, `entries`, `keys`, `values` |
 
 ## Examples
 

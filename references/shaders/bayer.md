@@ -1,18 +1,19 @@
 # bayer
 
-> The ordered (Bayer) dither threshold of a pixel in a 2 × 2, 4 × 4 or 8 × 8 matrix, in integer maths.
+> The ordered (Bayer) threshold of a pixel in a `size` x `size` matrix, `size` 2, 4 or 8: `(index + 0.5) / size^2`, in (0, 1). Integer maths: the same on every backend.
 
 Source: https://skathi.land/shaders/bayer/
 
 - Kind: Function (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.noise;
+
 float bayer(float2 px, int size = 8);
 ```
 

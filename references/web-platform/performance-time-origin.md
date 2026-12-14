@@ -28,3 +28,4 @@ requestAnimationFrame((t) => console.log("first frame at", wallClock(t)));
 ## Related
 
 - [performance.now()](performance-now.md)
+- [performance.memory](performance-memory.md)

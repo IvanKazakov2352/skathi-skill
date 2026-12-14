@@ -9,6 +9,13 @@ Source: https://skathi.land/css/stroke-dashoffset/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-dashoffset
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.2.0 |  |
+| `2` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Fill a circular progress ring

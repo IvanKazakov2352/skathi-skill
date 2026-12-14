@@ -9,6 +9,12 @@ Source: https://skathi.land/css/text-wrap-mode/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap-mode
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `nowrap` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: keep a status pill on one line

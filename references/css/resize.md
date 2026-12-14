@@ -9,12 +9,17 @@ Source: https://skathi.land/css/resize/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/resize
 
+## Behavior
+
+- There is no user-resize affordance.
+
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `none` | Supported | 0.2.0 | Boxes have no resize handle. |
 | `horizontal, vertical or both` | Not planned | 0.2.0 |  |
+| `both` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

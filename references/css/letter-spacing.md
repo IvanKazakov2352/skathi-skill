@@ -9,6 +9,13 @@ Source: https://skathi.land/css/letter-spacing/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/letter-spacing
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `normal` | Supported | 0.2.0 |  |
+| `1px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Space out an uppercase sidebar heading

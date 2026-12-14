@@ -12,6 +12,15 @@ Source: https://skathi.land/css/text-decoration/
 ## Behavior
 
 - Use `text-decoration-line: none` to undo a decoration.
+- `none` cannot undo an earlier line; use `text-decoration-line: none`.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `underline` | Supported | 0.2.0 |  |
+| `line-through red` | Supported | 0.2.0 |  |
+| `none` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

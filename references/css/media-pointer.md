@@ -26,8 +26,12 @@ Source: https://skathi.land/css/media-pointer/
 
 ## Edge cases
 
-- The primary pointer of a desktop window is the mouse, so `(pointer: fine)` always matches, even on a touch laptop.
-- `(pointer: coarse)` and `(pointer: none)` never match. Test `any-pointer` to detect a touch screen.
+- The mouse is the primary pointer while one is present, as in Chrome, so `(pointer: fine)` matches on a touch laptop. Test `any-pointer` to detect a touch screen there.
+- On Windows, a device used as a tablet has only a coarse pointer and no hover, as in Chrome: it has touch, is not docked, can rotate, and is a slate or a convertible in slate mode. Otherwise Windows nearly always reports a mouse, so a mouse-less desktop kiosk still reads `(pointer: fine)`.
+- Under Wayland a seat with touch and no pointer capability makes `(pointer: coarse)` match; with neither, `(pointer: none)` matches.
+- On macOS the pointer is always fine and hovers: `pointer`, `any-pointer`, `hover` and `any-hover` match `fine` and `hover`, never `coarse` or `none`. Macs have no touch screens, and a touch display's driver gives macOS mouse input.
+- A pen digitizer counts as neither: a pen tablet alone does not make `coarse` match.
+- The answer follows devices plugged in or removed and, on Windows, docking and slate-mode changes; `matchMedia` listeners hear about it.
 - An unknown value drops the whole `@media` block with an advisory.
 
 ## Related

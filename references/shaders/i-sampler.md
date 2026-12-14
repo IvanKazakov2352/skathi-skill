@@ -7,26 +7,63 @@ Source: https://skathi.land/shaders/i-sampler/
 - Kind: Interface (sk.sample)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
 import sk.sample;
 
+/// Something kernels sample: RGBA at a point in its own pixel space, filtered bilinearly.
 interface ISampler
 {
+    /// The source at `px`, filtered bilinearly between texels.
+    float4 at(float2 px);
+    /// Where texel centres sit: at `texelOffset() + k` for whole k. Bicubic kernels align to it.
+    float2 texelOffset();
+}
+/// The backdrop, blurred to `[SkBackdropRadius]` (`input.backdropAtPx`): a lower-resolution pyramid level when blurred, so bicubic kernels are pointless on it.
+struct Backdrop : ISampler
+{
+    __init(EffectInput input);
     float4 at(float2 px);
     float2 texelOffset();
 }
-
-struct Backdrop : ISampler     { __init(EffectInput input); }  // blurred to [SkBackdropRadius]
-struct RawBackdrop : ISampler  { __init(EffectInput input); }  // unblurred, one texel per pixel
-struct PageBackdrop : ISampler { __init(EffectInput input); }  // the page without native layers
-struct Content : ISampler      { __init(EffectInput input); }  // [SkContent]
-struct History : ISampler      { __init(EffectInput input); }  // [SkHistory], raw values
-struct Image : ISampler        { __init(SkTexture texture, bool repeat = false); }
+/// The untouched backdrop, one texel per device pixel (`input.rawBackdropAtPx`).
+struct RawBackdrop : ISampler
+{
+    __init(EffectInput input);
+    float4 at(float2 px);
+    float2 texelOffset();
+}
+/// The page alone, without native layers under it (`input.pageBackdropAtPx`), one texel per pixel.
+struct PageBackdrop : ISampler
+{
+    __init(EffectInput input);
+    float4 at(float2 px);
+    float2 texelOffset();
+}
+/// The element's own painting (`[SkContent]`, `input.contentAtPx`).
+struct Content : ISampler
+{
+    __init(EffectInput input);
+    float4 at(float2 px);
+    float2 texelOffset();
+}
+/// The effect's state as the last step stored it (`[SkHistory]`, `input.historyAtPx`): raw values, not premultiplied, which the kernels filter the same way.
+struct History : ISampler
+{
+    __init(EffectInput input);
+    float4 at(float2 px);
+    float2 texelOffset();
+}
+/// An `SkTexture` in its own texels: `px` 0..size across the image, clamped to its edge, or repeating with `repeat`. Its `[SkDefault]` colour while it is missing.
+struct Image : ISampler
+{
+    __init(SkTexture texture, bool repeat = false);
+    float4 at(float2 px);
+    float2 texelOffset();
+}
 ```
 
 ## Behavior

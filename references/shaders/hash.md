@@ -7,15 +7,31 @@ Source: https://skathi.land/shaders/hash/
 - Kind: Function (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-float hash(float p);   float hash(float2 p);   float hash(float3 p);
-float2 hash2(float p); float2 hash2(float2 p); float2 hash2(float3 p);
-float3 hash3(float p); float3 hash3(float2 p); float3 hash3(float3 p);
+import sk.noise;
+
+/// A float in [0, 1) for the cell `floor(p)`: the same bits on every backend. Unlike `sk_hash12`, whose float arithmetic rounds differently from one GPU to another.
+float hash(float p);
+/// A float in [0, 1) for the cell `floor(p)`. 2 `pcg`.
+float hash(float2 p);
+/// A float in [0, 1) for the cell `floor(p)`. 3 `pcg`.
+float hash(float3 p);
+/// Two independent floats in [0, 1) for the cell `floor(p)`. One `pcg3d`.
+float2 hash2(float p);
+/// Two independent floats in [0, 1) for the cell `floor(p)`. One `pcg3d`.
+float2 hash2(float2 p);
+/// Two independent floats in [0, 1) for the cell `floor(p)`. One `pcg3d`.
+float2 hash2(float3 p);
+/// Three independent floats in [0, 1) for the cell `floor(p)`. One `pcg3d`.
+float3 hash3(float p);
+/// Three independent floats in [0, 1) for the cell `floor(p)`. One `pcg3d`.
+float3 hash3(float2 p);
+/// Three independent floats in [0, 1) for the cell `floor(p)`. One `pcg3d`.
+float3 hash3(float3 p);
 ```
 
 | Parameter | Type | Description |

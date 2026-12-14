@@ -1,19 +1,20 @@
 # HueInterpolation
 
-> How `mix` goes round the hue circle in a polar space, as CSS `shorter | longer | increasing | decreasing hue`.
+> How `Color.mix` interpolates a hue, as in CSS `color-mix(in oklch shorter hue, ...)`.
 
 Source: https://skathi.land/shaders/hue-interpolation/
 
 - Kind: Enum (sk.color)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-enum HueInterpolation { Shorter, Longer, Increasing, Decreasing }
+import sk.color;
+
+enum HueInterpolation { Shorter, Longer, Increasing, Decreasing, }
 ```
 
 ## Behavior

@@ -7,18 +7,21 @@ Source: https://skathi.land/shaders/pcg/
 - Kind: Function (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
 import sk.noise;
 
+/// PCG hash of one word (O'Neill's PCG output permutation, one round): uint in, uint out. About 3 multiplies. Bit-exact on every backend.
 uint pcg(uint v);
-uint pcg(uint2 v);    // pcg(v.x + pcg(v.y))
-uint pcg(uint3 v);    // pcg(v.x + pcg(v.y + pcg(v.z)))
-uint3 pcg3d(uint3 v); // three independent words at once
+/// PCG of two words, nested: `pcg(v.x + pcg(v.y))`.
+uint pcg(uint2 v);
+/// PCG of three words, nested: `pcg(v.x + pcg(v.y + pcg(v.z)))`.
+uint pcg(uint3 v);
+/// Three independent words from three (Jarzynski and Olano's `pcg3d`). About 9 multiplies.
+uint3 pcg3d(uint3 v);
 ```
 
 | Parameter | Type | Description |

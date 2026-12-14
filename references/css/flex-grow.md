@@ -9,6 +9,13 @@ Source: https://skathi.land/css/flex-grow/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-grow
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.2.0 |  |
+| `1` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Push the last status bar items to the right

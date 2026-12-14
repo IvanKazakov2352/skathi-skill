@@ -13,6 +13,13 @@ Source: https://skathi.land/css/font-variant/
 
 - SVG text supports `small-caps` when the font provides small capitals.
 - The SVG renderer reads this property from the element's inline style or a stylesheet inside the SVG. An app stylesheet cannot set it.
+- `font-feature-settings: "smcp"` where the font has it.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `small-caps` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

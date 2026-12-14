@@ -9,12 +9,17 @@ Source: https://skathi.land/css/list-style-image/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/list-style-image
 
+## Behavior
+
+- Marker images are not drawn.
+
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `none` | Supported | 0.2.0 | The marker comes from `list-style-type`. |
 | `<image>` | Not planned | 0.2.0 | Marker images are not drawn. |
+| `url(a.png)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

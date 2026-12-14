@@ -8,6 +8,23 @@ Source: https://skathi.land/web-platform/image-data/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/ImageData
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/platform.rs)
+
+## Syntax
+
+```ts
+interface ImageData {
+    readonly width: number;
+    readonly height: number;
+    readonly data: Uint8ClampedArray;
+}
+```
+
+## Additional instance members
+
+| Kind | Members |
+| --- | --- |
+| Read-only properties | `colorSpace` |
 
 ## Examples
 

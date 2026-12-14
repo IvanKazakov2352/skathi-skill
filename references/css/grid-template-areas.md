@@ -9,6 +9,16 @@ Source: https://skathi.land/css/grid-template-areas/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-areas
 
+## Behavior
+
+- Place items by line number.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `"a b"` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: place a header, sidebar and main area by line number

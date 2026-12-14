@@ -5,9 +5,20 @@
 Source: https://skathi.land/css/animation-timing-function/
 
 - Kind: Property (Transitions and animations)
-- Status in Skathi: Supported since 0.2.0
-- Platforms: Windows: supported, macOS: supported, Linux: supported
+- Status in Skathi: Partial since 0.2.0
+- Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timing-function
+
+## Behavior
+
+- `linear()` easing is not parsed.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `ease` | Supported | 0.2.0 |  |
+| `cubic-bezier(0.34, 1.56, 0.64, 1)` | Supported | 0.2.0 |  |
 
 ## Examples
 

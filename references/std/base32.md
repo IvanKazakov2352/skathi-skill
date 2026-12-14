@@ -8,14 +8,18 @@ Source: https://skathi.land/std/base32/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { Base32 } from "skathi:encoding";
 
-Base32.encode(bytes: BufferSource, options?: { alphabet?: "rfc4648" | "hex" | "crockford"; padding?: boolean }): string
-Base32.decode(text: string, options?: { alphabet?: "rfc4648" | "hex" | "crockford" }): Uint8Array
+/** Padded with `=` unless the alphabet is Crockford's, which has no padding. */
+Base32.encode(bytes: BufferSource, options?: { alphabet?: Base32Alphabet; padding?: boolean; }): string
+/** Either case, padding optional, whitespace skipped. Crockford also reads `O` as `0`, `I` and `L`
+as `1`, and skips hyphens. Throws a `SyntaxError` for any other character. */
+Base32.decode(text: string, options?: { alphabet?: Base32Alphabet; }): Uint8Array
 ```
 
 | Parameter | Type | Description |
@@ -64,6 +68,14 @@ Base32.decode("zw-o1o", { alphabet: "crockford" }); // Uint8Array [255, 0, 16]
 - An `alphabet` outside the three names throws a `TypeError`.
 - A `bytes` argument that is not an `ArrayBuffer`, a typed array or a `DataView` throws a `TypeError`.
 - A `text` argument that is not a string throws a `TypeError`.
+
+## Types
+
+### Base32Alphabet
+
+```ts
+export type Base32Alphabet = "rfc4648" | "hex" | "crockford";
+```
 
 ## Related
 

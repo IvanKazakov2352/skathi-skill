@@ -1,31 +1,41 @@
 # Light
 
-> A light: from a direction or at a point above the surface, with a linear-light colour and an intensity.
+> A light: directional (from a direction) or point (at a position above the surface), with a linear-light colour times intensity.
 
 Source: https://skathi.land/shaders/light/
 
 - Kind: Struct (sk.light)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.light;
+
 struct Light
 {
-    float3 vector;   // directional: towards the light; point: its position (px, px, height px)
+    /// Directional: the unit direction towards the light. Point: the light's position (x, y in pixels, z its height above the surface in pixels).
+    float3 vector;
+    /// Whether `vector` is a position.
     bool isPoint;
-    Color color;     // linear light (sk.color)
+    /// The colour, linear light.
+    Color color;
+    /// Multiplies `color`; 1 is a light of that colour at full strength.
     float intensity;
-
+    /// A light from a direction (normalised here): `Light.directional(float3(-1.0, -1.0, 1.5))`.
     static Light directional(float3 towards, float intensity = 1.0);
+    /// A coloured light from a direction.
     static Light directional(float3 towards, Color color, float intensity);
+    /// A white light at a position: (x, y) in the element's pixels, z the height above it.
     static Light point(float3 position, float intensity = 1.0);
+    /// A coloured light at a position.
     static Light point(float3 position, Color color, float intensity);
-    float3 towards(float3 at);   // unit direction from a surface point to the light
-    float3 radiance();           // color.linear * intensity
+    /// The unit direction from a surface point (x, y pixels, z height) to the light.
+    float3 towards(float3 at);
+    /// The light's radiance, linear: colour times intensity.
+    float3 radiance();
 }
 ```
 

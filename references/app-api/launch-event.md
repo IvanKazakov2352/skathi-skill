@@ -19,14 +19,14 @@ interface SkLaunchEvent extends Event {
   readonly cwd: string;
   readonly url: string | null;
   readonly paths: readonly string[];
-  readonly source: "second-instance" | "open-url";
+  readonly source: "second-instance" | "open-url" | "open-file";
 }
 ```
 
 ## Behavior
 
 - `argv`, `cwd` and `url` are the second launch's; `paths` are its file arguments resolved against its own working folder.
-- `source` is `"open-url"` when the second launch was started for a link to a registered scheme (Windows; macOS planned), and `"second-instance"` otherwise. A click on the Dock icon with no window shows the window without an event.
+- `source` is `"open-url"` when the launch carries a link to a registered scheme, `"open-file"` when macOS asks the running app to open files (Finder, Open With, the Dock icon), and `"second-instance"` otherwise. For the two that come from macOS itself, `argv` is empty and `cwd` is `""`. A click on the Dock icon with no window shows the window without an event.
 - After the event, `launchQueue`'s consumer receives the same launch as `LaunchParams`.
 - The window is also brought to the front, unless `"raiseOnSecondInstance"` is `false`, either process runs with `SK_WINDOW_FOCUS=never`, or `SK_LAUNCH_RAISE=off` is set.
 - Arguments and URLs come from whoever started the app: treat them as untrusted input.
@@ -57,7 +57,7 @@ onUnmounted(() => appLaunch.removeEventListener("launch", onLaunch));
 
 ## Limitations
 
-- Fires only with `"singleInstance": true`: otherwise each launch is its own process.
+- Fires for a second launch only with `"singleInstance": true`: otherwise each launch is its own process. On macOS files and links the system opens the app with arrive without it, since macOS keeps one instance of a bundle.
 
 ## Related
 

@@ -32,6 +32,7 @@ Source: https://skathi.land/window-api/config-window/
     "resizable": boolean,
     "minimizable": boolean,
     "alwaysOnTop": boolean,
+    "hdrOutput": boolean,
     "visibleOnAllWorkspaces": boolean,
     "opacity": number,
     "focus": "raise",

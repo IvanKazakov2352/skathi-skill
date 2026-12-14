@@ -13,6 +13,13 @@ Source: https://skathi.land/css/margin-inline/
 
 - Mapped left-to-right, top-to-bottom.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `10px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Center a fixed-width column

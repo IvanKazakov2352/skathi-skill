@@ -9,6 +9,13 @@ Source: https://skathi.land/css/animation-fill-mode/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-fill-mode
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `both` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Keep a toast where its entrance ends

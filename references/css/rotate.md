@@ -10,6 +10,19 @@ Source: https://skathi.land/css/rotate/
 - Animates: interpolated.
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/rotate
 
+## Behavior
+
+- Z-axis rotations.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.7.0 |  |
+| `45deg` | Supported | 0.7.0 |  |
+| `calc(360deg / sibling-count() * sibling-index())` | Supported | 0.7.0 |  |
+| `x 45deg` | Unsupported | 0.7.0 | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: Turn an icon with transform

@@ -128,6 +128,19 @@ match builder.spawn() {
 
 The running instance receives the second launch's arguments and links through [`appLaunch`](../app-api/app-launch.md), and its window comes to the front. Without `desktop_launch`, your exe decides itself whether a second copy may run.
 
+On macOS a document or link does not come on the command line: Finder, the Dock and `myapp://` links hand it to the running process. Skathi delivers those to the app's `appLaunch` (`paths` and `url` at launch, a `launch` event later). An exe that handles them itself takes them with `on_open_urls`, and the app then sees none:
+
+```rust
+let builder = skathi::Builder::new().on_open_urls(|urls| {
+    // `file:///Users/me/Film.mkv`, `notes://note/42`: on the main thread, at launch and later.
+    for url in urls {
+        println!("asked to open {url}");
+    }
+});
+```
+
+The bundle's `Info.plist` decides what the system sends: `CFBundleDocumentTypes` for files and `CFBundleURLTypes` for schemes. `sk build` writes both from `sk.config.json`; an exe with its own bundle writes its own.
+
 ## The macOS menu bar
 
 On macOS Skathi installs the standard menu bar when its window opens: Quit, Hide, Close Window, Enter Full Screen, Minimize and Zoom, with their usual shortcuts. If your exe installs menus of its own, turn this off so they are not replaced:
@@ -158,12 +171,14 @@ let builder = skathi::Builder::new().metal_frame_source(skathi::MetalFrameSource
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Auto` (the default) | The display link paces frames. A resize, an activation, a surface frame after a pause and a view moved to another window are drawn at once with `nextDrawable`; so is a covered window that keeps drawing, and a link that stops delivering is replaced by `CVDisplayLink`. |
 | `DisplayLink`        | Only the display link. Those frames wait for its next update instead.                                                                                                                                                                                                       |
-| `NextDrawable`       | Only `nextDrawable`, paced by `CVDisplayLink`. No display link is created.                                                                                                                                                                                                  |
+| `NextDrawable`       | `CVDisplayLink` paces draws into the layer's `nextDrawable`. Both paced and synchronous frames present with their Core Animation transaction.                                                                                                                               |
 
 What a pinned source costs, from what each path does:
 
 - **`DisplayLink`.** During a live resize the frame at the new size is drawn after the window has taken that size, not in the same Core Animation transaction, so an edge can show the previous frame stretched for up to a refresh. The first frame after an activation and a surface frame after a pause come up to one refresh later. A covered window that asked to keep drawing gets only the frames the link still delivers while covered, which can be none. A link that stops delivering is created again rather than replaced. Without `CAMetalDisplayLink` (macOS 13) the window uses `nextDrawable`.
-- **`NextDrawable`.** A frame that finds every drawable in use waits on the UI thread for the compositor to release one, and present feedback has no target time from a link, so frame pacing under load can be worse than with the display link. This is the path macOS 13 always takes.
+- **`NextDrawable`.** A frame that finds every drawable in use waits on the UI thread for the compositor to release one, and present feedback has no target time from a link, so frame pacing under load can be worse than with the display link. macOS 13 also obtains its drawables from the layer. Presenting every frame with the transaction applies when the embedder explicitly selects `NextDrawable`.
+
+On a MacBook Pro with an M3 Max and a 120 Hz display, a player with a native video layer and a custom fullscreen transition saw a half-second fence timeout on entry. The gap between page frames exceeded 450 ms in 5 of 12 entries before the fix and 0 of 21 with transactional presentation. The longest remaining gap was 215 ms. [Fullscreen measurements and test conditions](https://github.com/argon-chat/skathi-gpui/pull/4)
 
 Resident `CAMetalLayer Display Drawable` buffers in `footprint -v`, on an Apple Silicon Mac mini with macOS 26.4, a 1600 × 1000 window at scale 1, with the screen locked:
 

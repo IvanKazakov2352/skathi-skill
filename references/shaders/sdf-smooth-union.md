@@ -7,15 +7,20 @@ Source: https://skathi.land/shaders/sdf-smooth-union/
 - Kind: Function (sk.sdf)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-float Sdf.smoothUnion(float a, float b, float radius);
-float Sdf.smoothIntersection(float a, float b, float radius);
-float Sdf.smoothSubtraction(float a, float b, float radius);   // a minus b
+import sk.sdf;
+
+// Sdf
+/// `union` with the seam filleted over `radius` px (quadratic smooth minimum): the fields blend where they are within `radius` of each other; 0 is `union`.
+float smoothUnion(float a, float b, float radius);
+/// `intersection` with the seam rounded over `radius` px.
+float smoothIntersection(float a, float b, float radius);
+/// `subtraction` with the cut's edge rounded over `radius` px.
+float smoothSubtraction(float a, float b, float radius);
 ```
 
 ## Behavior

@@ -8,22 +8,34 @@ Source: https://skathi.land/std/data-size/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/units.rs)
 
 ## Syntax
 
 ```ts
-import { DataSize } from "skathi:units";
+import { DataSize, type DataUnit } from "skathi:units";
 
-type DataUnit = "B" | "kB" | "MB" | "GB" | "TB" | "PB" | "KiB" | "MiB" | "GiB" | "TiB" | "PiB"
-
+export interface DataSize {
+    readonly bytes: number;
+    /** The size in `unit`: `kB` is 1000 bytes, `KiB` is 1024. */
+    to(unit: DataUnit): number;
+    /**
+     * The size in the largest unit that leaves at least 1, with one decimal: `"1.5 GB"`. `binary`
+     * counts in 1024s and writes `GiB`. `locale` is the app's by default.
+     */
+    format(options?: {
+        binary?: boolean;
+        locale?: string | string[];
+    }): string;
+    toString(): string;
+    valueOf(): number;
+}
 DataSize.bytes(count: number): DataSize
+/** `"512"`, `"10 MB"`, `"1.5GiB"`; the unit in either case. Throws a `SyntaxError`. */
 DataSize.parse(text: string): DataSize
 
-readonly size.bytes: number
-size.to(unit: DataUnit): number
-size.format(options?: { binary?: boolean; locale?: string | string[] }): string
-size.toString(): string
-size.valueOf(): number
+export type DataUnit = "B" | "kB" | "MB" | "GB" | "TB" | "PB" | "KiB" | "MiB" | "GiB" | "TiB" | "PiB";
 ```
 
 ## Behavior

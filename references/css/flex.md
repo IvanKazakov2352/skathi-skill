@@ -9,6 +9,13 @@ Source: https://skathi.land/css/flex/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `1` | Supported | 0.2.0 |  |
+| `none` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Split a window into a fixed sidebar and a flexible pane

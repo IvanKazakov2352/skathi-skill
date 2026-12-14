@@ -102,6 +102,342 @@ source.start();
 - `PannerNode` and `StereoPannerNode` accept up to two input channels. A larger `channelCount` throws `NotSupportedError`.
 - On macOS, routing a media element through Web Audio requires file-based media, including files served over HTTP. AVFoundation audio mixes do not support HTTP Live Streaming (HLS) playlists.
 
+## Types
+
+### AnalyserNode
+
+```ts
+interface AnalyserNode extends AudioNode {
+    fftSize: number;
+    smoothingTimeConstant: number;
+    minDecibels: number;
+    maxDecibels: number;
+    readonly frequencyBinCount: number;
+    getByteFrequencyData(array: Uint8Array): void;
+    getFloatFrequencyData(array: Float32Array): void;
+    getByteTimeDomainData(array: Uint8Array): void;
+    getFloatTimeDomainData(array: Float32Array): void;
+}
+```
+
+### AudioBuffer
+
+```ts
+interface AudioBuffer {
+    readonly numberOfChannels: number;
+    readonly length: number;
+    readonly sampleRate: number;
+    readonly duration: number;
+    getChannelData(channel: number): Float32Array;
+    copyToChannel(source: Float32Array, channelNumber: number): void;
+}
+```
+
+### AudioBufferSourceNode
+
+```ts
+interface AudioBufferSourceNode extends AudioNode {
+    buffer: AudioBuffer | null;
+    loop: boolean;
+    loopStart: number;
+    loopEnd: number;
+    onended: (() => void) | null;
+    start(when?: number, offset?: number, duration?: number): void;
+    stop(when?: number): void;
+}
+```
+
+### AudioDestinationNode
+
+```ts
+interface AudioDestinationNode extends AudioNode {
+    /** The output device's channels; `channelCount` may be raised up to it. */
+    readonly maxChannelCount: number;
+}
+```
+
+### AudioListener
+
+```ts
+interface AudioListener {
+    readonly positionX: AudioParam;
+    readonly positionY: AudioParam;
+    readonly positionZ: AudioParam;
+    readonly forwardX: AudioParam;
+    readonly forwardY: AudioParam;
+    readonly forwardZ: AudioParam;
+    readonly upX: AudioParam;
+    readonly upY: AudioParam;
+    readonly upZ: AudioParam;
+}
+```
+
+### ChannelCountMode
+
+```ts
+type ChannelCountMode = "max" | "clamped-max" | "explicit";
+```
+
+### ChannelInterpretation
+
+```ts
+type ChannelInterpretation = "speakers" | "discrete";
+```
+
+### ChannelMergerNode
+
+```ts
+interface ChannelMergerNode extends AudioNode {
+}
+new ChannelMergerNode(context: AudioContext, options?: ChannelMergerOptions): ChannelMergerNode
+```
+
+### ChannelSplitterNode
+
+```ts
+interface ChannelSplitterNode extends AudioNode {
+}
+new ChannelSplitterNode(context: AudioContext, options?: ChannelSplitterOptions): ChannelSplitterNode
+```
+
+### ConvolverNode
+
+```ts
+interface ConvolverNode extends AudioNode {
+    /** 1, 2 or 4 channels at the context's sample rate. */
+    buffer: AudioBuffer | null;
+    normalize: boolean;
+}
+new ConvolverNode(context: AudioContext, options?: ConvolverOptions): ConvolverNode
+```
+
+### DelayNode
+
+```ts
+interface DelayNode extends AudioNode {
+    /** In a feedback loop the delay is at least 1024 frames. */
+    readonly delayTime: AudioParam;
+}
+new DelayNode(context: AudioContext, options?: DelayOptions): DelayNode
+```
+
+### DynamicsCompressorNode
+
+```ts
+interface DynamicsCompressorNode extends AudioNode {
+    readonly threshold: AudioParam;
+    readonly knee: AudioParam;
+    readonly ratio: AudioParam;
+    readonly attack: AudioParam;
+    readonly release: AudioParam;
+    /** The gain reduction applied now, in dB: 0 or negative. */
+    readonly reduction: number;
+}
+new DynamicsCompressorNode(context: AudioContext, options?: DynamicsCompressorOptions): DynamicsCompressorNode
+```
+
+### GainNode
+
+```ts
+interface GainNode extends AudioNode {
+    readonly gain: AudioParam;
+}
+```
+
+### HTMLMediaElement
+
+```ts
+interface HTMLMediaElement extends HTMLElement {
+    src: string;
+    currentTime: number;
+    readonly duration: number;
+    readonly paused: boolean;
+    readonly ended: boolean;
+    readonly seeking: boolean;
+    readonly readyState: number;
+    volume: number;
+    muted: boolean;
+    playbackRate: number;
+    loop: boolean;
+    autoplay: boolean;
+    controls: boolean;
+    readonly error: MediaError | null;
+    load(): void;
+    play(): Promise<void>;
+    pause(): void;
+    canPlayType(type: string): "" | "maybe" | "probably";
+    readonly HAVE_NOTHING: 0;
+    readonly HAVE_METADATA: 1;
+    readonly HAVE_CURRENT_DATA: 2;
+    readonly HAVE_FUTURE_DATA: 3;
+    readonly HAVE_ENOUGH_DATA: 4;
+}
+new HTMLMediaElement(): HTMLMediaElement
+readonly HTMLMediaElement.HAVE_NOTHING: 0
+readonly HTMLMediaElement.HAVE_METADATA: 1
+readonly HTMLMediaElement.HAVE_CURRENT_DATA: 2
+readonly HTMLMediaElement.HAVE_FUTURE_DATA: 3
+readonly HTMLMediaElement.HAVE_ENOUGH_DATA: 4
+```
+
+### MediaElementAudioSourceNode
+
+```ts
+interface MediaElementAudioSourceNode extends AudioNode {
+    readonly mediaElement: HTMLMediaElement;
+}
+new MediaElementAudioSourceNode(context: AudioContext, options: { mediaElement: HTMLMediaElement; }): MediaElementAudioSourceNode
+```
+
+### OscillatorNode
+
+```ts
+interface OscillatorNode extends AudioNode {
+    /** `"custom"` is read-only: `setPeriodicWave()` sets it. */
+    type: string;
+    readonly frequency: AudioParam;
+    readonly detune: AudioParam;
+    onended: (() => void) | null;
+    start(when?: number): void;
+    stop(when?: number): void;
+    setPeriodicWave(periodicWave: PeriodicWave): void;
+}
+```
+
+### PannerNode
+
+```ts
+interface PannerNode extends AudioNode {
+    panningModel: PanningModelType;
+    distanceModel: DistanceModelType;
+    readonly positionX: AudioParam;
+    readonly positionY: AudioParam;
+    readonly positionZ: AudioParam;
+    readonly orientationX: AudioParam;
+    readonly orientationY: AudioParam;
+    readonly orientationZ: AudioParam;
+    refDistance: number;
+    maxDistance: number;
+    rolloffFactor: number;
+    coneInnerAngle: number;
+    coneOuterAngle: number;
+    coneOuterGain: number;
+}
+```
+
+### PeriodicWave
+
+```ts
+interface PeriodicWave {
+}
+new PeriodicWave(context: AudioContext, options?: PeriodicWaveOptions): PeriodicWave
+```
+
+### PeriodicWaveConstraints
+
+```ts
+interface PeriodicWaveConstraints {
+    disableNormalization?: boolean;
+}
+```
+
+### SkNativeAudioProcessorName
+
+```ts
+type SkNativeAudioProcessorName = "peak-meter-stereo" | "peak-meter-mono" | "stereo-to-mono" | "input-gate";
+```
+
+### SkNativeAudioWorkletNode
+
+```ts
+interface SkNativeAudioWorkletNode extends AudioNode {
+    readonly processorName: SkNativeAudioProcessorName;
+    readonly parameters: ReadonlyMap<string, AudioParam>;
+    readonly port: SkNativeAudioWorkletPort;
+}
+```
+
+### SkNativeAudioWorkletOptions
+
+```ts
+interface SkNativeAudioWorkletOptions {
+    numberOfInputs?: 1;
+    numberOfOutputs?: 1;
+    outputChannelCount?: [
+        2
+    ];
+    channelCount?: 2;
+    channelCountMode?: "explicit";
+    channelInterpretation?: "speakers" | "discrete";
+    parameterData?: Record<string, number>;
+}
+```
+
+### SkRedStreamSourceNode
+
+A native stream source: blocks pushed from JS or Rust play without a worklet. Not web API.
+
+```ts
+interface SkRedStreamSourceNode extends AudioNode {
+    readonly streamId: number;
+    push(block: Float32Array): number;
+    readonly queuedSeconds?: number;
+    readonly ready: boolean;
+    readonly underflowed: boolean;
+    readonly overflowed: boolean;
+    /** Makes a late native push report NotReady rather than dangle. Probe before use. */
+    close?(): void;
+}
+```
+
+### SkRedStreamSourceOptions
+
+```ts
+interface SkRedStreamSourceOptions {
+    sampleRate?: number;
+    channelCount?: number;
+    latencySeconds?: number;
+    capacitySeconds?: number;
+}
+```
+
+### SkSpatialAudioStatus
+
+`AudioContext.spatialAudio`: whether `"spatial"` panners render as spatial audio objects. Not web API.
+
+```ts
+interface SkSpatialAudioStatus {
+    /** A spatial renderer has the context's output. */
+    readonly active: boolean;
+    /** A panner of the context asked for `"spatial"`. */
+    readonly requested: boolean;
+    /** `"windows-sonic"`, `"dolby-atmos-headphones"`, `"dts-headphone-x"`, …; `null` while inactive. */
+    readonly format: string | null;
+    readonly maxObjects: number;
+    readonly objectsInUse: number;
+    /** Why a requested spatial output is not active; its panners render with HRTF meanwhile. */
+    readonly reason: string | null;
+}
+```
+
+### StereoPannerNode
+
+```ts
+interface StereoPannerNode extends AudioNode {
+    readonly pan: AudioParam;
+}
+```
+
+### WaveShaperNode
+
+```ts
+interface WaveShaperNode extends AudioNode {
+    curve: Float32Array | null;
+    oversample: OverSampleType;
+}
+new WaveShaperNode(context: AudioContext, options?: WaveShaperOptions): WaveShaperNode
+```
+
 ## Related
 
 - [getUserMedia](get-user-media.md)

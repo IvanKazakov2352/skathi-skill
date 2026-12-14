@@ -14,6 +14,12 @@ Source: https://skathi.land/css/paint-order/
 - The SVG renderer reads this property from the element's inline style or a stylesheet inside the SVG. An app stylesheet cannot set it.
 - The SVG presentation attribute `paint-order` also works.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `stroke` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: outline SVG text behind its fill

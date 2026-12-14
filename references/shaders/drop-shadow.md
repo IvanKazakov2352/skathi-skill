@@ -7,13 +7,16 @@ Source: https://skathi.land/shaders/drop-shadow/
 - Kind: Function (sk.light)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.light;
+
+/// A drop shadow's opacity at signed distance `sd` (pixels, negative inside) from the shape that casts it, blurred like CSS `box-shadow`: sigma = blur / 2. 0.5 on the edge. Range [0, 1]. Exact along straight edges; offset or spread the shape by moving or inflating `sd`.
 float dropShadow(float sd, float blur);
+/// An inset shadow's opacity at signed distance `sd` inside a shape: what `box-shadow: inset` with this blur casts from the edge, 0.5 on it, fading in. Range [0, 1]; multiply by coverage.
 float innerShadow(float sd, float blur);
 ```
 

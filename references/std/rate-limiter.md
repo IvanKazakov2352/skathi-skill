@@ -8,17 +8,23 @@ Source: https://skathi.land/std/rate-limiter/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { RateLimiter } from "skathi:time";
 
-new RateLimiter(options: { tokens: number; per: number | TimeSpan; burst?: number })
-
-readonly limiter.available: number
-limiter.tryAcquire(count?: number): boolean
-limiter.acquire(count?: number, signal?: AbortSignal): Promise<void>
+class RateLimiter {
+  constructor(options: { tokens: number; per: number | TimeSpan; burst?: number; });
+  /** Whole tokens that can be taken now. */
+  readonly available: number;
+  /** Takes `count` tokens if they are there. */
+  tryAcquire(count?: number): boolean;
+  /** Resolves when `count` tokens are this caller's, in the order of the calls. Aborting `signal`
+rejects with its reason and gives the tokens back. */
+  acquire(count?: number, signal?: AbortSignal): Promise<void>;
+}
 ```
 
 | Parameter | Type | Description |

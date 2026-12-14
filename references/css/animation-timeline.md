@@ -9,6 +9,12 @@ Source: https://skathi.land/css/animation-timeline/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timeline
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - An `animation-timeline` declaration is dropped with an advisory, and the animation runs on the document timeline.

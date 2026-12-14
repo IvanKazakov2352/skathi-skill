@@ -7,14 +7,21 @@ Source: https://skathi.land/shaders/hlg-encode/
 - Kind: Function (sk.tone)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.tone;
+
+/// BT.2100 HLG OETF: signal 0..1 from normalised scene light 0..1 (clamped to that range).
 float hlgEncode(float e);
-float hlgDecode(float signal);              // and vector<float, N> forms
+/// Per component `hlgEncode`.
+vector<float, N> hlgEncode<let N : int>(vector<float, N> e);
+/// BT.2100 HLG inverse OETF: normalised scene light 0..1 from a signal 0..1 (clamped).
+float hlgDecode(float signal);
+/// Per component `hlgDecode`.
+vector<float, N> hlgDecode<let N : int>(vector<float, N> signal);
 ```
 
 | Parameter | Type | Description |

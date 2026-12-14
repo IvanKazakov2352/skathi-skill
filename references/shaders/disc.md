@@ -7,13 +7,16 @@ Source: https://skathi.land/shaders/disc/
 - Kind: Function (sk.sample)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.sample;
+
+/// A disc (bokeh) blur of `radius` pixels: `N` reads on a golden-angle (Vogel) spiral, even over the disc. 16 to 32 hide the pattern on a smooth source.
 float4 disc<let N : int, S : ISampler>(S src, float2 px, float radius);
+/// How far `disc` reads from `px`, in pixels.
 float discReach(float radius);
 ```
 

@@ -8,24 +8,29 @@ Source: https://skathi.land/std/ring-buffer/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/collections.rs)
 
 ## Syntax
 
 ```ts
 import { RingBuffer } from "skathi:collections";
 
-new RingBuffer(capacity: number)
-
-readonly ring.size: number
-readonly ring.capacity: number
-readonly ring.full: boolean
-ring.push(value: number): number | undefined
-ring.pushAll(values: readonly number[] | Float64Array): this
-ring.shift(): number | undefined
-ring.at(index: number): number | undefined
-ring.clear(): void
-ring.toArray(): Float64Array
-ring[Symbol.iterator](): Iterator<number>
+export interface RingBuffer extends Iterable<number> {
+    readonly size: number;
+    readonly capacity: number;
+    readonly full: boolean;
+    /** Returns the number it pushed out, when the buffer was full. */
+    push(value: number): number | undefined;
+    pushAll(values: readonly number[] | Float64Array): this;
+    /** Takes the oldest. */
+    shift(): number | undefined;
+    /** From the oldest; a negative index counts from the newest. */
+    at(index: number): number | undefined;
+    clear(): void;
+    toArray(): Float64Array;
+}
+new RingBuffer(capacity: number): RingBuffer
 ```
 
 | Parameter | Type | Description |

@@ -9,6 +9,13 @@ Source: https://skathi.land/css/flex-wrap/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-wrap
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `wrap` | Supported | 0.2.0 |  |
+| `nowrap` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Wrap tag chips onto new lines

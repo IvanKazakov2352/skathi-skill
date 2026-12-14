@@ -7,15 +7,20 @@ Source: https://skathi.land/shaders/fbm/
 - Kind: Function (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.noise;
+
+/// Fractal Brownian motion: `octaves` layers of `N`, each `lacunarity` times finer and `gain` times weaker, divided by the sum of the weights so the range stays [-1, 1]. A fractional octave count fades the last layer in. At most `MAX_OCTAVES` (8); cost is octaves x `N`.
 float fbm<N : INoise>(float2 p, float octaves = 5.0, float lacunarity = 2.0, float gain = 0.5);
+/// `fbm` over space: animate a 2D pattern with `float3(p, time)`. Range [-1, 1].
 float fbm<N : INoise3>(float3 p, float octaves = 5.0, float lacunarity = 2.0, float gain = 0.5);
+/// `fbm` with its gradient: (value, d/dx, d/dy), for `curl` of a fractal and for normals.
 float3 fbmDerivatives<N : INoise>(float2 p, float octaves = 5.0, float lacunarity = 2.0, float gain = 0.5);
+/// The most octaves `fbm`, `turbulence` and `ridged` sum; more are ignored.
 static const int MAX_OCTAVES = 8;
 ```
 

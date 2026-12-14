@@ -8,20 +8,25 @@ Source: https://skathi.land/std/interval-tree/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/collections.rs)
 
 ## Syntax
 
 ```ts
 import { IntervalTree } from "skathi:collections";
 
-new IntervalTree<V>()
-
-readonly tree.size: number
-tree.insert(lo: number, hi: number, value: V): this
-tree.overlapping(lo: number, hi: number): V[]
-tree.containing(point: number): V[]
-tree.delete(lo: number, hi: number, value: V): boolean
-tree.clear(): void
+export interface IntervalTree<V> {
+    readonly size: number;
+    insert(lo: number, hi: number, value: V): this;
+    /** The values whose interval shares at least a point with `lo..hi`, by the start of their interval. */
+    overlapping(lo: number, hi: number): V[];
+    containing(point: number): V[];
+    /** Removes one interval with these ends and this value; `false` when there is none. */
+    delete(lo: number, hi: number, value: V): boolean;
+    clear(): void;
+}
+new IntervalTree<V>(): IntervalTree<V>
 ```
 
 ## Behavior

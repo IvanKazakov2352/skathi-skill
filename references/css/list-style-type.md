@@ -9,6 +9,10 @@ Source: https://skathi.land/css/list-style-type/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/list-style-type
 
+## Behavior
+
+- disc, circle, square, decimal, decimal-leading-zero, the alpha and roman styles.
+
 ## Values
 
 | Value | Status | Since | Notes |
@@ -22,6 +26,7 @@ Source: https://skathi.land/css/list-style-type/
 | `roman (lower-roman, upper-roman)` | Supported | 0.2.0 |  |
 | `none` | Supported | 0.2.0 |  |
 | `a string` | Not planned | 0.2.0 | Use `::before { content: "…" }`. |
+| `hebrew` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

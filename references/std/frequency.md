@@ -8,19 +8,24 @@ Source: https://skathi.land/std/frequency/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/units.rs)
 
 ## Syntax
 
 ```ts
 import { Frequency } from "skathi:units";
 
+export interface Frequency {
+    readonly hz: number;
+    /** The time one cycle takes. */
+    readonly period: TimeSpan;
+    /** `"60 Hz"`, `"44.1 kHz"`. */
+    toString(): string;
+    valueOf(): number;
+}
 Frequency.hz(value: number): Frequency
 Frequency.fromPeriod(period: TimeSpan | number): Frequency
-
-readonly frequency.hz: number
-readonly frequency.period: TimeSpan
-frequency.toString(): string
-frequency.valueOf(): number
 ```
 
 ## Behavior

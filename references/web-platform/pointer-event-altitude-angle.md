@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/pointer-event-altitude-angle/
 - Platforms: Windows: supported, macOS: supported, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/PointerEvent/altitudeAngle
 
+## Syntax
+
+```ts
+readonly PointerEvent.altitudeAngle: number
+```
+
 ## Behavior
 
 - `altitudeAngle` is π/2 for an upright pen and `0` for one lying flat; `azimuthAngle` runs clockwise from the positive x axis.

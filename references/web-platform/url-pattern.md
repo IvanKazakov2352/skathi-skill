@@ -8,6 +8,14 @@ Source: https://skathi.land/web-platform/url-pattern/
 - Status in Skathi: Partial since 0.2.0
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/URLPattern
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/urlpattern.rs)
+
+## Instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `test`, `exec` |
+| Read-only properties | `protocol`, `username`, `password`, `hostname`, `port`, `pathname`, `search`, `hash`, `hasRegExpGroups` |
 
 ## Examples
 

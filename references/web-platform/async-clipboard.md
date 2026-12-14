@@ -6,7 +6,7 @@ Source: https://skathi.land/web-platform/async-clipboard/
 
 - Kind: API (System integration)
 - Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: supported, macOS: partial, Linux: partial
+- Platforms: Windows: supported, macOS: supported, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/Clipboard
 
 ## Examples
@@ -34,7 +34,7 @@ async function copy() {
 
 ### Copy a chart as an image, with a text fallback
 
-Item writes work on Windows. On macOS and Linux `write()` rejects and the text fallback runs.
+Item writes work on Windows and macOS. On Linux `write()` rejects and the text fallback runs.
 
 ```ts
 async function copyChart(canvas: HTMLCanvasElement, summary: string) {
@@ -58,4 +58,4 @@ async function copyChart(canvas: HTMLCanvasElement, summary: string) {
 
 ## Limitations
 
-- Only Windows writes `ClipboardItem`s (`text/plain`, `text/html`, `image/png`). On macOS and Linux every `write()` rejects with `NotAllowedError` and `read()` returns only `text/plain`, while `writeText` and `readText` work.
+- Windows and macOS write and read `ClipboardItem`s (`text/plain`, `text/html`, `image/png`). On Linux every `write()` rejects with `NotAllowedError` and `read()` returns only `text/plain`, while `writeText` and `readText` work.

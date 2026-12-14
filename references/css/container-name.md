@@ -13,6 +13,14 @@ Source: https://skathi.land/css/container-name/
 
 - A list of names; `@container <name>` picks the nearest ancestor that has the name.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `card` | Supported | 0.4.0 |  |
+| `card sidebar` | Supported | 0.4.0 |  |
+| `none` | Supported | 0.4.0 |  |
+
 ## Edge cases
 
 - A name with no `container-type` makes a style container only: `@container sidebar style(--x: 1)` finds it, a size query does not.

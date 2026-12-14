@@ -45,5 +45,6 @@ When the list reaches its top or bottom, further wheel movement stops there inst
 
 - `contain` and `none` behave the same: there is no bounce to suppress, and both keep the wheel from reaching an ancestor scroll box once this one is at its edge.
 - A wheel gesture locks to the axis it started on.
+- A finger pan locks to the axis it started on as well, and stays with the box it began scrolling for the whole gesture, fling included: the innermost box that can move that way, unless a box in between has `contain` or `none` on that axis, in which case nothing scrolls. When the box reaches its edge the pan and the fling stop there; there is no bounce.
 - The two-value form, such as `overscroll-behavior: auto contain`, is dropped with an advisory; set `overscroll-behavior-x` and `overscroll-behavior-y` instead.
 - `overscroll-behavior-inline` sets the x axis and `overscroll-behavior-block` the y axis.

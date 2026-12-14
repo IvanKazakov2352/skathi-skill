@@ -8,25 +8,36 @@ Source: https://skathi.land/std/bit-set/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/collections.rs)
 
 ## Syntax
 
 ```ts
 import { BitSet } from "skathi:collections";
 
-new BitSet(size: number)
-
-readonly bits.size: number
-bits.set(index: number): this
-bits.clear(index?: number): void
-bits.has(index: number): boolean
-bits.count(): number
-bits.and(other: BitSet): BitSet
-bits.or(other: BitSet): BitSet
-bits.xor(other: BitSet): BitSet
-bits.andNot(other: BitSet): BitSet
-bits.indices(): Uint32Array
-bits[Symbol.iterator](): Iterator<number>
+// `skathi:collections`: structures of bits, numbers and string keys. The host installs the classes
+// and keeps their contents; a `Trie`'s and an `IntervalTree`'s values stay JS values.
+export interface BitSet extends Iterable<number> {
+    /** The number of bits the set holds, set or not. */
+    readonly size: number;
+    set(index: number): this;
+    /** Clears one bit, or every bit without an index. */
+    clear(index?: number): void;
+    /** `false` for an index outside the set. */
+    has(index: number): boolean;
+    /** The number of bits that are set. */
+    count(): number;
+    /** A new set; both must be the same size. */
+    and(other: BitSet): BitSet;
+    or(other: BitSet): BitSet;
+    xor(other: BitSet): BitSet;
+    /** The bits of this set that `other` does not have. */
+    andNot(other: BitSet): BitSet;
+    /** The indices that are set, in one call. */
+    indices(): Uint32Array;
+}
+new BitSet(size: number): BitSet
 ```
 
 | Parameter | Type | Description |

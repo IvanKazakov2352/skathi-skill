@@ -7,14 +7,18 @@ Source: https://skathi.land/shaders/ease-elastic/
 - Kind: Function (sk.ease)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.ease;
+
+/// A growing oscillation into 1; exactly 0 and 1 at the ends.
 float easeInElastic(float t);
+/// An oscillation settling at 1; exactly 0 and 1 at the ends.
 float easeOutElastic(float t);
+/// Elastic in, then out.
 float easeInOutElastic(float t);
 ```
 

@@ -66,7 +66,7 @@ behavior.
 | [`flex-flow`](css/flex-flow.md) | Supported | all | 0.4.0 |  |
 | [`order`](css/order.md) | Supported | all | 0.2.0 |  |
 | [`align-items`](css/align-items.md) | Partial | all | 0.2.0 |  |
-| [`align-self`](css/align-self.md) | Supported | all | 0.2.0 | `align-self: auto` and `align-self: normal` cannot undo an earlier value. |
+| [`align-self`](css/align-self.md) | Partial | all | 0.2.0 | `align-self: auto` and `align-self: normal` cannot undo an earlier value. |
 | [`align-content`](css/align-content.md) | Partial | all | 0.2.0 |  |
 | [`justify-content`](css/justify-content.md) | Partial | all | 0.2.0 |  |
 | [`justify-items`](css/justify-items.md) | Supported | all | 0.2.0 |  |
@@ -135,7 +135,7 @@ behavior.
 | [`font-size`](css/font-size.md) | Supported | all | 0.2.0 |  |
 | [`font-weight`](css/font-weight.md) | Supported | all | 0.2.0 | `lighter` gives 100. |
 | [`font-style`](css/font-style.md) | Supported | all | 0.2.0 |  |
-| [`font`](css/font.md) | Partial | all | 0.2.0 | In app stylesheets, set the font longhands. |
+| [`font`](css/font.md) | Supported | all | 0.2.0 |  |
 | [`font-stretch`](css/font-stretch.md) | Supported | all | 0.2.0 |  |
 | [`font-width`](css/font-width.md) | Supported | all | 0.2.0 |  |
 | [`font-variant`](css/font-variant.md) | Partial | all | 0.2.0 | In app stylesheets, use `font-feature-settings: "smcp"` where the font has it. |
@@ -224,7 +224,7 @@ behavior.
 | [`color-scheme`](css/color-scheme.md) | Supported | all | 0.4.0 | Scrollbars and text inputs take their colors from the text color, not from the scheme. The window's background and title bar follow `appWindow.theme`, not `color-scheme`. |
 | [`forced-color-adjust`](css/forced-color-adjust.md) | Not planned | all |  |  |
 | [`print-color-adjust`](css/print-color-adjust.md) | Not planned | all |  |  |
-| [`dynamic-range-limit`](css/dynamic-range-limit.md) | Partial | all | 0.4.0 | It has no effect on `<video>`, images or the rest of the page, which are SDR. Linux windows draw SDR, so there only a surface's producer acts on it. Transitions and animations of it snap to the end value. |
+| [`dynamic-range-limit`](css/dynamic-range-limit.md) | Partial | all | 0.4.0 | It has no effect on `<video>` and images, which are SDR. Inline SVG is rasterized in 8 bits and stays at SDR white, its shapes and paths included, unless every shape in it is painted with `currentColor`. Polychrome sprites and shader effects stay at SDR white too. Bounded by the window's live headroom but not by the element's limit: colors passed to a shader effect as parameters, a `filter` that brightens (`brightness(4)` lifts an SDR subtree after the limit), a snapshot of content painted under another element's limit (such as a view transition's), and the middle of an Oklab gradient between two stops within the limit, which can pass it. For page colors a `dynamic-range-limit-mix()` resolves against the most the display can show; for `<sk-surface>` frames, against its current headroom. Linux windows draw SDR, so there only a surface's producer acts on it. Transitions and animations of it snap to the end value. |
 | [`dynamic-range-limit-mix()`](css/function-dynamic-range-limit-mix.md) | Supported | all | 0.4.0 |  |
 
 ## Backgrounds and borders
@@ -317,17 +317,17 @@ These properties animate (transitions, `@keyframes`, `element.animate()`): `opac
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
-| [`transition`](css/transition.md) | Supported | all | 0.2.0 |  |
+| [`transition`](css/transition.md) | Partial | all | 0.2.0 |  |
 | [`transition-property`](css/transition-property.md) | Supported | all | 0.2.0 |  |
 | [`transition-duration`](css/transition-duration.md) | Supported | all | 0.2.0 |  |
-| [`transition-timing-function`](css/transition-timing-function.md) | Supported | all | 0.2.0 |  |
+| [`transition-timing-function`](css/transition-timing-function.md) | Partial | all | 0.2.0 |  |
 | [`transition-delay`](css/transition-delay.md) | Supported | all | 0.2.0 |  |
 | [`transition-behavior`](css/transition-behavior.md) | Partial | all | 0.7.0 | Discrete transitions cover `display`, `content-visibility`, keyword `cursor`, `flex-flow`, and `overflow`. |
 | [`interpolate-size`](css/interpolate-size.md) | Supported | all | 0.4.0 | Only `auto` interpolates: `min-content`, `max-content` and `fit-content` are not sizes Skathi applies. |
 | [`animation`](css/animation.md) | Supported | all | 0.2.0 |  |
 | [`animation-name`](css/animation-name.md) | Supported | all | 0.2.0 |  |
 | [`animation-duration`](css/animation-duration.md) | Supported | all | 0.2.0 |  |
-| [`animation-timing-function`](css/animation-timing-function.md) | Supported | all | 0.2.0 |  |
+| [`animation-timing-function`](css/animation-timing-function.md) | Partial | all | 0.2.0 |  |
 | [`animation-iteration-count`](css/animation-iteration-count.md) | Supported | all | 0.2.0 |  |
 | [`animation-direction`](css/animation-direction.md) | Supported | all | 0.2.0 |  |
 | [`animation-fill-mode`](css/animation-fill-mode.md) | Supported | all | 0.2.0 |  |
@@ -376,9 +376,9 @@ These properties animate (transitions, `@keyframes`, `element.animate()`): `opac
 | [`haptic-texture`](css/haptic-texture.md) | Supported | Windows | 0.6.0 |  |
 | [`haptic-texture-intensity`](css/haptic-texture-intensity.md) | Partial | Windows | 0.6.0 |  |
 | [`cursor`](css/cursor.md) | Partial | all | 0.2.0 |  |
-| [`pointer-events`](css/pointer-events.md) | Supported | all | 0.2.0 |  |
+| [`pointer-events`](css/pointer-events.md) | Partial | all | 0.2.0 |  |
 | [`user-select`](css/user-select.md) | Partial | all | 0.2.0 |  |
-| [`touch-action`](css/touch-action.md) | Partial | all | 0.2.0 | Accepted, but the host does not deliver touch input yet. |
+| [`touch-action`](css/touch-action.md) | Partial | all | 0.2.0 | Touch input reaches the host on Windows and on Linux under Wayland; macOS has no touch input, and the trackpad and the wheel ignore `touch-action`. There is no double-tap zoom, so `manipulation` behaves as `auto`. It applies to non-replaced inline elements too, which the spec leaves out. |
 | [`appearance`](css/appearance.md) | Supported | all | 0.2.0 |  |
 | [`accent-color`](css/accent-color.md) | Partial | all | 0.2.0 | Range inputs, checkboxes and radio buttons read it; other controls keep their default color. |
 | [`caret-color`](css/caret-color.md) | Not planned | all |  |  |
@@ -580,7 +580,7 @@ A query that uses an unsupported feature drops its whole `@media` block, with an
 | [`@media (display-mode)`](css/media-display-mode.md) | Supported | all | 0.2.0 |  |
 | [`@media (pointer)`](css/media-pointer.md) | Supported | all | 0.2.0 |  |
 | [`@media (hover)`](css/media-hover.md) | Supported | all | 0.2.0 |  |
-| [`@media (any-pointer)`](css/media-any-pointer.md) | Partial | Windows, macOS, Linux | 0.2.0 | `coarse` never matches on macOS and Linux, even with a touch screen. |
+| [`@media (any-pointer)`](css/media-any-pointer.md) | Partial | Windows, macOS, Linux | 0.2.0 | `coarse` never matches on macOS, whose touch input the host does not deliver. |
 | [`@media (any-hover)`](css/media-any-hover.md) | Supported | all | 0.2.0 |  |
 | [`Logical operators in media queries`](css/media-logical-operators.md) | Supported | all | 0.2.0 |  |
 | [`@media (orientation)`](css/media-orientation.md) | Not planned | all |  | Use viewport width and height breakpoints, or test a size container with `@container (orientation: landscape)`. |
@@ -669,3 +669,188 @@ Write unprefixed properties. Skathi reads a set of `-webkit-` spellings as the u
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
 | [`Vendor-prefixed properties`](css/feature-vendor-prefixes.md) | Partial | all | 0.2.0 | Every other vendor-prefixed property (`-moz-`, `-ms-`, `-o-`, and the remaining `-webkit-` ones such as `-webkit-touch-callout` or `-webkit-tap-highlight-color`) is dropped without an advisory, as Chromium drops what it does not know. `-webkit-mask-*` is the exception: it is dropped with an advisory to use the unprefixed `mask-*`. The legacy flexbox does not lay out: `display: -webkit-box` lays out as `block`, `-webkit-box-orient`, `-webkit-box-align` and `-webkit-box-pack` are accepted and change nothing, and the other `-webkit-box-*` properties are not applied. Use `display: flex`. Write unprefixed properties. |
+
+## Additional properties
+
+| Name | Status | Platforms | Since | Notes |
+| --- | --- | --- | --- | --- |
+| [`animation-range-end`](css/animation-range-end.md) | Unsupported | all |  |  |
+| [`animation-range-start`](css/animation-range-start.md) | Unsupported | all |  |  |
+| [`border-block-color`](css/border-block-color.md) | Unsupported | all |  |  |
+| [`border-block-end`](css/border-block-end.md) | Unsupported | all |  |  |
+| [`border-block-end-color`](css/border-block-end-color.md) | Unsupported | all |  |  |
+| [`border-block-end-style`](css/border-block-end-style.md) | Unsupported | all |  |  |
+| [`border-block-end-width`](css/border-block-end-width.md) | Unsupported | all |  |  |
+| [`border-block-start`](css/border-block-start.md) | Unsupported | all |  |  |
+| [`border-block-start-color`](css/border-block-start-color.md) | Unsupported | all |  |  |
+| [`border-block-start-style`](css/border-block-start-style.md) | Unsupported | all |  |  |
+| [`border-block-start-width`](css/border-block-start-width.md) | Unsupported | all |  |  |
+| [`border-block-style`](css/border-block-style.md) | Unsupported | all |  |  |
+| [`border-block-width`](css/border-block-width.md) | Unsupported | all |  |  |
+| [`border-bottom`](css/border-bottom.md) | Supported | all |  |  |
+| [`border-bottom-color`](css/border-bottom-color.md) | Supported | all |  |  |
+| [`border-bottom-left-radius`](css/border-bottom-left-radius.md) | Supported | all |  |  |
+| [`border-bottom-right-radius`](css/border-bottom-right-radius.md) | Supported | all |  |  |
+| [`border-bottom-style`](css/border-bottom-style.md) | Supported | all |  |  |
+| [`border-bottom-width`](css/border-bottom-width.md) | Supported | all |  |  |
+| [`border-end-end-radius`](css/border-end-end-radius.md) | Unsupported | all |  |  |
+| [`border-end-start-radius`](css/border-end-start-radius.md) | Unsupported | all |  |  |
+| [`border-image-outset`](css/border-image-outset.md) | Unsupported | all |  |  |
+| [`border-image-repeat`](css/border-image-repeat.md) | Unsupported | all |  |  |
+| [`border-image-slice`](css/border-image-slice.md) | Unsupported | all |  |  |
+| [`border-image-source`](css/border-image-source.md) | Unsupported | all |  |  |
+| [`border-image-width`](css/border-image-width.md) | Unsupported | all |  |  |
+| [`border-inline-color`](css/border-inline-color.md) | Unsupported | all |  |  |
+| [`border-inline-end`](css/border-inline-end.md) | Unsupported | all |  |  |
+| [`border-inline-end-color`](css/border-inline-end-color.md) | Unsupported | all |  |  |
+| [`border-inline-end-style`](css/border-inline-end-style.md) | Unsupported | all |  |  |
+| [`border-inline-end-width`](css/border-inline-end-width.md) | Unsupported | all |  |  |
+| [`border-inline-start`](css/border-inline-start.md) | Unsupported | all |  |  |
+| [`border-inline-start-color`](css/border-inline-start-color.md) | Unsupported | all |  |  |
+| [`border-inline-start-style`](css/border-inline-start-style.md) | Unsupported | all |  |  |
+| [`border-inline-start-width`](css/border-inline-start-width.md) | Unsupported | all |  |  |
+| [`border-inline-style`](css/border-inline-style.md) | Unsupported | all |  |  |
+| [`border-inline-width`](css/border-inline-width.md) | Unsupported | all |  |  |
+| [`border-left`](css/border-left.md) | Supported | all |  |  |
+| [`border-left-color`](css/border-left-color.md) | Supported | all |  |  |
+| [`border-left-style`](css/border-left-style.md) | Supported | all |  |  |
+| [`border-left-width`](css/border-left-width.md) | Supported | all |  |  |
+| [`border-right`](css/border-right.md) | Supported | all |  |  |
+| [`border-right-color`](css/border-right-color.md) | Supported | all |  |  |
+| [`border-right-style`](css/border-right-style.md) | Supported | all |  |  |
+| [`border-right-width`](css/border-right-width.md) | Supported | all |  |  |
+| [`border-start-end-radius`](css/border-start-end-radius.md) | Unsupported | all |  |  |
+| [`border-top`](css/border-top.md) | Supported | all |  |  |
+| [`border-top-color`](css/border-top-color.md) | Supported | all |  |  |
+| [`border-top-left-radius`](css/border-top-left-radius.md) | Supported | all |  |  |
+| [`border-top-right-radius`](css/border-top-right-radius.md) | Supported | all |  |  |
+| [`border-top-style`](css/border-top-style.md) | Supported | all |  |  |
+| [`border-top-width`](css/border-top-width.md) | Supported | all |  |  |
+| [`box-align`](css/box-align.md) | Unsupported | all |  |  |
+| [`box-direction`](css/box-direction.md) | Unsupported | all |  |  |
+| [`box-flex`](css/box-flex.md) | Unsupported | all |  |  |
+| [`box-flex-group`](css/box-flex-group.md) | Unsupported | all |  |  |
+| [`box-lines`](css/box-lines.md) | Unsupported | all |  |  |
+| [`box-ordinal-group`](css/box-ordinal-group.md) | Unsupported | all |  |  |
+| [`box-orient`](css/box-orient.md) | Unsupported | all |  |  |
+| [`box-pack`](css/box-pack.md) | Unsupported | all |  |  |
+| [`caption-side`](css/caption-side.md) | Unsupported | all |  |  |
+| [`caret`](css/caret.md) | Unsupported | all |  |  |
+| [`color-interpolation`](css/color-interpolation.md) | Unsupported | all |  |  |
+| [`color-interpolation-filters`](css/color-interpolation-filters.md) | Unsupported | all |  |  |
+| [`color-rendering`](css/color-rendering.md) | Unsupported | all |  |  |
+| [`column-span`](css/column-span.md) | Unsupported | all |  |  |
+| [`corner`](css/corner.md) | Unsupported | all |  |  |
+| [`corner-block-end-shape`](css/corner-block-end-shape.md) | Supported | all |  |  |
+| [`corner-block-start-shape`](css/corner-block-start-shape.md) | Supported | all |  |  |
+| [`corner-bottom-left`](css/corner-bottom-left.md) | Unsupported | all |  |  |
+| [`corner-bottom-left-shape`](css/corner-bottom-left-shape.md) | Supported | all |  |  |
+| [`corner-bottom-right`](css/corner-bottom-right.md) | Unsupported | all |  |  |
+| [`corner-bottom-right-shape`](css/corner-bottom-right-shape.md) | Supported | all |  |  |
+| [`corner-bottom-shape`](css/corner-bottom-shape.md) | Supported | all |  |  |
+| [`corner-end-end-shape`](css/corner-end-end-shape.md) | Supported | all |  |  |
+| [`corner-end-start-shape`](css/corner-end-start-shape.md) | Supported | all |  |  |
+| [`corner-inline-end-shape`](css/corner-inline-end-shape.md) | Supported | all |  |  |
+| [`corner-inline-start-shape`](css/corner-inline-start-shape.md) | Supported | all |  |  |
+| [`corner-left-shape`](css/corner-left-shape.md) | Supported | all |  |  |
+| [`corner-right-shape`](css/corner-right-shape.md) | Supported | all |  |  |
+| [`corner-start-end-shape`](css/corner-start-end-shape.md) | Supported | all |  |  |
+| [`corner-start-start-shape`](css/corner-start-start-shape.md) | Supported | all |  |  |
+| [`corner-top-left`](css/corner-top-left.md) | Unsupported | all |  |  |
+| [`corner-top-left-shape`](css/corner-top-left-shape.md) | Supported | all |  |  |
+| [`corner-top-right`](css/corner-top-right.md) | Unsupported | all |  |  |
+| [`corner-top-right-shape`](css/corner-top-right-shape.md) | Supported | all |  |  |
+| [`corner-top-shape`](css/corner-top-shape.md) | Supported | all |  |  |
+| [`empty-cells`](css/empty-cells.md) | Unsupported | all |  |  |
+| [`flex-align`](css/flex-align.md) | Unsupported | all |  |  |
+| [`flex-item-align`](css/flex-item-align.md) | Unsupported | all |  |  |
+| [`flex-line-pack`](css/flex-line-pack.md) | Unsupported | all |  |  |
+| [`flex-negative`](css/flex-negative.md) | Unsupported | all |  |  |
+| [`flex-order`](css/flex-order.md) | Unsupported | all |  |  |
+| [`flex-pack`](css/flex-pack.md) | Unsupported | all |  |  |
+| [`flex-positive`](css/flex-positive.md) | Unsupported | all |  |  |
+| [`flex-preferred-size`](css/flex-preferred-size.md) | Unsupported | all |  |  |
+| [`font-palette`](css/font-palette.md) | Unsupported | all |  |  |
+| [`grid-column-end`](css/grid-column-end.md) | Partial | all |  |  |
+| [`grid-column-start`](css/grid-column-start.md) | Partial | all |  |  |
+| [`grid-row-end`](css/grid-row-end.md) | Partial | all |  |  |
+| [`grid-row-start`](css/grid-row-start.md) | Partial | all |  |  |
+| [`inset-block-end`](css/inset-block-end.md) | Supported | all |  |  |
+| [`inset-block-start`](css/inset-block-start.md) | Supported | all |  |  |
+| [`inset-inline-end`](css/inset-inline-end.md) | Supported | all |  |  |
+| [`inset-inline-start`](css/inset-inline-start.md) | Supported | all |  |  |
+| [`margin-block-end`](css/margin-block-end.md) | Supported | all |  |  |
+| [`margin-block-start`](css/margin-block-start.md) | Supported | all |  |  |
+| [`margin-bottom`](css/margin-bottom.md) | Supported | all |  |  |
+| [`margin-inline-end`](css/margin-inline-end.md) | Supported | all |  |  |
+| [`margin-inline-start`](css/margin-inline-start.md) | Supported | all |  |  |
+| [`margin-left`](css/margin-left.md) | Supported | all |  |  |
+| [`margin-right`](css/margin-right.md) | Supported | all |  |  |
+| [`margin-top`](css/margin-top.md) | Supported | all |  |  |
+| [`marker-end`](css/marker-end.md) | Unsupported | all |  |  |
+| [`marker-mid`](css/marker-mid.md) | Unsupported | all |  |  |
+| [`marker-side`](css/marker-side.md) | Unsupported | all |  |  |
+| [`marker-start`](css/marker-start.md) | Unsupported | all |  |  |
+| [`mask-border-mode`](css/mask-border-mode.md) | Unsupported | all |  |  |
+| [`mask-border-outset`](css/mask-border-outset.md) | Unsupported | all |  |  |
+| [`mask-border-repeat`](css/mask-border-repeat.md) | Unsupported | all |  |  |
+| [`mask-border-slice`](css/mask-border-slice.md) | Unsupported | all |  |  |
+| [`mask-border-source`](css/mask-border-source.md) | Unsupported | all |  |  |
+| [`mask-border-width`](css/mask-border-width.md) | Unsupported | all |  |  |
+| [`mask-box-image`](css/mask-box-image.md) | Unsupported | all |  |  |
+| [`mask-box-image-outset`](css/mask-box-image-outset.md) | Unsupported | all |  |  |
+| [`mask-box-image-repeat`](css/mask-box-image-repeat.md) | Unsupported | all |  |  |
+| [`mask-box-image-slice`](css/mask-box-image-slice.md) | Unsupported | all |  |  |
+| [`mask-box-image-source`](css/mask-box-image-source.md) | Unsupported | all |  |  |
+| [`mask-box-image-width`](css/mask-box-image-width.md) | Unsupported | all |  |  |
+| [`mask-position-x`](css/mask-position-x.md) | Supported | all |  |  |
+| [`mask-position-y`](css/mask-position-y.md) | Supported | all |  |  |
+| [`mask-source-type`](css/mask-source-type.md) | Unsupported | all |  |  |
+| [`-moz-osx-font-smoothing`](css/moz-osx-font-smoothing.md) | Unsupported | all |  |  |
+| [`overscroll-behavior-block`](css/overscroll-behavior-block.md) | Supported | all |  |  |
+| [`overscroll-behavior-inline`](css/overscroll-behavior-inline.md) | Supported | all |  |  |
+| [`overscroll-behavior-x`](css/overscroll-behavior-x.md) | Supported | all |  |  |
+| [`overscroll-behavior-y`](css/overscroll-behavior-y.md) | Supported | all |  |  |
+| [`padding-block-end`](css/padding-block-end.md) | Supported | all |  |  |
+| [`padding-block-start`](css/padding-block-start.md) | Supported | all |  |  |
+| [`padding-bottom`](css/padding-bottom.md) | Supported | all |  |  |
+| [`padding-inline-end`](css/padding-inline-end.md) | Supported | all |  |  |
+| [`padding-inline-start`](css/padding-inline-start.md) | Supported | all |  |  |
+| [`padding-left`](css/padding-left.md) | Supported | all |  |  |
+| [`padding-right`](css/padding-right.md) | Supported | all |  |  |
+| [`padding-top`](css/padding-top.md) | Supported | all |  |  |
+| [`scroll-margin-block`](css/scroll-margin-block.md) | Supported | all |  |  |
+| [`scroll-margin-block-end`](css/scroll-margin-block-end.md) | Supported | all |  |  |
+| [`scroll-margin-block-start`](css/scroll-margin-block-start.md) | Supported | all |  |  |
+| [`scroll-margin-bottom`](css/scroll-margin-bottom.md) | Supported | all |  |  |
+| [`scroll-margin-inline`](css/scroll-margin-inline.md) | Supported | all |  |  |
+| [`scroll-margin-inline-end`](css/scroll-margin-inline-end.md) | Supported | all |  |  |
+| [`scroll-margin-inline-start`](css/scroll-margin-inline-start.md) | Supported | all |  |  |
+| [`scroll-margin-left`](css/scroll-margin-left.md) | Supported | all |  |  |
+| [`scroll-margin-right`](css/scroll-margin-right.md) | Supported | all |  |  |
+| [`scroll-margin-top`](css/scroll-margin-top.md) | Supported | all |  |  |
+| [`scroll-padding-block`](css/scroll-padding-block.md) | Supported | all |  |  |
+| [`scroll-padding-block-end`](css/scroll-padding-block-end.md) | Supported | all |  |  |
+| [`scroll-padding-block-start`](css/scroll-padding-block-start.md) | Supported | all |  |  |
+| [`scroll-padding-bottom`](css/scroll-padding-bottom.md) | Supported | all |  |  |
+| [`scroll-padding-inline`](css/scroll-padding-inline.md) | Supported | all |  |  |
+| [`scroll-padding-inline-end`](css/scroll-padding-inline-end.md) | Supported | all |  |  |
+| [`scroll-padding-inline-start`](css/scroll-padding-inline-start.md) | Supported | all |  |  |
+| [`scroll-padding-left`](css/scroll-padding-left.md) | Supported | all |  |  |
+| [`scroll-padding-right`](css/scroll-padding-right.md) | Supported | all |  |  |
+| [`scroll-padding-top`](css/scroll-padding-top.md) | Supported | all |  |  |
+| [`text-emphasis-color`](css/text-emphasis-color.md) | Unsupported | all |  |  |
+| [`text-emphasis-position`](css/text-emphasis-position.md) | Unsupported | all |  |  |
+| [`text-emphasis-style`](css/text-emphasis-style.md) | Unsupported | all |  |  |
+| [`text-size-adjust`](css/text-size-adjust.md) | Unsupported | all |  |  |
+| [`view-transition-group`](css/view-transition-group.md) | Unsupported | all |  |  |
+| [`-webkit-app-region`](css/webkit-app-region.md) | Supported | all |  |  |
+| [`-webkit-line-clamp`](css/webkit-line-clamp.md) | Partial | all |  |  |
+| [`-webkit-mask-composite`](css/webkit-mask-composite.md) | Supported | all |  |  |
+| [`-webkit-tap-highlight-color`](css/webkit-tap-highlight-color.md) | Unsupported | all |  |  |
+| [`-webkit-text-stroke-color`](css/webkit-text-stroke-color.md) | Unsupported | all |  |  |
+| [`-webkit-text-stroke-width`](css/webkit-text-stroke-width.md) | Unsupported | all |  |  |
+| [`-webkit-touch-callout`](css/webkit-touch-callout.md) | Unsupported | all |  |  |
+| [`window-drag`](css/window-drag.md) | Supported | all |  |  |
+| [`word-wrap`](css/word-wrap.md) | Supported | all |  |  |
+| [`zoom`](css/zoom.md) | Unsupported | all |  |  |

@@ -1,6 +1,6 @@
 # os
 
-> Reads the operating system synchronously: platform, architecture, release, host name, home and temp folders.
+> Reads the operating system synchronously: platform, architecture, release, host name, home and temp folders, and the double-click interval.
 
 Source: https://skathi.land/std/os/
 
@@ -8,6 +8,8 @@ Source: https://skathi.land/std/os/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/os.rs)
 
 ## Syntax
 
@@ -15,13 +17,19 @@ Source: https://skathi.land/std/os/
 import { os } from "skathi:os";
 
 readonly os.platform: "win32" | "darwin" | "linux"
+/** The architecture this app's process was built for. */
 readonly os.arch: "x64" | "arm64"
+/** The machine's own architecture, also when the process runs translated (Prism, Rosetta). */
 readonly os.machineArch: "x64" | "arm64"
+/** `"10.0.26100"` on Windows, `"15.1"` on macOS, the kernel's release on Linux. */
 readonly os.release: string
-readonly os.distro: { readonly name: string; readonly version: string; readonly id: string } | null
+/** The Linux distribution from os-release; null elsewhere and when the file is missing. */
+readonly os.distro: { readonly name: string; readonly version: string; readonly id: string; } | null
 readonly os.hostname: string
 readonly os.homedir: string
 readonly os.tmpdir: string
+/** The user's double-click time in milliseconds, the default of a key map's `doubleClickMs`. */
+readonly os.doubleClickInterval: number
 ```
 
 ## Behavior
@@ -37,11 +45,25 @@ readonly os.tmpdir: string
 - `hostname` is the DNS host name on Windows and the result of `gethostname` on macOS and Linux.
 - `homedir` is the user's profile folder on Windows and `$HOME` on macOS and Linux.
 - `tmpdir` is the user's temp folder on Windows, `$TMPDIR` on macOS, and `$TMPDIR`, else `/tmp`, on Linux. It has no trailing separator.
-- The values are read once, on first use, and do not change while the app runs.
+- `doubleClickInterval` is the user's double-click time in milliseconds: `GetDoubleClickTime()` on Windows, `NSEvent.doubleClickInterval` on macOS, and GNOME's `org.gnome.desktop.peripherals.mouse double-click` on Linux (400 where it cannot be read). It is the default of a key map's `doubleClickMs`, so a double click there agrees with the rest of the system.
+- The values are read once, on first use, and do not change while the app runs, except `doubleClickInterval` on Windows and macOS, which is read at each access and follows a change in the system settings.
 - The app's own folders are in [`appStorage`](../app-api/app-storage.md).
 - The module also exports `OS`, the class of `os`, for `instanceof` checks. It has no constructor to call.
 
 ## Examples
+
+### Wait out a double click before a single click acts
+
+```ts
+import { os } from "skathi:os";
+
+let pending = 0;
+export function onPictureClick(event: MouseEvent, pause: () => void, fullscreen: () => void): void {
+  clearTimeout(pending);
+  if (event.detail === 2) fullscreen();
+  else pending = setTimeout(pause, os.doubleClickInterval);
+}
+```
 
 ### Pick the download for this machine
 

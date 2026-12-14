@@ -9,6 +9,12 @@ Source: https://skathi.land/css/backface-visibility/
 - Platforms: Windows: planned, macOS: planned, Linux: planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backface-visibility
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `hidden` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - A declaration prints an advisory and changes nothing; `CSS.supports("backface-visibility", "hidden")` returns `false`.

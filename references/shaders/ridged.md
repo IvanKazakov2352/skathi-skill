@@ -1,18 +1,19 @@
 # ridged
 
-> Ridged noise: `fbm` of (1 − |N|)², sharp crests where the noise crosses zero, for mountain ranges and lightning.
+> Ridged noise: `fbm` of (1 - |N|)^2, sharp crests where N crosses 0. Range [0, 1].
 
 Source: https://skathi.land/shaders/ridged/
 
 - Kind: Function (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.noise;
+
 float ridged<N : INoise>(float2 p, float octaves = 5.0, float lacunarity = 2.0, float gain = 0.5);
 ```
 

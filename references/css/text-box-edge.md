@@ -12,6 +12,7 @@ Source: https://skathi.land/css/text-box-edge/
 ## Behavior
 
 - `auto` uses the ascent and descent. `cap` and `ex` fall back to ascent if the primary face lacks the requested metric. `alphabetic` is a block-end edge and is paired with `text`, `cap`, or `ex`.
+- Uses the font's ascent, descent, cap height and x-height.
 
 ## Values
 
@@ -24,6 +25,8 @@ Source: https://skathi.land/css/text-box-edge/
 | `cap alphabetic` | Supported | 0.7.0 |  |
 | `ideographic` | Not planned | 0.7.0 |  |
 | `ideographic-ink` | Not planned | 0.7.0 |  |
+| `text alphabetic` | Supported | 0.7.0 |  |
+| `ex alphabetic` | Supported | 0.7.0 |  |
 
 ## Limitations
 

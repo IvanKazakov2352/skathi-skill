@@ -8,15 +8,26 @@ Source: https://skathi.land/std/app/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: Not in a worker: importing it there stops the build. Use it on the page and send the worker what it needs. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/app.rs)
 
 ## Syntax
 
 ```ts
 import { app } from "skathi:app";
 
-app.quit(options?: { exitCode?: number }): void
-app.restart(options?: { args?: string[] }): void
+/** Ends the app as `appWindow.close()` does: `pagehide` fires, `close-requested` and `beforeunload`
+are not asked. `exitCode` (0 to 255, default 0) is the process's exit code. */
+app.quit(options?: { exitCode?: number; }): void
+/** Ends the app and starts it again with the same arguments, or with `args`. Throws
+`NotSupportedError` when the app runs inside another program. */
+app.restart(options?: { args?: string[]; }): void
+/** `"version"` from sk.config.json, else package.json's; `"0.0.0"` without either. */
 app.getVersion(): string
+/** How far a mouse-wheel notch scrolls the app's scroll containers, text areas and editors, as a
+multiple of a browser's distance; starts at sk.config.json `input.wheelScrollScale`, else 1. Kept
+between 0.1 and 10; a value that is not a finite number above 0 throws a `TypeError`.
+`WheelEvent` deltas and touchpad scrolling are not scaled. */
 app.wheelScrollScale: number
 ```
 

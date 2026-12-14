@@ -8,6 +8,22 @@ Source: https://skathi.land/web-platform/headers/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Headers
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/headers.rs)
+
+## Syntax
+
+```ts
+interface Headers {
+    get(name: string): string | null;
+    has(name: string): boolean;
+}
+```
+
+## Additional instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `getSetCookie`, `set`, `append`, `delete`, `forEach`, `entries`, `keys`, `values` |
 
 ## Behavior
 

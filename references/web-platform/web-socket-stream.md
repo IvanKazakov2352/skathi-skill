@@ -9,6 +9,14 @@ Source: https://skathi.land/web-platform/web-socket-stream/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Experimental on the web.
 - MDN: https://developer.mozilla.org/docs/Web/API/WebSocketStream
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/streams/socket.rs)
+
+## Instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `close` |
+| Read-only properties | `url`, `opened`, `closed` |
 
 ## Examples
 

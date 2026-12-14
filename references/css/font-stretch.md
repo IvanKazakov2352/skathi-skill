@@ -12,6 +12,15 @@ Source: https://skathi.land/css/font-stretch/
 ## Behavior
 
 - Keywords and percentages. A variable font draws at that `wdth`, within the axis and the face's `@font-face` `font-stretch` range; among static faces the nearest width is picked before style and weight.
+- A variable font's `wdth` axis, clamped to it and to the `@font-face` range; among static faces the nearest width wins.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `condensed` | Supported | 0.2.0 |  |
+| `87.5%` | Supported | 0.2.0 |  |
+| `normal` | Supported | 0.2.0 |  |
 
 ## Edge cases
 

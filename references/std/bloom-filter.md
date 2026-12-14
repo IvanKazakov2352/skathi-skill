@@ -8,22 +8,28 @@ Source: https://skathi.land/std/bloom-filter/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/collections.rs)
 
 ## Syntax
 
 ```ts
-import { BloomFilter } from "skathi:collections";
+import { BloomFilter, type BloomKey } from "skathi:collections";
 
-type BloomKey = string | number | bigint | BufferSource
+export interface BloomFilter<T extends BloomKey = BloomKey> {
+    /** Values added, counting repeats. */
+    readonly size: number;
+    /** The bits the filter was sized to. */
+    readonly bits: number;
+    add(value: T): this;
+    addAll(values: readonly T[]): this;
+    /** `false`: the value was never added. `true`: it was, or this is a false positive. */
+    mightHave(value: T): boolean;
+    clear(): void;
+}
+new BloomFilter<T extends BloomKey = BloomKey>(expected: number, falsePositiveRate?: number): BloomFilter<T>
 
-new BloomFilter<T extends BloomKey = BloomKey>(expected: number, falsePositiveRate?: number)
-
-readonly filter.size: number
-readonly filter.bits: number
-filter.add(value: T): this
-filter.addAll(values: readonly T[]): this
-filter.mightHave(value: T): boolean
-filter.clear(): void
+export type BloomKey = string | number | bigint | BufferSource;
 ```
 
 | Parameter | Type | Description |

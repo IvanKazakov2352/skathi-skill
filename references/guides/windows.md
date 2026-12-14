@@ -97,9 +97,9 @@ defineWindow({ title: "Notes", backdrop: "acrylic", alwaysOnTop: false });
 createApp(App).mount();
 ```
 
-A Svelte app imports `defineWindow` and `mount` from `@skathi-native/runtime/svelte` and calls `mount(App)` instead of `createApp(App).mount()`.
+A Svelte app calls `defineWindow` the same way, and `mount(App)` instead of `createApp(App).mount()`.
 
-`defineWindow` accepts `title`, `backdrop`, `theme`, `alwaysOnTop`, `visibleOnAllWorkspaces`, `opacity`, `titleBarHeight` and `titleBarOverlay`. Set creation-time options such as `width` and `resizable` in `sk.config.json`. Passing one to `defineWindow` prints an advisory. An unknown key prints the list of accepted keys.
+`defineWindow` accepts `title`, `backdrop`, `theme`, `alwaysOnTop`, `hdrOutput`, `visibleOnAllWorkspaces`, `opacity`, `titleBarHeight` and `titleBarOverlay`. Set creation-time options such as `width` and `resizable` in `sk.config.json`. Passing one to `defineWindow` prints an advisory. An unknown key prints the list of accepted keys.
 
 ### Runtime calls
 
@@ -117,6 +117,7 @@ Everything else is a property or method of `appWindow`, plus the web globals. Ch
 | Title bar height and host buttons   | `titleBarHeight`, `titleBarOverlay`       | yes            | [`setTitleBarOverlay()`](../window-api/set-title-bar-overlay.md) |
 | Backdrop                            | `backdrop`                                | yes            | [`appWindow.backdrop`](../window-api/backdrop.md)                |
 | Always on top                       | `alwaysOnTop`                             | yes            | [`appWindow.alwaysOnTop`](../window-api/always-on-top.md)        |
+| HDR target without a surface        | `hdrOutput`                               | yes            | [`appWindow.hdrOutput`](../window-api/hdr-output.md)             |
 | `window.focus()` raises             | `focus: "raise"`                          | no             | no                                                           |
 | Theme                               | `theme`                                   | yes            | [`appWindow.theme`](../window-api/theme.md)                      |
 | Start position and monitor          | `x`, `y`, `center`, `monitor`             | no             | [`setBounds()`](../window-api/set-bounds.md)                     |
@@ -440,6 +441,37 @@ const togglePin = () => (appWindow.alwaysOnTop = !appWindow.alwaysOnTop);
 
 > **Note:** Under Wayland on Linux, an app cannot keep its window on top. Setting `alwaysOnTop` there prints an advisory and the getter stays `false`, so the button above keeps reading "Pin".
 
+### HDR output
+
+A window draws in 8 bits until something in it needs more. [`appWindow.hdrOutput`](../window-api/hdr-output.md) asks for an HDR target outright, and `"hdrOutput": true` in the `window` block starts the window that way:
+
+```ts
+import { appWindow } from "skathi:app";
+
+appWindow.hdrOutput = true;
+```
+
+It is a request. On an SDR display the window stays 8-bit and switches when the user turns HDR on. Setting it back to `false` returns the window to 8 bits two seconds later, unless a half-float [`<sk-surface>`](../elements/sk-surface.md) still needs HDR. An HDR window takes about three times the memory of an 8-bit one for its target, so ask only while there is something bright to show.
+
+While the window draws HDR, the page's own colors can go above SDR white:
+
+```css
+.spark {
+  background: color(srgb-linear 4 4 4); /* four times SDR white */
+}
+
+.sidebar {
+  dynamic-range-limit: standard; /* nothing in here goes above white */
+}
+```
+
+- `color(srgb …)` and `color(srgb-linear …)` keep channels above 1, up to 16 times SDR white. Every other form of a color clips at white, and `sk check` reports one that was written brighter as SK4009.
+- [`dynamic-range-limit`](../css/dynamic-range-limit.md) bounds an element and what is in it: `standard` holds it at SDR white, `constrained` at twice that, and `no-limit`, the initial value, lets it reach what the display has.
+- The display's current headroom bounds the whole window, so nothing is brighter than the system allows at that moment.
+- A bright color does not switch the window by itself. Without `hdrOutput` or a half-float surface it paints as SDR white.
+
+> **Note:** On Linux a window draws SDR, and `hdrOutput` changes nothing there.
+
 ### Move and resize
 
 | Call                                                        | Rect                  | Windows, macOS, Linux | Linux under Wayland         |
@@ -458,7 +490,7 @@ Both `setBounds()` and `setContentBounds()` take a partial rect in CSS pixels: `
 
 ### Reads
 
-Every `appWindow` getter and every `is*()` and `get*()` method is reactive: [`isMaximized()`](../window-api/is-maximized.md), [`isFocused()`](../window-api/is-focused.md), [`getBounds()`](../window-api/get-bounds.md), [`scaleFactor`](../window-api/scale-factor.md), `title`, `theme`, `backdrop`, `chrome` and the rest. Read them in a template or a `computed` and Vue updates the UI when the window changes. In Svelte they are reactive in markup, `$derived` and `$effect`, once the app imports from `@skathi-native/runtime/svelte`.
+Every `appWindow` getter and every `is*()` and `get*()` method is reactive: [`isMaximized()`](../window-api/is-maximized.md), [`isFocused()`](../window-api/is-focused.md), [`getBounds()`](../window-api/get-bounds.md), [`scaleFactor`](../window-api/scale-factor.md), `title`, `theme`, `backdrop`, `chrome` and the rest. Read them in a template or a `computed` and Vue updates the UI when the window changes. In Svelte they are reactive in markup, `$derived` and `$effect`.
 
 The web globals are not reactive. `innerWidth`, `innerHeight`, `screenX` and `devicePixelRatio` are plain numbers; copy them into a `ref`, or a `$state` in Svelte, from a `resize` handler.
 
@@ -670,13 +702,13 @@ Every number in the window API is in CSS pixels: device pixels divided by the wi
 
 Several reads describe different rectangles:
 
-| Read                                                                                                                              | What it measures                             | Windows     | macOS and Linux                                                      |
-| --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ----------- | -------------------------------------------------------------------- |
-| [`innerWidth`, `innerHeight`](../window-api/inner-width.md)                                                                           | the box your app paints, without host chrome | yes         | yes                                                                  |
-| [`appWindow.chrome`](../window-api/chrome.md)`.client`                                                                                | the client area                              | yes         | yes                                                                  |
-| [`getContentBounds()`](../window-api/get-content-bounds.md)                                                                           | the client rect with its screen position     | client rect | macOS: the frame, title bar included, relative to the current screen |
-| [`getBounds()`](../window-api/get-bounds.md), [`screenX`, `screenY`](../window-api/screen-x.md), [`outerWidth`](../window-api/outer-width.md) | the outer rect, frame included               | yes         | same as `getContentBounds()`                                         |
-| [`screen`](../window-api/screen.md)                                                                                                   | the display the main window is on            | yes         | yes                                                                  |
+| Read                                                                                                                              | What it measures                             | Windows     | macOS and Linux                      |
+| --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ----------- | ------------------------------------ |
+| [`innerWidth`, `innerHeight`](../window-api/inner-width.md)                                                                           | the box your app paints, without host chrome | yes         | yes                                  |
+| [`appWindow.chrome`](../window-api/chrome.md)`.client`                                                                                | the client area                              | yes         | yes                                  |
+| [`getContentBounds()`](../window-api/get-content-bounds.md)                                                                           | the client rect with its screen position     | client rect | macOS: the frame, title bar included |
+| [`getBounds()`](../window-api/get-bounds.md), [`screenX`, `screenY`](../window-api/screen-x.md), [`outerWidth`](../window-api/outer-width.md) | the outer rect, frame included               | yes         | same as `getContentBounds()`         |
+| [`screen`](../window-api/screen.md)                                                                                                   | the display the main window is on            | yes         | yes                                  |
 
 - `innerWidth` is smaller than the client area only while the host draws its fallback title bar strip. Once your app draws its own title bar, the two are equal.
 - On Windows, `outerWidth` minus `innerWidth` is the invisible resize border, not a title bar. Read the title bar height from `navigator.windowControlsOverlay.getTitlebarAreaRect()`.
@@ -684,7 +716,7 @@ Several reads describe different rectangles:
 
 Multi-monitor support is limited today:
 
-- `screen` describes only the display the main window is on. [`screen.isExtended`](../window-api/screen.md) tells you whether there are others, and `window.getScreenDetails` is not defined.
+- `screen` describes only the display the main window is on. [`window.getScreenDetails()`](../window-api/get-screen-details.md) lists every display, with its position, work area, scale and name, in the coordinates of `getBounds()`.
 - On Windows, `setBounds()` can move the window to another monitor; the position is then clamped into that monitor's work area.
 - On Windows with monitors at different scales, `getBounds()` divides every coordinate by the window's current scale, so a position on another monitor is not in that monitor's CSS pixels.
 - A pop-out can cover a chosen monitor with `<SkWindow cover="monitor" :monitor="1">`, on Windows only. The [pop-out guide](pop-out-windows.md) shows it.
@@ -860,14 +892,15 @@ The getter returns the material actually applied. Set `"blur"` and it reads `"ac
 
 ## Taskbar and dock
 
-| Feature                         | API                                                                                                              | Windows                    | macOS                 | Linux                                                               |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------- | --------------------- | ------------------------------------------------------------------- |
-| Name in the taskbar and Alt-Tab | [`appWindow.title`](../window-api/title.md)                                                                          | yes                        | yes                   | yes                                                                 |
-| Icon                            | [`windows.icon`](../window-api/config-windows-icon.md), [`macos.icon`](../window-api/config-macos-icon.md) at build time | yes                        | yes                   | from the `.desktop` entry matched by [`id`](../window-api/config-id.md) |
-| Badge                           | [`navigator.setAppBadge()`](../window-api/set-app-badge.md)                                                          | a red overlay icon         | the Dock badge        | not available                                                       |
-| Ask for attention               | [`window.focus()`](../window-api/window-focus.md)                                                                    | flashes the taskbar button | bounces the Dock icon | X11 urgency hint; nothing on Wayland                                |
-| Tray icon                       | [`appTray`](../window-api/app-tray.md)                                                                               | yes                        | menu bar              | not available                                                       |
-| Remove the taskbar button       | [`hide()`](../window-api/hide.md)                                                                                    | yes                        | hides the window      | yes; minimizes instead on Wayland                                   |
+| Feature                         | API                                                                                                              | Windows                    | macOS                  | Linux                                                               |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------- | ---------------------- | ------------------------------------------------------------------- |
+| Name in the taskbar and Alt-Tab | [`appWindow.title`](../window-api/title.md)                                                                          | yes                        | yes                    | yes                                                                 |
+| Icon                            | [`windows.icon`](../window-api/config-windows-icon.md), [`macos.icon`](../window-api/config-macos-icon.md) at build time | yes                        | yes                    | from the `.desktop` entry matched by [`id`](../window-api/config-id.md) |
+| Badge                           | [`navigator.setAppBadge()`](../window-api/set-app-badge.md)                                                          | a red overlay icon         | the Dock badge         | not available                                                       |
+| Progress                        | [`appWindow.setProgressBar()`](../window-api/set-progress-bar.md)                                                    | the taskbar button fills   | a bar on the Dock icon | KDE Plasma, Dash to Dock and Plank                                  |
+| Ask for attention               | [`window.focus()`](../window-api/window-focus.md)                                                                    | flashes the taskbar button | bounces the Dock icon  | X11 urgency hint; nothing on Wayland                                |
+| Tray icon                       | [`appTray`](../window-api/app-tray.md)                                                                               | yes                        | menu bar               | not available                                                       |
+| Remove the taskbar button       | [`hide()`](../window-api/hide.md)                                                                                    | yes                        | hides the window       | yes; minimizes instead on Wayland                                   |
 
 `navigator.setAppBadge(n)` shows a number, `99+` above 99, or a dot with no argument; `0` or [`navigator.clearAppBadge()`](../window-api/clear-app-badge.md) clears it. The runtime's typings declare both. They do not exist on Linux, so check before calling:
 
@@ -879,7 +912,9 @@ export async function showUnread(count: number): Promise<void> {
 
 By default `window.focus()` does not steal focus: it asks for attention instead. Set `"focus": "raise"` in the `window` block to make it bring the window to the front. `appWindow.show()` always raises.
 
-> **Note:** There is no way to show taskbar progress or change the icon at runtime yet. Use `navigator.setAppBadge()` for badges.
+[`appWindow.setProgressBar({ progress })`](../window-api/set-progress-bar.md) fills the taskbar button on Windows and draws a bar across the Dock icon on macOS; on Linux, KDE Plasma, Dash to Dock and Plank draw it on the app's icon. `status: "none"` removes it.
+
+> **Note:** There is no way to change the icon at runtime yet.
 
 ## Pitfalls
 

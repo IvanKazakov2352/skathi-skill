@@ -65,6 +65,44 @@ player.addEventListener("error", () => console.warn(player.error?.code, player.e
 
 - `drawImage(video)` on a canvas draws nothing yet.
 
+## Types
+
+### HTMLMediaElement
+
+```ts
+interface HTMLMediaElement extends HTMLElement {
+    src: string;
+    currentTime: number;
+    readonly duration: number;
+    readonly paused: boolean;
+    readonly ended: boolean;
+    readonly seeking: boolean;
+    readonly readyState: number;
+    volume: number;
+    muted: boolean;
+    playbackRate: number;
+    loop: boolean;
+    autoplay: boolean;
+    controls: boolean;
+    readonly error: MediaError | null;
+    load(): void;
+    play(): Promise<void>;
+    pause(): void;
+    canPlayType(type: string): "" | "maybe" | "probably";
+    readonly HAVE_NOTHING: 0;
+    readonly HAVE_METADATA: 1;
+    readonly HAVE_CURRENT_DATA: 2;
+    readonly HAVE_FUTURE_DATA: 3;
+    readonly HAVE_ENOUGH_DATA: 4;
+}
+new HTMLMediaElement(): HTMLMediaElement
+readonly HTMLMediaElement.HAVE_NOTHING: 0
+readonly HTMLMediaElement.HAVE_METADATA: 1
+readonly HTMLMediaElement.HAVE_CURRENT_DATA: 2
+readonly HTMLMediaElement.HAVE_FUTURE_DATA: 3
+readonly HTMLMediaElement.HAVE_ENOUGH_DATA: 4
+```
+
 ## Related
 
 - [Canvas 2D](canvas-2d.md)

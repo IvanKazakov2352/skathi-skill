@@ -7,12 +7,17 @@ Source: https://skathi.land/shaders/effect-input-page-backdrop-at/
 - Kind: Method (sk)
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk;
+
+// EffectInput
+/// The page alone at a window UV: `rawBackdropAt` without the pictures of native layers under it, with the page's own alpha. What the engine writes back outside the element's shape; an effect that draws there on purpose (`[SkBleed]`) composites over this, so the live layer shows through.
 float4 pageBackdropAt(float2 uv);
+/// The page alone at a point in this element's device pixels.
 float4 pageBackdropAtPx(float2 px);
 ```
 

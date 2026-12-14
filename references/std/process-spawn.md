@@ -8,6 +8,7 @@ Source: https://skathi.land/std/process-spawn/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. There the output, the exit and the stdin writes of a child reach the worker that started it, and its children are killed when the worker ends. [Workers](../guides/workers.md)
 
 ## Syntax
 
@@ -90,6 +91,16 @@ for await (const chunk of sort.stdout!) sorted += decoder.decode(chunk, { stream
 - `NotSupportedError`: the host was built without the `process` feature. Hosts that `sk build` uses have it.
 - `TypeError`: an argument that is not a string or has a NUL character, an `env` name with `=`, a relative `cwd`.
 - `OperationError`: the system could not start the program; the message has its words.
+
+## Types
+
+### Stdio
+
+```ts
+// `skathi:process`: the programs sk.config.json lists under "permissions.process", started without a
+// shell. The host checks the list, starts the program and owns its streams.
+export type Stdio = "pipe" | "ignore";
+```
 
 ## Related
 

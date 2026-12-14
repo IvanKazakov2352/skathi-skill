@@ -12,6 +12,7 @@ Source: https://skathi.land/css/cursor/
 ## Behavior
 
 - Native cursors are used.
+- A `url()` image is not loaded: the fallback keyword shows. A keyword the OS has no cursor for shows the arrow.
 
 ## Values
 
@@ -24,6 +25,10 @@ Source: https://skathi.land/css/cursor/
 | `none` | Partial | 0.4.0 | Hides the cursor on Windows; macOS and Linux show the arrow. |
 | `grab, grabbing, copy, context-menu` | Partial | 0.2.0 | Windows has no system cursor for these and shows the arrow; macOS and Linux show theirs. |
 | `url()` | Partial | 0.2.0 | The image is not loaded: the first fallback keyword shows. |
+| `pointer` | Supported | 0.2.0 |  |
+| `text` | Supported | 0.2.0 |  |
+| `wait` | Supported | 0.2.0 |  |
+| `url(hand.png) 4 4, pointer` | Supported | 0.2.0 |  |
 
 ## Examples
 

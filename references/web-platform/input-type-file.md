@@ -7,6 +7,7 @@ Source: https://skathi.land/web-platform/input-type-file/
 - Kind: Element (Storage and files)
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
+- Editions: Desktop only. [Editions](../guides/editions.md)
 - MDN: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input/file
 
 ## Behavior

@@ -93,7 +93,7 @@ import { toggle } from "native:player";
 
 - The embedder registers the layer `"player"` and gives the app `toggle` in a [native module](../embedding/native-modules.md).
 - Clicks on the element go to the element and your listeners, never to the layer.
-- Vue compiles every `sk-*` tag as a custom element, so there is nothing to register. In Svelte, `@skathi-native/runtime/svelte` types the element's `name`.
+- Vue compiles every `sk-*` tag as a custom element, so there is nothing to register. In Svelte, the element's `name` is typed too.
 
 ## What the page must leave transparent
 

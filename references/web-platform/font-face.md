@@ -8,6 +8,26 @@ Source: https://skathi.land/web-platform/font-face/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/FontFace
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-tree/src/font_api.rs)
+
+## Syntax
+
+```ts
+interface FontFace {
+    readonly family: string;
+    readonly status: string;
+    readonly unicodeRange: string;
+    readonly loaded: Promise<FontFace>;
+    load(): Promise<FontFace>;
+}
+new FontFace(family: string, source: string | ArrayBuffer): FontFace
+```
+
+## Additional instance members
+
+| Kind | Members |
+| --- | --- |
+| Writable properties | `style`, `weight`, `stretch`, `display`, `variant`, `featureSettings`, `variationSettings`, `ascentOverride`, `descentOverride`, `lineGapOverride` |
 
 ## Examples
 

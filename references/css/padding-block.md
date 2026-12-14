@@ -13,6 +13,13 @@ Source: https://skathi.land/css/padding-block/
 
 - Mapped left-to-right, top-to-bottom.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.2.0 |  |
+| `10px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Pad a menu above its first item and below its last

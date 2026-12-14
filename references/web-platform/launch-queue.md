@@ -10,6 +10,12 @@ Source: https://skathi.land/web-platform/launch-queue/
 - Experimental on the web.
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/launchQueue
 
+## Syntax
+
+```ts
+launchQueue: LaunchQueue
+```
+
 ## Behavior
 
 - Delivers the files and URLs the app was opened with.

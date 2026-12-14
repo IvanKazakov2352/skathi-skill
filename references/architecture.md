@@ -42,7 +42,8 @@ holds the thread for more than 8 ms is reported as a
 
 Two things follow:
 
-- **Keep handlers short.** Work that takes long belongs on another thread: a `nonblocking` call of
+- **Keep handlers short.** Work that takes long belongs on another thread: a
+  [worker](guides/workers.md) for your own JavaScript, a `nonblocking` call of
   [`skathi:ffi`](std/dlopen.md), a `#[task]` method of a
   [native module](embedding/native-modules.md#where-things-run), or a request the host makes in the
   background.
@@ -58,13 +59,16 @@ Two things follow:
 | [`<lottie>`](elements/lottie.md)       | One thread that parses and rasterizes         | Finished frames                      |
 | [`<video>`](elements/video.md)         | The operating system's player, on its threads | The newest decoded frame, each frame |
 | [Web Audio](web-platform/web-audio.md) | The audio callback, and a thread for worklets | Events and analyser data             |
+| [Web Workers](guides/workers.md)       | A thread for each worker                      | Messages, copied or transferred      |
 | `nonblocking` FFI calls               | A pool of worker threads                      | A promise that settles               |
 | `#[task]` methods of your modules     | Worker threads                                | A promise that settles               |
 | `fetch()` and WebSockets              | The host's network threads                    | The response, a chunk or a message   |
 
-None of them runs your JavaScript, with one exception: an
-[audio worklet](guides/audio-worklets.md) written in JavaScript has a VM of its own on its thread.
-Everything else in the app's script runs on the UI thread, so the app needs no locks.
+Two of them run JavaScript: a [Web Worker](guides/workers.md), and an
+[audio worklet](guides/audio-worklets.md) written in JavaScript. Each has a VM of its own on its
+thread, because the engine cannot run one VM on several threads, so it shares no objects with the
+page and talks to it only through messages. Everything else in the app's script runs on the UI
+thread, so the app needs no locks.
 
 ## Where JavaScript ends
 

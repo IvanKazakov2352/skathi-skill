@@ -7,13 +7,16 @@ Source: https://skathi.land/shaders/directional/
 - Kind: Function (sk.sample)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.sample;
+
+/// A motion blur along `delta` pixels: `N` even reads on the segment centred on `px`.
 float4 directional<let N : int, S : ISampler>(S src, float2 px, float2 delta);
+/// How far `directional` reads from `px`, in pixels.
 float directionalReach(float2 delta);
 ```
 

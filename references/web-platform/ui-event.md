@@ -8,6 +8,18 @@ Source: https://skathi.land/web-platform/ui-event/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/UIEvent
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/uievents.rs)
+
+## Syntax
+
+```ts
+interface UIEvent extends Event {
+    readonly detail: number;
+    readonly view: unknown;
+    readonly which: number;
+}
+new UIEvent(type: string, eventInitDict?: UIEventInit): UIEvent
+```
 
 ## Examples
 
@@ -33,6 +45,16 @@ declare function selectLineAt(y: number): void;
 ## Edge cases
 
 - `detail` is the click count on `click`, `auxclick`, `mousedown` and `mouseup`, `2` on `dblclick`, and `0` on every other event from the host.
+
+## Types
+
+### UIEventInit
+
+```ts
+interface UIEventInit extends EventInit {
+    detail?: number;
+}
+```
 
 ## Related
 

@@ -14,6 +14,13 @@ Source: https://skathi.land/css/line-height/
 - `normal`, the initial value, comes from the first available font of the element's `font-family`: its ascent, descent and line gap, each rounded to a pixel as Chromium does. It inherits as the keyword, so each element resolves it for its own font and size.
 - A line with glyphs from another font (a later family of the list, or the system's fallback) grows where that font's box reaches further: its rounded ascent and descent with half its rounded line gap on each side, set on the shared baseline, as Chromium unites them. Under `line-metrics: snapped` that font's snapped box. A line without such glyphs keeps the first font's height, and a declared `line-height` never grows.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `normal` | Supported | 0.2.0 |  |
+| `1.5` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Set a readable rhythm for message text

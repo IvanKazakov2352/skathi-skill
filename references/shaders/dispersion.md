@@ -7,13 +7,16 @@ Source: https://skathi.land/shaders/dispersion/
 - Kind: Function (sk.sample)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.sample;
+
+/// Dispersion: a read displaced by `offset` with red bent `1 + spread` times as far and blue `1 - spread`, as glass bends short wavelengths more. 3 reads.
 float4 dispersion<S : ISampler>(S src, float2 px, float2 offset, float spread);
+/// How far `dispersion` reads from `px`, in pixels.
 float dispersionReach(float2 offset, float spread);
 ```
 

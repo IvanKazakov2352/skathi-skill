@@ -1,6 +1,21 @@
-# Skathi offline documentation index
+# Skathi 0.12.0 · local documentation
 
-The index covers 75 main pages. In the Reference tables, select a property, function, or diagnostic code to open its local entry. See the [alphabetical catalog of all documentation files](CATALOG.md).
+84 primary articles. [All 1,798 entries](CATALOG.md) · [Snapshot changes](CHANGES.md) · [Agent instructions](SKILL.md)
+
+## Quick lookup
+
+- [Top-level pages (14)](CATALOG.md#top-level-pages)
+- [app-api (65)](CATALOG.md#app-api)
+- [css (729)](CATALOG.md#css)
+- [devtools (8)](CATALOG.md#devtools)
+- [elements (17)](CATALOG.md#elements)
+- [embedding (18)](CATALOG.md#embedding)
+- [guides (27)](CATALOG.md#guides)
+- [shaders (300)](CATALOG.md#shaders)
+- [sk-check (72)](CATALOG.md#sk-check)
+- [std (184)](CATALOG.md#std)
+- [web-platform (184)](CATALOG.md#web-platform)
+- [window-api (180)](CATALOG.md#window-api)
 
 ## Getting started
 
@@ -12,65 +27,53 @@ The index covers 75 main pages. In the Reference tables, select a property, func
 
 ## Guides
 
+- [Recipes](references/guides/recipes.md): Short, complete answers to things a desktop app does: open the files it was started with, handle a deep link, show the window on a global shortcut, badge the icon, remember the theme, open and save a file, react to going offline, fill an About box, open a link in the browser.
+- [Files and links](references/guides/recipes/files-and-links.md): Recipes for files and links: open the files the app was started with, handle a deep link, open and save a text file, open a link in the browser.
+- [Keyboard shortcuts](references/guides/recipes/keyboard-shortcuts.md): Recipes for shortcuts: show the window on a global shortcut, and bind and display a shortcut with keymaps and SkKbd, from keys to mouse and gamepad buttons.
+- [App and system](references/guides/recipes/app-and-system.md): Recipes for the app's place in the system: badge the icon with an unread count, remember the theme, react to going offline, fill an About box.
 - [Windows](references/guides/windows.md): The main window from launch to quit, how to configure it, change its state, react to it and remember it, on Windows, macOS and Linux.
 - [Custom title bars](references/guides/custom-title-bar.md): Draw your own title bar with drag regions, caption buttons and edge resizing, and know what each OS does with it.
 - [Pop-out windows](references/guides/pop-out-windows.md): Open part of your component tree in its own OS window with SkWindow, for palettes, inspectors, tooltips and click-through overlays.
 - [Closing, hiding and quitting](references/guides/closing-and-background.md): Ask before closing, keep running in the background, bring the window back, and save data when the app quits.
-- [Performance advisories](references/guides/performance-advisories.md): The warnings a development build prints when a component does work that changes nothing, and how to fix each one.
-- [Best practices](references/guides/best-practices.md): What to do and what to avoid so a Skathi app stays fast and behaves as you expect, from rendering cost and animation to layout reads, CSS support and platform APIs.
 - [Text rendering](references/guides/text-rendering.md): The CSS that makes text in a Skathi app look like text in a native one, with a preset for the root of your app, what each line of it changes on each platform, and when to leave a line out.
-- [Memory use](references/guides/memory.md): Where a Skathi app's memory goes, how to read the numbers, and the settings that lower them: "memory": "low", the AOT memory profile and what the GPU driver holds.
-- [Testing your app](references/guides/testing.md): Drive a real Skathi window from bun test with @skathi-native/test. Launch an app, find elements, click and type, assert text, evaluate code in the app, check its logs, test a packaged build and pop-out windows, and run it all without taking over your desktop.
-- [Packaging an app for installation](references/guides/packaging.md): Turn a release build into an installer for each system with sk package, configured from sk.config.json.
-- [Vue support](references/guides/vue-support.md): Which Vue 3 features work in a Skathi app, which work with limits and which do not, what to use instead, and the sk check code that reports each one.
-- [Svelte support](references/guides/svelte-support.md): Which Svelte 5 features work in a Skathi app, which work with limits and which do not, what to use instead, and the sk check code that reports each one.
-- [Ahead-of-time compilation](references/guides/aot.md) (Experimental): Compile JavaScript to a native image with sk publish --aot on Windows x64 or Apple Silicon. How it works, what it changes, and how to diagnose it.
+- [Adaptive effects](references/guides/adaptive-effects.md): Use CPU pressure and the active power profile to reduce shader detail or disable expensive effects.
+- [Writing effects with the shader library](references/guides/shader-library.md): Import Skathi's Slang modules into an effect, work with colours whose encoding is in the type, and mix, lighten and check contrast the way CSS and colord do.
+- [Writing window.gpu shaders in Slang](references/guides/gpu-shaders.md): Write WebGPU shaders in Slang, import them from TypeScript, bind groups and buffers by name, and ship them as precompiled blobs that run without a WGSL compile.
 - [Drawing with a pen](references/guides/pen-input.md): Read pressure, tilt, the eraser and the barrel button from a stylus with ordinary Pointer Events, and draw every reading of a stroke.
 - [Audio worklets](references/guides/audio-worklets.md) (Experimental): Run your own DSP inside a Web Audio graph. AudioWorkletProcessor in JavaScript on the worklet's own thread, or a processor written in Rust that runs in the audio callback.
 - [Drop files into a window](references/guides/file-drop.md): Accept files from a desktop file manager, preview large videos, read dropped directories and pass paths to native code.
-- [Adaptive effects](references/guides/adaptive-effects.md): Use CPU pressure and the active power profile to reduce shader detail or disable expensive effects.
-- [Writing effects with the shader library](references/guides/shader-library.md): Import Skathi's Slang modules into an effect, work with colours whose encoding is in the type, and mix, lighten and check contrast the way CSS and colord do.
+- [Performance advisories](references/guides/performance-advisories.md): The warnings a development build prints when a component does work that changes nothing, and how to fix each one.
+- [Best practices](references/guides/best-practices.md): What to do and what to avoid so a Skathi app stays fast and behaves as you expect, from rendering cost and animation to layout reads, CSS support and platform APIs.
+- [Memory use](references/guides/memory.md): Where a Skathi app's memory goes, how to read the numbers, and the settings that lower them: "memory": "low", the AOT memory profile and what the GPU driver holds.
+- [Workers](references/guides/workers.md) (Experimental): Run long JavaScript work off the UI thread with Web Workers. Creating one, messages and transfer, MessageChannel, what a worker's scope has, errors, what a worker costs and how it runs in an AOT build.
+- [Ahead-of-time compilation](references/guides/aot.md) (Experimental): Compile JavaScript to a native image with sk publish --aot on Windows x64 or Apple Silicon. How it works, what it changes, and how to diagnose it.
+- [Vue support](references/guides/vue-support.md): Which Vue 3 features work in a Skathi app, which work with limits and which do not, what to use instead, and the sk check code that reports each one.
+- [Svelte support](references/guides/svelte-support.md): Which Svelte 5 features work in a Skathi app, which work with limits and which do not, what to use instead, and the sk check code that reports each one.
 - [Porting from Electron or Tauri](references/guides/porting.md): What to expect when an Electron or Tauri app moves to Skathi: what replaces the main process and IPC, where each Electron and Tauri API goes, what has no counterpart yet, and an order to do the work in.
-- [Recipes](references/guides/recipes.md): Short, complete answers to things a desktop app does: open the files it was started with, handle a deep link, show the window on a global shortcut, badge the icon, remember the theme, open and save a file, react to going offline, fill an About box, open a link in the browser.
+- [Testing your app](references/guides/testing.md): Drive a real Skathi window from bun test with @skathi-native/test. Launch an app, find elements, click and type, assert text, evaluate code in the app, check its logs, test a packaged build and pop-out windows, and run it all without taking over your desktop.
+- [Packaging an app for installation](references/guides/packaging.md): Turn a release build into an installer for each system with sk package, configured from sk.config.json.
+- [Editions](references/guides/editions.md): What a Skathi edition is, how an app picks one with "edition" in sk.config.json, what the desktop and iot editions carry, how code tells which APIs it has, the hosts of each edition and the licence of iot.
+- [Reporting errors to Sentry](references/guides/sentry.md): Send your app's errors, breadcrumbs and release health to Sentry with @skathi-native/sentry. Install it, call init, report Vue and Svelte component errors, upload source maps after sk publish, and ask the user for consent.
 
 ## Elements
 
 - [Elements](references/elements/overview.md): The elements Skathi draws or runs natively, beyond plain layout boxes, and the ones that behave differently from a browser. One line each, with a page per element.
-- [<sk-surface>](references/elements/sk-surface.md): The element that shows frames native code renders, such as a video player, a game engine's viewport or another process, composited like any other element. Its attributes, events, sizing and CSS.
-- [<sk-layer>](references/elements/sk-layer.md): The element that marks where the embedding program shows a native layer of its own under the page, such as a video player's swap chain or a Metal layer. Its attribute, what the page must leave transparent, and the CSS that reaches the layer.
-- [<lottie>](references/elements/lottie.md): Play a Lottie (Bodymovin) animation from JSON or a .tgs file. Attributes, events, sources, how frames are rasterized off the UI thread, sizing and CSS, and what differs from lottie-web.
-- [<sk-sticker>](references/elements/sk-sticker.md): Play animated stickers and emoji from Lottie (.json, .tgs) or WebM with alpha, many at once. Copies of one source share a decode, a clock and their frames. Attributes, events, caching, sizing and reduced motion.
+- [&lt;sk-surface&gt;](references/elements/sk-surface.md): The element that shows frames native code renders, such as a video player, a game engine's viewport or another process, composited like any other element. Its attributes, events, sizing and CSS.
+- [&lt;sk-layer&gt;](references/elements/sk-layer.md): The element that marks where the embedding program shows a native layer of its own under the page, such as a video player's swap chain or a Metal layer. Its attribute, what the page must leave transparent, and the CSS that reaches the layer.
+- [&lt;lottie&gt;](references/elements/lottie.md): Play a Lottie (Bodymovin) animation from JSON or a .tgs file. Attributes, events, sources, how frames are rasterized off the UI thread, sizing and CSS, and what differs from lottie-web.
+- [&lt;sk-sticker&gt;](references/elements/sk-sticker.md): Play animated stickers and emoji from Lottie (.json, .tgs) or WebM with alpha, many at once. Copies of one source share a decode, a clock and their frames. Attributes, events, caching, sizing and reduced motion.
+- [&lt;sk-editor&gt;](references/elements/sk-editor.md): A native rich text editor for chat composers and small documents. Marks, atoms backed by real elements, line blocks, decorations, transactions, undo, IME and the clipboard, styled with ::mark(), ::line() and ::decoration().
 - [SkWindow](references/elements/sk-window.md): The component that opens a second OS window painting part of your component tree, with the same state and no message passing. What it renders, its props, events and exposed values, and where the full guide is.
-- [<video>](references/elements/video.md): How <video> plays through Media Foundation, AVFoundation or GStreamer, which attributes, properties and events it supports, how frames reach the screen, sizing and CSS, and why <audio> plays nothing.
-- [<img>](references/elements/img.md): How <img> resolves its source, which formats it decodes and on which thread, when load fires, how decodes are shared and shrunk to the size shown, and which attributes and CSS apply.
-- [Inline <svg>](references/elements/svg.md): Inline <svg> is one leaf element whose subtree is serialized and drawn by resvg. Its two paint paths, what CSS reaches the shapes, what a reactive change costs, sizing, events and the limits against a browser.
-- [<canvas>](references/elements/canvas.md): How <canvas> draws, with a 2D context rasterized on the CPU or a WebGPU context on Direct3D 12, Metal or Vulkan, how its bitmap reaches the screen, sizing and device pixels, CSS, limits and what differs from a browser.
-- [<iframe>](references/elements/iframe.md): What <iframe> is in Skathi, a web document in the system webview (WebView2 on Windows, WKWebView on macOS) composited under the app. What it can load, messaging with postMessage, origins, input, sizing, the limits, and how the platforms differ.
-- [<input> and <textarea>](references/elements/text-fields.md): How Skathi's native text editor behaves in <input> and <textarea>, which types and attributes it reads, IME on each platform, undo, the clipboard, keys, events, styling, and what a browser has that it does not.
-- [<sk-editor>](references/elements/sk-editor.md): A native rich text editor for chat composers and small documents. Marks, atoms backed by real elements, line blocks, decorations, transactions, undo, IME and the clipboard, styled with ::mark(), ::line() and ::decoration().
+- [SkContextMenu](references/elements/sk-context-menu.md): The components that open a context menu or dropdown in native popups that can extend past the window's edge, with submenus and full keyboard navigation. What they render, their props and events, and where the full guide is.
+- [SkKbd](references/elements/sk-kbd.md): The component that draws a keyboard shortcut, mouse button or gamepad button as keycaps, following the platform and the active keyboard layout, with one accessible name. What it renders, its props, and where the full guide is.
+- [&lt;video&gt;](references/elements/video.md): How <video> and <audio> play through Media Foundation, AVFoundation or GStreamer, which sources and events they support, and how video frames reach the screen.
+- [&lt;img&gt;](references/elements/img.md): How <img> resolves its source, which formats it decodes and on which thread, when load fires, how decodes are shared and shrunk to the size shown, and which attributes and CSS apply.
+- [Inline &lt;svg&gt;](references/elements/svg.md): Inline <svg> is one leaf element whose subtree is serialized and drawn by resvg. Its two paint paths, what CSS reaches the shapes, what a reactive change costs, sizing, events and the limits against a browser.
+- [&lt;canvas&gt;](references/elements/canvas.md): How <canvas> draws, with a 2D context rasterized on the CPU or a WebGPU context on Direct3D 12, Metal or Vulkan, how its bitmap reaches the screen, sizing and device pixels, CSS, limits and what differs from a browser.
+- [&lt;iframe&gt;](references/elements/iframe.md): What <iframe> is in Skathi, a web document in the system webview (WebView2 on Windows, WKWebView on macOS) composited under the app. What it can load, messaging with postMessage, origins, input, sizing, the limits, and how the platforms differ.
+- [&lt;input&gt; and &lt;textarea&gt;](references/elements/text-fields.md): How Skathi's native text editor behaves in <input> and <textarea>, which types and attributes it reads, IME on each platform, undo, the clipboard, keys, events, styling, and what a browser has that it does not.
 - [Form controls](references/elements/form-controls.md): How Skathi draws checkboxes, radios, range sliders, color inputs, <select> and file inputs natively, which keys and events each has, how to style them, and how forms submit.
-- [<a>](references/elements/links.md): What a link does in an app without a browser. <a href> opens web and mail links in the system, relative links do nothing, and <a download> saves blob and data URLs through a Save As dialog.
-
-## Embedding
-
-- [Embedding Skathi in a Rust program](references/embedding/overview.md): Run a Skathi app inside your own Rust executable with the skathi crate. What embedding gives you, what it costs, how the pieces fit, and where to go next.
-- [Your first embedder](references/embedding/first-embedder.md): From an empty folder to a Rust executable that runs a Skathi app. The payload, Cargo.toml, the build script, main, and what the first build downloads.
-- [Native modules](references/embedding/native-modules.md): The everyday way an embedded app and its Rust program talk.
-- [Values and types](references/embedding/native-modules/values.md): What every Rust type is in the app and how it crosses, borrowed strings and bytes, typed arrays, the
-- [Errors, tasks and threads](references/embedding/native-modules/errors-and-tasks.md): What the app sees when a native module function returns Err, panics or gets the wrong argument; how
-- [Events](references/embedding/native-modules/events.md): Send news from Rust to the app with Handle::emit_to, from your own threads or from inside a native module; how delivery works, why an event nobody hears is dropped, and the state-plus-event pattern that covers it.
-- [Types, tests and CI](references/embedding/native-modules/types-and-testing.md): The native-modules.d.ts your exe generates, answering sk types before your program's own startup, keeping the declarations current in CI, testing a module in Rust and in the app, and building the same code with Vite or vitest.
-- [Migrating from appHost.call](references/embedding/native-modules/migrating.md): Move an embedder from Builder::function, appHost.call and Handle::emit to native modules, one function at a time, with the before and after side by side.
-- [Native APIs in the setup hook](references/embedding/native-api.md): Build JS objects of your own in the engine. Builder::setup and HostContext, native namespaces backed by Rust functions, posting results from worker threads into the page, frame, reload and shutdown hooks, cookies and OS-sealed secrets.
-- [Native frames: <sk-surface>](references/embedding/native-frames.md): Show what a native renderer draws (a video player such as libmpv, a game engine, another process) inside a Skathi element, with Vue or Svelte UI over and around it. The element, its events, and presenting frames from Rust.
-- [GPU frames on Windows](references/embedding/gpu-frames.md): Present Direct3D 11 and Direct3D 12 textures to <sk-surface> without a CPU copy, share textures across devices, processes and Vulkan, and synchronise with keyed mutexes or fences.
-- [GPU frames on macOS](references/embedding/gpu-frames-macos.md): Present Metal textures, IOSurfaces and CVPixelBuffers to <sk-surface> without a CPU copy, from Skathi's own MTLDevice, another device or process, VideoToolbox or AVFoundation, synchronised with MTLSharedEvent.
-- [A native layer under the page: <sk-layer>](references/embedding/native-layer.md): Put a native layer of your own (a video player's swap chain, a Metal layer) under a Skathi element, told where the element is from the frame that paints it, and moved with it between windows.
-- [Window, tray and hotkeys](references/embedding/desktop.md): Control the embedded app's window from Rust (show, hide at start, close, wait), give it a tray icon and global hotkeys from the native side, and let your exe own single instance and deep links.
-- [Dev loop and devtools](references/embedding/dev-loop.md): Hot reload inside your own executable. A dev build without the prod feature, sk dev --exe, the inspector on F12, and logs.
-- [Features and size](references/embedding/features.md): Every Cargo feature of the skathi crate, what the app loses with it off, and what it costs in exe size, crates and build-time downloads. With feature sets for a UI-only program, a media app and a background tool, and a CI check of what you linked.
-- [Shipping an embedded app](references/embedding/shipping.md): Where the payload lives (beside the exe or inside it), the profile and storage encryption, binary size with opt-level and rust-lld, and running on macOS, where AppKit owns the main thread.
-- [Troubleshooting embedding](references/embedding/troubleshooting.md): The errors an embedded Skathi reports at build time, at start and while running, what causes each, and the fix.
+- [&lt;a&gt;](references/elements/links.md): What a link does in an app without a browser. <a href> opens web and mail links in the system, relative links do nothing, and <a download> saves blob and data URLs through a Save As dialog.
 
 ## Devtools
 
@@ -90,10 +93,31 @@ The index covers 75 main pages. In the Reference tables, select a property, func
 - [Window API](references/window-api.md): Every method, property, event, component prop and startup option for Skathi's windows, with platform support and examples.
 - [sk.config.json](references/sk-config.md): Every key of an app's sk.config.json, with its type, default, allowed values, platform notes and an example.
 - [App APIs](references/app-api.md): The desktop APIs a browser does not have — tray, global hotkeys, haptics, storage folder, shell, permissions, screen capture, locale, launch, embedding and devtools — with platform support and examples.
-- [Skathi modules](references/std.md): The modules every Skathi host provides under the skathi: prefix, each export with its own page: ending and restarting the app, its version, the Skathi it runs on, the operating system, the network, fixed-width numbers, TOML, binary data, encodings, C libraries, programs, native memory, images, strings, time, units and collections.
-- [Shader library](references/shaders.md): The Slang modules an effect imports: sk, the effect contract with its attributes, EffectInput and helpers, and sk.color, colours with their encoding in the type, conversions between CSS colour spaces, mixing, contrast and harmonies.
+- [Skathi modules](references/std.md): Find a skathi: module by what you want to do, from reading a controller to decoding an image. Each module lists its public API with signatures and usage examples.
+- [Shader library](references/shaders.md): Public Slang modules for writing Skathi shaders and the signatures of built-in CSS effects.
 - [sk check](references/sk-check.md): What sk check looks for and every code it reports: what the finding means, an example that triggers it and the fix. Errors that break an AOT build, code that runs slower in an image, typing, CSS the renderer does not apply, Vue and Svelte features, and permissions.
 
 ## Contributing
 
 - [Writing documentation](references/authoring.md): Add Markdown pages, Vue examples, highlighted code, and documentation that agents can read.
+
+## Embedding
+
+- [Embedding Skathi in a Rust program](references/embedding/overview.md): Run a Skathi app inside your own Rust executable with the skathi crate. What embedding gives you, what it costs, how the pieces fit, and where to go next.
+- [Your first embedder](references/embedding/first-embedder.md): From an empty folder to a Rust executable that runs a Skathi app. The payload, Cargo.toml, the build script, main, and what the first build downloads.
+- [Native modules](references/embedding/native-modules.md): The everyday way an embedded app and its Rust program talk.
+- [Values and types](references/embedding/native-modules/values.md): What every Rust type is in the app and how it crosses, borrowed strings and bytes, typed arrays, the
+- [Errors, tasks and threads](references/embedding/native-modules/errors-and-tasks.md): What the app sees when a native module function returns Err, panics or gets the wrong argument; how
+- [Events](references/embedding/native-modules/events.md): Send news from Rust to the app with Handle::emit_to, from your own threads or from inside a native module; how delivery works, why an event nobody hears is dropped, and the state-plus-event pattern that covers it.
+- [Types, tests and CI](references/embedding/native-modules/types-and-testing.md): The native-modules.d.ts your exe generates, answering sk types before your program's own startup, keeping the declarations current in CI, testing a module in Rust and in the app, and building the same code with Vite or vitest.
+- [Migrating from appHost.call](references/embedding/native-modules/migrating.md): Move an embedder from Builder::function, appHost.call and Handle::emit to native modules, one function at a time, with the before and after side by side.
+- [Native APIs in the setup hook](references/embedding/native-api.md): Build JS objects of your own in the engine. Builder::setup and HostContext, native namespaces backed by Rust functions, posting results from worker threads into the page, frame, reload and shutdown hooks, cookies and OS-sealed secrets.
+- [Native frames: &lt;sk-surface&gt;](references/embedding/native-frames.md): Show what a native renderer draws (a video player such as libmpv, a game engine, another process) inside a Skathi element, with Vue or Svelte UI over and around it. The element, its events, and presenting frames from Rust.
+- [GPU frames on Windows](references/embedding/gpu-frames.md): Present Direct3D 11 and Direct3D 12 textures to <sk-surface> without a CPU copy, share textures across devices, processes and Vulkan, and synchronise with keyed mutexes or fences.
+- [GPU frames on macOS](references/embedding/gpu-frames-macos.md): Present Metal textures, IOSurfaces and CVPixelBuffers to <sk-surface> without a CPU copy, from Skathi's own MTLDevice, another device or process, VideoToolbox or AVFoundation, synchronised with MTLSharedEvent.
+- [A native layer under the page: &lt;sk-layer&gt;](references/embedding/native-layer.md): Put a native layer of your own (a video player's swap chain, a Metal layer) under a Skathi element, told where the element is from the frame that paints it, and moved with it between windows.
+- [Window, tray and hotkeys](references/embedding/desktop.md): Control the embedded app's window from Rust (show, hide at start, close, wait), give it a tray icon and global hotkeys from the native side, and let your exe own single instance and deep links.
+- [Dev loop and devtools](references/embedding/dev-loop.md): Hot reload inside your own executable. A dev build without the prod feature, sk dev --exe, the inspector on F12, and logs.
+- [Features and size](references/embedding/features.md): Every Cargo feature of the skathi crate, what the app loses with it off, and what it costs in exe size, crates and build-time downloads. With feature sets for a UI-only program, a media app and a background tool, and a CI check of what you linked.
+- [Shipping an embedded app](references/embedding/shipping.md): Where the payload lives (beside the exe or inside it), the profile and storage encryption, binary size with opt-level and rust-lld, and running on macOS, where AppKit owns the main thread.
+- [Troubleshooting embedding](references/embedding/troubleshooting.md): The errors an embedded Skathi reports at build time, at start and while running, what causes each, and the fix.

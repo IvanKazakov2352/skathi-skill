@@ -9,6 +9,13 @@ Source: https://skathi.land/css/view-transition-name/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-name
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `card` | Supported | 0.2.0 |  |
+| `none` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Move task rows to their new order

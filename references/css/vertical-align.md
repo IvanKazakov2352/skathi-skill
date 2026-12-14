@@ -13,6 +13,7 @@ Source: https://skathi.land/css/vertical-align/
 
 - Applies to the elements in a line of mixed inline content (text beside `<span>`, `<sup>`, `<img>`, an `inline-block`) and to the atoms of an `<sk-editor>`. The line grows to hold what moves.
 - Not inherited. Ignored on block-level, flex and grid items, as in CSS.
+- Places the items of a line of mixed inline content and the atoms of `<sk-editor>`. Ignored where CSS ignores it: on block-level, flex and grid items.
 
 ## Values
 
@@ -24,6 +25,15 @@ Source: https://skathi.land/css/vertical-align/
 | `top, bottom` | Supported | 0.2.0 | The box's top or bottom on the top or bottom of its line. |
 | `sub, super` | Supported | 0.2.0 | `<sub>` and `<sup>` have them by default, with `font-size: smaller`. |
 | `<length>, <percentage>` | Supported | 0.2.0 | Raises the box; a percentage is of its line height. A negative value lowers it. |
+| `top` | Supported | 0.2.0 |  |
+| `bottom` | Supported | 0.2.0 |  |
+| `text-top` | Supported | 0.2.0 |  |
+| `text-bottom` | Supported | 0.2.0 |  |
+| `sub` | Supported | 0.2.0 |  |
+| `super` | Supported | 0.2.0 |  |
+| `4px` | Supported | 0.2.0 |  |
+| `-0.2em` | Supported | 0.2.0 |  |
+| `50%` | Supported | 0.2.0 |  |
 
 ## Examples
 

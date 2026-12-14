@@ -36,7 +36,7 @@ appLaunch.addEventListener("launch", listener)
 
 ### Open the files the app was started with, and later ones
 
-Needs `"singleInstance": true` for the later launches to reach this process.
+Needs `"singleInstance": true` for a later launch from the command line to reach this process; on macOS files opened from Finder arrive without it.
 
 ```ts
 import { appLaunch, appWindow } from "skathi:app";

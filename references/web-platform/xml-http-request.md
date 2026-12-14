@@ -8,6 +8,15 @@ Source: https://skathi.land/web-platform/xml-http-request/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/XMLHttpRequest
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/xhr.rs)
+
+## Instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `open`, `setRequestHeader`, `send`, `abort`, `getResponseHeader`, `getAllResponseHeaders`, `overrideMimeType` |
+| Read-only properties | `readyState`, `upload`, `status`, `statusText`, `responseURL`, `response`, `responseText`, `responseXML` |
+| Writable properties | `timeout`, `withCredentials`, `responseType`, `onreadystatechange` |
 
 ## Behavior
 

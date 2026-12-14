@@ -1,1394 +1,1838 @@
-# Documentation catalog by path
+# Offline catalog
 
-- [`app-api`](references/app-api.md) — App APIs
-- [`app-api/app-capture`](references/app-api/app-capture.md) — appCapture
-- [`app-api/app-desktop-error`](references/app-api/app-desktop-error.md) — AppDesktopError
-- [`app-api/app-devtools`](references/app-api/app-devtools.md) — appDevtools
-- [`app-api/app-files`](references/app-api/app-files.md) — appFiles
-- [`app-api/app-haptics`](references/app-api/app-haptics.md) — appHaptics
-- [`app-api/app-host`](references/app-api/app-host.md) — appHost
-- [`app-api/app-hotkeys`](references/app-api/app-hotkeys.md) — appHotkeys
-- [`app-api/app-launch`](references/app-api/app-launch.md) — appLaunch
-- [`app-api/app-locale`](references/app-api/app-locale.md) — appLocale
-- [`app-api/app-permissions`](references/app-api/app-permissions.md) — appPermissions
-- [`app-api/app-shell`](references/app-api/app-shell.md) — appShell
-- [`app-api/app-storage`](references/app-api/app-storage.md) — appStorage
-- [`app-api/app-tray`](references/app-api/app-tray.md) — appTray
-- [`app-api/capture-get-sources`](references/app-api/capture-get-sources.md) — appCapture.getSources()
-- [`app-api/capture-permission`](references/app-api/capture-permission.md) — appCapture.permission()
-- [`app-api/capture-permission-hint`](references/app-api/capture-permission-hint.md) — appCapture.permissionHint()
-- [`app-api/capture-request-permission`](references/app-api/capture-request-permission.md) — appCapture.requestPermission()
-- [`app-api/capture-set-pending-source`](references/app-api/capture-set-pending-source.md) — appCapture.setPendingSource()
-- [`app-api/devtools-enable`](references/app-api/devtools-enable.md) — appDevtools.enable() / disable()
-- [`app-api/devtools-info`](references/app-api/devtools-info.md) — appDevtools.info()
-- [`app-api/devtools-on-change`](references/app-api/devtools-on-change.md) — appDevtools.onChange()
-- [`app-api/devtools-open`](references/app-api/devtools-open.md) — appDevtools.open()
-- [`app-api/host-available`](references/app-api/host-available.md) — appHost.available / functions
-- [`app-api/host-call`](references/app-api/host-call.md) — appHost.call()
-- [`app-api/host-on`](references/app-api/host-on.md) — appHost.on() / off()
-- [`app-api/hotkeys-cancel-capture`](references/app-api/hotkeys-cancel-capture.md) — appHotkeys.cancelCapture()
-- [`app-api/hotkeys-capture-once`](references/app-api/hotkeys-capture-once.md) — appHotkeys.captureOnce()
-- [`app-api/hotkeys-chord`](references/app-api/hotkeys-chord.md) — HotkeyChord
-- [`app-api/hotkeys-on-fired`](references/app-api/hotkeys-on-fired.md) — appHotkeys.onFired()
-- [`app-api/hotkeys-request-accessibility`](references/app-api/hotkeys-request-accessibility.md) — appHotkeys.requestAccessibility()
-- [`app-api/hotkeys-restart`](references/app-api/hotkeys-restart.md) — appHotkeys.restart()
-- [`app-api/hotkeys-set-bindings`](references/app-api/hotkeys-set-bindings.md) — appHotkeys.setBindings()
-- [`app-api/hotkeys-status`](references/app-api/hotkeys-status.md) — appHotkeys.status()
-- [`app-api/launch-argv`](references/app-api/launch-argv.md) — appLaunch.argv / cwd / paths
-- [`app-api/launch-event`](references/app-api/launch-event.md) — appLaunch launch event
-- [`app-api/launch-is-protocol-registered`](references/app-api/launch-is-protocol-registered.md) — appLaunch.isProtocolRegistered()
-- [`app-api/launch-register-protocol`](references/app-api/launch-register-protocol.md) — appLaunch.registerProtocol()
-- [`app-api/launch-single-instance`](references/app-api/launch-single-instance.md) — appLaunch.singleInstance
-- [`app-api/launch-unregister-protocol`](references/app-api/launch-unregister-protocol.md) — appLaunch.unregisterProtocol()
-- [`app-api/launch-url`](references/app-api/launch-url.md) — appLaunch.url
-- [`app-api/locale-define`](references/app-api/locale-define.md) — appLocale.define()
-- [`app-api/locale-language`](references/app-api/locale-language.md) — appLocale.language
-- [`app-api/locale-resolved`](references/app-api/locale-resolved.md) — appLocale.resolved / available
-- [`app-api/locale-t`](references/app-api/locale-t.md) — appLocale.t()
-- [`app-api/native-modules`](references/app-api/native-modules.md) — import … from "native:<name>"
-- [`app-api/permissions-change`](references/app-api/permissions-change.md) — appPermissions change event
-- [`app-api/permissions-list`](references/app-api/permissions-list.md) — appPermissions.list()
-- [`app-api/permissions-names`](references/app-api/permissions-names.md) — appPermissions.names / platform
-- [`app-api/permissions-query`](references/app-api/permissions-query.md) — appPermissions.query()
-- [`app-api/permissions-request`](references/app-api/permissions-request.md) — appPermissions.request()
-- [`app-api/shell-open-external`](references/app-api/shell-open-external.md) — appShell.openExternal()
-- [`app-api/shell-open-path`](references/app-api/shell-open-path.md) — appShell.openPath()
-- [`app-api/shell-show-item-in-folder`](references/app-api/shell-show-item-in-folder.md) — appShell.showItemInFolder()
-- [`app-api/shell-trash-item`](references/app-api/shell-trash-item.md) — appShell.trashItem()
-- [`app-api/storage-encrypted`](references/app-api/storage-encrypted.md) — appStorage.encrypted
-- [`app-api/storage-flush`](references/app-api/storage-flush.md) — appStorage.flush()
-- [`app-api/storage-folder`](references/app-api/storage-folder.md) — appStorage.folder
-- [`app-api/storage-get-user-folder`](references/app-api/storage-get-user-folder.md) — appStorage.getUserFolder()
-- [`app-api/storage-info`](references/app-api/storage-info.md) — appStorage.info()
-- [`app-api/storage-set-storage-folder`](references/app-api/storage-set-storage-folder.md) — appStorage.setStorageFolder()
-- [`app-api/tray-available`](references/app-api/tray-available.md) — appTray.available
-- [`app-api/tray-icon`](references/app-api/tray-icon.md) — TrayOptions.icon
-- [`app-api/tray-menu`](references/app-api/tray-menu.md) — TrayMenuItem
-- [`app-api/tray-set`](references/app-api/tray-set.md) — appTray.set()
-- [`architecture`](references/architecture.md) — Architecture
-- [`authoring`](references/authoring.md) — Writing documentation
-- [`comparison`](references/comparison.md) — Skathi vs Electron vs Tauri
-- [`concepts`](references/concepts.md) — The runtime model
-- [`css`](references/css.md) — CSS coverage
-- [`css/accent-color`](references/css/accent-color.md) — accent-color
-- [`css/align-content`](references/css/align-content.md) — align-content
-- [`css/align-items`](references/css/align-items.md) — align-items
-- [`css/align-self`](references/css/align-self.md) — align-self
-- [`css/all`](references/css/all.md) — all
-- [`css/anchor-name`](references/css/anchor-name.md) — anchor-name
-- [`css/animation`](references/css/animation.md) — animation
-- [`css/animation-composition`](references/css/animation-composition.md) — animation-composition
-- [`css/animation-delay`](references/css/animation-delay.md) — animation-delay
-- [`css/animation-direction`](references/css/animation-direction.md) — animation-direction
-- [`css/animation-duration`](references/css/animation-duration.md) — animation-duration
-- [`css/animation-fill-mode`](references/css/animation-fill-mode.md) — animation-fill-mode
-- [`css/animation-iteration-count`](references/css/animation-iteration-count.md) — animation-iteration-count
-- [`css/animation-name`](references/css/animation-name.md) — animation-name
-- [`css/animation-play-state`](references/css/animation-play-state.md) — animation-play-state
-- [`css/animation-range`](references/css/animation-range.md) — animation-range
-- [`css/animation-timeline`](references/css/animation-timeline.md) — animation-timeline
-- [`css/animation-timing-function`](references/css/animation-timing-function.md) — animation-timing-function
-- [`css/app-region`](references/css/app-region.md) — app-region
-- [`css/appearance`](references/css/appearance.md) — appearance
-- [`css/aspect-ratio`](references/css/aspect-ratio.md) — aspect-ratio
-- [`css/at-container`](references/css/at-container.md) — @container
-- [`css/at-counter-style`](references/css/at-counter-style.md) — @counter-style
-- [`css/at-font-face`](references/css/at-font-face.md) — @font-face
-- [`css/at-font-feature-values`](references/css/at-font-feature-values.md) — @font-feature-values
-- [`css/at-function`](references/css/at-function.md) — @function
-- [`css/at-haptic-pattern`](references/css/at-haptic-pattern.md) — @haptic-pattern
-- [`css/at-import`](references/css/at-import.md) — @import
-- [`css/at-keyframes`](references/css/at-keyframes.md) — @keyframes
-- [`css/at-layer`](references/css/at-layer.md) — @layer
-- [`css/at-media`](references/css/at-media.md) — @media
-- [`css/at-namespace`](references/css/at-namespace.md) — @namespace
-- [`css/at-page`](references/css/at-page.md) — @page
-- [`css/at-property`](references/css/at-property.md) — @property
-- [`css/at-scope`](references/css/at-scope.md) — @scope
-- [`css/at-starting-style`](references/css/at-starting-style.md) — @starting-style
-- [`css/at-supports`](references/css/at-supports.md) — @supports
-- [`css/at-view-transition`](references/css/at-view-transition.md) — @view-transition
-- [`css/backdrop-filter`](references/css/backdrop-filter.md) — backdrop-filter
-- [`css/backface-visibility`](references/css/backface-visibility.md) — backface-visibility
-- [`css/background`](references/css/background.md) — background
-- [`css/background-attachment`](references/css/background-attachment.md) — background-attachment
-- [`css/background-blend-mode`](references/css/background-blend-mode.md) — background-blend-mode
-- [`css/background-clip`](references/css/background-clip.md) — background-clip
-- [`css/background-color`](references/css/background-color.md) — background-color
-- [`css/background-image`](references/css/background-image.md) — background-image
-- [`css/background-origin`](references/css/background-origin.md) — background-origin
-- [`css/background-position`](references/css/background-position.md) — background-position
-- [`css/background-position-x`](references/css/background-position-x.md) — background-position-x
-- [`css/background-position-y`](references/css/background-position-y.md) — background-position-y
-- [`css/background-repeat`](references/css/background-repeat.md) — background-repeat
-- [`css/background-size`](references/css/background-size.md) — background-size
-- [`css/block-size`](references/css/block-size.md) — block-size
-- [`css/border`](references/css/border.md) — border
-- [`css/border-block`](references/css/border-block.md) — border-block
-- [`css/border-collapse`](references/css/border-collapse.md) — border-collapse
-- [`css/border-color`](references/css/border-color.md) — border-color
-- [`css/border-image`](references/css/border-image.md) — border-image
-- [`css/border-inline`](references/css/border-inline.md) — border-inline
-- [`css/border-radius`](references/css/border-radius.md) — border-radius
-- [`css/border-spacing`](references/css/border-spacing.md) — border-spacing
-- [`css/border-start-start-radius`](references/css/border-start-start-radius.md) — border-start-start-radius
-- [`css/border-style`](references/css/border-style.md) — border-style
-- [`css/border-width`](references/css/border-width.md) — border-width
-- [`css/bottom`](references/css/bottom.md) — bottom
-- [`css/box-decoration-break`](references/css/box-decoration-break.md) — box-decoration-break
-- [`css/box-shadow`](references/css/box-shadow.md) — box-shadow
-- [`css/box-sizing`](references/css/box-sizing.md) — box-sizing
-- [`css/break-after`](references/css/break-after.md) — break-after
-- [`css/break-before`](references/css/break-before.md) — break-before
-- [`css/break-inside`](references/css/break-inside.md) — break-inside
-- [`css/caret-color`](references/css/caret-color.md) — caret-color
-- [`css/caret-shape`](references/css/caret-shape.md) — caret-shape
-- [`css/clear`](references/css/clear.md) — clear
-- [`css/clip`](references/css/clip.md) — clip
-- [`css/clip-path`](references/css/clip-path.md) — clip-path
-- [`css/clip-rule`](references/css/clip-rule.md) — clip-rule
-- [`css/color`](references/css/color.md) — color
-- [`css/color-scheme`](references/css/color-scheme.md) — color-scheme
-- [`css/column-count`](references/css/column-count.md) — column-count
-- [`css/column-gap`](references/css/column-gap.md) — column-gap
-- [`css/column-rule`](references/css/column-rule.md) — column-rule
-- [`css/column-width`](references/css/column-width.md) — column-width
-- [`css/columns`](references/css/columns.md) — columns
-- [`css/contain`](references/css/contain.md) — contain
-- [`css/contain-intrinsic-size`](references/css/contain-intrinsic-size.md) — contain-intrinsic-size
-- [`css/container`](references/css/container.md) — container
-- [`css/container-name`](references/css/container-name.md) — container-name
-- [`css/container-type`](references/css/container-type.md) — container-type
-- [`css/content`](references/css/content.md) — content
-- [`css/content-visibility`](references/css/content-visibility.md) — content-visibility
-- [`css/corner-shape`](references/css/corner-shape.md) — corner-shape
-- [`css/counter-increment`](references/css/counter-increment.md) — counter-increment
-- [`css/counter-reset`](references/css/counter-reset.md) — counter-reset
-- [`css/counter-set`](references/css/counter-set.md) — counter-set
-- [`css/cursor`](references/css/cursor.md) — cursor
-- [`css/custom-properties`](references/css/custom-properties.md) — Custom properties (`--*`)
-- [`css/cx`](references/css/cx.md) — cx
-- [`css/cy`](references/css/cy.md) — cy
-- [`css/d`](references/css/d.md) — d
-- [`css/dashed-function`](references/css/dashed-function.md) — <dashed-function>
-- [`css/direction`](references/css/direction.md) — direction
-- [`css/display`](references/css/display.md) — display
-- [`css/dominant-baseline`](references/css/dominant-baseline.md) — dominant-baseline
-- [`css/dynamic-range-limit`](references/css/dynamic-range-limit.md) — dynamic-range-limit
-- [`css/easing-functions`](references/css/easing-functions.md) — Easing functions
-- [`css/effect-quality`](references/css/effect-quality.md) — effect-quality
-- [`css/feature-cascade`](references/css/feature-cascade.md) — Cascade: `!important`, specificity, source order
-- [`css/feature-css-modules`](references/css/feature-css-modules.md) — CSS modules (`<style module>`)
-- [`css/feature-css-nesting`](references/css/feature-css-nesting.md) — CSS nesting
-- [`css/feature-inline-style`](references/css/feature-inline-style.md) — Inline styles and `element.style`
-- [`css/feature-preprocessors`](references/css/feature-preprocessors.md) — Preprocessors (`<style lang="scss">`, `less`, `stylus`)
-- [`css/feature-relative-colors`](references/css/feature-relative-colors.md) — Relative colors
-- [`css/feature-scoped-styles`](references/css/feature-scoped-styles.md) — Scoped styles (`<style scoped>`)
-- [`css/feature-style-blocks`](references/css/feature-style-blocks.md) — `<style>` blocks and global stylesheets
-- [`css/feature-tailwind-3`](references/css/feature-tailwind-3.md) — Tailwind CSS 3.4
-- [`css/feature-tailwind-4`](references/css/feature-tailwind-4.md) — Tailwind CSS 4
-- [`css/feature-v-bind-in-css`](references/css/feature-v-bind-in-css.md) — `v-bind()` in `<style>`
-- [`css/feature-vendor-prefixes`](references/css/feature-vendor-prefixes.md) — Vendor-prefixed properties
-- [`css/feature-view-transitions`](references/css/feature-view-transitions.md) — View transitions
-- [`css/feature-web-animations`](references/css/feature-web-animations.md) — Web Animations (`element.animate()`)
-- [`css/field-sizing`](references/css/field-sizing.md) — field-sizing
-- [`css/fill`](references/css/fill.md) — fill
-- [`css/fill-opacity`](references/css/fill-opacity.md) — fill-opacity
-- [`css/fill-rule`](references/css/fill-rule.md) — fill-rule
-- [`css/filter`](references/css/filter.md) — filter
-- [`css/flex`](references/css/flex.md) — flex
-- [`css/flex-basis`](references/css/flex-basis.md) — flex-basis
-- [`css/flex-direction`](references/css/flex-direction.md) — flex-direction
-- [`css/flex-flow`](references/css/flex-flow.md) — flex-flow
-- [`css/flex-grow`](references/css/flex-grow.md) — flex-grow
-- [`css/flex-shrink`](references/css/flex-shrink.md) — flex-shrink
-- [`css/flex-wrap`](references/css/flex-wrap.md) — flex-wrap
-- [`css/float`](references/css/float.md) — float
-- [`css/flood-color`](references/css/flood-color.md) — flood-color
-- [`css/font`](references/css/font.md) — font
-- [`css/font-dilation`](references/css/font-dilation.md) — font-dilation
-- [`css/font-family`](references/css/font-family.md) — font-family
-- [`css/font-feature-settings`](references/css/font-feature-settings.md) — font-feature-settings
-- [`css/font-kerning`](references/css/font-kerning.md) — font-kerning
-- [`css/font-optical-sizing`](references/css/font-optical-sizing.md) — font-optical-sizing
-- [`css/font-size`](references/css/font-size.md) — font-size
-- [`css/font-size-adjust`](references/css/font-size-adjust.md) — font-size-adjust
-- [`css/font-smoothing`](references/css/font-smoothing.md) — font-smoothing
-- [`css/font-stretch`](references/css/font-stretch.md) — font-stretch
-- [`css/font-style`](references/css/font-style.md) — font-style
-- [`css/font-synthesis`](references/css/font-synthesis.md) — font-synthesis
-- [`css/font-variant`](references/css/font-variant.md) — font-variant
-- [`css/font-variant-caps`](references/css/font-variant-caps.md) — font-variant-caps
-- [`css/font-variant-east-asian`](references/css/font-variant-east-asian.md) — font-variant-east-asian
-- [`css/font-variant-ligatures`](references/css/font-variant-ligatures.md) — font-variant-ligatures
-- [`css/font-variant-numeric`](references/css/font-variant-numeric.md) — font-variant-numeric
-- [`css/font-variation-settings`](references/css/font-variation-settings.md) — font-variation-settings
-- [`css/font-weight`](references/css/font-weight.md) — font-weight
-- [`css/font-width`](references/css/font-width.md) — font-width
-- [`css/forced-color-adjust`](references/css/forced-color-adjust.md) — forced-color-adjust
-- [`css/function-abs`](references/css/function-abs.md) — abs()
-- [`css/function-acos`](references/css/function-acos.md) — acos()
-- [`css/function-anchor`](references/css/function-anchor.md) — anchor()
-- [`css/function-anchor-size`](references/css/function-anchor-size.md) — anchor-size()
-- [`css/function-asin`](references/css/function-asin.md) — asin()
-- [`css/function-atan`](references/css/function-atan.md) — atan()
-- [`css/function-atan2`](references/css/function-atan2.md) — atan2()
-- [`css/function-attr`](references/css/function-attr.md) — attr()
-- [`css/function-calc`](references/css/function-calc.md) — calc()
-- [`css/function-calc-size`](references/css/function-calc-size.md) — calc-size()
-- [`css/function-clamp`](references/css/function-clamp.md) — clamp()
-- [`css/function-color`](references/css/function-color.md) — color()
-- [`css/function-color-mix`](references/css/function-color-mix.md) — color-mix()
-- [`css/function-conic-gradient`](references/css/function-conic-gradient.md) — conic-gradient()
-- [`css/function-cos`](references/css/function-cos.md) — cos()
-- [`css/function-cross-fade`](references/css/function-cross-fade.md) — cross-fade()
-- [`css/function-dynamic-range-limit-mix`](references/css/function-dynamic-range-limit-mix.md) — dynamic-range-limit-mix()
-- [`css/function-element`](references/css/function-element.md) — element()
-- [`css/function-env`](references/css/function-env.md) — env()
-- [`css/function-exp`](references/css/function-exp.md) — exp()
-- [`css/function-hsl`](references/css/function-hsl.md) — hsl()
-- [`css/function-hwb`](references/css/function-hwb.md) — hwb()
-- [`css/function-hypot`](references/css/function-hypot.md) — hypot()
-- [`css/function-image-set`](references/css/function-image-set.md) — image-set()
-- [`css/function-lab`](references/css/function-lab.md) — lab()
-- [`css/function-lch`](references/css/function-lch.md) — lch()
-- [`css/function-light-dark`](references/css/function-light-dark.md) — light-dark()
-- [`css/function-linear-gradient`](references/css/function-linear-gradient.md) — linear-gradient()
-- [`css/function-log`](references/css/function-log.md) — log()
-- [`css/function-max`](references/css/function-max.md) — max()
-- [`css/function-min`](references/css/function-min.md) — min()
-- [`css/function-mod`](references/css/function-mod.md) — mod()
-- [`css/function-oklab`](references/css/function-oklab.md) — oklab()
-- [`css/function-oklch`](references/css/function-oklch.md) — oklch()
-- [`css/function-pow`](references/css/function-pow.md) — pow()
-- [`css/function-radial-gradient`](references/css/function-radial-gradient.md) — radial-gradient()
-- [`css/function-repeating-conic-gradient`](references/css/function-repeating-conic-gradient.md) — repeating-conic-gradient()
-- [`css/function-repeating-linear-gradient`](references/css/function-repeating-linear-gradient.md) — repeating-linear-gradient()
-- [`css/function-repeating-radial-gradient`](references/css/function-repeating-radial-gradient.md) — repeating-radial-gradient()
-- [`css/function-rgb`](references/css/function-rgb.md) — rgb()
-- [`css/function-round`](references/css/function-round.md) — round()
-- [`css/function-sibling-count`](references/css/function-sibling-count.md) — sibling-count()
-- [`css/function-sibling-index`](references/css/function-sibling-index.md) — sibling-index()
-- [`css/function-sign`](references/css/function-sign.md) — sign()
-- [`css/function-sin`](references/css/function-sin.md) — sin()
-- [`css/function-sqrt`](references/css/function-sqrt.md) — sqrt()
-- [`css/function-tan`](references/css/function-tan.md) — tan()
-- [`css/function-var`](references/css/function-var.md) — var()
-- [`css/function-webkit-gradient`](references/css/function-webkit-gradient.md) — -webkit-gradient()
-- [`css/gap`](references/css/gap.md) — gap
-- [`css/grid`](references/css/grid.md) — grid
-- [`css/grid-area`](references/css/grid-area.md) — grid-area
-- [`css/grid-auto-columns`](references/css/grid-auto-columns.md) — grid-auto-columns
-- [`css/grid-auto-flow`](references/css/grid-auto-flow.md) — grid-auto-flow
-- [`css/grid-auto-rows`](references/css/grid-auto-rows.md) — grid-auto-rows
-- [`css/grid-column`](references/css/grid-column.md) — grid-column
-- [`css/grid-row`](references/css/grid-row.md) — grid-row
-- [`css/grid-template`](references/css/grid-template.md) — grid-template
-- [`css/grid-template-areas`](references/css/grid-template-areas.md) — grid-template-areas
-- [`css/grid-template-columns`](references/css/grid-template-columns.md) — grid-template-columns
-- [`css/grid-template-rows`](references/css/grid-template-rows.md) — grid-template-rows
-- [`css/haptic`](references/css/haptic.md) — haptic
-- [`css/haptic-effect`](references/css/haptic-effect.md) — haptic-effect
-- [`css/haptic-intensity`](references/css/haptic-intensity.md) — haptic-intensity
-- [`css/haptic-min-interval`](references/css/haptic-min-interval.md) — haptic-min-interval
-- [`css/haptic-sharpness`](references/css/haptic-sharpness.md) — haptic-sharpness
-- [`css/haptic-target`](references/css/haptic-target.md) — haptic-target
-- [`css/haptic-texture`](references/css/haptic-texture.md) — haptic-texture
-- [`css/haptic-texture-intensity`](references/css/haptic-texture-intensity.md) — haptic-texture-intensity
-- [`css/haptic-trigger`](references/css/haptic-trigger.md) — haptic-trigger
-- [`css/height`](references/css/height.md) — height
-- [`css/hex-colors`](references/css/hex-colors.md) — Hex colors
-- [`css/hyphenate-character`](references/css/hyphenate-character.md) — hyphenate-character
-- [`css/hyphens`](references/css/hyphens.md) — hyphens
-- [`css/image-orientation`](references/css/image-orientation.md) — image-orientation
-- [`css/image-rendering`](references/css/image-rendering.md) — image-rendering
-- [`css/initial-letter`](references/css/initial-letter.md) — initial-letter
-- [`css/inline-size`](references/css/inline-size.md) — inline-size
-- [`css/inset`](references/css/inset.md) — inset
-- [`css/inset-block`](references/css/inset-block.md) — inset-block
-- [`css/inset-inline`](references/css/inset-inline.md) — inset-inline
-- [`css/interactivity`](references/css/interactivity.md) — interactivity
-- [`css/interpolate-size`](references/css/interpolate-size.md) — interpolate-size
-- [`css/isolation`](references/css/isolation.md) — isolation
-- [`css/justify-content`](references/css/justify-content.md) — justify-content
-- [`css/justify-items`](references/css/justify-items.md) — justify-items
-- [`css/justify-self`](references/css/justify-self.md) — justify-self
-- [`css/keyword-currentcolor`](references/css/keyword-currentcolor.md) — currentColor
-- [`css/keyword-inherit`](references/css/keyword-inherit.md) — inherit
-- [`css/keyword-initial`](references/css/keyword-initial.md) — initial
-- [`css/keyword-revert`](references/css/keyword-revert.md) — revert
-- [`css/keyword-transparent`](references/css/keyword-transparent.md) — transparent
-- [`css/keyword-unset`](references/css/keyword-unset.md) — unset
-- [`css/left`](references/css/left.md) — left
-- [`css/letter-spacing`](references/css/letter-spacing.md) — letter-spacing
-- [`css/lighting-color`](references/css/lighting-color.md) — lighting-color
-- [`css/line-break`](references/css/line-break.md) — line-break
-- [`css/line-clamp`](references/css/line-clamp.md) — line-clamp
-- [`css/line-height`](references/css/line-height.md) — line-height
-- [`css/line-leading`](references/css/line-leading.md) — line-leading
-- [`css/line-metrics`](references/css/line-metrics.md) — line-metrics
-- [`css/list-style`](references/css/list-style.md) — list-style
-- [`css/list-style-image`](references/css/list-style-image.md) — list-style-image
-- [`css/list-style-position`](references/css/list-style-position.md) — list-style-position
-- [`css/list-style-type`](references/css/list-style-type.md) — list-style-type
-- [`css/margin`](references/css/margin.md) — margin
-- [`css/margin-block`](references/css/margin-block.md) — margin-block
-- [`css/margin-inline`](references/css/margin-inline.md) — margin-inline
-- [`css/marker`](references/css/marker.md) — marker
-- [`css/mask`](references/css/mask.md) — mask
-- [`css/mask-border`](references/css/mask-border.md) — mask-border
-- [`css/mask-clip`](references/css/mask-clip.md) — mask-clip
-- [`css/mask-composite`](references/css/mask-composite.md) — mask-composite
-- [`css/mask-image`](references/css/mask-image.md) — mask-image
-- [`css/mask-mode`](references/css/mask-mode.md) — mask-mode
-- [`css/mask-origin`](references/css/mask-origin.md) — mask-origin
-- [`css/mask-position`](references/css/mask-position.md) — mask-position
-- [`css/mask-repeat`](references/css/mask-repeat.md) — mask-repeat
-- [`css/mask-size`](references/css/mask-size.md) — mask-size
-- [`css/mask-type`](references/css/mask-type.md) — mask-type
-- [`css/max-block-size`](references/css/max-block-size.md) — max-block-size
-- [`css/max-height`](references/css/max-height.md) — max-height
-- [`css/max-inline-size`](references/css/max-inline-size.md) — max-inline-size
-- [`css/max-width`](references/css/max-width.md) — max-width
-- [`css/media-any-hover`](references/css/media-any-hover.md) — @media (any-hover)
-- [`css/media-any-pointer`](references/css/media-any-pointer.md) — @media (any-pointer)
-- [`css/media-aspect-ratio`](references/css/media-aspect-ratio.md) — @media (aspect-ratio)
-- [`css/media-color`](references/css/media-color.md) — @media (color)
-- [`css/media-color-gamut`](references/css/media-color-gamut.md) — @media (color-gamut)
-- [`css/media-currently-compute-pressure`](references/css/media-currently-compute-pressure.md) — @media (currently-compute-pressure)
-- [`css/media-currently-power-scheme`](references/css/media-currently-power-scheme.md) — @media (currently-power-scheme)
-- [`css/media-custom-media`](references/css/media-custom-media.md) — Custom media queries
-- [`css/media-device-height`](references/css/media-device-height.md) — @media (device-height)
-- [`css/media-device-width`](references/css/media-device-width.md) — @media (device-width)
-- [`css/media-display-mode`](references/css/media-display-mode.md) — @media (display-mode)
-- [`css/media-dynamic-range`](references/css/media-dynamic-range.md) — @media (dynamic-range)
-- [`css/media-forced-colors`](references/css/media-forced-colors.md) — @media (forced-colors)
-- [`css/media-height`](references/css/media-height.md) — @media (height)
-- [`css/media-hover`](references/css/media-hover.md) — @media (hover)
-- [`css/media-inverted-colors`](references/css/media-inverted-colors.md) — @media (inverted-colors)
-- [`css/media-logical-operators`](references/css/media-logical-operators.md) — Logical operators in media queries
-- [`css/media-orientation`](references/css/media-orientation.md) — @media (orientation)
-- [`css/media-pointer`](references/css/media-pointer.md) — @media (pointer)
-- [`css/media-prefers-color-scheme`](references/css/media-prefers-color-scheme.md) — @media (prefers-color-scheme)
-- [`css/media-prefers-contrast`](references/css/media-prefers-contrast.md) — @media (prefers-contrast)
-- [`css/media-prefers-reduced-motion`](references/css/media-prefers-reduced-motion.md) — @media (prefers-reduced-motion)
-- [`css/media-prefers-reduced-transparency`](references/css/media-prefers-reduced-transparency.md) — @media (prefers-reduced-transparency)
-- [`css/media-range-syntax`](references/css/media-range-syntax.md) — Range syntax
-- [`css/media-resolution`](references/css/media-resolution.md) — @media (resolution)
-- [`css/media-scripting`](references/css/media-scripting.md) — @media (scripting)
-- [`css/media-types`](references/css/media-types.md) — Media types
-- [`css/media-update`](references/css/media-update.md) — @media (update)
-- [`css/media-video-dynamic-range`](references/css/media-video-dynamic-range.md) — @media (video-dynamic-range)
-- [`css/media-webkit-device-pixel-ratio`](references/css/media-webkit-device-pixel-ratio.md) — @media (-webkit-device-pixel-ratio)
-- [`css/media-width`](references/css/media-width.md) — @media (width)
-- [`css/min-block-size`](references/css/min-block-size.md) — min-block-size
-- [`css/min-height`](references/css/min-height.md) — min-height
-- [`css/min-inline-size`](references/css/min-inline-size.md) — min-inline-size
-- [`css/min-width`](references/css/min-width.md) — min-width
-- [`css/mix-blend-mode`](references/css/mix-blend-mode.md) — mix-blend-mode
-- [`css/named-colors`](references/css/named-colors.md) — Named colors
-- [`css/object-fit`](references/css/object-fit.md) — object-fit
-- [`css/object-position`](references/css/object-position.md) — object-position
-- [`css/offset-path`](references/css/offset-path.md) — offset-path
-- [`css/opacity`](references/css/opacity.md) — opacity
-- [`css/order`](references/css/order.md) — order
-- [`css/outline`](references/css/outline.md) — outline
-- [`css/outline-color`](references/css/outline-color.md) — outline-color
-- [`css/outline-offset`](references/css/outline-offset.md) — outline-offset
-- [`css/outline-style`](references/css/outline-style.md) — outline-style
-- [`css/outline-width`](references/css/outline-width.md) — outline-width
-- [`css/overflow`](references/css/overflow.md) — overflow
-- [`css/overflow-clip-margin`](references/css/overflow-clip-margin.md) — overflow-clip-margin
-- [`css/overflow-wrap`](references/css/overflow-wrap.md) — overflow-wrap
-- [`css/overflow-x`](references/css/overflow-x.md) — overflow-x
-- [`css/overflow-y`](references/css/overflow-y.md) — overflow-y
-- [`css/overscroll-behavior`](references/css/overscroll-behavior.md) — overscroll-behavior
-- [`css/padding`](references/css/padding.md) — padding
-- [`css/padding-block`](references/css/padding-block.md) — padding-block
-- [`css/padding-inline`](references/css/padding-inline.md) — padding-inline
-- [`css/paint-order`](references/css/paint-order.md) — paint-order
-- [`css/perspective`](references/css/perspective.md) — perspective
-- [`css/perspective-origin`](references/css/perspective-origin.md) — perspective-origin
-- [`css/place-content`](references/css/place-content.md) — place-content
-- [`css/place-items`](references/css/place-items.md) — place-items
-- [`css/place-self`](references/css/place-self.md) — place-self
-- [`css/pointer-events`](references/css/pointer-events.md) — pointer-events
-- [`css/position`](references/css/position.md) — position
-- [`css/position-anchor`](references/css/position-anchor.md) — position-anchor
-- [`css/print-color-adjust`](references/css/print-color-adjust.md) — print-color-adjust
-- [`css/pseudo-active`](references/css/pseudo-active.md) — :active
-- [`css/pseudo-active-view-transition`](references/css/pseudo-active-view-transition.md) — :active-view-transition
-- [`css/pseudo-active-view-transition-type`](references/css/pseudo-active-view-transition-type.md) — :active-view-transition-type()
-- [`css/pseudo-after`](references/css/pseudo-after.md) — ::after
-- [`css/pseudo-any-link`](references/css/pseudo-any-link.md) — :any-link
-- [`css/pseudo-autofill`](references/css/pseudo-autofill.md) — :autofill
-- [`css/pseudo-backdrop`](references/css/pseudo-backdrop.md) — ::backdrop
-- [`css/pseudo-before`](references/css/pseudo-before.md) — ::before
-- [`css/pseudo-checked`](references/css/pseudo-checked.md) — :checked
-- [`css/pseudo-decoration`](references/css/pseudo-decoration.md) — ::decoration()
-- [`css/pseudo-default`](references/css/pseudo-default.md) — :default
-- [`css/pseudo-defined`](references/css/pseudo-defined.md) — :defined
-- [`css/pseudo-dir`](references/css/pseudo-dir.md) — :dir()
-- [`css/pseudo-disabled`](references/css/pseudo-disabled.md) — :disabled
-- [`css/pseudo-empty`](references/css/pseudo-empty.md) — :empty
-- [`css/pseudo-enabled`](references/css/pseudo-enabled.md) — :enabled
-- [`css/pseudo-file-selector-button`](references/css/pseudo-file-selector-button.md) — ::file-selector-button
-- [`css/pseudo-first-child`](references/css/pseudo-first-child.md) — :first-child
-- [`css/pseudo-first-letter`](references/css/pseudo-first-letter.md) — ::first-letter
-- [`css/pseudo-first-line`](references/css/pseudo-first-line.md) — ::first-line
-- [`css/pseudo-first-of-type`](references/css/pseudo-first-of-type.md) — :first-of-type
-- [`css/pseudo-focus`](references/css/pseudo-focus.md) — :focus
-- [`css/pseudo-focus-visible`](references/css/pseudo-focus-visible.md) — :focus-visible
-- [`css/pseudo-focus-within`](references/css/pseudo-focus-within.md) — :focus-within
-- [`css/pseudo-fullscreen`](references/css/pseudo-fullscreen.md) — :fullscreen
-- [`css/pseudo-gutter`](references/css/pseudo-gutter.md) — ::gutter
-- [`css/pseudo-has`](references/css/pseudo-has.md) — :has()
-- [`css/pseudo-highlight`](references/css/pseudo-highlight.md) — ::highlight()
-- [`css/pseudo-host`](references/css/pseudo-host.md) — :host
-- [`css/pseudo-hover`](references/css/pseudo-hover.md) — :hover
-- [`css/pseudo-indeterminate`](references/css/pseudo-indeterminate.md) — :indeterminate
-- [`css/pseudo-invalid`](references/css/pseudo-invalid.md) — :invalid
-- [`css/pseudo-is`](references/css/pseudo-is.md) — :is()
-- [`css/pseudo-lang`](references/css/pseudo-lang.md) — :lang()
-- [`css/pseudo-last-child`](references/css/pseudo-last-child.md) — :last-child
-- [`css/pseudo-last-of-type`](references/css/pseudo-last-of-type.md) — :last-of-type
-- [`css/pseudo-line`](references/css/pseudo-line.md) — ::line()
-- [`css/pseudo-line-number`](references/css/pseudo-line-number.md) — ::line-number
-- [`css/pseudo-link`](references/css/pseudo-link.md) — :link
-- [`css/pseudo-mark`](references/css/pseudo-mark.md) — ::mark()
-- [`css/pseudo-marker`](references/css/pseudo-marker.md) — ::marker
-- [`css/pseudo-modal`](references/css/pseudo-modal.md) — :modal
-- [`css/pseudo-moz-range-progress`](references/css/pseudo-moz-range-progress.md) — ::-moz-range-progress
-- [`css/pseudo-moz-range-thumb`](references/css/pseudo-moz-range-thumb.md) — ::-moz-range-thumb
-- [`css/pseudo-moz-range-track`](references/css/pseudo-moz-range-track.md) — ::-moz-range-track
-- [`css/pseudo-not`](references/css/pseudo-not.md) — :not()
-- [`css/pseudo-nth-child`](references/css/pseudo-nth-child.md) — :nth-child()
-- [`css/pseudo-nth-last-child`](references/css/pseudo-nth-last-child.md) — :nth-last-child()
-- [`css/pseudo-nth-last-of-type`](references/css/pseudo-nth-last-of-type.md) — :nth-last-of-type()
-- [`css/pseudo-nth-of-type`](references/css/pseudo-nth-of-type.md) — :nth-of-type()
-- [`css/pseudo-only-child`](references/css/pseudo-only-child.md) — :only-child
-- [`css/pseudo-only-of-type`](references/css/pseudo-only-of-type.md) — :only-of-type
-- [`css/pseudo-open`](references/css/pseudo-open.md) — :open
-- [`css/pseudo-part`](references/css/pseudo-part.md) — ::part()
-- [`css/pseudo-placeholder`](references/css/pseudo-placeholder.md) — ::placeholder
-- [`css/pseudo-placeholder-shown`](references/css/pseudo-placeholder-shown.md) — :placeholder-shown
-- [`css/pseudo-popover-open`](references/css/pseudo-popover-open.md) — :popover-open
-- [`css/pseudo-read-only`](references/css/pseudo-read-only.md) — :read-only
-- [`css/pseudo-required`](references/css/pseudo-required.md) — :required
-- [`css/pseudo-root`](references/css/pseudo-root.md) — :root
-- [`css/pseudo-scope`](references/css/pseudo-scope.md) — :scope
-- [`css/pseudo-selection`](references/css/pseudo-selection.md) — ::selection
-- [`css/pseudo-slotted`](references/css/pseudo-slotted.md) — ::slotted()
-- [`css/pseudo-target`](references/css/pseudo-target.md) — :target
-- [`css/pseudo-user-invalid`](references/css/pseudo-user-invalid.md) — :user-invalid
-- [`css/pseudo-user-valid`](references/css/pseudo-user-valid.md) — :user-valid
-- [`css/pseudo-valid`](references/css/pseudo-valid.md) — :valid
-- [`css/pseudo-view-transition`](references/css/pseudo-view-transition.md) — ::view-transition
-- [`css/pseudo-visited`](references/css/pseudo-visited.md) — :visited
-- [`css/pseudo-webkit-color-swatch`](references/css/pseudo-webkit-color-swatch.md) — ::-webkit-color-swatch
-- [`css/pseudo-webkit-scrollbar`](references/css/pseudo-webkit-scrollbar.md) — ::-webkit-scrollbar
-- [`css/pseudo-webkit-slider-runnable-track`](references/css/pseudo-webkit-slider-runnable-track.md) — ::-webkit-slider-runnable-track
-- [`css/pseudo-webkit-slider-thumb`](references/css/pseudo-webkit-slider-thumb.md) — ::-webkit-slider-thumb
-- [`css/pseudo-where`](references/css/pseudo-where.md) — :where()
-- [`css/quotes`](references/css/quotes.md) — quotes
-- [`css/r`](references/css/r.md) — r
-- [`css/resize`](references/css/resize.md) — resize
-- [`css/right`](references/css/right.md) — right
-- [`css/rotate`](references/css/rotate.md) — rotate
-- [`css/row-gap`](references/css/row-gap.md) — row-gap
-- [`css/ruby-align`](references/css/ruby-align.md) — ruby-align
-- [`css/ruby-position`](references/css/ruby-position.md) — ruby-position
-- [`css/rx`](references/css/rx.md) — rx
-- [`css/ry`](references/css/ry.md) — ry
-- [`css/scale`](references/css/scale.md) — scale
-- [`css/scroll-behavior`](references/css/scroll-behavior.md) — scroll-behavior
-- [`css/scroll-margin`](references/css/scroll-margin.md) — scroll-margin
-- [`css/scroll-padding`](references/css/scroll-padding.md) — scroll-padding
-- [`css/scroll-snap-align`](references/css/scroll-snap-align.md) — scroll-snap-align
-- [`css/scroll-snap-stop`](references/css/scroll-snap-stop.md) — scroll-snap-stop
-- [`css/scroll-snap-type`](references/css/scroll-snap-type.md) — scroll-snap-type
-- [`css/scrollbar-color`](references/css/scrollbar-color.md) — scrollbar-color
-- [`css/scrollbar-gutter`](references/css/scrollbar-gutter.md) — scrollbar-gutter
-- [`css/scrollbar-width`](references/css/scrollbar-width.md) — scrollbar-width
-- [`css/selector-ancestor-state`](references/css/selector-ancestor-state.md) — State on an ancestor compound
-- [`css/selector-attribute`](references/css/selector-attribute.md) — Attribute selectors
-- [`css/selector-child`](references/css/selector-child.md) — Child combinator (`>`)
-- [`css/selector-class`](references/css/selector-class.md) — Class selector
-- [`css/selector-descendant`](references/css/selector-descendant.md) — Descendant combinator
-- [`css/selector-id`](references/css/selector-id.md) — ID selector
-- [`css/selector-namespace`](references/css/selector-namespace.md) — Namespaced selectors
-- [`css/selector-next-sibling`](references/css/selector-next-sibling.md) — Next-sibling combinator (`+`)
-- [`css/selector-subsequent-sibling`](references/css/selector-subsequent-sibling.md) — Subsequent-sibling combinator (`~`)
-- [`css/selector-type`](references/css/selector-type.md) — Type selector
-- [`css/selector-universal`](references/css/selector-universal.md) — Universal selector (`*`)
-- [`css/shading`](references/css/shading.md) — --shading
-- [`css/shape-rendering`](references/css/shape-rendering.md) — shape-rendering
-- [`css/stop-color`](references/css/stop-color.md) — stop-color
-- [`css/stop-opacity`](references/css/stop-opacity.md) — stop-opacity
-- [`css/stroke`](references/css/stroke.md) — stroke
-- [`css/stroke-dasharray`](references/css/stroke-dasharray.md) — stroke-dasharray
-- [`css/stroke-dashoffset`](references/css/stroke-dashoffset.md) — stroke-dashoffset
-- [`css/stroke-linecap`](references/css/stroke-linecap.md) — stroke-linecap
-- [`css/stroke-linejoin`](references/css/stroke-linejoin.md) — stroke-linejoin
-- [`css/stroke-miterlimit`](references/css/stroke-miterlimit.md) — stroke-miterlimit
-- [`css/stroke-opacity`](references/css/stroke-opacity.md) — stroke-opacity
-- [`css/stroke-width`](references/css/stroke-width.md) — stroke-width
-- [`css/system-colors`](references/css/system-colors.md) — System colors
-- [`css/tab-size`](references/css/tab-size.md) — tab-size
-- [`css/table-layout`](references/css/table-layout.md) — table-layout
-- [`css/text-align`](references/css/text-align.md) — text-align
-- [`css/text-align-last`](references/css/text-align-last.md) — text-align-last
-- [`css/text-anchor`](references/css/text-anchor.md) — text-anchor
-- [`css/text-box`](references/css/text-box.md) — text-box
-- [`css/text-box-edge`](references/css/text-box-edge.md) — text-box-edge
-- [`css/text-box-trim`](references/css/text-box-trim.md) — text-box-trim
-- [`css/text-decoration`](references/css/text-decoration.md) — text-decoration
-- [`css/text-decoration-color`](references/css/text-decoration-color.md) — text-decoration-color
-- [`css/text-decoration-line`](references/css/text-decoration-line.md) — text-decoration-line
-- [`css/text-decoration-skip-ink`](references/css/text-decoration-skip-ink.md) — text-decoration-skip-ink
-- [`css/text-decoration-style`](references/css/text-decoration-style.md) — text-decoration-style
-- [`css/text-decoration-thickness`](references/css/text-decoration-thickness.md) — text-decoration-thickness
-- [`css/text-emphasis`](references/css/text-emphasis.md) — text-emphasis
-- [`css/text-indent`](references/css/text-indent.md) — text-indent
-- [`css/text-justify`](references/css/text-justify.md) — text-justify
-- [`css/text-orientation`](references/css/text-orientation.md) — text-orientation
-- [`css/text-overflow`](references/css/text-overflow.md) — text-overflow
-- [`css/text-rendering`](references/css/text-rendering.md) — text-rendering
-- [`css/text-shadow`](references/css/text-shadow.md) — text-shadow
-- [`css/text-transform`](references/css/text-transform.md) — text-transform
-- [`css/text-underline-offset`](references/css/text-underline-offset.md) — text-underline-offset
-- [`css/text-underline-position`](references/css/text-underline-position.md) — text-underline-position
-- [`css/text-wrap`](references/css/text-wrap.md) — text-wrap
-- [`css/text-wrap-mode`](references/css/text-wrap-mode.md) — text-wrap-mode
-- [`css/text-wrap-style`](references/css/text-wrap-style.md) — text-wrap-style
-- [`css/top`](references/css/top.md) — top
-- [`css/touch-action`](references/css/touch-action.md) — touch-action
-- [`css/transform`](references/css/transform.md) — transform
-- [`css/transform-box`](references/css/transform-box.md) — transform-box
-- [`css/transform-origin`](references/css/transform-origin.md) — transform-origin
-- [`css/transform-style`](references/css/transform-style.md) — transform-style
-- [`css/transition`](references/css/transition.md) — transition
-- [`css/transition-behavior`](references/css/transition-behavior.md) — transition-behavior
-- [`css/transition-delay`](references/css/transition-delay.md) — transition-delay
-- [`css/transition-duration`](references/css/transition-duration.md) — transition-duration
-- [`css/transition-property`](references/css/transition-property.md) — transition-property
-- [`css/transition-timing-function`](references/css/transition-timing-function.md) — transition-timing-function
-- [`css/translate`](references/css/translate.md) — translate
-- [`css/unicode-bidi`](references/css/unicode-bidi.md) — unicode-bidi
-- [`css/unit-ch`](references/css/unit-ch.md) — ch
-- [`css/unit-cm`](references/css/unit-cm.md) — cm
-- [`css/unit-container`](references/css/unit-container.md) — Container query units
-- [`css/unit-em`](references/css/unit-em.md) — em
-- [`css/unit-ex`](references/css/unit-ex.md) — ex
-- [`css/unit-in`](references/css/unit-in.md) — in
-- [`css/unit-lh`](references/css/unit-lh.md) — lh
-- [`css/unit-mm`](references/css/unit-mm.md) — mm
-- [`css/unit-pc`](references/css/unit-pc.md) — pc
-- [`css/unit-percent`](references/css/unit-percent.md) — %
-- [`css/unit-pt`](references/css/unit-pt.md) — pt
-- [`css/unit-px`](references/css/unit-px.md) — px
-- [`css/unit-q`](references/css/unit-q.md) — Q
-- [`css/unit-rch`](references/css/unit-rch.md) — rch
-- [`css/unit-rem`](references/css/unit-rem.md) — rem
-- [`css/unit-rex`](references/css/unit-rex.md) — rex
-- [`css/unit-rlh`](references/css/unit-rlh.md) — rlh
-- [`css/unit-vb`](references/css/unit-vb.md) — vb
-- [`css/unit-vh`](references/css/unit-vh.md) — vh
-- [`css/unit-vi`](references/css/unit-vi.md) — vi
-- [`css/unit-vmax`](references/css/unit-vmax.md) — vmax
-- [`css/unit-vmin`](references/css/unit-vmin.md) — vmin
-- [`css/unit-vw`](references/css/unit-vw.md) — vw
-- [`css/user-select`](references/css/user-select.md) — user-select
-- [`css/vector-effect`](references/css/vector-effect.md) — vector-effect
-- [`css/vertical-align`](references/css/vertical-align.md) — vertical-align
-- [`css/view-transition-class`](references/css/view-transition-class.md) — view-transition-class
-- [`css/view-transition-name`](references/css/view-transition-name.md) — view-transition-name
-- [`css/visibility`](references/css/visibility.md) — visibility
-- [`css/webkit-box-reflect`](references/css/webkit-box-reflect.md) — -webkit-box-reflect
-- [`css/webkit-mask`](references/css/webkit-mask.md) — -webkit-mask
-- [`css/webkit-text-fill-color`](references/css/webkit-text-fill-color.md) — -webkit-text-fill-color
-- [`css/webkit-text-stroke`](references/css/webkit-text-stroke.md) — -webkit-text-stroke
-- [`css/white-space`](references/css/white-space.md) — white-space
-- [`css/white-space-collapse`](references/css/white-space-collapse.md) — white-space-collapse
-- [`css/width`](references/css/width.md) — width
-- [`css/will-change`](references/css/will-change.md) — will-change
-- [`css/window-control`](references/css/window-control.md) — --window-control
-- [`css/word-break`](references/css/word-break.md) — word-break
-- [`css/word-spacing`](references/css/word-spacing.md) — word-spacing
-- [`css/writing-mode`](references/css/writing-mode.md) — writing-mode
-- [`css/x`](references/css/x.md) — x
-- [`css/y`](references/css/y.md) — y
-- [`css/z-index`](references/css/z-index.md) — z-index
-- [`devtools/console`](references/devtools/console.md) — Console
-- [`devtools/effects`](references/devtools/effects.md) — Effects
-- [`devtools/elements`](references/devtools/elements.md) — Elements and styles
-- [`devtools/network-and-storage`](references/devtools/network-and-storage.md) — Network and storage
-- [`devtools/overview`](references/devtools/overview.md) — Devtools
-- [`devtools/performance`](references/devtools/performance.md) — Performance
-- [`devtools/release-builds`](references/devtools/release-builds.md) — Turning devtools off and release builds
-- [`devtools/scripting`](references/devtools/scripting.md) — Scripting the app from outside
-- [`elements/canvas`](references/elements/canvas.md) — <canvas>
-- [`elements/form-controls`](references/elements/form-controls.md) — Form controls
-- [`elements/iframe`](references/elements/iframe.md) — <iframe>
-- [`elements/img`](references/elements/img.md) — <img>
-- [`elements/links`](references/elements/links.md) — <a>
-- [`elements/lottie`](references/elements/lottie.md) — <lottie>
-- [`elements/overview`](references/elements/overview.md) — Elements
-- [`elements/sk-editor`](references/elements/sk-editor.md) — <sk-editor>
-- [`elements/sk-layer`](references/elements/sk-layer.md) — <sk-layer>
-- [`elements/sk-sticker`](references/elements/sk-sticker.md) — <sk-sticker>
-- [`elements/sk-surface`](references/elements/sk-surface.md) — <sk-surface>
-- [`elements/sk-window`](references/elements/sk-window.md) — SkWindow
-- [`elements/svg`](references/elements/svg.md) — Inline <svg>
-- [`elements/text-fields`](references/elements/text-fields.md) — <input> and <textarea>
-- [`elements/video`](references/elements/video.md) — <video>
-- [`embedding/desktop`](references/embedding/desktop.md) — Window, tray and hotkeys
-- [`embedding/dev-loop`](references/embedding/dev-loop.md) — Dev loop and devtools
-- [`embedding/features`](references/embedding/features.md) — Features and size
-- [`embedding/first-embedder`](references/embedding/first-embedder.md) — Your first embedder
-- [`embedding/gpu-frames`](references/embedding/gpu-frames.md) — GPU frames on Windows
-- [`embedding/gpu-frames-macos`](references/embedding/gpu-frames-macos.md) — GPU frames on macOS
-- [`embedding/native-api`](references/embedding/native-api.md) — Native APIs in the setup hook
-- [`embedding/native-frames`](references/embedding/native-frames.md) — Native frames: <sk-surface>
-- [`embedding/native-layer`](references/embedding/native-layer.md) — A native layer under the page: <sk-layer>
-- [`embedding/native-modules`](references/embedding/native-modules.md) — Native modules
-- [`embedding/native-modules/errors-and-tasks`](references/embedding/native-modules/errors-and-tasks.md) — Errors, tasks and threads
-- [`embedding/native-modules/events`](references/embedding/native-modules/events.md) — Events
-- [`embedding/native-modules/migrating`](references/embedding/native-modules/migrating.md) — Migrating from appHost.call
-- [`embedding/native-modules/types-and-testing`](references/embedding/native-modules/types-and-testing.md) — Types, tests and CI
-- [`embedding/native-modules/values`](references/embedding/native-modules/values.md) — Values and types
-- [`embedding/overview`](references/embedding/overview.md) — Embedding Skathi in a Rust program
-- [`embedding/shipping`](references/embedding/shipping.md) — Shipping an embedded app
-- [`embedding/troubleshooting`](references/embedding/troubleshooting.md) — Troubleshooting embedding
-- [`guides/adaptive-effects`](references/guides/adaptive-effects.md) — Adaptive effects
-- [`guides/aot`](references/guides/aot.md) — Ahead-of-time compilation
-- [`guides/audio-worklets`](references/guides/audio-worklets.md) — Audio worklets
-- [`guides/best-practices`](references/guides/best-practices.md) — Best practices
-- [`guides/closing-and-background`](references/guides/closing-and-background.md) — Closing, hiding and quitting
-- [`guides/custom-title-bar`](references/guides/custom-title-bar.md) — Custom title bars
-- [`guides/file-drop`](references/guides/file-drop.md) — Drop files into a window
-- [`guides/memory`](references/guides/memory.md) — Memory use
-- [`guides/packaging`](references/guides/packaging.md) — Packaging an app for installation
-- [`guides/pen-input`](references/guides/pen-input.md) — Drawing with a pen
-- [`guides/performance-advisories`](references/guides/performance-advisories.md) — Performance advisories
-- [`guides/pop-out-windows`](references/guides/pop-out-windows.md) — Pop-out windows
-- [`guides/porting`](references/guides/porting.md) — Porting from Electron or Tauri
-- [`guides/recipes`](references/guides/recipes.md) — Recipes
-- [`guides/shader-library`](references/guides/shader-library.md) — Writing effects with the shader library
-- [`guides/svelte-support`](references/guides/svelte-support.md) — Svelte support
-- [`guides/testing`](references/guides/testing.md) — Testing your app
-- [`guides/text-rendering`](references/guides/text-rendering.md) — Text rendering
-- [`guides/vue-support`](references/guides/vue-support.md) — Vue support
-- [`guides/windows`](references/guides/windows.md) — Windows
-- [`introduction`](references/introduction.md) — Vue, naturally native.
-- [`quick-start`](references/quick-start.md) — Your first native app
-- [`shaders`](references/shaders.md) — Shader library
-- [`shaders/aces-fitted`](references/shaders/aces-fitted.md) — AcesFitted
-- [`shaders/add-light`](references/shaders/add-light.md) — addLight
-- [`shaders/anisotropic`](references/shaders/anisotropic.md) — anisotropic
-- [`shaders/attack-hold-release`](references/shaders/attack-hold-release.md) — attackHoldRelease
-- [`shaders/bayer`](references/shaders/bayer.md) — bayer
-- [`shaders/bevel-normal`](references/shaders/bevel-normal.md) — bevelNormal
-- [`shaders/blend`](references/shaders/blend.md) — blend
-- [`shaders/blend-color`](references/shaders/blend-color.md) — Blend.Color
-- [`shaders/blend-color-burn`](references/shaders/blend-color-burn.md) — Blend.ColorBurn
-- [`shaders/blend-color-dodge`](references/shaders/blend-color-dodge.md) — Blend.ColorDodge
-- [`shaders/blend-darken`](references/shaders/blend-darken.md) — Blend.Darken
-- [`shaders/blend-difference`](references/shaders/blend-difference.md) — Blend.Difference
-- [`shaders/blend-exclusion`](references/shaders/blend-exclusion.md) — Blend.Exclusion
-- [`shaders/blend-hard-light`](references/shaders/blend-hard-light.md) — Blend.HardLight
-- [`shaders/blend-hue`](references/shaders/blend-hue.md) — Blend.Hue
-- [`shaders/blend-lighten`](references/shaders/blend-lighten.md) — Blend.Lighten
-- [`shaders/blend-linear`](references/shaders/blend-linear.md) — blendLinear
-- [`shaders/blend-luminosity`](references/shaders/blend-luminosity.md) — Blend.Luminosity
-- [`shaders/blend-multiply`](references/shaders/blend-multiply.md) — Blend.Multiply
-- [`shaders/blend-normal`](references/shaders/blend-normal.md) — Blend.Normal
-- [`shaders/blend-overlay`](references/shaders/blend-overlay.md) — Blend.Overlay
-- [`shaders/blend-saturation`](references/shaders/blend-saturation.md) — Blend.Saturation
-- [`shaders/blend-screen`](references/shaders/blend-screen.md) — Blend.Screen
-- [`shaders/blend-soft-light`](references/shaders/blend-soft-light.md) — Blend.SoftLight
-- [`shaders/blinn-phong`](references/shaders/blinn-phong.md) — blinnPhong
-- [`shaders/box`](references/shaders/box.md) — box
-- [`shaders/catmull-rom`](references/shaders/catmull-rom.md) — catmullRom
-- [`shaders/chromatic`](references/shaders/chromatic.md) — chromatic
-- [`shaders/color`](references/shaders/color.md) — Color
-- [`shaders/color-brightness`](references/shaders/color-brightness.md) — Color.brightness
-- [`shaders/color-contrast`](references/shaders/color-contrast.md) — Color.contrast
-- [`shaders/color-delta-e`](references/shaders/color-delta-e.md) — Color.deltaEOK
-- [`shaders/color-from`](references/shaders/color-from.md) — Color.from
-- [`shaders/color-from-hex`](references/shaders/color-from-hex.md) — Color.fromHex
-- [`shaders/color-from-linear`](references/shaders/color-from-linear.md) — Color.fromLinear
-- [`shaders/color-from-premultiplied`](references/shaders/color-from-premultiplied.md) — Color.fromPremultiplied
-- [`shaders/color-from-srgb`](references/shaders/color-from-srgb.md) — Color.fromSrgb
-- [`shaders/color-grayscale`](references/shaders/color-grayscale.md) — Color.grayscale
-- [`shaders/color-harmonies`](references/shaders/color-harmonies.md) — Color.triadic
-- [`shaders/color-invert`](references/shaders/color-invert.md) — Color.invert
-- [`shaders/color-lighten`](references/shaders/color-lighten.md) — Color.lighten
-- [`shaders/color-luminance`](references/shaders/color-luminance.md) — Color.luminance
-- [`shaders/color-mix`](references/shaders/color-mix.md) — Color.mix
-- [`shaders/color-rotate`](references/shaders/color-rotate.md) — Color.rotate
-- [`shaders/color-saturate`](references/shaders/color-saturate.md) — Color.saturate
-- [`shaders/color-to`](references/shaders/color-to.md) — Color.to
-- [`shaders/color-to-linear`](references/shaders/color-to-linear.md) — Color.toLinear
-- [`shaders/color-to-premultiplied`](references/shaders/color-to-premultiplied.md) — Color.toPremultiplied
-- [`shaders/color-to-srgb`](references/shaders/color-to-srgb.md) — Color.toSrgb
-- [`shaders/color-with-alpha`](references/shaders/color-with-alpha.md) — Color.withAlpha
-- [`shaders/composite`](references/shaders/composite.md) — composite
-- [`shaders/composite-clear`](references/shaders/composite-clear.md) — Composite.Clear
-- [`shaders/composite-copy`](references/shaders/composite-copy.md) — Composite.Copy
-- [`shaders/composite-destination`](references/shaders/composite-destination.md) — Composite.Destination
-- [`shaders/composite-destination-atop`](references/shaders/composite-destination-atop.md) — Composite.DestinationAtop
-- [`shaders/composite-destination-in`](references/shaders/composite-destination-in.md) — Composite.DestinationIn
-- [`shaders/composite-destination-out`](references/shaders/composite-destination-out.md) — Composite.DestinationOut
-- [`shaders/composite-destination-over`](references/shaders/composite-destination-over.md) — Composite.DestinationOver
-- [`shaders/composite-lighter`](references/shaders/composite-lighter.md) — Composite.Lighter
-- [`shaders/composite-plus-darker`](references/shaders/composite-plus-darker.md) — Composite.PlusDarker
-- [`shaders/composite-plus-lighter`](references/shaders/composite-plus-lighter.md) — Composite.PlusLighter
-- [`shaders/composite-source-atop`](references/shaders/composite-source-atop.md) — Composite.SourceAtop
-- [`shaders/composite-source-in`](references/shaders/composite-source-in.md) — Composite.SourceIn
-- [`shaders/composite-source-out`](references/shaders/composite-source-out.md) — Composite.SourceOut
-- [`shaders/composite-source-over`](references/shaders/composite-source-over.md) — Composite.SourceOver
-- [`shaders/composite-xor`](references/shaders/composite-xor.md) — Composite.Xor
-- [`shaders/convert`](references/shaders/convert.md) — convert
-- [`shaders/cubic-bezier`](references/shaders/cubic-bezier.md) — CubicBezier
-- [`shaders/curl`](references/shaders/curl.md) — curl
-- [`shaders/directional`](references/shaders/directional.md) — directional
-- [`shaders/disc`](references/shaders/disc.md) — disc
-- [`shaders/dispersion`](references/shaders/dispersion.md) — dispersion
-- [`shaders/displace`](references/shaders/displace.md) — displace
-- [`shaders/dither`](references/shaders/dither.md) — dither
-- [`shaders/drop-shadow`](references/shaders/drop-shadow.md) — dropShadow
-- [`shaders/ease-back`](references/shaders/ease-back.md) — easeInBack
-- [`shaders/ease-bounce`](references/shaders/ease-bounce.md) — easeInBounce
-- [`shaders/ease-circ`](references/shaders/ease-circ.md) — easeInCirc
-- [`shaders/ease-cubic`](references/shaders/ease-cubic.md) — easeInCubic
-- [`shaders/ease-elastic`](references/shaders/ease-elastic.md) — easeInElastic
-- [`shaders/ease-expo`](references/shaders/ease-expo.md) — easeInExpo
-- [`shaders/ease-quad`](references/shaders/ease-quad.md) — easeInQuad
-- [`shaders/ease-quart`](references/shaders/ease-quart.md) — easeInQuart
-- [`shaders/ease-quint`](references/shaders/ease-quint.md) — easeInQuint
-- [`shaders/ease-sine`](references/shaders/ease-sine.md) — easeInSine
-- [`shaders/edge-occlusion`](references/shaders/edge-occlusion.md) — edgeOcclusion
-- [`shaders/effect-input`](references/shaders/effect-input.md) — EffectInput
-- [`shaders/effect-input-aa`](references/shaders/effect-input-aa.md) — EffectInput.aa
-- [`shaders/effect-input-backdrop-at`](references/shaders/effect-input-backdrop-at.md) — EffectInput.backdropAt
-- [`shaders/effect-input-centered`](references/shaders/effect-input-centered.md) — EffectInput.centered
-- [`shaders/effect-input-content-at`](references/shaders/effect-input-content-at.md) — EffectInput.contentAt
-- [`shaders/effect-input-history-at`](references/shaders/effect-input-history-at.md) — EffectInput.historyAt
-- [`shaders/effect-input-page-backdrop-at`](references/shaders/effect-input-page-backdrop-at.md) — EffectInput.pageBackdropAt
-- [`shaders/effect-input-param`](references/shaders/effect-input-param.md) — EffectInput.param
-- [`shaders/effect-input-px-to-uv`](references/shaders/effect-input-px-to-uv.md) — EffectInput.pxToUv
-- [`shaders/exposure`](references/shaders/exposure.md) — exposure
-- [`shaders/fbm`](references/shaders/fbm.md) — fbm
-- [`shaders/floor-mod`](references/shaders/floor-mod.md) — floorMod
-- [`shaders/fresnel-schlick`](references/shaders/fresnel-schlick.md) — fresnelSchlick
-- [`shaders/gaussian`](references/shaders/gaussian.md) — gaussian
-- [`shaders/ggx`](references/shaders/ggx.md) — ggx
-- [`shaders/hable`](references/shaders/hable.md) — Hable
-- [`shaders/hash`](references/shaders/hash.md) — hash
-- [`shaders/height-normal`](references/shaders/height-normal.md) — heightNormal
-- [`shaders/hlg-encode`](references/shaders/hlg-encode.md) — hlgEncode
-- [`shaders/hsl`](references/shaders/hsl.md) — Hsl
-- [`shaders/hsv`](references/shaders/hsv.md) — Hsv
-- [`shaders/hue-interpolation`](references/shaders/hue-interpolation.md) — HueInterpolation
-- [`shaders/hwb`](references/shaders/hwb.md) — Hwb
-- [`shaders/i-blend-mode`](references/shaders/i-blend-mode.md) — IBlendMode
-- [`shaders/i-color-space`](references/shaders/i-color-space.md) — IColorSpace
-- [`shaders/i-composite-op`](references/shaders/i-composite-op.md) — ICompositeOp
-- [`shaders/i-easing`](references/shaders/i-easing.md) — IEasing
-- [`shaders/i-effect`](references/shaders/i-effect.md) — IEffect
-- [`shaders/i-noise`](references/shaders/i-noise.md) — INoise
-- [`shaders/i-sampler`](references/shaders/i-sampler.md) — ISampler
-- [`shaders/i-sdf`](references/shaders/i-sdf.md) — ISdf
-- [`shaders/i-tone`](references/shaders/i-tone.md) — ITone
-- [`shaders/ign`](references/shaders/ign.md) — ign
-- [`shaders/inverse-smoothstep`](references/shaders/inverse-smoothstep.md) — inverseSmoothstep
-- [`shaders/lab`](references/shaders/lab.md) — Lab
-- [`shaders/lambert`](references/shaders/lambert.md) — lambert
-- [`shaders/lch`](references/shaders/lch.md) — Lch
-- [`shaders/light`](references/shaders/light.md) — Light
-- [`shaders/linear-srgb`](references/shaders/linear-srgb.md) — LinearSrgb
-- [`shaders/linear-stops`](references/shaders/linear-stops.md) — LinearStops
-- [`shaders/linearstep`](references/shaders/linearstep.md) — linearstep
-- [`shaders/loop`](references/shaders/loop.md) — loop
-- [`shaders/luminance709`](references/shaders/luminance709.md) — luminance709
-- [`shaders/mirror-repeat`](references/shaders/mirror-repeat.md) — mirrorRepeat
-- [`shaders/oklab`](references/shaders/oklab.md) — Oklab
-- [`shaders/oklch`](references/shaders/oklch.md) — Oklch
-- [`shaders/pcg`](references/shaders/pcg.md) — pcg
-- [`shaders/perlin`](references/shaders/perlin.md) — Perlin
-- [`shaders/ping-pong`](references/shaders/ping-pong.md) — pingPong
-- [`shaders/pixelate`](references/shaders/pixelate.md) — pixelate
-- [`shaders/pq-encode`](references/shaders/pq-encode.md) — pqEncode
-- [`shaders/progress`](references/shaders/progress.md) — progress
-- [`shaders/pulse`](references/shaders/pulse.md) — pulse
-- [`shaders/r2`](references/shaders/r2.md) — r2
-- [`shaders/radial`](references/shaders/radial.md) — radial
-- [`shaders/refract-direction`](references/shaders/refract-direction.md) — refractDirection
-- [`shaders/refraction-offset`](references/shaders/refraction-offset.md) — refractionOffset
-- [`shaders/reinhard`](references/shaders/reinhard.md) — Reinhard
-- [`shaders/reinhard-extended`](references/shaders/reinhard-extended.md) — ReinhardExtended
-- [`shaders/remap`](references/shaders/remap.md) — remap
-- [`shaders/ridged`](references/shaders/ridged.md) — ridged
-- [`shaders/rim`](references/shaders/rim.md) — rim
-- [`shaders/safe-atan2`](references/shaders/safe-atan2.md) — safeAtan2
-- [`shaders/safe-div`](references/shaders/safe-div.md) — safeDiv
-- [`shaders/scene-to-nits`](references/shaders/scene-to-nits.md) — sceneToNits
-- [`shaders/screen-gradient`](references/shaders/screen-gradient.md) — screenGradient
-- [`shaders/screen-normal`](references/shaders/screen-normal.md) — normalFromSlope
-- [`shaders/sdf`](references/shaders/sdf.md) — Sdf
-- [`shaders/sdf-arc`](references/shaders/sdf-arc.md) — Sdf.arc
-- [`shaders/sdf-box`](references/shaders/sdf-box.md) — Sdf.box
-- [`shaders/sdf-capsule`](references/shaders/sdf-capsule.md) — Sdf.capsule
-- [`shaders/sdf-circle`](references/shaders/sdf-circle.md) — Sdf.circle
-- [`shaders/sdf-coverage`](references/shaders/sdf-coverage.md) — Sdf.coverage
-- [`shaders/sdf-cross`](references/shaders/sdf-cross.md) — Sdf.cross
-- [`shaders/sdf-ellipse`](references/shaders/sdf-ellipse.md) — Sdf.ellipse
-- [`shaders/sdf-feather`](references/shaders/sdf-feather.md) — Sdf.feather
-- [`shaders/sdf-glow`](references/shaders/sdf-glow.md) — Sdf.glow
-- [`shaders/sdf-gradient`](references/shaders/sdf-gradient.md) — Sdf.gradient
-- [`shaders/sdf-half-plane`](references/shaders/sdf-half-plane.md) — Sdf.halfPlane
-- [`shaders/sdf-inflate`](references/shaders/sdf-inflate.md) — Sdf.inflate
-- [`shaders/sdf-intersection`](references/shaders/sdf-intersection.md) — Sdf.intersection
-- [`shaders/sdf-mirror`](references/shaders/sdf-mirror.md) — Sdf.mirror
-- [`shaders/sdf-outline`](references/shaders/sdf-outline.md) — Sdf.outline
-- [`shaders/sdf-pie`](references/shaders/sdf-pie.md) — Sdf.pie
-- [`shaders/sdf-polar-repeat`](references/shaders/sdf-polar-repeat.md) — Sdf.polarRepeat
-- [`shaders/sdf-polygon`](references/shaders/sdf-polygon.md) — Sdf.polygon
-- [`shaders/sdf-repeat`](references/shaders/sdf-repeat.md) — Sdf.repeat
-- [`shaders/sdf-ring`](references/shaders/sdf-ring.md) — Sdf.ring
-- [`shaders/sdf-rotate`](references/shaders/sdf-rotate.md) — Sdf.rotate
-- [`shaders/sdf-rounded-box`](references/shaders/sdf-rounded-box.md) — Sdf.roundedBox
-- [`shaders/sdf-rounded-box-gradient`](references/shaders/sdf-rounded-box-gradient.md) — Sdf.roundedBoxGradient
-- [`shaders/sdf-scaled`](references/shaders/sdf-scaled.md) — Sdf.scaled
-- [`shaders/sdf-segment`](references/shaders/sdf-segment.md) — Sdf.segment
-- [`shaders/sdf-smooth-union`](references/shaders/sdf-smooth-union.md) — Sdf.smoothUnion
-- [`shaders/sdf-star`](references/shaders/sdf-star.md) — Sdf.star
-- [`shaders/sdf-stroke`](references/shaders/sdf-stroke.md) — Sdf.stroke
-- [`shaders/sdf-subtraction`](references/shaders/sdf-subtraction.md) — Sdf.subtraction
-- [`shaders/sdf-translate`](references/shaders/sdf-translate.md) — Sdf.translate
-- [`shaders/sdf-triangle`](references/shaders/sdf-triangle.md) — Sdf.triangle
-- [`shaders/sdf-union`](references/shaders/sdf-union.md) — Sdf.union
-- [`shaders/sdf-xor`](references/shaders/sdf-xor.md) — Sdf.xor
-- [`shaders/sharpen`](references/shaders/sharpen.md) — sharpen
-- [`shaders/simplex`](references/shaders/simplex.md) — Simplex
-- [`shaders/sk-animated`](references/shaders/sk-animated.md) — [SkAnimated]
-- [`shaders/sk-animated-for`](references/shaders/sk-animated-for.md) — [SkAnimatedFor]
-- [`shaders/sk-backdrop`](references/shaders/sk-backdrop.md) — [SkBackdrop]
-- [`shaders/sk-backdrop-linear`](references/shaders/sk-backdrop-linear.md) — [SkBackdropLinear]
-- [`shaders/sk-backdrop-radius`](references/shaders/sk-backdrop-radius.md) — [SkBackdropRadius]
-- [`shaders/sk-backdrop-reach`](references/shaders/sk-backdrop-reach.md) — [SkBackdropReach]
-- [`shaders/sk-bleed`](references/shaders/sk-bleed.md) — [SkBleed]
-- [`shaders/sk-clamp-extended`](references/shaders/sk-clamp-extended.md) — sk_clamp_extended
-- [`shaders/sk-color`](references/shaders/sk-color.md) — [SkColor]
-- [`shaders/sk-content`](references/shaders/sk-content.md) — [SkContent]
-- [`shaders/sk-default`](references/shaders/sk-default.md) — [SkDefault]
-- [`shaders/sk-doc`](references/shaders/sk-doc.md) — [SkDoc]
-- [`shaders/sk-effect`](references/shaders/sk-effect.md) — [SkEffect]
-- [`shaders/sk-frame-to-linear`](references/shaders/sk-frame-to-linear.md) — sk_frame_to_linear
-- [`shaders/sk-hash`](references/shaders/sk-hash.md) — sk_hash12
-- [`shaders/sk-history`](references/shaders/sk-history.md) — [SkHistory]
-- [`shaders/sk-length`](references/shaders/sk-length.md) — [SkLength]
-- [`shaders/sk-linear`](references/shaders/sk-linear.md) — [SkLinear]
-- [`shaders/sk-luma`](references/shaders/sk-luma.md) — sk_luma
-- [`shaders/sk-optional`](references/shaders/sk-optional.md) — [SkOptional]
-- [`shaders/sk-over`](references/shaders/sk-over.md) — sk_over
-- [`shaders/sk-palette`](references/shaders/sk-palette.md) — sk_palette
-- [`shaders/sk-pi`](references/shaders/sk-pi.md) — SK_PI
-- [`shaders/sk-pointer`](references/shaders/sk-pointer.md) — [SkPointer]
-- [`shaders/sk-pointer-presence`](references/shaders/sk-pointer-presence.md) — sk_pointer_presence
-- [`shaders/sk-pointer-times`](references/shaders/sk-pointer-times.md) — [SkPointerTimes]
-- [`shaders/sk-premultiply`](references/shaders/sk-premultiply.md) — sk_premultiply
-- [`shaders/sk-quad-sdf`](references/shaders/sk-quad-sdf.md) — sk_quad_sdf
-- [`shaders/sk-quality`](references/shaders/sk-quality.md) — [SkQuality]
-- [`shaders/sk-range`](references/shaders/sk-range.md) — [SkRange]
-- [`shaders/sk-rotate`](references/shaders/sk-rotate.md) — sk_rotate
-- [`shaders/sk-slot`](references/shaders/sk-slot.md) — [SkSlot]
-- [`shaders/sk-texture`](references/shaders/sk-texture.md) — SkTexture
-- [`shaders/sk-value-noise`](references/shaders/sk-value-noise.md) — sk_value_noise
-- [`shaders/smootherstep`](references/shaders/smootherstep.md) — smootherstep
-- [`shaders/spring`](references/shaders/spring.md) — Spring
-- [`shaders/srgb`](references/shaders/srgb.md) — Srgb
-- [`shaders/step-position`](references/shaders/step-position.md) — StepPosition
-- [`shaders/steps`](references/shaders/steps.md) — Steps
-- [`shaders/stroke-align`](references/shaders/stroke-align.md) — StrokeAlign
-- [`shaders/surface`](references/shaders/surface.md) — Surface
-- [`shaders/tone-per-channel`](references/shaders/tone-per-channel.md) — perChannel
-- [`shaders/tone-soft-clip`](references/shaders/tone-soft-clip.md) — softClip
-- [`shaders/turbulence`](references/shaders/turbulence.md) — turbulence
-- [`shaders/unpack-normal`](references/shaders/unpack-normal.md) — unpackNormal
-- [`shaders/uv-to-px`](references/shaders/uv-to-px.md) — uvToPx
-- [`shaders/value-noise`](references/shaders/value-noise.md) — ValueNoise
-- [`shaders/warp`](references/shaders/warp.md) — warp
-- [`shaders/worley`](references/shaders/worley.md) — worley
-- [`shaders/worley-edge`](references/shaders/worley-edge.md) — worleyEdge
-- [`shaders/xyz-d50`](references/shaders/xyz-d50.md) — XyzD50
-- [`shaders/xyz-d65`](references/shaders/xyz-d65.md) — XyzD65
-- [`sk-check`](references/sk-check.md) — sk check
-- [`sk-check/sk0001`](references/sk-check/sk0001.md) — SK0001: a file of the bundle cannot be read
-- [`sk-check/sk0002`](references/sk-check/sk0002.md) — SK0002: a file of the bundle does not parse
-- [`sk-check/sk0003`](references/sk-check/sk0003.md) — SK0003: the check configuration is invalid
-- [`sk-check/sk0004`](references/sk-check/sk0004.md) — SK0004: the production build fails, so the bundle's files are unknown
-- [`sk-check/sk0005`](references/sk-check/sk0005.md) — SK0005: an effect shader does not compile
-- [`sk-check/sk0006`](references/sk-check/sk0006.md) — SK0006: the effect shaders could not be checked
-- [`sk-check/sk1001`](references/sk-check/sk1001.md) — SK1001: a built-in method or property is replaced or deleted
-- [`sk-check/sk1002`](references/sk-check/sk1002.md) — SK1002: a built-in is redefined through Object.defineProperty, Object.assign or Reflect
-- [`sk-check/sk1003`](references/sk-check/sk1003.md) — SK1003: the prototype of a built-in is changed
-- [`sk-check/sk1004`](references/sk-check/sk1004.md) — SK1004: a global built-in is replaced or deleted
-- [`sk-check/sk2001`](references/sk-check/sk2001.md) — SK2001: eval runs interpreted
-- [`sk-check/sk2002`](references/sk-check/sk2002.md) — SK2002: the Function constructor runs interpreted
-- [`sk-check/sk2003`](references/sk-check/sk2003.md) — SK2003: a timer is given a string of code
-- [`sk-check/sk2004`](references/sk-check/sk2004.md) — SK2004: import() with a computed specifier
-- [`sk-check/sk2005`](references/sk-check/sk2005.md) — SK2005: a tight loop is bounded by a number that may not be an integer
-- [`sk-check/sk2006`](references/sk-check/sk2006.md) — SK2006: a tight loop writes into a number[] by index
-- [`sk-check/sk3001`](references/sk-check/sk3001.md) — SK3001: a dependency ships no type declarations
-- [`sk-check/sk3002`](references/sk-check/sk3002.md) — SK3002: a dependency's declarations use `any` in what the app imports
-- [`sk-check/sk3003`](references/sk-check/sk3003.md) — SK3003: the app's code uses `any` or suppresses type checking
-- [`sk-check/sk3004`](references/sk-check/sk3004.md) — SK3004: an ambient catch-all or untyped JavaScript makes imports `any`
-- [`sk-check/sk4001`](references/sk-check/sk4001.md) — SK4001: a CSS property Skathi does not support
-- [`sk-check/sk4002`](references/sk-check/sk4002.md) — SK4002: a CSS value Skathi does not apply
-- [`sk-check/sk4003`](references/sk-check/sk4003.md) — SK4003: a CSS selector that never matches in Skathi
-- [`sk-check/sk4004`](references/sk-check/sk4004.md) — SK4004: a CSS at-rule Skathi does not support
-- [`sk-check/sk4005`](references/sk-check/sk4005.md) — SK4005: CSS compatibility warnings in a dependency
-- [`sk-check/sk4006`](references/sk-check/sk4006.md) — SK4006: CSS rendering depends on the surrounding layout or paint
-- [`sk-check/sk4007`](references/sk-check/sk4007.md) — SK4007: this CSS needs a Skathi 0.6 host
-- [`sk-check/sk4008`](references/sk-check/sk4008.md) — SK4008: prefixed font-smoothing
-- [`sk-check/sk5001`](references/sk-check/sk5001.md) — SK5001: Vue Vapor mode
-- [`sk-check/sk5002`](references/sk-check/sk5002.md) — SK5002: custom elements (web components)
-- [`sk-check/sk5003`](references/sk-check/sk5003.md) — SK5003: HTML strings: `v-html`, `innerHTML`, `{@html}`
-- [`sk-check/sk5004`](references/sk-check/sk5004.md) — SK5004: CSS modules: `<style module>`, `useCssModule()`
-- [`sk-check/sk5008`](references/sk-check/sk5008.md) — SK5008: vue-router web and hash history
-- [`sk-check/sk5009`](references/sk-check/sk5009.md) — SK5009: server-side rendering and hydration APIs
-- [`sk-check/sk5010`](references/sk-check/sk5010.md) — SK5010: `v-model.lazy`
-- [`sk-check/sk5011`](references/sk-check/sk5011.md) — SK5011: `<style lang>` preprocessors
-- [`sk-check/sk5012`](references/sk-check/sk5012.md) — SK5012: JSX and TSX files in development
-- [`sk-check/sk5013`](references/sk-check/sk5013.md) — SK5013: a dependency uses Vue or Svelte features Skathi does not support
-- [`sk-check/sk5015`](references/sk-check/sk5015.md) — SK5015: feature unavailable in Svelte's native renderer
-- [`sk-check/sk5016`](references/sk-check/sk5016.md) — SK5016: Svelte version lacks custom renderers
-- [`sk-check/sk6001`](references/sk-check/sk6001.md) — SK6001: `skathi:ffi` or `skathi:process` is imported, but the app allows nothing for it
-- [`sk-check/sk6002`](references/sk-check/sk6002.md) — SK6002: `dlopen()` or `Process.spawn()` names something the app does not allow
-- [`sk-check/sk6003`](references/sk-check/sk6003.md) — SK6003: the name given to `dlopen()` or `Process.spawn()` is not a literal
-- [`sk-check/sk6004`](references/sk-check/sk6004.md) — SK6004: a "permissions.process" entry finds its program on PATH or takes any arguments
-- [`sk-check/sk6005`](references/sk-check/sk6005.md) — SK6005: a dependency imports `skathi:ffi` or `skathi:process`
-- [`sk-check/sk7001`](references/sk-check/sk7001.md) — SK7001: two `skathi:numeric` types meet in one operator
-- [`sk-check/sk8001`](references/sk-check/sk8001.md) — SK8001: sk.config.json "package" cannot be packaged as written
-- [`sk-check/sk8002`](references/sk-check/sk8002.md) — SK8002: sk.config.json "package" builds, but the package will lack something
-- [`sk-check/sk8201`](references/sk-check/sk8201.md) — SK8201: a DMG is made on macOS only
-- [`sk-check/sk8202`](references/sk-check/sk8202.md) — SK8202: "package.macos.dmg" has a value of the wrong type or range
-- [`sk-check/sk8203`](references/sk-check/sk8203.md) — SK8203: the DMG background image is missing or not a PNG or TIFF
-- [`sk-check/sk8204`](references/sk-check/sk8204.md) — SK8204: a notarisation credential is written into sk.config.json
-- [`sk-check/sk8205`](references/sk-check/sk8205.md) — SK8205: notarisation is asked for an app that is not signed with an identity
-- [`sk-check/sk8208`](references/sk-check/sk8208.md) — SK8208: a DMG layout setting has no effect
-- [`sk-config`](references/sk-config.md) — sk.config.json
-- [`std`](references/std.md) — Skathi modules
-- [`std/angle`](references/std/angle.md) — Angle
-- [`std/app`](references/std/app.md) — app
-- [`std/app-get-version`](references/std/app-get-version.md) — app.getVersion()
-- [`std/app-quit`](references/std/app-quit.md) — app.quit()
-- [`std/app-restart`](references/std/app-restart.md) — app.restart()
-- [`std/app-wheel-scroll-scale`](references/std/app-wheel-scroll-scale.md) — app.wheelScrollScale
-- [`std/arena`](references/std/arena.md) — Arena
-- [`std/backoff`](references/std/backoff.md) — Backoff
-- [`std/backoff-options`](references/std/backoff-options.md) — BackoffOptions
-- [`std/base16`](references/std/base16.md) — Base16
-- [`std/base32`](references/std/base32.md) — Base32
-- [`std/base64`](references/std/base64.md) — Base64
-- [`std/binary-reader`](references/std/binary-reader.md) — BinaryReader
-- [`std/binary-writer`](references/std/binary-writer.md) — BinaryWriter
-- [`std/bit-reader`](references/std/bit-reader.md) — BitReader
-- [`std/bit-set`](references/std/bit-set.md) — BitSet
-- [`std/bit-writer`](references/std/bit-writer.md) — BitWriter
-- [`std/bloom-filter`](references/std/bloom-filter.md) — BloomFilter
-- [`std/connection-type`](references/std/connection-type.md) — ConnectionType
-- [`std/crc32`](references/std/crc32.md) — CRC32
-- [`std/crc64`](references/std/crc64.md) — CRC64
-- [`std/data-size`](references/std/data-size.md) — DataSize
-- [`std/deadline`](references/std/deadline.md) — Deadline
-- [`std/disjoint-set`](references/std/disjoint-set.md) — DisjointSet
-- [`std/dlopen`](references/std/dlopen.md) — dlopen()
-- [`std/encoding`](references/std/encoding.md) — Encoding
-- [`std/endian`](references/std/endian.md) — Endian
-- [`std/ffi-struct`](references/std/ffi-struct.md) — struct()
-- [`std/ffi-types`](references/std/ffi-types.md) — FFIType
-- [`std/float-types`](references/std/float-types.md) — f16, f32
-- [`std/frequency`](references/std/frequency.md) — Frequency
-- [`std/glob`](references/std/glob.md) — Glob
-- [`std/gpu-timer`](references/std/gpu-timer.md) — GpuTimer
-- [`std/hex`](references/std/hex.md) — Hex
-- [`std/image`](references/std/image.md) — Image
-- [`std/image-decoder`](references/std/image-decoder.md) — ImageDecoder
-- [`std/image-encoder`](references/std/image-encoder.md) — ImageEncoder
-- [`std/integer-types`](references/std/integer-types.md) — i8, i16, i32, u8, u16, u32
-- [`std/integer-types-64`](references/std/integer-types-64.md) — i64, u64
-- [`std/internet`](references/std/internet.md) — Internet
-- [`std/interval-tree`](references/std/interval-tree.md) — IntervalTree
-- [`std/memory-layout`](references/std/memory-layout.md) — MemoryLayout
-- [`std/memory-view`](references/std/memory-view.md) — MemoryView
-- [`std/mime`](references/std/mime.md) — Mime
-- [`std/native-buffer`](references/std/native-buffer.md) — NativeBuffer
-- [`std/native-callback`](references/std/native-callback.md) — NativeCallback
-- [`std/native-library`](references/std/native-library.md) — NativeLibrary
-- [`std/native-pointer`](references/std/native-pointer.md) — NativePointer
-- [`std/network`](references/std/network.md) — network
-- [`std/os`](references/std/os.md) — os
-- [`std/patch`](references/std/patch.md) — Patch
-- [`std/process`](references/std/process.md) — Process
-- [`std/process-exec`](references/std/process-exec.md) — Process.exec()
-- [`std/process-spawn`](references/std/process-spawn.md) — Process.spawn()
-- [`std/rate-limiter`](references/std/rate-limiter.md) — RateLimiter
-- [`std/read-buffer`](references/std/read-buffer.md) — readBuffer()
-- [`std/read-texture`](references/std/read-texture.md) — readTexture()
-- [`std/retry-policy`](references/std/retry-policy.md) — RetryPolicy
-- [`std/ring-buffer`](references/std/ring-buffer.md) — RingBuffer
-- [`std/runtime`](references/std/runtime.md) — runtime
-- [`std/runtime-is-aot`](references/std/runtime-is-aot.md) — Runtime.isAot()
-- [`std/runtime-is-single-file`](references/std/runtime-is-single-file.md) — Runtime.isSingleFile()
-- [`std/stopwatch`](references/std/stopwatch.md) — Stopwatch
-- [`std/string-builder`](references/std/string-builder.md) — StringBuilder
-- [`std/string-reader`](references/std/string-reader.md) — StringReader
-- [`std/string-writer`](references/std/string-writer.md) — StringWriter
-- [`std/struct`](references/std/struct.md) — struct()
-- [`std/struct-class`](references/std/struct-class.md) — Struct
-- [`std/struct-layout`](references/std/struct-layout.md) — StructLayout
-- [`std/struct-writer`](references/std/struct-writer.md) — StructWriter
-- [`std/text-diff`](references/std/text-diff.md) — TextDiff
-- [`std/text-search`](references/std/text-search.md) — TextSearch
-- [`std/time-span`](references/std/time-span.md) — TimeSpan
-- [`std/timer`](references/std/timer.md) — Timer
-- [`std/toml`](references/std/toml.md) — TOML
-- [`std/trie`](references/std/trie.md) — Trie
-- [`std/var-int`](references/std/var-int.md) — VarInt
-- [`std/wgsl`](references/std/wgsl.md) — wgsl
-- [`web-platform`](references/web-platform.md) — Web platform coverage
-- [`web-platform/a-download`](references/web-platform/a-download.md) — <a download>
-- [`web-platform/abort-controller`](references/web-platform/abort-controller.md) — AbortController
-- [`web-platform/abort-signal`](references/web-platform/abort-signal.md) — AbortSignal
-- [`web-platform/accept-language`](references/web-platform/accept-language.md) — Accept-Language
-- [`web-platform/alert`](references/web-platform/alert.md) — alert
-- [`web-platform/async-clipboard`](references/web-platform/async-clipboard.md) — Async Clipboard
-- [`web-platform/atob`](references/web-platform/atob.md) — atob
-- [`web-platform/audio-worklet`](references/web-platform/audio-worklet.md) — AudioWorklet
-- [`web-platform/blob`](references/web-platform/blob.md) — Blob
-- [`web-platform/broadcast-channel`](references/web-platform/broadcast-channel.md) — BroadcastChannel
-- [`web-platform/btoa`](references/web-platform/btoa.md) — btoa
-- [`web-platform/byte-length-queuing-strategy`](references/web-platform/byte-length-queuing-strategy.md) — ByteLengthQueuingStrategy
-- [`web-platform/cache-api`](references/web-platform/cache-api.md) — Cache API
-- [`web-platform/canvas-2d`](references/web-platform/canvas-2d.md) — Canvas 2D
-- [`web-platform/compression-stream`](references/web-platform/compression-stream.md) — CompressionStream
-- [`web-platform/confirm`](references/web-platform/confirm.md) — confirm
-- [`web-platform/contenteditable`](references/web-platform/contenteditable.md) — contenteditable
-- [`web-platform/count-queuing-strategy`](references/web-platform/count-queuing-strategy.md) — CountQueuingStrategy
-- [`web-platform/create-image-bitmap`](references/web-platform/create-image-bitmap.md) — createImageBitmap
-- [`web-platform/crypto-get-random-values`](references/web-platform/crypto-get-random-values.md) — crypto.getRandomValues
-- [`web-platform/crypto-random-uuid`](references/web-platform/crypto-random-uuid.md) — crypto.randomUUID
-- [`web-platform/custom-elements`](references/web-platform/custom-elements.md) — Custom elements
-- [`web-platform/custom-event`](references/web-platform/custom-event.md) — CustomEvent
-- [`web-platform/decompression-stream`](references/web-platform/decompression-stream.md) — DecompressionStream
-- [`web-platform/document-fonts`](references/web-platform/document-fonts.md) — document.fonts
-- [`web-platform/dom-matrix`](references/web-platform/dom-matrix.md) — DOMMatrix
-- [`web-platform/dom-parser`](references/web-platform/dom-parser.md) — DOMParser
-- [`web-platform/dom-point`](references/web-platform/dom-point.md) — DOMPoint
-- [`web-platform/drag-event`](references/web-platform/drag-event.md) — DragEvent
-- [`web-platform/element-from-point`](references/web-platform/element-from-point.md) — elementFromPoint
-- [`web-platform/elements-and-attributes`](references/web-platform/elements-and-attributes.md) — Elements and attributes
-- [`web-platform/error-event`](references/web-platform/error-event.md) — ErrorEvent
-- [`web-platform/event`](references/web-platform/event.md) — Event
-- [`web-platform/event-source`](references/web-platform/event-source.md) — EventSource
-- [`web-platform/event-target`](references/web-platform/event-target.md) — EventTarget
-- [`web-platform/fetch`](references/web-platform/fetch.md) — fetch
-- [`web-platform/file`](references/web-platform/file.md) — File
-- [`web-platform/file-list`](references/web-platform/file-list.md) — FileList
-- [`web-platform/file-reader`](references/web-platform/file-reader.md) — FileReader
-- [`web-platform/file-system-access`](references/web-platform/file-system-access.md) — File System Access
-- [`web-platform/focus-event`](references/web-platform/focus-event.md) — FocusEvent
-- [`web-platform/font-face`](references/web-platform/font-face.md) — FontFace
-- [`web-platform/form-data`](references/web-platform/form-data.md) — FormData
-- [`web-platform/fullscreen-api`](references/web-platform/fullscreen-api.md) — Fullscreen API
-- [`web-platform/gamepad`](references/web-platform/gamepad.md) — Gamepad
-- [`web-platform/geolocation`](references/web-platform/geolocation.md) — Geolocation
-- [`web-platform/gesture-event`](references/web-platform/gesture-event.md) — GestureEvent
-- [`web-platform/get-computed-style`](references/web-platform/get-computed-style.md) — getComputedStyle
-- [`web-platform/get-user-media`](references/web-platform/get-user-media.md) — getUserMedia
-- [`web-platform/headers`](references/web-platform/headers.md) — Headers
-- [`web-platform/html-input-element-show-picker`](references/web-platform/html-input-element-show-picker.md) — HTMLInputElement.showPicker()
-- [`web-platform/image-bitmap`](references/web-platform/image-bitmap.md) — ImageBitmap
-- [`web-platform/image-data`](references/web-platform/image-data.md) — ImageData
-- [`web-platform/indexed-db`](references/web-platform/indexed-db.md) — IndexedDB
-- [`web-platform/input-event`](references/web-platform/input-event.md) — InputEvent
-- [`web-platform/input-type-color`](references/web-platform/input-type-color.md) — <input type=color>
-- [`web-platform/input-type-file`](references/web-platform/input-type-file.md) — <input type=file>
-- [`web-platform/intersection-observer`](references/web-platform/intersection-observer.md) — IntersectionObserver
-- [`web-platform/keyboard-event`](references/web-platform/keyboard-event.md) — KeyboardEvent
-- [`web-platform/launch-queue`](references/web-platform/launch-queue.md) — launchQueue
-- [`web-platform/local-storage`](references/web-platform/local-storage.md) — localStorage
-- [`web-platform/match-media`](references/web-platform/match-media.md) — matchMedia
-- [`web-platform/media-devices`](references/web-platform/media-devices.md) — MediaDevices
-- [`web-platform/media-metadata`](references/web-platform/media-metadata.md) — MediaMetadata
-- [`web-platform/media-recorder`](references/web-platform/media-recorder.md) — MediaRecorder
-- [`web-platform/media-stream`](references/web-platform/media-stream.md) — MediaStream
-- [`web-platform/message-channel`](references/web-platform/message-channel.md) — MessageChannel
-- [`web-platform/mouse-event`](references/web-platform/mouse-event.md) — MouseEvent
-- [`web-platform/mutation-observer`](references/web-platform/mutation-observer.md) — MutationObserver
-- [`web-platform/navigator-can-share`](references/web-platform/navigator-can-share.md) — navigator.canShare
-- [`web-platform/navigator-clear-app-badge`](references/web-platform/navigator-clear-app-badge.md) — navigator.clearAppBadge
-- [`web-platform/navigator-connection`](references/web-platform/navigator-connection.md) — navigator.connection
-- [`web-platform/navigator-get-battery`](references/web-platform/navigator-get-battery.md) — navigator.getBattery
-- [`web-platform/navigator-language`](references/web-platform/navigator-language.md) — navigator.language
-- [`web-platform/navigator-languages`](references/web-platform/navigator-languages.md) — navigator.languages
-- [`web-platform/navigator-locks`](references/web-platform/navigator-locks.md) — navigator.locks
-- [`web-platform/navigator-media-session`](references/web-platform/navigator-media-session.md) — navigator.mediaSession
-- [`web-platform/navigator-permissions-query`](references/web-platform/navigator-permissions-query.md) — navigator.permissions.query
-- [`web-platform/navigator-send-beacon`](references/web-platform/navigator-send-beacon.md) — navigator.sendBeacon
-- [`web-platform/navigator-set-app-badge`](references/web-platform/navigator-set-app-badge.md) — navigator.setAppBadge
-- [`web-platform/navigator-share`](references/web-platform/navigator-share.md) — navigator.share
-- [`web-platform/navigator-storage`](references/web-platform/navigator-storage.md) — navigator.storage
-- [`web-platform/navigator-user-activation`](references/web-platform/navigator-user-activation.md) — navigator.userActivation
-- [`web-platform/navigator-user-agent-data`](references/web-platform/navigator-user-agent-data.md) — navigator.userAgentData
-- [`web-platform/navigator-wake-lock`](references/web-platform/navigator-wake-lock.md) — navigator.wakeLock
-- [`web-platform/navigator-window-controls-overlay`](references/web-platform/navigator-window-controls-overlay.md) — navigator.windowControlsOverlay
-- [`web-platform/notification`](references/web-platform/notification.md) — Notification
-- [`web-platform/offscreen-canvas`](references/web-platform/offscreen-canvas.md) — OffscreenCanvas
-- [`web-platform/onerror`](references/web-platform/onerror.md) — onerror
-- [`web-platform/passkeys`](references/web-platform/passkeys.md) — Passkeys
-- [`web-platform/path2d`](references/web-platform/path2d.md) — Path2D
-- [`web-platform/performance-mark`](references/web-platform/performance-mark.md) — performance.mark
-- [`web-platform/performance-measure`](references/web-platform/performance-measure.md) — performance.measure
-- [`web-platform/performance-now`](references/web-platform/performance-now.md) — performance.now()
-- [`web-platform/performance-observer`](references/web-platform/performance-observer.md) — PerformanceObserver
-- [`web-platform/performance-time-origin`](references/web-platform/performance-time-origin.md) — performance.timeOrigin
-- [`web-platform/pointer-event`](references/web-platform/pointer-event.md) — PointerEvent
-- [`web-platform/pointer-event-altitude-angle`](references/web-platform/pointer-event-altitude-angle.md) — PointerEvent.altitudeAngle
-- [`web-platform/pointer-event-get-coalesced-events`](references/web-platform/pointer-event-get-coalesced-events.md) — PointerEvent.getCoalescedEvents()
-- [`web-platform/pointer-event-get-predicted-events`](references/web-platform/pointer-event-get-predicted-events.md) — PointerEvent.getPredictedEvents()
-- [`web-platform/pointer-event-pointer-type`](references/web-platform/pointer-event-pointer-type.md) — PointerEvent.pointerType
-- [`web-platform/pointer-event-pressure`](references/web-platform/pointer-event-pressure.md) — PointerEvent.pressure
-- [`web-platform/pointer-event-tangential-pressure`](references/web-platform/pointer-event-tangential-pressure.md) — PointerEvent.tangentialPressure
-- [`web-platform/pointer-event-tilt-x`](references/web-platform/pointer-event-tilt-x.md) — PointerEvent.tiltX
-- [`web-platform/pointer-event-twist`](references/web-platform/pointer-event-twist.md) — PointerEvent.twist
-- [`web-platform/pointer-lock`](references/web-platform/pointer-lock.md) — Pointer Lock
-- [`web-platform/pointerrawupdate`](references/web-platform/pointerrawupdate.md) — pointerrawupdate
-- [`web-platform/pressure-observer`](references/web-platform/pressure-observer.md) — PressureObserver
-- [`web-platform/prompt`](references/web-platform/prompt.md) — prompt
-- [`web-platform/queue-microtask`](references/web-platform/queue-microtask.md) — queueMicrotask
-- [`web-platform/range`](references/web-platform/range.md) — Range
-- [`web-platform/readable-stream`](references/web-platform/readable-stream.md) — ReadableStream
-- [`web-platform/report-error`](references/web-platform/report-error.md) — reportError
-- [`web-platform/request`](references/web-platform/request.md) — Request
-- [`web-platform/request-animation-frame`](references/web-platform/request-animation-frame.md) — requestAnimationFrame
-- [`web-platform/request-idle-callback`](references/web-platform/request-idle-callback.md) — requestIdleCallback
-- [`web-platform/resize-observer`](references/web-platform/resize-observer.md) — ResizeObserver
-- [`web-platform/response`](references/web-platform/response.md) — Response
-- [`web-platform/scroll-into-view`](references/web-platform/scroll-into-view.md) — scrollIntoView
-- [`web-platform/selection`](references/web-platform/selection.md) — Selection
-- [`web-platform/service-workers`](references/web-platform/service-workers.md) — Service workers
-- [`web-platform/session-storage`](references/web-platform/session-storage.md) — sessionStorage
-- [`web-platform/set-interval`](references/web-platform/set-interval.md) — setInterval
-- [`web-platform/set-timeout`](references/web-platform/set-timeout.md) — setTimeout
-- [`web-platform/shadow-dom`](references/web-platform/shadow-dom.md) — Shadow DOM
-- [`web-platform/shared-worker`](references/web-platform/shared-worker.md) — SharedWorker
-- [`web-platform/showpicker`](references/web-platform/showpicker.md) — showpicker
-- [`web-platform/sk-surface`](references/web-platform/sk-surface.md) — <sk-surface>
-- [`web-platform/smooth-scrolling`](references/web-platform/smooth-scrolling.md) — Smooth scrolling
-- [`web-platform/spatial-audio`](references/web-platform/spatial-audio.md) — Spatial audio
-- [`web-platform/structured-clone`](references/web-platform/structured-clone.md) — structuredClone
-- [`web-platform/subtle-crypto`](references/web-platform/subtle-crypto.md) — SubtleCrypto
-- [`web-platform/text-decoder`](references/web-platform/text-decoder.md) — TextDecoder
-- [`web-platform/text-encoder`](references/web-platform/text-encoder.md) — TextEncoder
-- [`web-platform/touch-event`](references/web-platform/touch-event.md) — TouchEvent
-- [`web-platform/transform-stream`](references/web-platform/transform-stream.md) — TransformStream
-- [`web-platform/ui-event`](references/web-platform/ui-event.md) — UIEvent
-- [`web-platform/url`](references/web-platform/url.md) — URL
-- [`web-platform/url-pattern`](references/web-platform/url-pattern.md) — URLPattern
-- [`web-platform/url-search-params`](references/web-platform/url-search-params.md) — URLSearchParams
-- [`web-platform/vibration`](references/web-platform/vibration.md) — Vibration
-- [`web-platform/video`](references/web-platform/video.md) — <video>
-- [`web-platform/view-transitions`](references/web-platform/view-transitions.md) — View Transitions
-- [`web-platform/web-animations`](references/web-platform/web-animations.md) — Web Animations
-- [`web-platform/web-audio`](references/web-platform/web-audio.md) — Web Audio
-- [`web-platform/web-bluetooth`](references/web-platform/web-bluetooth.md) — Web Bluetooth
-- [`web-platform/web-serial`](references/web-platform/web-serial.md) — Web Serial
-- [`web-platform/web-socket`](references/web-platform/web-socket.md) — WebSocket
-- [`web-platform/web-socket-stream`](references/web-platform/web-socket-stream.md) — WebSocketStream
-- [`web-platform/web-workers`](references/web-platform/web-workers.md) — Web Workers
-- [`web-platform/webcodecs`](references/web-platform/webcodecs.md) — WebCodecs
-- [`web-platform/webgl`](references/web-platform/webgl.md) — WebGL
-- [`web-platform/webgl-2`](references/web-platform/webgl-2.md) — WebGL 2
-- [`web-platform/webgpu`](references/web-platform/webgpu.md) — WebGPU
-- [`web-platform/webhid`](references/web-platform/webhid.md) — WebHID
-- [`web-platform/webrtc`](references/web-platform/webrtc.md) — WebRTC
-- [`web-platform/webusb`](references/web-platform/webusb.md) — WebUSB
-- [`web-platform/wheel-event`](references/web-platform/wheel-event.md) — WheelEvent
-- [`web-platform/window-open`](references/web-platform/window-open.md) — window.open
-- [`web-platform/writable-stream`](references/web-platform/writable-stream.md) — WritableStream
-- [`web-platform/xml-http-request`](references/web-platform/xml-http-request.md) — XMLHttpRequest
-- [`web-platform/xml-serializer`](references/web-platform/xml-serializer.md) — XMLSerializer
-- [`window-api`](references/window-api.md) — Window API
-- [`window-api/always-on-top`](references/window-api/always-on-top.md) — appWindow.alwaysOnTop
-- [`window-api/app-region`](references/window-api/app-region.md) — app-region
-- [`window-api/app-tray`](references/window-api/app-tray.md) — appTray
-- [`window-api/app-window`](references/window-api/app-window.md) — appWindow
-- [`window-api/backdrop`](references/window-api/backdrop.md) — appWindow.backdrop
-- [`window-api/center`](references/window-api/center.md) — appWindow.center()
-- [`window-api/chrome`](references/window-api/chrome.md) — appWindow.chrome
-- [`window-api/clear-app-badge`](references/window-api/clear-app-badge.md) — navigator.clearAppBadge()
-- [`window-api/close`](references/window-api/close.md) — appWindow.close()
-- [`window-api/config-id`](references/window-api/config-id.md) — id
-- [`window-api/config-macos-icon`](references/window-api/config-macos-icon.md) — macos.icon
-- [`window-api/config-raise-on-second-instance`](references/window-api/config-raise-on-second-instance.md) — raiseOnSecondInstance
-- [`window-api/config-single-instance`](references/window-api/config-single-instance.md) — singleInstance
-- [`window-api/config-window`](references/window-api/config-window.md) — window
-- [`window-api/config-window-always-on-top`](references/window-api/config-window-always-on-top.md) — window.alwaysOnTop
-- [`window-api/config-window-backdrop`](references/window-api/config-window-backdrop.md) — window.backdrop
-- [`window-api/config-window-center`](references/window-api/config-window-center.md) — window.center
-- [`window-api/config-window-devtools`](references/window-api/config-window-devtools.md) — window.devtools
-- [`window-api/config-window-focus`](references/window-api/config-window-focus.md) — window.focus
-- [`window-api/config-window-frame`](references/window-api/config-window-frame.md) — window.frame
-- [`window-api/config-window-height`](references/window-api/config-window-height.md) — window.height
-- [`window-api/config-window-low-latency-surface`](references/window-api/config-window-low-latency-surface.md) — window.lowLatencySurface
-- [`window-api/config-window-maximizable`](references/window-api/config-window-maximizable.md) — window.maximizable
-- [`window-api/config-window-min-height`](references/window-api/config-window-min-height.md) — window.minHeight
-- [`window-api/config-window-min-width`](references/window-api/config-window-min-width.md) — window.minWidth
-- [`window-api/config-window-minimizable`](references/window-api/config-window-minimizable.md) — window.minimizable
-- [`window-api/config-window-monitor`](references/window-api/config-window-monitor.md) — window.monitor
-- [`window-api/config-window-opacity`](references/window-api/config-window-opacity.md) — window.opacity
-- [`window-api/config-window-resizable`](references/window-api/config-window-resizable.md) — window.resizable
-- [`window-api/config-window-theme`](references/window-api/config-window-theme.md) — window.theme
-- [`window-api/config-window-title`](references/window-api/config-window-title.md) — window.title
-- [`window-api/config-window-title-bar-fallback`](references/window-api/config-window-title-bar-fallback.md) — window.titleBarFallback
-- [`window-api/config-window-title-bar-height`](references/window-api/config-window-title-bar-height.md) — window.titleBarHeight
-- [`window-api/config-window-title-bar-overlay`](references/window-api/config-window-title-bar-overlay.md) — window.titleBarOverlay
-- [`window-api/config-window-title-bar-overlay-color`](references/window-api/config-window-title-bar-overlay-color.md) — window.titleBarOverlay.color
-- [`window-api/config-window-title-bar-overlay-height`](references/window-api/config-window-title-bar-overlay-height.md) — window.titleBarOverlay.height
-- [`window-api/config-window-title-bar-overlay-symbol-color`](references/window-api/config-window-title-bar-overlay-symbol-color.md) — window.titleBarOverlay.symbolColor
-- [`window-api/config-window-title-bar-style`](references/window-api/config-window-title-bar-style.md) — window.titleBarStyle
-- [`window-api/config-window-visible-on-all-workspaces`](references/window-api/config-window-visible-on-all-workspaces.md) — window.visibleOnAllWorkspaces
-- [`window-api/config-window-width`](references/window-api/config-window-width.md) — window.width
-- [`window-api/config-window-x`](references/window-api/config-window-x.md) — window.x
-- [`window-api/config-window-y`](references/window-api/config-window-y.md) — window.y
-- [`window-api/config-windows-icon`](references/window-api/config-windows-icon.md) — windows.icon
-- [`window-api/define-window`](references/window-api/define-window.md) — defineWindow()
-- [`window-api/device-pixel-ratio`](references/window-api/device-pixel-ratio.md) — window.devicePixelRatio
-- [`window-api/display-mode`](references/window-api/display-mode.md) — @media (display-mode)
-- [`window-api/document-has-focus`](references/window-api/document-has-focus.md) — document.hasFocus()
-- [`window-api/document-title`](references/window-api/document-title.md) — document.title
-- [`window-api/document-visibility-state`](references/window-api/document-visibility-state.md) — document.visibilityState / hidden
-- [`window-api/effective-backdrop`](references/window-api/effective-backdrop.md) — appWindow.effectiveBackdrop
-- [`window-api/env-titlebar-area`](references/window-api/env-titlebar-area.md) — env(titlebar-area-*)
-- [`window-api/event-backdropchange`](references/window-api/event-backdropchange.md) — backdropchange
-- [`window-api/event-beforeunload`](references/window-api/event-beforeunload.md) — beforeunload
-- [`window-api/event-blur`](references/window-api/event-blur.md) — blur
-- [`window-api/event-change`](references/window-api/event-change.md) — change (MediaQueryList)
-- [`window-api/event-close-requested`](references/window-api/event-close-requested.md) — close-requested
-- [`window-api/event-document-fullscreenchange`](references/window-api/event-document-fullscreenchange.md) — fullscreenchange (element)
-- [`window-api/event-focus`](references/window-api/event-focus.md) — focus
-- [`window-api/event-fullscreencancel`](references/window-api/event-fullscreencancel.md) — fullscreencancel (appWindow)
-- [`window-api/event-fullscreenchange`](references/window-api/event-fullscreenchange.md) — fullscreenchange (appWindow)
-- [`window-api/event-fullscreenerror`](references/window-api/event-fullscreenerror.md) — fullscreenerror
-- [`window-api/event-fullscreenwillchange`](references/window-api/event-fullscreenwillchange.md) — fullscreenwillchange (appWindow)
-- [`window-api/event-geometrychange`](references/window-api/event-geometrychange.md) — geometrychange
-- [`window-api/event-load`](references/window-api/event-load.md) — DOMContentLoaded / load
-- [`window-api/event-maximize`](references/window-api/event-maximize.md) — maximize
-- [`window-api/event-minimize`](references/window-api/event-minimize.md) — minimize
-- [`window-api/event-move`](references/window-api/event-move.md) — move
-- [`window-api/event-pagehide`](references/window-api/event-pagehide.md) — pagehide
-- [`window-api/event-resize`](references/window-api/event-resize.md) — resize
-- [`window-api/event-restore`](references/window-api/event-restore.md) — restore
-- [`window-api/event-unload`](references/window-api/event-unload.md) — unload
-- [`window-api/event-unmaximize`](references/window-api/event-unmaximize.md) — unmaximize
-- [`window-api/event-visibilitychange`](references/window-api/event-visibilitychange.md) — visibilitychange
-- [`window-api/exit-fullscreen`](references/window-api/exit-fullscreen.md) — document.exitFullscreen()
-- [`window-api/fullscreen-element`](references/window-api/fullscreen-element.md) — document.fullscreenElement
-- [`window-api/fullscreen-enabled`](references/window-api/fullscreen-enabled.md) — document.fullscreenEnabled
-- [`window-api/get-bounds`](references/window-api/get-bounds.md) — appWindow.getBounds()
-- [`window-api/get-content-bounds`](references/window-api/get-content-bounds.md) — appWindow.getContentBounds()
-- [`window-api/get-current-window`](references/window-api/get-current-window.md) — getCurrentWindow()
-- [`window-api/get-titlebar-area-rect`](references/window-api/get-titlebar-area-rect.md) — navigator.windowControlsOverlay.getTitlebarAreaRect()
-- [`window-api/get-window-buttons-rect`](references/window-api/get-window-buttons-rect.md) — appWindow.getWindowButtonsRect()
-- [`window-api/hide`](references/window-api/hide.md) — appWindow.hide()
-- [`window-api/inner-width`](references/window-api/inner-width.md) — window.innerWidth / innerHeight
-- [`window-api/is-focused`](references/window-api/is-focused.md) — appWindow.isFocused()
-- [`window-api/is-fullscreen`](references/window-api/is-fullscreen.md) — appWindow.isFullscreen()
-- [`window-api/is-maximized`](references/window-api/is-maximized.md) — appWindow.isMaximized()
-- [`window-api/is-minimized`](references/window-api/is-minimized.md) — appWindow.isMinimized()
-- [`window-api/is-visible`](references/window-api/is-visible.md) — appWindow.isVisible()
-- [`window-api/match-media`](references/window-api/match-media.md) — window.matchMedia()
-- [`window-api/maximize`](references/window-api/maximize.md) — appWindow.maximize()
-- [`window-api/minimize`](references/window-api/minimize.md) — appWindow.minimize()
-- [`window-api/move-by`](references/window-api/move-by.md) — window.moveBy()
-- [`window-api/move-to`](references/window-api/move-to.md) — window.moveTo()
-- [`window-api/ongeometrychange`](references/window-api/ongeometrychange.md) — navigator.windowControlsOverlay.ongeometrychange
-- [`window-api/opacity`](references/window-api/opacity.md) — appWindow.opacity
-- [`window-api/outer-width`](references/window-api/outer-width.md) — window.outerWidth / outerHeight
-- [`window-api/request-fullscreen`](references/window-api/request-fullscreen.md) — Element.requestFullscreen()
-- [`window-api/resize-by`](references/window-api/resize-by.md) — window.resizeBy()
-- [`window-api/resize-to`](references/window-api/resize-to.md) — window.resizeTo()
-- [`window-api/restore`](references/window-api/restore.md) — appWindow.restore()
-- [`window-api/scale-factor`](references/window-api/scale-factor.md) — appWindow.scaleFactor
-- [`window-api/screen`](references/window-api/screen.md) — window.screen
-- [`window-api/screen-orientation`](references/window-api/screen-orientation.md) — screen.orientation
-- [`window-api/screen-x`](references/window-api/screen-x.md) — window.screenX / screenY
-- [`window-api/set-app-badge`](references/window-api/set-app-badge.md) — navigator.setAppBadge()
-- [`window-api/set-aspect-ratio`](references/window-api/set-aspect-ratio.md) — appWindow.setAspectRatio()
-- [`window-api/set-bounds`](references/window-api/set-bounds.md) — appWindow.setBounds()
-- [`window-api/set-content-bounds`](references/window-api/set-content-bounds.md) — appWindow.setContentBounds()
-- [`window-api/set-fullscreen`](references/window-api/set-fullscreen.md) — appWindow.setFullscreen()
-- [`window-api/set-max-size`](references/window-api/set-max-size.md) — appWindow.setMaxSize()
-- [`window-api/set-min-size`](references/window-api/set-min-size.md) — appWindow.setMinSize()
-- [`window-api/set-title-bar-overlay`](references/window-api/set-title-bar-overlay.md) — appWindow.setTitleBarOverlay()
-- [`window-api/set-traffic-light-position`](references/window-api/set-traffic-light-position.md) — appWindow.setTrafficLightPosition()
-- [`window-api/set-window-buttons-visible`](references/window-api/set-window-buttons-visible.md) — appWindow.setWindowButtonsVisible()
-- [`window-api/show`](references/window-api/show.md) — appWindow.show()
-- [`window-api/sk-window`](references/window-api/sk-window.md) — <SkWindow>
-- [`window-api/sk-window-activate`](references/window-api/sk-window-activate.md) — <SkWindow activate>
-- [`window-api/sk-window-always-on-top`](references/window-api/sk-window-always-on-top.md) — <SkWindow alwaysOnTop>
-- [`window-api/sk-window-aspect-ratio`](references/window-api/sk-window-aspect-ratio.md) — <SkWindow aspectRatio>
-- [`window-api/sk-window-backdrop`](references/window-api/sk-window-backdrop.md) — <SkWindow backdrop>
-- [`window-api/sk-window-bounds`](references/window-api/sk-window-bounds.md) — <SkWindow bounds>
-- [`window-api/sk-window-chrome`](references/window-api/sk-window-chrome.md) — <SkWindow chrome>
-- [`window-api/sk-window-content-protection`](references/window-api/sk-window-content-protection.md) — <SkWindow contentProtection>
-- [`window-api/sk-window-cover`](references/window-api/sk-window-cover.md) — <SkWindow cover>
-- [`window-api/sk-window-creation-time-props`](references/window-api/sk-window-creation-time-props.md) — SK_WINDOW_CREATION_TIME_PROPS
-- [`window-api/sk-window-el`](references/window-api/sk-window-el.md) — <SkWindow> el
-- [`window-api/sk-window-event-blur`](references/window-api/sk-window-event-blur.md) — <SkWindow @blur>
-- [`window-api/sk-window-event-close`](references/window-api/sk-window-event-close.md) — <SkWindow @close>
-- [`window-api/sk-window-event-focus`](references/window-api/sk-window-event-focus.md) — <SkWindow @focus>
-- [`window-api/sk-window-event-hide`](references/window-api/sk-window-event-hide.md) — <SkWindow @hide>
-- [`window-api/sk-window-event-open`](references/window-api/sk-window-event-open.md) — <SkWindow @open>
-- [`window-api/sk-window-event-resize`](references/window-api/sk-window-event-resize.md) — <SkWindow @resize>
-- [`window-api/sk-window-event-show`](references/window-api/sk-window-event-show.md) — <SkWindow @show>
-- [`window-api/sk-window-focusable`](references/window-api/sk-window-focusable.md) — <SkWindow focusable>
-- [`window-api/sk-window-full-resolution`](references/window-api/sk-window-full-resolution.md) — <SkWindow fullResolution>
-- [`window-api/sk-window-height`](references/window-api/sk-window-height.md) — <SkWindow> height
-- [`window-api/sk-window-ignore-mouse-events`](references/window-api/sk-window-ignore-mouse-events.md) — <SkWindow ignoreMouseEvents>
-- [`window-api/sk-window-low-latency-surface`](references/window-api/sk-window-low-latency-surface.md) — <SkWindow lowLatencySurface>
-- [`window-api/sk-window-map-from-main`](references/window-api/sk-window-map-from-main.md) — <SkWindow> mapFromMain()
-- [`window-api/sk-window-max-height`](references/window-api/sk-window-max-height.md) — <SkWindow maxHeight>
-- [`window-api/sk-window-max-width`](references/window-api/sk-window-max-width.md) — <SkWindow maxWidth>
-- [`window-api/sk-window-min-height`](references/window-api/sk-window-min-height.md) — <SkWindow minHeight>
-- [`window-api/sk-window-min-width`](references/window-api/sk-window-min-width.md) — <SkWindow minWidth>
-- [`window-api/sk-window-monitor`](references/window-api/sk-window-monitor.md) — <SkWindow monitor>
-- [`window-api/sk-window-opacity`](references/window-api/sk-window-opacity.md) — <SkWindow opacity>
-- [`window-api/sk-window-resizable`](references/window-api/sk-window-resizable.md) — <SkWindow resizable>
-- [`window-api/sk-window-scale`](references/window-api/sk-window-scale.md) — <SkWindow> scale
-- [`window-api/sk-window-taskbar`](references/window-api/sk-window-taskbar.md) — <SkWindow taskbar>
-- [`window-api/sk-window-title`](references/window-api/sk-window-title.md) — <SkWindow title>
-- [`window-api/sk-window-title-bar-height`](references/window-api/sk-window-title-bar-height.md) — <SkWindow titleBarHeight>
-- [`window-api/sk-window-traffic-light-position`](references/window-api/sk-window-traffic-light-position.md) — <SkWindow trafficLightPosition>
-- [`window-api/sk-window-visible`](references/window-api/sk-window-visible.md) — <SkWindow visible>
-- [`window-api/sk-window-visible-on-all-workspaces`](references/window-api/sk-window-visible-on-all-workspaces.md) — <SkWindow visibleOnAllWorkspaces>
-- [`window-api/sk-window-width`](references/window-api/sk-window-width.md) — <SkWindow> width
-- [`window-api/sk-window-window-id`](references/window-api/sk-window-window-id.md) — <SkWindow> windowId
-- [`window-api/start-dragging`](references/window-api/start-dragging.md) — appWindow.startDragging()
-- [`window-api/start-resize-dragging`](references/window-api/start-resize-dragging.md) — appWindow.startResizeDragging()
-- [`window-api/theme`](references/window-api/theme.md) — appWindow.theme
-- [`window-api/title`](references/window-api/title.md) — appWindow.title
-- [`window-api/toggle-maximize`](references/window-api/toggle-maximize.md) — appWindow.toggleMaximize()
-- [`window-api/unmaximize`](references/window-api/unmaximize.md) — appWindow.unmaximize()
-- [`window-api/visible`](references/window-api/visible.md) — navigator.windowControlsOverlay.visible
-- [`window-api/visible-on-all-workspaces`](references/window-api/visible-on-all-workspaces.md) — appWindow.visibleOnAllWorkspaces
-- [`window-api/window-blur`](references/window-api/window-blur.md) — window.blur()
-- [`window-api/window-close`](references/window-api/window-close.md) — window.close()
-- [`window-api/window-control`](references/window-api/window-control.md) — --window-control
-- [`window-api/window-controls-overlay`](references/window-api/window-controls-overlay.md) — navigator.windowControlsOverlay
-- [`window-api/window-focus`](references/window-api/window-focus.md) — window.focus()
-- [`window-api/window-open`](references/window-api/window-open.md) — window.open()
+[Topic index](INDEX.md) · [Agent instructions](SKILL.md)
+
+
+## Top-level pages
+
+- [App APIs](references/app-api.md)
+- [Architecture](references/architecture.md)
+- [Writing documentation](references/authoring.md)
+- [Skathi vs Electron vs Tauri](references/comparison.md)
+- [The runtime model](references/concepts.md)
+- [CSS coverage](references/css.md)
+- [Vue, naturally native.](references/introduction.md)
+- [Your first native app](references/quick-start.md)
+- [Shader library](references/shaders.md)
+- [sk check](references/sk-check.md)
+- [sk.config.json](references/sk-config.md)
+- [Skathi modules](references/std.md)
+- [Web platform coverage](references/web-platform.md)
+- [Window API](references/window-api.md)
+
+## app-api
+
+- [appCapture](references/app-api/app-capture.md)
+- [AppDesktopError](references/app-api/app-desktop-error.md)
+- [appDevtools](references/app-api/app-devtools.md)
+- [appFiles](references/app-api/app-files.md)
+- [appHaptics](references/app-api/app-haptics.md)
+- [appHost](references/app-api/app-host.md)
+- [appHotkeys](references/app-api/app-hotkeys.md)
+- [appLaunch](references/app-api/app-launch.md)
+- [appLocale](references/app-api/app-locale.md)
+- [appNotifications](references/app-api/app-notifications.md)
+- [appPermissions](references/app-api/app-permissions.md)
+- [appShell](references/app-api/app-shell.md)
+- [appStorage](references/app-api/app-storage.md)
+- [appTray](references/app-api/app-tray.md)
+- [appCapture.getSources()](references/app-api/capture-get-sources.md)
+- [appCapture.permission()](references/app-api/capture-permission.md)
+- [appCapture.permissionHint()](references/app-api/capture-permission-hint.md)
+- [appCapture.requestPermission()](references/app-api/capture-request-permission.md)
+- [appCapture.setPendingSource()](references/app-api/capture-set-pending-source.md)
+- [appDevtools.enable() / disable()](references/app-api/devtools-enable.md)
+- [appDevtools.info()](references/app-api/devtools-info.md)
+- [appDevtools.onChange()](references/app-api/devtools-on-change.md)
+- [appDevtools.open()](references/app-api/devtools-open.md)
+- [appHost.available / functions](references/app-api/host-available.md)
+- [appHost.call()](references/app-api/host-call.md)
+- [appHost.on() / off()](references/app-api/host-on.md)
+- [appHotkeys.cancelCapture()](references/app-api/hotkeys-cancel-capture.md)
+- [appHotkeys.captureOnce()](references/app-api/hotkeys-capture-once.md)
+- [HotkeyChord](references/app-api/hotkeys-chord.md)
+- [appHotkeys.onFired()](references/app-api/hotkeys-on-fired.md)
+- [appHotkeys.requestAccessibility()](references/app-api/hotkeys-request-accessibility.md)
+- [appHotkeys.restart()](references/app-api/hotkeys-restart.md)
+- [appHotkeys.setBindings()](references/app-api/hotkeys-set-bindings.md)
+- [appHotkeys.status()](references/app-api/hotkeys-status.md)
+- [appLaunch.argv / cwd / paths](references/app-api/launch-argv.md)
+- [appLaunch launch event](references/app-api/launch-event.md)
+- [appLaunch.isProtocolRegistered()](references/app-api/launch-is-protocol-registered.md)
+- [appLaunch.registerProtocol()](references/app-api/launch-register-protocol.md)
+- [appLaunch.singleInstance](references/app-api/launch-single-instance.md)
+- [appLaunch.unregisterProtocol()](references/app-api/launch-unregister-protocol.md)
+- [appLaunch.url](references/app-api/launch-url.md)
+- [appLocale.define()](references/app-api/locale-define.md)
+- [appLocale.language](references/app-api/locale-language.md)
+- [appLocale.resolved / available](references/app-api/locale-resolved.md)
+- [appLocale.t()](references/app-api/locale-t.md)
+- [import … from "native:&lt;name&gt;"](references/app-api/native-modules.md)
+- [appPermissions change event](references/app-api/permissions-change.md)
+- [appPermissions.list()](references/app-api/permissions-list.md)
+- [appPermissions.names / platform](references/app-api/permissions-names.md)
+- [appPermissions.query()](references/app-api/permissions-query.md)
+- [appPermissions.request()](references/app-api/permissions-request.md)
+- [appShell.openExternal()](references/app-api/shell-open-external.md)
+- [appShell.openPath()](references/app-api/shell-open-path.md)
+- [appShell.showItemInFolder()](references/app-api/shell-show-item-in-folder.md)
+- [appShell.trashItem()](references/app-api/shell-trash-item.md)
+- [appStorage.encrypted](references/app-api/storage-encrypted.md)
+- [appStorage.flush()](references/app-api/storage-flush.md)
+- [appStorage.folder](references/app-api/storage-folder.md)
+- [appStorage.getUserFolder()](references/app-api/storage-get-user-folder.md)
+- [appStorage.info()](references/app-api/storage-info.md)
+- [appStorage.setStorageFolder()](references/app-api/storage-set-storage-folder.md)
+- [appTray.available](references/app-api/tray-available.md)
+- [TrayOptions.icon](references/app-api/tray-icon.md)
+- [TrayMenuItem](references/app-api/tray-menu.md)
+- [appTray.set()](references/app-api/tray-set.md)
+
+## css
+
+- [accent-color](references/css/accent-color.md)
+- [align-content](references/css/align-content.md)
+- [align-items](references/css/align-items.md)
+- [align-self](references/css/align-self.md)
+- [all](references/css/all.md)
+- [anchor-name](references/css/anchor-name.md)
+- [animation](references/css/animation.md)
+- [animation-composition](references/css/animation-composition.md)
+- [animation-delay](references/css/animation-delay.md)
+- [animation-direction](references/css/animation-direction.md)
+- [animation-duration](references/css/animation-duration.md)
+- [animation-fill-mode](references/css/animation-fill-mode.md)
+- [animation-iteration-count](references/css/animation-iteration-count.md)
+- [animation-name](references/css/animation-name.md)
+- [animation-play-state](references/css/animation-play-state.md)
+- [animation-range](references/css/animation-range.md)
+- [animation-range-end](references/css/animation-range-end.md)
+- [animation-range-start](references/css/animation-range-start.md)
+- [animation-timeline](references/css/animation-timeline.md)
+- [animation-timing-function](references/css/animation-timing-function.md)
+- [app-region](references/css/app-region.md)
+- [appearance](references/css/appearance.md)
+- [aspect-ratio](references/css/aspect-ratio.md)
+- [@container](references/css/at-container.md)
+- [@counter-style](references/css/at-counter-style.md)
+- [@font-face](references/css/at-font-face.md)
+- [@font-feature-values](references/css/at-font-feature-values.md)
+- [@function](references/css/at-function.md)
+- [@haptic-pattern](references/css/at-haptic-pattern.md)
+- [@import](references/css/at-import.md)
+- [@keyframes](references/css/at-keyframes.md)
+- [@layer](references/css/at-layer.md)
+- [@media](references/css/at-media.md)
+- [@namespace](references/css/at-namespace.md)
+- [@page](references/css/at-page.md)
+- [@property](references/css/at-property.md)
+- [@scope](references/css/at-scope.md)
+- [@starting-style](references/css/at-starting-style.md)
+- [@supports](references/css/at-supports.md)
+- [@view-transition](references/css/at-view-transition.md)
+- [backdrop-filter](references/css/backdrop-filter.md)
+- [backface-visibility](references/css/backface-visibility.md)
+- [background](references/css/background.md)
+- [background-attachment](references/css/background-attachment.md)
+- [background-blend-mode](references/css/background-blend-mode.md)
+- [background-clip](references/css/background-clip.md)
+- [background-color](references/css/background-color.md)
+- [background-image](references/css/background-image.md)
+- [background-origin](references/css/background-origin.md)
+- [background-position](references/css/background-position.md)
+- [background-position-x](references/css/background-position-x.md)
+- [background-position-y](references/css/background-position-y.md)
+- [background-repeat](references/css/background-repeat.md)
+- [background-size](references/css/background-size.md)
+- [block-size](references/css/block-size.md)
+- [border](references/css/border.md)
+- [border-block](references/css/border-block.md)
+- [border-block-color](references/css/border-block-color.md)
+- [border-block-end](references/css/border-block-end.md)
+- [border-block-end-color](references/css/border-block-end-color.md)
+- [border-block-end-style](references/css/border-block-end-style.md)
+- [border-block-end-width](references/css/border-block-end-width.md)
+- [border-block-start](references/css/border-block-start.md)
+- [border-block-start-color](references/css/border-block-start-color.md)
+- [border-block-start-style](references/css/border-block-start-style.md)
+- [border-block-start-width](references/css/border-block-start-width.md)
+- [border-block-style](references/css/border-block-style.md)
+- [border-block-width](references/css/border-block-width.md)
+- [border-bottom](references/css/border-bottom.md)
+- [border-bottom-color](references/css/border-bottom-color.md)
+- [border-bottom-left-radius](references/css/border-bottom-left-radius.md)
+- [border-bottom-right-radius](references/css/border-bottom-right-radius.md)
+- [border-bottom-style](references/css/border-bottom-style.md)
+- [border-bottom-width](references/css/border-bottom-width.md)
+- [border-collapse](references/css/border-collapse.md)
+- [border-color](references/css/border-color.md)
+- [border-end-end-radius](references/css/border-end-end-radius.md)
+- [border-end-start-radius](references/css/border-end-start-radius.md)
+- [border-image](references/css/border-image.md)
+- [border-image-outset](references/css/border-image-outset.md)
+- [border-image-repeat](references/css/border-image-repeat.md)
+- [border-image-slice](references/css/border-image-slice.md)
+- [border-image-source](references/css/border-image-source.md)
+- [border-image-width](references/css/border-image-width.md)
+- [border-inline](references/css/border-inline.md)
+- [border-inline-color](references/css/border-inline-color.md)
+- [border-inline-end](references/css/border-inline-end.md)
+- [border-inline-end-color](references/css/border-inline-end-color.md)
+- [border-inline-end-style](references/css/border-inline-end-style.md)
+- [border-inline-end-width](references/css/border-inline-end-width.md)
+- [border-inline-start](references/css/border-inline-start.md)
+- [border-inline-start-color](references/css/border-inline-start-color.md)
+- [border-inline-start-style](references/css/border-inline-start-style.md)
+- [border-inline-start-width](references/css/border-inline-start-width.md)
+- [border-inline-style](references/css/border-inline-style.md)
+- [border-inline-width](references/css/border-inline-width.md)
+- [border-left](references/css/border-left.md)
+- [border-left-color](references/css/border-left-color.md)
+- [border-left-style](references/css/border-left-style.md)
+- [border-left-width](references/css/border-left-width.md)
+- [border-radius](references/css/border-radius.md)
+- [border-right](references/css/border-right.md)
+- [border-right-color](references/css/border-right-color.md)
+- [border-right-style](references/css/border-right-style.md)
+- [border-right-width](references/css/border-right-width.md)
+- [border-spacing](references/css/border-spacing.md)
+- [border-start-end-radius](references/css/border-start-end-radius.md)
+- [border-start-start-radius](references/css/border-start-start-radius.md)
+- [border-style](references/css/border-style.md)
+- [border-top](references/css/border-top.md)
+- [border-top-color](references/css/border-top-color.md)
+- [border-top-left-radius](references/css/border-top-left-radius.md)
+- [border-top-right-radius](references/css/border-top-right-radius.md)
+- [border-top-style](references/css/border-top-style.md)
+- [border-top-width](references/css/border-top-width.md)
+- [border-width](references/css/border-width.md)
+- [bottom](references/css/bottom.md)
+- [box-align](references/css/box-align.md)
+- [box-decoration-break](references/css/box-decoration-break.md)
+- [box-direction](references/css/box-direction.md)
+- [box-flex](references/css/box-flex.md)
+- [box-flex-group](references/css/box-flex-group.md)
+- [box-lines](references/css/box-lines.md)
+- [box-ordinal-group](references/css/box-ordinal-group.md)
+- [box-orient](references/css/box-orient.md)
+- [box-pack](references/css/box-pack.md)
+- [box-shadow](references/css/box-shadow.md)
+- [box-sizing](references/css/box-sizing.md)
+- [break-after](references/css/break-after.md)
+- [break-before](references/css/break-before.md)
+- [break-inside](references/css/break-inside.md)
+- [caption-side](references/css/caption-side.md)
+- [caret](references/css/caret.md)
+- [caret-color](references/css/caret-color.md)
+- [caret-shape](references/css/caret-shape.md)
+- [clear](references/css/clear.md)
+- [clip](references/css/clip.md)
+- [clip-path](references/css/clip-path.md)
+- [clip-rule](references/css/clip-rule.md)
+- [color](references/css/color.md)
+- [color-interpolation](references/css/color-interpolation.md)
+- [color-interpolation-filters](references/css/color-interpolation-filters.md)
+- [color-rendering](references/css/color-rendering.md)
+- [color-scheme](references/css/color-scheme.md)
+- [column-count](references/css/column-count.md)
+- [column-gap](references/css/column-gap.md)
+- [column-rule](references/css/column-rule.md)
+- [column-span](references/css/column-span.md)
+- [column-width](references/css/column-width.md)
+- [columns](references/css/columns.md)
+- [contain](references/css/contain.md)
+- [contain-intrinsic-size](references/css/contain-intrinsic-size.md)
+- [container](references/css/container.md)
+- [container-name](references/css/container-name.md)
+- [container-type](references/css/container-type.md)
+- [content](references/css/content.md)
+- [content-visibility](references/css/content-visibility.md)
+- [corner](references/css/corner.md)
+- [corner-block-end-shape](references/css/corner-block-end-shape.md)
+- [corner-block-start-shape](references/css/corner-block-start-shape.md)
+- [corner-bottom-left](references/css/corner-bottom-left.md)
+- [corner-bottom-left-shape](references/css/corner-bottom-left-shape.md)
+- [corner-bottom-right](references/css/corner-bottom-right.md)
+- [corner-bottom-right-shape](references/css/corner-bottom-right-shape.md)
+- [corner-bottom-shape](references/css/corner-bottom-shape.md)
+- [corner-end-end-shape](references/css/corner-end-end-shape.md)
+- [corner-end-start-shape](references/css/corner-end-start-shape.md)
+- [corner-inline-end-shape](references/css/corner-inline-end-shape.md)
+- [corner-inline-start-shape](references/css/corner-inline-start-shape.md)
+- [corner-left-shape](references/css/corner-left-shape.md)
+- [corner-right-shape](references/css/corner-right-shape.md)
+- [corner-shape](references/css/corner-shape.md)
+- [corner-start-end-shape](references/css/corner-start-end-shape.md)
+- [corner-start-start-shape](references/css/corner-start-start-shape.md)
+- [corner-top-left](references/css/corner-top-left.md)
+- [corner-top-left-shape](references/css/corner-top-left-shape.md)
+- [corner-top-right](references/css/corner-top-right.md)
+- [corner-top-right-shape](references/css/corner-top-right-shape.md)
+- [corner-top-shape](references/css/corner-top-shape.md)
+- [counter-increment](references/css/counter-increment.md)
+- [counter-reset](references/css/counter-reset.md)
+- [counter-set](references/css/counter-set.md)
+- [cursor](references/css/cursor.md)
+- [Custom properties (`--*`)](references/css/custom-properties.md)
+- [cx](references/css/cx.md)
+- [cy](references/css/cy.md)
+- [d](references/css/d.md)
+- [&lt;dashed-function&gt;](references/css/dashed-function.md)
+- [direction](references/css/direction.md)
+- [display](references/css/display.md)
+- [dominant-baseline](references/css/dominant-baseline.md)
+- [dynamic-range-limit](references/css/dynamic-range-limit.md)
+- [Easing functions](references/css/easing-functions.md)
+- [effect-quality](references/css/effect-quality.md)
+- [empty-cells](references/css/empty-cells.md)
+- [Cascade: `!important`, specificity, source order](references/css/feature-cascade.md)
+- [CSS modules (`&lt;style module&gt;`)](references/css/feature-css-modules.md)
+- [CSS nesting](references/css/feature-css-nesting.md)
+- [Inline styles and `element.style`](references/css/feature-inline-style.md)
+- [Preprocessors (`&lt;style lang="scss"&gt;`, `less`, `stylus`)](references/css/feature-preprocessors.md)
+- [Relative colors](references/css/feature-relative-colors.md)
+- [Scoped styles (`&lt;style scoped&gt;`)](references/css/feature-scoped-styles.md)
+- [`&lt;style&gt;` blocks and global stylesheets](references/css/feature-style-blocks.md)
+- [Tailwind CSS 3.4](references/css/feature-tailwind-3.md)
+- [Tailwind CSS 4](references/css/feature-tailwind-4.md)
+- [`v-bind()` in `&lt;style&gt;`](references/css/feature-v-bind-in-css.md)
+- [Vendor-prefixed properties](references/css/feature-vendor-prefixes.md)
+- [View transitions](references/css/feature-view-transitions.md)
+- [Web Animations (`element.animate()`)](references/css/feature-web-animations.md)
+- [field-sizing](references/css/field-sizing.md)
+- [fill](references/css/fill.md)
+- [fill-opacity](references/css/fill-opacity.md)
+- [fill-rule](references/css/fill-rule.md)
+- [filter](references/css/filter.md)
+- [flex](references/css/flex.md)
+- [flex-align](references/css/flex-align.md)
+- [flex-basis](references/css/flex-basis.md)
+- [flex-direction](references/css/flex-direction.md)
+- [flex-flow](references/css/flex-flow.md)
+- [flex-grow](references/css/flex-grow.md)
+- [flex-item-align](references/css/flex-item-align.md)
+- [flex-line-pack](references/css/flex-line-pack.md)
+- [flex-negative](references/css/flex-negative.md)
+- [flex-order](references/css/flex-order.md)
+- [flex-pack](references/css/flex-pack.md)
+- [flex-positive](references/css/flex-positive.md)
+- [flex-preferred-size](references/css/flex-preferred-size.md)
+- [flex-shrink](references/css/flex-shrink.md)
+- [flex-wrap](references/css/flex-wrap.md)
+- [float](references/css/float.md)
+- [flood-color](references/css/flood-color.md)
+- [font](references/css/font.md)
+- [font-dilation](references/css/font-dilation.md)
+- [font-family](references/css/font-family.md)
+- [font-feature-settings](references/css/font-feature-settings.md)
+- [font-kerning](references/css/font-kerning.md)
+- [font-optical-sizing](references/css/font-optical-sizing.md)
+- [font-palette](references/css/font-palette.md)
+- [font-size](references/css/font-size.md)
+- [font-size-adjust](references/css/font-size-adjust.md)
+- [font-smoothing](references/css/font-smoothing.md)
+- [font-stretch](references/css/font-stretch.md)
+- [font-style](references/css/font-style.md)
+- [font-synthesis](references/css/font-synthesis.md)
+- [font-variant](references/css/font-variant.md)
+- [font-variant-caps](references/css/font-variant-caps.md)
+- [font-variant-east-asian](references/css/font-variant-east-asian.md)
+- [font-variant-ligatures](references/css/font-variant-ligatures.md)
+- [font-variant-numeric](references/css/font-variant-numeric.md)
+- [font-variation-settings](references/css/font-variation-settings.md)
+- [font-weight](references/css/font-weight.md)
+- [font-width](references/css/font-width.md)
+- [forced-color-adjust](references/css/forced-color-adjust.md)
+- [abs()](references/css/function-abs.md)
+- [acos()](references/css/function-acos.md)
+- [anchor()](references/css/function-anchor.md)
+- [anchor-size()](references/css/function-anchor-size.md)
+- [asin()](references/css/function-asin.md)
+- [atan()](references/css/function-atan.md)
+- [atan2()](references/css/function-atan2.md)
+- [attr()](references/css/function-attr.md)
+- [calc()](references/css/function-calc.md)
+- [calc-size()](references/css/function-calc-size.md)
+- [clamp()](references/css/function-clamp.md)
+- [color()](references/css/function-color.md)
+- [color-mix()](references/css/function-color-mix.md)
+- [conic-gradient()](references/css/function-conic-gradient.md)
+- [cos()](references/css/function-cos.md)
+- [cross-fade()](references/css/function-cross-fade.md)
+- [dynamic-range-limit-mix()](references/css/function-dynamic-range-limit-mix.md)
+- [element()](references/css/function-element.md)
+- [env()](references/css/function-env.md)
+- [exp()](references/css/function-exp.md)
+- [hsl()](references/css/function-hsl.md)
+- [hwb()](references/css/function-hwb.md)
+- [hypot()](references/css/function-hypot.md)
+- [image-set()](references/css/function-image-set.md)
+- [lab()](references/css/function-lab.md)
+- [lch()](references/css/function-lch.md)
+- [light-dark()](references/css/function-light-dark.md)
+- [linear-gradient()](references/css/function-linear-gradient.md)
+- [log()](references/css/function-log.md)
+- [max()](references/css/function-max.md)
+- [min()](references/css/function-min.md)
+- [mod()](references/css/function-mod.md)
+- [oklab()](references/css/function-oklab.md)
+- [oklch()](references/css/function-oklch.md)
+- [pow()](references/css/function-pow.md)
+- [radial-gradient()](references/css/function-radial-gradient.md)
+- [repeating-conic-gradient()](references/css/function-repeating-conic-gradient.md)
+- [repeating-linear-gradient()](references/css/function-repeating-linear-gradient.md)
+- [repeating-radial-gradient()](references/css/function-repeating-radial-gradient.md)
+- [rgb()](references/css/function-rgb.md)
+- [round()](references/css/function-round.md)
+- [sibling-count()](references/css/function-sibling-count.md)
+- [sibling-index()](references/css/function-sibling-index.md)
+- [sign()](references/css/function-sign.md)
+- [sin()](references/css/function-sin.md)
+- [sqrt()](references/css/function-sqrt.md)
+- [tan()](references/css/function-tan.md)
+- [var()](references/css/function-var.md)
+- [-webkit-gradient()](references/css/function-webkit-gradient.md)
+- [gap](references/css/gap.md)
+- [grid](references/css/grid.md)
+- [grid-area](references/css/grid-area.md)
+- [grid-auto-columns](references/css/grid-auto-columns.md)
+- [grid-auto-flow](references/css/grid-auto-flow.md)
+- [grid-auto-rows](references/css/grid-auto-rows.md)
+- [grid-column](references/css/grid-column.md)
+- [grid-column-end](references/css/grid-column-end.md)
+- [grid-column-start](references/css/grid-column-start.md)
+- [grid-row](references/css/grid-row.md)
+- [grid-row-end](references/css/grid-row-end.md)
+- [grid-row-start](references/css/grid-row-start.md)
+- [grid-template](references/css/grid-template.md)
+- [grid-template-areas](references/css/grid-template-areas.md)
+- [grid-template-columns](references/css/grid-template-columns.md)
+- [grid-template-rows](references/css/grid-template-rows.md)
+- [haptic](references/css/haptic.md)
+- [haptic-effect](references/css/haptic-effect.md)
+- [haptic-intensity](references/css/haptic-intensity.md)
+- [haptic-min-interval](references/css/haptic-min-interval.md)
+- [haptic-sharpness](references/css/haptic-sharpness.md)
+- [haptic-target](references/css/haptic-target.md)
+- [haptic-texture](references/css/haptic-texture.md)
+- [haptic-texture-intensity](references/css/haptic-texture-intensity.md)
+- [haptic-trigger](references/css/haptic-trigger.md)
+- [height](references/css/height.md)
+- [Hex colors](references/css/hex-colors.md)
+- [hyphenate-character](references/css/hyphenate-character.md)
+- [hyphens](references/css/hyphens.md)
+- [image-orientation](references/css/image-orientation.md)
+- [image-rendering](references/css/image-rendering.md)
+- [initial-letter](references/css/initial-letter.md)
+- [inline-size](references/css/inline-size.md)
+- [inset](references/css/inset.md)
+- [inset-block](references/css/inset-block.md)
+- [inset-block-end](references/css/inset-block-end.md)
+- [inset-block-start](references/css/inset-block-start.md)
+- [inset-inline](references/css/inset-inline.md)
+- [inset-inline-end](references/css/inset-inline-end.md)
+- [inset-inline-start](references/css/inset-inline-start.md)
+- [interactivity](references/css/interactivity.md)
+- [interpolate-size](references/css/interpolate-size.md)
+- [isolation](references/css/isolation.md)
+- [justify-content](references/css/justify-content.md)
+- [justify-items](references/css/justify-items.md)
+- [justify-self](references/css/justify-self.md)
+- [currentColor](references/css/keyword-currentcolor.md)
+- [inherit](references/css/keyword-inherit.md)
+- [initial](references/css/keyword-initial.md)
+- [revert](references/css/keyword-revert.md)
+- [transparent](references/css/keyword-transparent.md)
+- [unset](references/css/keyword-unset.md)
+- [left](references/css/left.md)
+- [letter-spacing](references/css/letter-spacing.md)
+- [lighting-color](references/css/lighting-color.md)
+- [line-break](references/css/line-break.md)
+- [line-clamp](references/css/line-clamp.md)
+- [line-height](references/css/line-height.md)
+- [line-leading](references/css/line-leading.md)
+- [line-metrics](references/css/line-metrics.md)
+- [list-style](references/css/list-style.md)
+- [list-style-image](references/css/list-style-image.md)
+- [list-style-position](references/css/list-style-position.md)
+- [list-style-type](references/css/list-style-type.md)
+- [margin](references/css/margin.md)
+- [margin-block](references/css/margin-block.md)
+- [margin-block-end](references/css/margin-block-end.md)
+- [margin-block-start](references/css/margin-block-start.md)
+- [margin-bottom](references/css/margin-bottom.md)
+- [margin-inline](references/css/margin-inline.md)
+- [margin-inline-end](references/css/margin-inline-end.md)
+- [margin-inline-start](references/css/margin-inline-start.md)
+- [margin-left](references/css/margin-left.md)
+- [margin-right](references/css/margin-right.md)
+- [margin-top](references/css/margin-top.md)
+- [marker](references/css/marker.md)
+- [marker-end](references/css/marker-end.md)
+- [marker-mid](references/css/marker-mid.md)
+- [marker-side](references/css/marker-side.md)
+- [marker-start](references/css/marker-start.md)
+- [mask](references/css/mask.md)
+- [mask-border](references/css/mask-border.md)
+- [mask-border-mode](references/css/mask-border-mode.md)
+- [mask-border-outset](references/css/mask-border-outset.md)
+- [mask-border-repeat](references/css/mask-border-repeat.md)
+- [mask-border-slice](references/css/mask-border-slice.md)
+- [mask-border-source](references/css/mask-border-source.md)
+- [mask-border-width](references/css/mask-border-width.md)
+- [mask-box-image](references/css/mask-box-image.md)
+- [mask-box-image-outset](references/css/mask-box-image-outset.md)
+- [mask-box-image-repeat](references/css/mask-box-image-repeat.md)
+- [mask-box-image-slice](references/css/mask-box-image-slice.md)
+- [mask-box-image-source](references/css/mask-box-image-source.md)
+- [mask-box-image-width](references/css/mask-box-image-width.md)
+- [mask-clip](references/css/mask-clip.md)
+- [mask-composite](references/css/mask-composite.md)
+- [mask-image](references/css/mask-image.md)
+- [mask-mode](references/css/mask-mode.md)
+- [mask-origin](references/css/mask-origin.md)
+- [mask-position](references/css/mask-position.md)
+- [mask-position-x](references/css/mask-position-x.md)
+- [mask-position-y](references/css/mask-position-y.md)
+- [mask-repeat](references/css/mask-repeat.md)
+- [mask-size](references/css/mask-size.md)
+- [mask-source-type](references/css/mask-source-type.md)
+- [mask-type](references/css/mask-type.md)
+- [max-block-size](references/css/max-block-size.md)
+- [max-height](references/css/max-height.md)
+- [max-inline-size](references/css/max-inline-size.md)
+- [max-width](references/css/max-width.md)
+- [@media (any-hover)](references/css/media-any-hover.md)
+- [@media (any-pointer)](references/css/media-any-pointer.md)
+- [@media (aspect-ratio)](references/css/media-aspect-ratio.md)
+- [@media (color)](references/css/media-color.md)
+- [@media (color-gamut)](references/css/media-color-gamut.md)
+- [@media (currently-compute-pressure)](references/css/media-currently-compute-pressure.md)
+- [@media (currently-power-scheme)](references/css/media-currently-power-scheme.md)
+- [Custom media queries](references/css/media-custom-media.md)
+- [@media (device-height)](references/css/media-device-height.md)
+- [@media (device-width)](references/css/media-device-width.md)
+- [@media (display-mode)](references/css/media-display-mode.md)
+- [@media (dynamic-range)](references/css/media-dynamic-range.md)
+- [@media (forced-colors)](references/css/media-forced-colors.md)
+- [@media (height)](references/css/media-height.md)
+- [@media (hover)](references/css/media-hover.md)
+- [@media (inverted-colors)](references/css/media-inverted-colors.md)
+- [Logical operators in media queries](references/css/media-logical-operators.md)
+- [@media (orientation)](references/css/media-orientation.md)
+- [@media (pointer)](references/css/media-pointer.md)
+- [@media (prefers-color-scheme)](references/css/media-prefers-color-scheme.md)
+- [@media (prefers-contrast)](references/css/media-prefers-contrast.md)
+- [@media (prefers-reduced-motion)](references/css/media-prefers-reduced-motion.md)
+- [@media (prefers-reduced-transparency)](references/css/media-prefers-reduced-transparency.md)
+- [Range syntax](references/css/media-range-syntax.md)
+- [@media (resolution)](references/css/media-resolution.md)
+- [@media (scripting)](references/css/media-scripting.md)
+- [Media types](references/css/media-types.md)
+- [@media (update)](references/css/media-update.md)
+- [@media (video-dynamic-range)](references/css/media-video-dynamic-range.md)
+- [@media (-webkit-device-pixel-ratio)](references/css/media-webkit-device-pixel-ratio.md)
+- [@media (width)](references/css/media-width.md)
+- [min-block-size](references/css/min-block-size.md)
+- [min-height](references/css/min-height.md)
+- [min-inline-size](references/css/min-inline-size.md)
+- [min-width](references/css/min-width.md)
+- [mix-blend-mode](references/css/mix-blend-mode.md)
+- [-moz-osx-font-smoothing](references/css/moz-osx-font-smoothing.md)
+- [Named colors](references/css/named-colors.md)
+- [object-fit](references/css/object-fit.md)
+- [object-position](references/css/object-position.md)
+- [offset-path](references/css/offset-path.md)
+- [opacity](references/css/opacity.md)
+- [order](references/css/order.md)
+- [outline](references/css/outline.md)
+- [outline-color](references/css/outline-color.md)
+- [outline-offset](references/css/outline-offset.md)
+- [outline-style](references/css/outline-style.md)
+- [outline-width](references/css/outline-width.md)
+- [overflow](references/css/overflow.md)
+- [overflow-clip-margin](references/css/overflow-clip-margin.md)
+- [overflow-wrap](references/css/overflow-wrap.md)
+- [overflow-x](references/css/overflow-x.md)
+- [overflow-y](references/css/overflow-y.md)
+- [overscroll-behavior](references/css/overscroll-behavior.md)
+- [overscroll-behavior-block](references/css/overscroll-behavior-block.md)
+- [overscroll-behavior-inline](references/css/overscroll-behavior-inline.md)
+- [overscroll-behavior-x](references/css/overscroll-behavior-x.md)
+- [overscroll-behavior-y](references/css/overscroll-behavior-y.md)
+- [padding](references/css/padding.md)
+- [padding-block](references/css/padding-block.md)
+- [padding-block-end](references/css/padding-block-end.md)
+- [padding-block-start](references/css/padding-block-start.md)
+- [padding-bottom](references/css/padding-bottom.md)
+- [padding-inline](references/css/padding-inline.md)
+- [padding-inline-end](references/css/padding-inline-end.md)
+- [padding-inline-start](references/css/padding-inline-start.md)
+- [padding-left](references/css/padding-left.md)
+- [padding-right](references/css/padding-right.md)
+- [padding-top](references/css/padding-top.md)
+- [paint-order](references/css/paint-order.md)
+- [perspective](references/css/perspective.md)
+- [perspective-origin](references/css/perspective-origin.md)
+- [place-content](references/css/place-content.md)
+- [place-items](references/css/place-items.md)
+- [place-self](references/css/place-self.md)
+- [pointer-events](references/css/pointer-events.md)
+- [position](references/css/position.md)
+- [position-anchor](references/css/position-anchor.md)
+- [print-color-adjust](references/css/print-color-adjust.md)
+- [:active](references/css/pseudo-active.md)
+- [:active-view-transition](references/css/pseudo-active-view-transition.md)
+- [:active-view-transition-type()](references/css/pseudo-active-view-transition-type.md)
+- [::after](references/css/pseudo-after.md)
+- [:any-link](references/css/pseudo-any-link.md)
+- [:autofill](references/css/pseudo-autofill.md)
+- [::backdrop](references/css/pseudo-backdrop.md)
+- [::before](references/css/pseudo-before.md)
+- [:checked](references/css/pseudo-checked.md)
+- [::decoration()](references/css/pseudo-decoration.md)
+- [:default](references/css/pseudo-default.md)
+- [:defined](references/css/pseudo-defined.md)
+- [:dir()](references/css/pseudo-dir.md)
+- [:disabled](references/css/pseudo-disabled.md)
+- [:empty](references/css/pseudo-empty.md)
+- [:enabled](references/css/pseudo-enabled.md)
+- [::file-selector-button](references/css/pseudo-file-selector-button.md)
+- [:first-child](references/css/pseudo-first-child.md)
+- [::first-letter](references/css/pseudo-first-letter.md)
+- [::first-line](references/css/pseudo-first-line.md)
+- [:first-of-type](references/css/pseudo-first-of-type.md)
+- [:focus](references/css/pseudo-focus.md)
+- [:focus-visible](references/css/pseudo-focus-visible.md)
+- [:focus-within](references/css/pseudo-focus-within.md)
+- [:fullscreen](references/css/pseudo-fullscreen.md)
+- [::gutter](references/css/pseudo-gutter.md)
+- [:has()](references/css/pseudo-has.md)
+- [::highlight()](references/css/pseudo-highlight.md)
+- [:host](references/css/pseudo-host.md)
+- [:hover](references/css/pseudo-hover.md)
+- [:indeterminate](references/css/pseudo-indeterminate.md)
+- [:invalid](references/css/pseudo-invalid.md)
+- [:is()](references/css/pseudo-is.md)
+- [:lang()](references/css/pseudo-lang.md)
+- [:last-child](references/css/pseudo-last-child.md)
+- [:last-of-type](references/css/pseudo-last-of-type.md)
+- [::line()](references/css/pseudo-line.md)
+- [::line-number](references/css/pseudo-line-number.md)
+- [:link](references/css/pseudo-link.md)
+- [::mark()](references/css/pseudo-mark.md)
+- [::marker](references/css/pseudo-marker.md)
+- [:modal](references/css/pseudo-modal.md)
+- [::-moz-range-progress](references/css/pseudo-moz-range-progress.md)
+- [::-moz-range-thumb](references/css/pseudo-moz-range-thumb.md)
+- [::-moz-range-track](references/css/pseudo-moz-range-track.md)
+- [:not()](references/css/pseudo-not.md)
+- [:nth-child()](references/css/pseudo-nth-child.md)
+- [:nth-last-child()](references/css/pseudo-nth-last-child.md)
+- [:nth-last-of-type()](references/css/pseudo-nth-last-of-type.md)
+- [:nth-of-type()](references/css/pseudo-nth-of-type.md)
+- [:only-child](references/css/pseudo-only-child.md)
+- [:only-of-type](references/css/pseudo-only-of-type.md)
+- [:open](references/css/pseudo-open.md)
+- [::part()](references/css/pseudo-part.md)
+- [::placeholder](references/css/pseudo-placeholder.md)
+- [:placeholder-shown](references/css/pseudo-placeholder-shown.md)
+- [:popover-open](references/css/pseudo-popover-open.md)
+- [:read-only](references/css/pseudo-read-only.md)
+- [:required](references/css/pseudo-required.md)
+- [:root](references/css/pseudo-root.md)
+- [:scope](references/css/pseudo-scope.md)
+- [::selection](references/css/pseudo-selection.md)
+- [::slotted()](references/css/pseudo-slotted.md)
+- [:target](references/css/pseudo-target.md)
+- [:user-invalid](references/css/pseudo-user-invalid.md)
+- [:user-valid](references/css/pseudo-user-valid.md)
+- [:valid](references/css/pseudo-valid.md)
+- [::view-transition](references/css/pseudo-view-transition.md)
+- [:visited](references/css/pseudo-visited.md)
+- [::-webkit-color-swatch](references/css/pseudo-webkit-color-swatch.md)
+- [::-webkit-scrollbar](references/css/pseudo-webkit-scrollbar.md)
+- [::-webkit-slider-runnable-track](references/css/pseudo-webkit-slider-runnable-track.md)
+- [::-webkit-slider-thumb](references/css/pseudo-webkit-slider-thumb.md)
+- [:where()](references/css/pseudo-where.md)
+- [quotes](references/css/quotes.md)
+- [r](references/css/r.md)
+- [resize](references/css/resize.md)
+- [right](references/css/right.md)
+- [rotate](references/css/rotate.md)
+- [row-gap](references/css/row-gap.md)
+- [ruby-align](references/css/ruby-align.md)
+- [ruby-position](references/css/ruby-position.md)
+- [rx](references/css/rx.md)
+- [ry](references/css/ry.md)
+- [scale](references/css/scale.md)
+- [scroll-behavior](references/css/scroll-behavior.md)
+- [scroll-margin](references/css/scroll-margin.md)
+- [scroll-margin-block](references/css/scroll-margin-block.md)
+- [scroll-margin-block-end](references/css/scroll-margin-block-end.md)
+- [scroll-margin-block-start](references/css/scroll-margin-block-start.md)
+- [scroll-margin-bottom](references/css/scroll-margin-bottom.md)
+- [scroll-margin-inline](references/css/scroll-margin-inline.md)
+- [scroll-margin-inline-end](references/css/scroll-margin-inline-end.md)
+- [scroll-margin-inline-start](references/css/scroll-margin-inline-start.md)
+- [scroll-margin-left](references/css/scroll-margin-left.md)
+- [scroll-margin-right](references/css/scroll-margin-right.md)
+- [scroll-margin-top](references/css/scroll-margin-top.md)
+- [scroll-padding](references/css/scroll-padding.md)
+- [scroll-padding-block](references/css/scroll-padding-block.md)
+- [scroll-padding-block-end](references/css/scroll-padding-block-end.md)
+- [scroll-padding-block-start](references/css/scroll-padding-block-start.md)
+- [scroll-padding-bottom](references/css/scroll-padding-bottom.md)
+- [scroll-padding-inline](references/css/scroll-padding-inline.md)
+- [scroll-padding-inline-end](references/css/scroll-padding-inline-end.md)
+- [scroll-padding-inline-start](references/css/scroll-padding-inline-start.md)
+- [scroll-padding-left](references/css/scroll-padding-left.md)
+- [scroll-padding-right](references/css/scroll-padding-right.md)
+- [scroll-padding-top](references/css/scroll-padding-top.md)
+- [scroll-snap-align](references/css/scroll-snap-align.md)
+- [scroll-snap-stop](references/css/scroll-snap-stop.md)
+- [scroll-snap-type](references/css/scroll-snap-type.md)
+- [scrollbar-color](references/css/scrollbar-color.md)
+- [scrollbar-gutter](references/css/scrollbar-gutter.md)
+- [scrollbar-width](references/css/scrollbar-width.md)
+- [State on an ancestor compound](references/css/selector-ancestor-state.md)
+- [Attribute selectors](references/css/selector-attribute.md)
+- [Child combinator (`&gt;`)](references/css/selector-child.md)
+- [Class selector](references/css/selector-class.md)
+- [Descendant combinator](references/css/selector-descendant.md)
+- [ID selector](references/css/selector-id.md)
+- [Namespaced selectors](references/css/selector-namespace.md)
+- [Next-sibling combinator (`+`)](references/css/selector-next-sibling.md)
+- [Subsequent-sibling combinator (`~`)](references/css/selector-subsequent-sibling.md)
+- [Type selector](references/css/selector-type.md)
+- [Universal selector (`*`)](references/css/selector-universal.md)
+- [--shading](references/css/shading.md)
+- [shape-rendering](references/css/shape-rendering.md)
+- [stop-color](references/css/stop-color.md)
+- [stop-opacity](references/css/stop-opacity.md)
+- [stroke](references/css/stroke.md)
+- [stroke-dasharray](references/css/stroke-dasharray.md)
+- [stroke-dashoffset](references/css/stroke-dashoffset.md)
+- [stroke-linecap](references/css/stroke-linecap.md)
+- [stroke-linejoin](references/css/stroke-linejoin.md)
+- [stroke-miterlimit](references/css/stroke-miterlimit.md)
+- [stroke-opacity](references/css/stroke-opacity.md)
+- [stroke-width](references/css/stroke-width.md)
+- [System colors](references/css/system-colors.md)
+- [tab-size](references/css/tab-size.md)
+- [table-layout](references/css/table-layout.md)
+- [text-align](references/css/text-align.md)
+- [text-align-last](references/css/text-align-last.md)
+- [text-anchor](references/css/text-anchor.md)
+- [text-box](references/css/text-box.md)
+- [text-box-edge](references/css/text-box-edge.md)
+- [text-box-trim](references/css/text-box-trim.md)
+- [text-decoration](references/css/text-decoration.md)
+- [text-decoration-color](references/css/text-decoration-color.md)
+- [text-decoration-line](references/css/text-decoration-line.md)
+- [text-decoration-skip-ink](references/css/text-decoration-skip-ink.md)
+- [text-decoration-style](references/css/text-decoration-style.md)
+- [text-decoration-thickness](references/css/text-decoration-thickness.md)
+- [text-emphasis](references/css/text-emphasis.md)
+- [text-emphasis-color](references/css/text-emphasis-color.md)
+- [text-emphasis-position](references/css/text-emphasis-position.md)
+- [text-emphasis-style](references/css/text-emphasis-style.md)
+- [text-indent](references/css/text-indent.md)
+- [text-justify](references/css/text-justify.md)
+- [text-orientation](references/css/text-orientation.md)
+- [text-overflow](references/css/text-overflow.md)
+- [text-rendering](references/css/text-rendering.md)
+- [text-shadow](references/css/text-shadow.md)
+- [text-size-adjust](references/css/text-size-adjust.md)
+- [text-transform](references/css/text-transform.md)
+- [text-underline-offset](references/css/text-underline-offset.md)
+- [text-underline-position](references/css/text-underline-position.md)
+- [text-wrap](references/css/text-wrap.md)
+- [text-wrap-mode](references/css/text-wrap-mode.md)
+- [text-wrap-style](references/css/text-wrap-style.md)
+- [top](references/css/top.md)
+- [touch-action](references/css/touch-action.md)
+- [transform](references/css/transform.md)
+- [transform-box](references/css/transform-box.md)
+- [transform-origin](references/css/transform-origin.md)
+- [transform-style](references/css/transform-style.md)
+- [transition](references/css/transition.md)
+- [transition-behavior](references/css/transition-behavior.md)
+- [transition-delay](references/css/transition-delay.md)
+- [transition-duration](references/css/transition-duration.md)
+- [transition-property](references/css/transition-property.md)
+- [transition-timing-function](references/css/transition-timing-function.md)
+- [translate](references/css/translate.md)
+- [unicode-bidi](references/css/unicode-bidi.md)
+- [ch](references/css/unit-ch.md)
+- [cm](references/css/unit-cm.md)
+- [Container query units](references/css/unit-container.md)
+- [em](references/css/unit-em.md)
+- [ex](references/css/unit-ex.md)
+- [in](references/css/unit-in.md)
+- [lh](references/css/unit-lh.md)
+- [mm](references/css/unit-mm.md)
+- [pc](references/css/unit-pc.md)
+- [%](references/css/unit-percent.md)
+- [pt](references/css/unit-pt.md)
+- [px](references/css/unit-px.md)
+- [Q](references/css/unit-q.md)
+- [rch](references/css/unit-rch.md)
+- [rem](references/css/unit-rem.md)
+- [rex](references/css/unit-rex.md)
+- [rlh](references/css/unit-rlh.md)
+- [vb](references/css/unit-vb.md)
+- [vh](references/css/unit-vh.md)
+- [vi](references/css/unit-vi.md)
+- [vmax](references/css/unit-vmax.md)
+- [vmin](references/css/unit-vmin.md)
+- [vw](references/css/unit-vw.md)
+- [user-select](references/css/user-select.md)
+- [vector-effect](references/css/vector-effect.md)
+- [vertical-align](references/css/vertical-align.md)
+- [view-transition-class](references/css/view-transition-class.md)
+- [view-transition-group](references/css/view-transition-group.md)
+- [view-transition-name](references/css/view-transition-name.md)
+- [visibility](references/css/visibility.md)
+- [-webkit-app-region](references/css/webkit-app-region.md)
+- [-webkit-box-reflect](references/css/webkit-box-reflect.md)
+- [-webkit-line-clamp](references/css/webkit-line-clamp.md)
+- [-webkit-mask](references/css/webkit-mask.md)
+- [-webkit-mask-composite](references/css/webkit-mask-composite.md)
+- [-webkit-tap-highlight-color](references/css/webkit-tap-highlight-color.md)
+- [-webkit-text-fill-color](references/css/webkit-text-fill-color.md)
+- [-webkit-text-stroke](references/css/webkit-text-stroke.md)
+- [-webkit-text-stroke-color](references/css/webkit-text-stroke-color.md)
+- [-webkit-text-stroke-width](references/css/webkit-text-stroke-width.md)
+- [-webkit-touch-callout](references/css/webkit-touch-callout.md)
+- [white-space](references/css/white-space.md)
+- [white-space-collapse](references/css/white-space-collapse.md)
+- [width](references/css/width.md)
+- [will-change](references/css/will-change.md)
+- [--window-control](references/css/window-control.md)
+- [window-drag](references/css/window-drag.md)
+- [word-break](references/css/word-break.md)
+- [word-spacing](references/css/word-spacing.md)
+- [word-wrap](references/css/word-wrap.md)
+- [writing-mode](references/css/writing-mode.md)
+- [x](references/css/x.md)
+- [y](references/css/y.md)
+- [z-index](references/css/z-index.md)
+- [zoom](references/css/zoom.md)
+
+## devtools
+
+- [Console](references/devtools/console.md)
+- [Effects](references/devtools/effects.md)
+- [Elements and styles](references/devtools/elements.md)
+- [Network and storage](references/devtools/network-and-storage.md)
+- [Devtools](references/devtools/overview.md)
+- [Performance](references/devtools/performance.md)
+- [Turning devtools off and release builds](references/devtools/release-builds.md)
+- [Scripting the app from outside](references/devtools/scripting.md)
+
+## elements
+
+- [&lt;canvas&gt;](references/elements/canvas.md)
+- [Form controls](references/elements/form-controls.md)
+- [&lt;iframe&gt;](references/elements/iframe.md)
+- [&lt;img&gt;](references/elements/img.md)
+- [&lt;a&gt;](references/elements/links.md)
+- [&lt;lottie&gt;](references/elements/lottie.md)
+- [Elements](references/elements/overview.md)
+- [SkContextMenu](references/elements/sk-context-menu.md)
+- [&lt;sk-editor&gt;](references/elements/sk-editor.md)
+- [SkKbd](references/elements/sk-kbd.md)
+- [&lt;sk-layer&gt;](references/elements/sk-layer.md)
+- [&lt;sk-sticker&gt;](references/elements/sk-sticker.md)
+- [&lt;sk-surface&gt;](references/elements/sk-surface.md)
+- [SkWindow](references/elements/sk-window.md)
+- [Inline &lt;svg&gt;](references/elements/svg.md)
+- [&lt;input&gt; and &lt;textarea&gt;](references/elements/text-fields.md)
+- [&lt;video&gt;](references/elements/video.md)
+
+## embedding
+
+- [Window, tray and hotkeys](references/embedding/desktop.md)
+- [Dev loop and devtools](references/embedding/dev-loop.md)
+- [Features and size](references/embedding/features.md)
+- [Your first embedder](references/embedding/first-embedder.md)
+- [GPU frames on Windows](references/embedding/gpu-frames.md)
+- [GPU frames on macOS](references/embedding/gpu-frames-macos.md)
+- [Native APIs in the setup hook](references/embedding/native-api.md)
+- [Native frames: &lt;sk-surface&gt;](references/embedding/native-frames.md)
+- [A native layer under the page: &lt;sk-layer&gt;](references/embedding/native-layer.md)
+- [Native modules](references/embedding/native-modules.md)
+- [Errors, tasks and threads](references/embedding/native-modules/errors-and-tasks.md)
+- [Events](references/embedding/native-modules/events.md)
+- [Migrating from appHost.call](references/embedding/native-modules/migrating.md)
+- [Types, tests and CI](references/embedding/native-modules/types-and-testing.md)
+- [Values and types](references/embedding/native-modules/values.md)
+- [Embedding Skathi in a Rust program](references/embedding/overview.md)
+- [Shipping an embedded app](references/embedding/shipping.md)
+- [Troubleshooting embedding](references/embedding/troubleshooting.md)
+
+## guides
+
+- [Adaptive effects](references/guides/adaptive-effects.md)
+- [Ahead-of-time compilation](references/guides/aot.md)
+- [Audio worklets](references/guides/audio-worklets.md)
+- [Best practices](references/guides/best-practices.md)
+- [Closing, hiding and quitting](references/guides/closing-and-background.md)
+- [Custom title bars](references/guides/custom-title-bar.md)
+- [Editions](references/guides/editions.md)
+- [Drop files into a window](references/guides/file-drop.md)
+- [Writing window.gpu shaders in Slang](references/guides/gpu-shaders.md)
+- [Memory use](references/guides/memory.md)
+- [Packaging an app for installation](references/guides/packaging.md)
+- [Drawing with a pen](references/guides/pen-input.md)
+- [Performance advisories](references/guides/performance-advisories.md)
+- [Pop-out windows](references/guides/pop-out-windows.md)
+- [Porting from Electron or Tauri](references/guides/porting.md)
+- [Recipes](references/guides/recipes.md)
+- [App and system](references/guides/recipes/app-and-system.md)
+- [Files and links](references/guides/recipes/files-and-links.md)
+- [Keyboard shortcuts](references/guides/recipes/keyboard-shortcuts.md)
+- [Reporting errors to Sentry](references/guides/sentry.md)
+- [Writing effects with the shader library](references/guides/shader-library.md)
+- [Svelte support](references/guides/svelte-support.md)
+- [Testing your app](references/guides/testing.md)
+- [Text rendering](references/guides/text-rendering.md)
+- [Vue support](references/guides/vue-support.md)
+- [Windows](references/guides/windows.md)
+- [Workers](references/guides/workers.md)
+
+## shaders
+
+- [AcesFitted](references/shaders/aces-fitted.md)
+- [addLight](references/shaders/add-light.md)
+- [anisotropic](references/shaders/anisotropic.md)
+- [attackHoldRelease](references/shaders/attack-hold-release.md)
+- [bayer](references/shaders/bayer.md)
+- [bevelNormal](references/shaders/bevel-normal.md)
+- [blend](references/shaders/blend.md)
+- [Blend.Color](references/shaders/blend-color.md)
+- [Blend.ColorBurn](references/shaders/blend-color-burn.md)
+- [Blend.ColorDodge](references/shaders/blend-color-dodge.md)
+- [Blend.Darken](references/shaders/blend-darken.md)
+- [Blend.Difference](references/shaders/blend-difference.md)
+- [Blend.Exclusion](references/shaders/blend-exclusion.md)
+- [Blend.HardLight](references/shaders/blend-hard-light.md)
+- [Blend.Hue](references/shaders/blend-hue.md)
+- [Blend.Lighten](references/shaders/blend-lighten.md)
+- [blendLinear](references/shaders/blend-linear.md)
+- [Blend.Luminosity](references/shaders/blend-luminosity.md)
+- [Blend.Multiply](references/shaders/blend-multiply.md)
+- [Blend.Normal](references/shaders/blend-normal.md)
+- [Blend.Overlay](references/shaders/blend-overlay.md)
+- [Blend.Saturation](references/shaders/blend-saturation.md)
+- [Blend.Screen](references/shaders/blend-screen.md)
+- [Blend.SoftLight](references/shaders/blend-soft-light.md)
+- [blinnPhong](references/shaders/blinn-phong.md)
+- [box](references/shaders/box.md)
+- [frost()](references/shaders/builtin-frost.md)
+- [glow()](references/shaders/builtin-glow.md)
+- [noise()](references/shaders/builtin-noise.md)
+- [catmullRom](references/shaders/catmull-rom.md)
+- [chromatic](references/shaders/chromatic.md)
+- [Color](references/shaders/color.md)
+- [Color.brightness](references/shaders/color-brightness.md)
+- [Color.contrast](references/shaders/color-contrast.md)
+- [Color.deltaEOK](references/shaders/color-delta-e.md)
+- [Color.from](references/shaders/color-from.md)
+- [Color.fromHex](references/shaders/color-from-hex.md)
+- [Color.fromLinear](references/shaders/color-from-linear.md)
+- [Color.fromPremultiplied](references/shaders/color-from-premultiplied.md)
+- [Color.fromSrgb](references/shaders/color-from-srgb.md)
+- [Color.grayscale](references/shaders/color-grayscale.md)
+- [Color.triadic](references/shaders/color-harmonies.md)
+- [Color.invert](references/shaders/color-invert.md)
+- [Color.lighten](references/shaders/color-lighten.md)
+- [Color.luminance](references/shaders/color-luminance.md)
+- [Color.mix](references/shaders/color-mix.md)
+- [Color.rotate](references/shaders/color-rotate.md)
+- [Color.saturate](references/shaders/color-saturate.md)
+- [Color.to](references/shaders/color-to.md)
+- [Color.toLinear](references/shaders/color-to-linear.md)
+- [Color.toPremultiplied](references/shaders/color-to-premultiplied.md)
+- [Color.toSrgb](references/shaders/color-to-srgb.md)
+- [Color.withAlpha](references/shaders/color-with-alpha.md)
+- [composite](references/shaders/composite.md)
+- [Composite.Clear](references/shaders/composite-clear.md)
+- [Composite.Copy](references/shaders/composite-copy.md)
+- [Composite.Destination](references/shaders/composite-destination.md)
+- [Composite.DestinationAtop](references/shaders/composite-destination-atop.md)
+- [Composite.DestinationIn](references/shaders/composite-destination-in.md)
+- [Composite.DestinationOut](references/shaders/composite-destination-out.md)
+- [Composite.DestinationOver](references/shaders/composite-destination-over.md)
+- [Composite.Lighter](references/shaders/composite-lighter.md)
+- [Composite.PlusDarker](references/shaders/composite-plus-darker.md)
+- [Composite.PlusLighter](references/shaders/composite-plus-lighter.md)
+- [Composite.SourceAtop](references/shaders/composite-source-atop.md)
+- [Composite.SourceIn](references/shaders/composite-source-in.md)
+- [Composite.SourceOut](references/shaders/composite-source-out.md)
+- [Composite.SourceOver](references/shaders/composite-source-over.md)
+- [Composite.Xor](references/shaders/composite-xor.md)
+- [convert](references/shaders/convert.md)
+- [CubicBezier](references/shaders/cubic-bezier.md)
+- [curl](references/shaders/curl.md)
+- [directional](references/shaders/directional.md)
+- [disc](references/shaders/disc.md)
+- [dispersion](references/shaders/dispersion.md)
+- [displace](references/shaders/displace.md)
+- [dither](references/shaders/dither.md)
+- [dropShadow](references/shaders/drop-shadow.md)
+- [easeInBack](references/shaders/ease-back.md)
+- [easeInBounce](references/shaders/ease-bounce.md)
+- [easeInCirc](references/shaders/ease-circ.md)
+- [easeInCubic](references/shaders/ease-cubic.md)
+- [easeInElastic](references/shaders/ease-elastic.md)
+- [easeInExpo](references/shaders/ease-expo.md)
+- [easeInQuad](references/shaders/ease-quad.md)
+- [easeInQuart](references/shaders/ease-quart.md)
+- [easeInQuint](references/shaders/ease-quint.md)
+- [easeInSine](references/shaders/ease-sine.md)
+- [edgeOcclusion](references/shaders/edge-occlusion.md)
+- [EffectInput](references/shaders/effect-input.md)
+- [EffectInput.aa](references/shaders/effect-input-aa.md)
+- [EffectInput.backdropAt](references/shaders/effect-input-backdrop-at.md)
+- [EffectInput.centered](references/shaders/effect-input-centered.md)
+- [EffectInput.contentAt](references/shaders/effect-input-content-at.md)
+- [EffectInput.historyAt](references/shaders/effect-input-history-at.md)
+- [EffectInput.pageBackdropAt](references/shaders/effect-input-page-backdrop-at.md)
+- [EffectInput.param](references/shaders/effect-input-param.md)
+- [EffectInput.pxToUv](references/shaders/effect-input-px-to-uv.md)
+- [exposure](references/shaders/exposure.md)
+- [fbm](references/shaders/fbm.md)
+- [floorMod](references/shaders/floor-mod.md)
+- [fresnelSchlick](references/shaders/fresnel-schlick.md)
+- [gaussian](references/shaders/gaussian.md)
+- [ggx](references/shaders/ggx.md)
+- [Hable](references/shaders/hable.md)
+- [hash](references/shaders/hash.md)
+- [heightNormal](references/shaders/height-normal.md)
+- [hlgEncode](references/shaders/hlg-encode.md)
+- [Hsl](references/shaders/hsl.md)
+- [Hsv](references/shaders/hsv.md)
+- [HueInterpolation](references/shaders/hue-interpolation.md)
+- [Hwb](references/shaders/hwb.md)
+- [IBlendMode](references/shaders/i-blend-mode.md)
+- [IColorSpace](references/shaders/i-color-space.md)
+- [ICompositeOp](references/shaders/i-composite-op.md)
+- [IEasing](references/shaders/i-easing.md)
+- [IEffect](references/shaders/i-effect.md)
+- [INoise](references/shaders/i-noise.md)
+- [ISampler](references/shaders/i-sampler.md)
+- [ISdf](references/shaders/i-sdf.md)
+- [ITone](references/shaders/i-tone.md)
+- [ign](references/shaders/ign.md)
+- [inverseSmoothstep](references/shaders/inverse-smoothstep.md)
+- [Lab](references/shaders/lab.md)
+- [lambert](references/shaders/lambert.md)
+- [Lch](references/shaders/lch.md)
+- [Light](references/shaders/light.md)
+- [LinearSrgb](references/shaders/linear-srgb.md)
+- [LinearStops](references/shaders/linear-stops.md)
+- [linearstep](references/shaders/linearstep.md)
+- [loop](references/shaders/loop.md)
+- [luminance709](references/shaders/luminance709.md)
+- [mirrorRepeat](references/shaders/mirror-repeat.md)
+- [Oklab](references/shaders/oklab.md)
+- [Oklch](references/shaders/oklch.md)
+- [pcg](references/shaders/pcg.md)
+- [Perlin](references/shaders/perlin.md)
+- [pingPong](references/shaders/ping-pong.md)
+- [pixelate](references/shaders/pixelate.md)
+- [pqEncode](references/shaders/pq-encode.md)
+- [progress](references/shaders/progress.md)
+- [pulse](references/shaders/pulse.md)
+- [r2](references/shaders/r2.md)
+- [radial](references/shaders/radial.md)
+- [refractDirection](references/shaders/refract-direction.md)
+- [refractionOffset](references/shaders/refraction-offset.md)
+- [Reinhard](references/shaders/reinhard.md)
+- [ReinhardExtended](references/shaders/reinhard-extended.md)
+- [remap](references/shaders/remap.md)
+- [ridged](references/shaders/ridged.md)
+- [rim](references/shaders/rim.md)
+- [safeAtan2](references/shaders/safe-atan2.md)
+- [safeDiv](references/shaders/safe-div.md)
+- [sceneToNits](references/shaders/scene-to-nits.md)
+- [screenGradient](references/shaders/screen-gradient.md)
+- [normalFromSlope](references/shaders/screen-normal.md)
+- [Sdf](references/shaders/sdf.md)
+- [Sdf.arc](references/shaders/sdf-arc.md)
+- [Sdf.box](references/shaders/sdf-box.md)
+- [Sdf.capsule](references/shaders/sdf-capsule.md)
+- [Sdf.circle](references/shaders/sdf-circle.md)
+- [Sdf.coverage](references/shaders/sdf-coverage.md)
+- [Sdf.cross](references/shaders/sdf-cross.md)
+- [Sdf.ellipse](references/shaders/sdf-ellipse.md)
+- [Sdf.feather](references/shaders/sdf-feather.md)
+- [Sdf.glow](references/shaders/sdf-glow.md)
+- [Sdf.gradient](references/shaders/sdf-gradient.md)
+- [Sdf.halfPlane](references/shaders/sdf-half-plane.md)
+- [Sdf.inflate](references/shaders/sdf-inflate.md)
+- [Sdf.intersection](references/shaders/sdf-intersection.md)
+- [Sdf.mirror](references/shaders/sdf-mirror.md)
+- [Sdf.outline](references/shaders/sdf-outline.md)
+- [Sdf.pie](references/shaders/sdf-pie.md)
+- [Sdf.polarRepeat](references/shaders/sdf-polar-repeat.md)
+- [Sdf.polygon](references/shaders/sdf-polygon.md)
+- [Sdf.repeat](references/shaders/sdf-repeat.md)
+- [Sdf.ring](references/shaders/sdf-ring.md)
+- [Sdf.rotate](references/shaders/sdf-rotate.md)
+- [Sdf.roundedBox](references/shaders/sdf-rounded-box.md)
+- [Sdf.roundedBoxGradient](references/shaders/sdf-rounded-box-gradient.md)
+- [Sdf.scaled](references/shaders/sdf-scaled.md)
+- [Sdf.segment](references/shaders/sdf-segment.md)
+- [Sdf.smoothUnion](references/shaders/sdf-smooth-union.md)
+- [Sdf.star](references/shaders/sdf-star.md)
+- [Sdf.stroke](references/shaders/sdf-stroke.md)
+- [Sdf.subtraction](references/shaders/sdf-subtraction.md)
+- [Sdf.translate](references/shaders/sdf-translate.md)
+- [Sdf.triangle](references/shaders/sdf-triangle.md)
+- [Sdf.union](references/shaders/sdf-union.md)
+- [Sdf.xor](references/shaders/sdf-xor.md)
+- [sharpen](references/shaders/sharpen.md)
+- [Simplex](references/shaders/simplex.md)
+- [\[SkAnimated\]](references/shaders/sk-animated.md)
+- [\[SkAnimatedFor\]](references/shaders/sk-animated-for.md)
+- [\[SkBackdrop\]](references/shaders/sk-backdrop.md)
+- [\[SkBackdropLinear\]](references/shaders/sk-backdrop-linear.md)
+- [\[SkBackdropRadius\]](references/shaders/sk-backdrop-radius.md)
+- [\[SkBackdropReach\]](references/shaders/sk-backdrop-reach.md)
+- [\[SkBleed\]](references/shaders/sk-bleed.md)
+- [sk_clamp_extended](references/shaders/sk-clamp-extended.md)
+- [\[SkColor\]](references/shaders/sk-color.md)
+- [heatRamp](references/shaders/sk-color-heatramp.md)
+- [kelvinToSrgb](references/shaders/sk-color-kelvintosrgb.md)
+- [scaleSaturation](references/shaders/sk-color-scalesaturation.md)
+- [spectrum](references/shaders/sk-color-spectrum.md)
+- [wavelengthToSrgb](references/shaders/sk-color-wavelengthtosrgb.md)
+- [whiteBalance](references/shaders/sk-color-whitebalance.md)
+- [\[SkContent\]](references/shaders/sk-content.md)
+- [\[SkDefault\]](references/shaders/sk-default.md)
+- [\[SkDoc\]](references/shaders/sk-doc.md)
+- [\[SkEffect\]](references/shaders/sk-effect.md)
+- [sk_frame_to_linear](references/shaders/sk-frame-to-linear.md)
+- [FullscreenVarying](references/shaders/sk-gpu-fullscreen-fullscreenvarying.md)
+- [fullscreenVertex](references/shaders/sk-gpu-fullscreen-fullscreenvertex.md)
+- [cellUv](references/shaders/sk-gpu-grid-celluv.md)
+- [clampCell](references/shaders/sk-gpu-grid-clampcell.md)
+- [gridCell](references/shaders/sk-gpu-grid-gridcell.md)
+- [gridIndex](references/shaders/sk-gpu-grid-gridindex.md)
+- [inGrid](references/shaders/sk-gpu-grid-ingrid.md)
+- [wrapCell](references/shaders/sk-gpu-grid-wrapcell.md)
+- [IComputeKernel](references/shaders/sk-gpu-icomputekernel.md)
+- [IFullscreenPass](references/shaders/sk-gpu-ifullscreenpass.md)
+- [decodeOctahedral](references/shaders/sk-gpu-pack-decodeoctahedral.md)
+- [encodeOctahedral](references/shaders/sk-gpu-pack-encodeoctahedral.md)
+- [floatToRgba8](references/shaders/sk-gpu-pack-floattorgba8.md)
+- [linearDepth](references/shaders/sk-gpu-pack-lineardepth.md)
+- [linearDepthInfinite](references/shaders/sk-gpu-pack-lineardepthinfinite.md)
+- [linearDepthReversed](references/shaders/sk-gpu-pack-lineardepthreversed.md)
+- [packRgb9e5](references/shaders/sk-gpu-pack-packrgb9e5.md)
+- [packRgba8](references/shaders/sk-gpu-pack-packrgba8.md)
+- [rgba8ToFloat](references/shaders/sk-gpu-pack-rgba8tofloat.md)
+- [unpackRgb9e5](references/shaders/sk-gpu-pack-unpackrgb9e5.md)
+- [unpackRgba8](references/shaders/sk-gpu-pack-unpackrgba8.md)
+- [PassInput](references/shaders/sk-gpu-passinput.md)
+- [downsample13](references/shaders/sk-gpu-sample-downsample13.md)
+- [downsample13Karis](references/shaders/sk-gpu-sample-downsample13karis.md)
+- [dualDown](references/shaders/sk-gpu-sample-dualdown.md)
+- [dualUp](references/shaders/sk-gpu-sample-dualup.md)
+- [kuwahara](references/shaders/sk-gpu-sample-kuwahara.md)
+- [sobel](references/shaders/sk-gpu-sample-sobel.md)
+- [TextureSource](references/shaders/sk-gpu-sample-texturesource.md)
+- [upsampleSmooth](references/shaders/sk-gpu-sample-upsamplesmooth.md)
+- [upsampleTent](references/shaders/sk-gpu-sample-upsampletent.md)
+- [\[SkDynamic\]](references/shaders/sk-gpu-skdynamic.md)
+- [\[SkFeature\]](references/shaders/sk-gpu-skfeature.md)
+- [\[SkFormat\]](references/shaders/sk-gpu-skformat.md)
+- [\[SkInstance\]](references/shaders/sk-gpu-skinstance.md)
+- [\[SkNonFiltering\]](references/shaders/sk-gpu-sknonfiltering.md)
+- [\[SkNormalized\]](references/shaders/sk-gpu-sknormalized.md)
+- [\[SkShader\]](references/shaders/sk-gpu-skshader.md)
+- [\[SkUnfilterable\]](references/shaders/sk-gpu-skunfilterable.md)
+- [\[SkVertex\]](references/shaders/sk-gpu-skvertex.md)
+- [\[SkWorkgroup\]](references/shaders/sk-gpu-skworkgroup.md)
+- [sk_hash12](references/shaders/sk-hash.md)
+- [\[SkHistory\]](references/shaders/sk-history.md)
+- [\[SkLength\]](references/shaders/sk-length.md)
+- [henyeyGreenstein](references/shaders/sk-light-henyeygreenstein.md)
+- [\[SkLinear\]](references/shaders/sk-linear.md)
+- [sk_luma](references/shaders/sk-luma.md)
+- [\[SkOptional\]](references/shaders/sk-optional.md)
+- [sk_over](references/shaders/sk-over.md)
+- [sk_palette](references/shaders/sk-palette.md)
+- [SK_PI](references/shaders/sk-pi.md)
+- [\[SkPointer\]](references/shaders/sk-pointer.md)
+- [sk_pointer_presence](references/shaders/sk-pointer-presence.md)
+- [\[SkPointerTimes\]](references/shaders/sk-pointer-times.md)
+- [sk_premultiply](references/shaders/sk-premultiply.md)
+- [sk_quad_sdf](references/shaders/sk-quad-sdf.md)
+- [\[SkQuality\]](references/shaders/sk-quality.md)
+- [\[SkRange\]](references/shaders/sk-range.md)
+- [sk_rotate](references/shaders/sk-rotate.md)
+- [SkBounds](references/shaders/sk-skbounds.md)
+- [SkCorners](references/shaders/sk-skcorners.md)
+- [SkCornerShapes](references/shaders/sk-skcornershapes.md)
+- [\[SkSlot\]](references/shaders/sk-slot.md)
+- [SkTexture](references/shaders/sk-texture.md)
+- [acesRrtOdt](references/shaders/sk-tone-acesrrtodt.md)
+- [agx](references/shaders/sk-tone-agx.md)
+- [compressLuminance](references/shaders/sk-tone-compressluminance.md)
+- [pbrNeutral](references/shaders/sk-tone-pbrneutral.md)
+- [softThreshold](references/shaders/sk-tone-softthreshold.md)
+- [sk_value_noise](references/shaders/sk-value-noise.md)
+- [smootherstep](references/shaders/smootherstep.md)
+- [Spring](references/shaders/spring.md)
+- [Srgb](references/shaders/srgb.md)
+- [StepPosition](references/shaders/step-position.md)
+- [Steps](references/shaders/steps.md)
+- [StrokeAlign](references/shaders/stroke-align.md)
+- [Surface](references/shaders/surface.md)
+- [perChannel](references/shaders/tone-per-channel.md)
+- [softClip](references/shaders/tone-soft-clip.md)
+- [turbulence](references/shaders/turbulence.md)
+- [unpackNormal](references/shaders/unpack-normal.md)
+- [uvToPx](references/shaders/uv-to-px.md)
+- [ValueNoise](references/shaders/value-noise.md)
+- [warp](references/shaders/warp.md)
+- [worley](references/shaders/worley.md)
+- [worleyEdge](references/shaders/worley-edge.md)
+- [XyzD50](references/shaders/xyz-d50.md)
+- [XyzD65](references/shaders/xyz-d65.md)
+
+## sk-check
+
+- [SK0001: a file of the bundle cannot be read](references/sk-check/sk0001.md)
+- [SK0002: a file of the bundle does not parse](references/sk-check/sk0002.md)
+- [SK0003: the check configuration is invalid](references/sk-check/sk0003.md)
+- [SK0004: the production build fails, so the bundle's files are unknown](references/sk-check/sk0004.md)
+- [SK0005: an effect shader does not compile](references/sk-check/sk0005.md)
+- [SK0006: the shaders could not be checked](references/sk-check/sk0006.md)
+- [SK0007: a window.gpu shader does not compile](references/sk-check/sk0007.md)
+- [SK1001: a built-in method or property is replaced or deleted](references/sk-check/sk1001.md)
+- [SK1002: a built-in is redefined through Object.defineProperty, Object.assign or Reflect](references/sk-check/sk1002.md)
+- [SK1003: the prototype of a built-in is changed](references/sk-check/sk1003.md)
+- [SK1004: a global built-in is replaced or deleted](references/sk-check/sk1004.md)
+- [SK2001: eval runs interpreted](references/sk-check/sk2001.md)
+- [SK2002: the Function constructor runs interpreted](references/sk-check/sk2002.md)
+- [SK2003: a timer is given a string of code](references/sk-check/sk2003.md)
+- [SK2004: import() with a computed specifier](references/sk-check/sk2004.md)
+- [SK2005: a tight loop is bounded by a number that may not be an integer](references/sk-check/sk2005.md)
+- [SK2006: a tight loop writes into a number\[\] by index](references/sk-check/sk2006.md)
+- [SK2007: an array method with a small callback runs over and over](references/sk-check/sk2007.md)
+- [SK2008: a `try` statement inside a tight loop](references/sk-check/sk2008.md)
+- [SK2009: WebAssembly runs in its interpreter in an AOT build](references/sk-check/sk2009.md)
+- [SK2010: `location.reload()` in an AOT build runs the app interpreted](references/sk-check/sk2010.md)
+- [SK2011: a worker or worklet the build cannot see runs interpreted in an AOT build](references/sk-check/sk2011.md)
+- [SK3001: a dependency ships no type declarations](references/sk-check/sk3001.md)
+- [SK3002: a dependency's declarations use `any` in what the app imports](references/sk-check/sk3002.md)
+- [SK3003: the app's code uses `any` or suppresses type checking](references/sk-check/sk3003.md)
+- [SK3004: an ambient catch-all or untyped JavaScript makes imports `any`](references/sk-check/sk3004.md)
+- [SK3005: a double assertion: `as unknown as T`](references/sk-check/sk3005.md)
+- [SK3006: a type assertion the checker cannot verify](references/sk-check/sk3006.md)
+- [SK3007: a non-null or definite-assignment assertion](references/sk-check/sk3007.md)
+- [SK3008: the app's tsconfig turns strict checks off](references/sk-check/sk3008.md)
+- [SK4001: a CSS property Skathi does not support](references/sk-check/sk4001.md)
+- [SK4002: a CSS value Skathi does not apply](references/sk-check/sk4002.md)
+- [SK4003: a CSS selector that never matches in Skathi](references/sk-check/sk4003.md)
+- [SK4004: a CSS at-rule Skathi does not support](references/sk-check/sk4004.md)
+- [SK4005: CSS compatibility warnings in a dependency](references/sk-check/sk4005.md)
+- [SK4006: CSS rendering depends on the surrounding layout or paint](references/sk-check/sk4006.md)
+- [SK4007: this CSS needs a Skathi 0.6 host](references/sk-check/sk4007.md)
+- [SK4008: prefixed font-smoothing](references/sk-check/sk4008.md)
+- [SK4009: color above SDR white that is clipped](references/sk-check/sk4009.md)
+- [SK5001: Vue Vapor mode](references/sk-check/sk5001.md)
+- [SK5002: custom elements (web components)](references/sk-check/sk5002.md)
+- [SK5003: HTML strings: `v-html`, `innerHTML`, `{@html}`](references/sk-check/sk5003.md)
+- [SK5004: CSS modules: `&lt;style module&gt;`, `useCssModule()`](references/sk-check/sk5004.md)
+- [SK5008: vue-router web and hash history](references/sk-check/sk5008.md)
+- [SK5009: server-side rendering and hydration APIs](references/sk-check/sk5009.md)
+- [SK5010: `v-model.lazy`](references/sk-check/sk5010.md)
+- [SK5011: `&lt;style lang&gt;` preprocessors](references/sk-check/sk5011.md)
+- [SK5012: JSX and TSX files in development](references/sk-check/sk5012.md)
+- [SK5013: a dependency uses Vue or Svelte features Skathi does not support](references/sk-check/sk5013.md)
+- [SK5015: feature unavailable in Svelte's native renderer](references/sk-check/sk5015.md)
+- [SK5016: Svelte version lacks custom renderers](references/sk-check/sk5016.md)
+- [SK6001: `skathi:ffi`, `skathi:process`, `skathi:serial`, `skathi:hid`, `skathi:usb` or a socket class of `skathi:network` is imported, but the app allows nothing for it](references/sk-check/sk6001.md)
+- [SK6002: `dlopen()` or `Process.spawn()` names something the app does not allow](references/sk-check/sk6002.md)
+- [SK6003: the name given to `dlopen()` or `Process.spawn()` is not a literal](references/sk-check/sk6003.md)
+- [SK6004: a "permissions.process" entry finds its program on PATH or takes any arguments](references/sk-check/sk6004.md)
+- [SK6005: a dependency imports `skathi:ffi`, `skathi:process`, `skathi:fs`, `skathi:serial`, `skathi:hid`, `skathi:usb` or a socket class of `skathi:network`](references/sk-check/sk6005.md)
+- [SK6008: an absolute path given to `fs.*` is not covered by "permissions.fs"](references/sk-check/sk6008.md)
+- [SK6009: a "permissions.fs" entry opens the whole home folder or a whole disk](references/sk-check/sk6009.md)
+- [SK6010: "permissions.serial" allows any serial port](references/sk-check/sk6010.md)
+- [SK6011: a "permissions.serial" USB rule names only a vendor, or a "permissions.hid" or "permissions.usb" rule names no product](references/sk-check/sk6011.md)
+- [SK6012: a "permissions.usb" rule opens protected interfaces](references/sk-check/sk6012.md)
+- [SK6013: a literal address given to `TcpSocket.connect()` is not covered by "permissions.network"](references/sk-check/sk6013.md)
+- [SK6014: a "permissions.network" rule lets the app connect to any host](references/sk-check/sk6014.md)
+- [SK7001: two `skathi:numeric` types meet in one operator](references/sk-check/sk7001.md)
+- [SK8001: sk.config.json "package" cannot be packaged as written](references/sk-check/sk8001.md)
+- [SK8002: sk.config.json "package" builds, but the package will lack something](references/sk-check/sk8002.md)
+- [SK8201: a DMG is made on macOS only](references/sk-check/sk8201.md)
+- [SK8202: "package.macos.dmg" has a value of the wrong type or range](references/sk-check/sk8202.md)
+- [SK8203: the DMG background image is missing or not a PNG or TIFF](references/sk-check/sk8203.md)
+- [SK8204: a notarisation credential is written into sk.config.json](references/sk-check/sk8204.md)
+- [SK8205: notarisation is asked for an app that is not signed with an identity](references/sk-check/sk8205.md)
+- [SK8208: a DMG layout setting has no effect](references/sk-check/sk8208.md)
+
+## std
+
+- [Angle](references/std/angle.md)
+- [app](references/std/app.md)
+- [AppDesktopError](references/std/app-app-desktop-error.md)
+- [AppFiles](references/std/app-app-files.md)
+- [AppHaptics](references/std/app-app-haptics.md)
+- [AppHost](references/std/app-app-host.md)
+- [AppHostError](references/std/app-app-host-error.md)
+- [AppHotkeys](references/std/app-app-hotkeys.md)
+- [AppLocale](references/std/app-app-locale.md)
+- [AppNotifications](references/std/app-app-notifications.md)
+- [AppTray](references/std/app-app-tray.md)
+- [CapturePermission](references/std/app-capture-permission.md)
+- [CaptureSource](references/std/app-capture-source.md)
+- [DesktopNotificationOptions](references/std/app-desktop-notification-options.md)
+- [DevtoolsInfo](references/std/app-devtools-info.md)
+- [app.getVersion()](references/std/app-get-version.md)
+- [HapticOptions](references/std/app-haptic-options.md)
+- [HapticPattern](references/std/app-haptic-pattern.md)
+- [HapticTrigger](references/std/app-haptic-trigger.md)
+- [HotkeyBinding](references/std/app-hotkey-binding.md)
+- [HotkeyButton](references/std/app-hotkey-button.md)
+- [HotkeyChord](references/std/app-hotkey-chord.md)
+- [HotkeyEvent](references/std/app-hotkey-event.md)
+- [HotkeyStatus](references/std/app-hotkey-status.md)
+- [MessageArgs](references/std/app-message-args.md)
+- [Messages](references/std/app-messages.md)
+- [NotificationAction](references/std/app-notification-action.md)
+- [NotificationActivation](references/std/app-notification-activation.md)
+- [NotificationCapabilities](references/std/app-notification-capabilities.md)
+- [NotificationReceipt](references/std/app-notification-receipt.md)
+- [app.quit()](references/std/app-quit.md)
+- [app.restart()](references/std/app-restart.md)
+- [ScreenCaptureSource](references/std/app-screen-capture-source.md)
+- [SkLaunchEvent](references/std/app-sk-launch-event.md)
+- [TrayMenuEntry](references/std/app-tray-menu-entry.md)
+- [TrayMenuItem](references/std/app-tray-menu-item.md)
+- [TrayOptions](references/std/app-tray-options.md)
+- [TrayPixels](references/std/app-tray-pixels.md)
+- [app.wheelScrollScale](references/std/app-wheel-scroll-scale.md)
+- [Arena](references/std/arena.md)
+- [Backoff](references/std/backoff.md)
+- [BackoffOptions](references/std/backoff-options.md)
+- [Base16](references/std/base16.md)
+- [Base32](references/std/base32.md)
+- [Base64](references/std/base64.md)
+- [BinaryReader](references/std/binary-reader.md)
+- [BinaryWriter](references/std/binary-writer.md)
+- [BitReader](references/std/bit-reader.md)
+- [BitSet](references/std/bit-set.md)
+- [BitWriter](references/std/bit-writer.md)
+- [BloomFilter](references/std/bloom-filter.md)
+- [ConnectionType](references/std/connection-type.md)
+- [CRC32](references/std/crc32.md)
+- [CRC64](references/std/crc64.md)
+- [DataSize](references/std/data-size.md)
+- [Deadline](references/std/deadline.md)
+- [diagnostics](references/std/diagnostics.md)
+- [diagnostics.context()](references/std/diagnostics-context.md)
+- [diagnostics.debugIds()](references/std/diagnostics-debug-ids.md)
+- [diagnostics.onHostEvent()](references/std/diagnostics-on-host-event.md)
+- [diagnostics.outbox.enqueue()](references/std/diagnostics-outbox-enqueue.md)
+- [diagnostics.outbox.flush()](references/std/diagnostics-outbox-flush.md)
+- [diagnostics.outbox.hold()](references/std/diagnostics-outbox-hold.md)
+- [diagnostics.session()](references/std/diagnostics-session.md)
+- [diagnostics.setConsent()](references/std/diagnostics-set-consent.md)
+- [diagnostics.sourceSections()](references/std/diagnostics-source-sections.md)
+- [diagnostics.updateSession()](references/std/diagnostics-update-session.md)
+- [DisjointSet](references/std/disjoint-set.md)
+- [dlopen()](references/std/dlopen.md)
+- [Encoding](references/std/encoding.md)
+- [Endian](references/std/endian.md)
+- [FieldType](references/std/ffi-field-type.md)
+- [struct()](references/std/ffi-struct.md)
+- [FFIType](references/std/ffi-types.md)
+- [f16, f32](references/std/float-types.md)
+- [Frequency](references/std/frequency.md)
+- [fs](references/std/fs.md)
+- [dirs](references/std/fs-dirs.md)
+- [EntryKind](references/std/fs-entry-kind.md)
+- [fs.file()](references/std/fs-file.md)
+- [fs.open()](references/std/fs-open.md)
+- [Path](references/std/fs-path.md)
+- [fs.readable()](references/std/fs-readable.md)
+- [fs.walk()](references/std/fs-walk.md)
+- [fs.watch()](references/std/fs-watch.md)
+- [fs.writable()](references/std/fs-writable.md)
+- [fs.write()](references/std/fs-write.md)
+- [FuzzyMatcher](references/std/fuzzy-matcher.md)
+- [ControllerAxis](references/std/gamepad-controller-axis.md)
+- [ControllerButton](references/std/gamepad-controller-button.md)
+- [ControllerFamily](references/std/gamepad-controller-family.md)
+- [gamepads](references/std/gamepads.md)
+- [gc](references/std/gc.md)
+- [gc.collect()](references/std/gc-collect.md)
+- [gc.stats()](references/std/gc-stats.md)
+- [Glob](references/std/glob.md)
+- [ComputeKernelInfo](references/std/gpu-compute-kernel-info.md)
+- [FullscreenPassInfo](references/std/gpu-fullscreen-pass-info.md)
+- [LoadedComputeKernel](references/std/gpu-loaded-compute-kernel.md)
+- [LoadedFullscreenPass](references/std/gpu-loaded-fullscreen-pass.md)
+- [PassStage](references/std/gpu-pass-stage.md)
+- [ShaderStage](references/std/gpu-shader-stage.md)
+- [GpuTimer](references/std/gpu-timer.md)
+- [VectorLike](references/std/gpu-vector-like.md)
+- [Hex](references/std/hex.md)
+- [HidDevice](references/std/hid-device.md)
+- [HidDeviceInfo](references/std/hid-device-info.md)
+- [hid.onconnect](references/std/hid-events.md)
+- [HidError](references/std/hid-hid-error.md)
+- [hid.list()](references/std/hid-list.md)
+- [hid.open()](references/std/hid-open.md)
+- [Image](references/std/image.md)
+- [ImageDecoder](references/std/image-decoder.md)
+- [ImageEncoder](references/std/image-encoder.md)
+- [ImageType](references/std/image-image-type.md)
+- [i8, i16, i32, u8, u16, u32](references/std/integer-types.md)
+- [i64, u64](references/std/integer-types-64.md)
+- [Internet](references/std/internet.md)
+- [IntervalTree](references/std/interval-tree.md)
+- [loadShader()](references/std/load-shader.md)
+- [MemoryLayout](references/std/memory-layout.md)
+- [MemoryView](references/std/memory-view.md)
+- [Mime](references/std/mime.md)
+- [NativeBuffer](references/std/native-buffer.md)
+- [NativeCallback](references/std/native-callback.md)
+- [NativeLibrary](references/std/native-library.md)
+- [NativePointer](references/std/native-pointer.md)
+- [network](references/std/network.md)
+- [os](references/std/os.md)
+- [Patch](references/std/patch.md)
+- [Process](references/std/process.md)
+- [Process.exec()](references/std/process-exec.md)
+- [Process.spawn()](references/std/process-spawn.md)
+- [RateLimiter](references/std/rate-limiter.md)
+- [readBuffer()](references/std/read-buffer.md)
+- [readTexture()](references/std/read-texture.md)
+- [RetryPolicy](references/std/retry-policy.md)
+- [RingBuffer](references/std/ring-buffer.md)
+- [runtime](references/std/runtime.md)
+- [Runtime.isAot()](references/std/runtime-is-aot.md)
+- [Runtime.isSingleFile()](references/std/runtime-is-single-file.md)
+- [runtime.memoryUsage()](references/std/runtime-memory-usage.md)
+- [serial.onconnect](references/std/serial-events.md)
+- [FlowControl](references/std/serial-flow-control.md)
+- [serial.list()](references/std/serial-list.md)
+- [serial.open()](references/std/serial-open.md)
+- [Parity](references/std/serial-parity.md)
+- [SerialPort](references/std/serial-port.md)
+- [SerialPortInfo](references/std/serial-port-info.md)
+- [port.read()](references/std/serial-port-read.md)
+- [Rs485Options](references/std/serial-rs485-options.md)
+- [SerialError](references/std/serial-serial-error.md)
+- [sleep()](references/std/sleep.md)
+- [SocketAddress](references/std/socket-address.md)
+- [SocketError](references/std/socket-error.md)
+- [Stopwatch](references/std/stopwatch.md)
+- [StringBuilder](references/std/string-builder.md)
+- [StringReader](references/std/string-reader.md)
+- [StringWriter](references/std/string-writer.md)
+- [struct()](references/std/struct.md)
+- [Struct](references/std/struct-class.md)
+- [StructLayout](references/std/struct-layout.md)
+- [StructWriter](references/std/struct-writer.md)
+- [TaskQueue](references/std/task-queue.md)
+- [TcpSocket](references/std/tcp-socket.md)
+- [TcpSocket.connect()](references/std/tcp-socket-connect.md)
+- [TextDiff](references/std/text-diff.md)
+- [MergeConflict](references/std/text-merge-conflict.md)
+- [TextSearch](references/std/text-search.md)
+- [TimeSpan](references/std/time-span.md)
+- [Timer](references/std/timer.md)
+- [TlsOptions](references/std/tls-options.md)
+- [TOML](references/std/toml.md)
+- [Trie](references/std/trie.md)
+- [UsbDevice](references/std/usb-device.md)
+- [UsbDeviceInfo](references/std/usb-device-info.md)
+- [usb.onconnect](references/std/usb-events.md)
+- [usb.list()](references/std/usb-list.md)
+- [usb.open()](references/std/usb-open.md)
+- [UsbAlternateInterface](references/std/usb-usb-alternate-interface.md)
+- [UsbEndpoint](references/std/usb-usb-endpoint.md)
+- [UsbError](references/std/usb-usb-error.md)
+- [VarInt](references/std/var-int.md)
+- [wgsl](references/std/wgsl.md)
+
+## web-platform
+
+- [&lt;a download&gt;](references/web-platform/a-download.md)
+- [AbortController](references/web-platform/abort-controller.md)
+- [AbortSignal](references/web-platform/abort-signal.md)
+- [Accept-Language](references/web-platform/accept-language.md)
+- [alert](references/web-platform/alert.md)
+- [Async Clipboard](references/web-platform/async-clipboard.md)
+- [atob](references/web-platform/atob.md)
+- [AudioWorklet](references/web-platform/audio-worklet.md)
+- [Blob](references/web-platform/blob.md)
+- [BroadcastChannel](references/web-platform/broadcast-channel.md)
+- [btoa](references/web-platform/btoa.md)
+- [ByteLengthQueuingStrategy](references/web-platform/byte-length-queuing-strategy.md)
+- [Cache API](references/web-platform/cache-api.md)
+- [Canvas 2D](references/web-platform/canvas-2d.md)
+- [CompressionStream](references/web-platform/compression-stream.md)
+- [confirm](references/web-platform/confirm.md)
+- [contenteditable](references/web-platform/contenteditable.md)
+- [CountQueuingStrategy](references/web-platform/count-queuing-strategy.md)
+- [createImageBitmap](references/web-platform/create-image-bitmap.md)
+- [crypto.getRandomValues](references/web-platform/crypto-get-random-values.md)
+- [crypto.randomUUID](references/web-platform/crypto-random-uuid.md)
+- [Custom elements](references/web-platform/custom-elements.md)
+- [CustomEvent](references/web-platform/custom-event.md)
+- [DecompressionStream](references/web-platform/decompression-stream.md)
+- [document.fonts](references/web-platform/document-fonts.md)
+- [DOMMatrix](references/web-platform/dom-matrix.md)
+- [DOMParser](references/web-platform/dom-parser.md)
+- [DOMPoint](references/web-platform/dom-point.md)
+- [DragEvent](references/web-platform/drag-event.md)
+- [elementFromPoint](references/web-platform/element-from-point.md)
+- [Elements and attributes](references/web-platform/elements-and-attributes.md)
+- [ErrorEvent](references/web-platform/error-event.md)
+- [Event](references/web-platform/event.md)
+- [EventSource](references/web-platform/event-source.md)
+- [EventTarget](references/web-platform/event-target.md)
+- [fetch](references/web-platform/fetch.md)
+- [File](references/web-platform/file.md)
+- [FileList](references/web-platform/file-list.md)
+- [FileReader](references/web-platform/file-reader.md)
+- [File System Access](references/web-platform/file-system-access.md)
+- [FocusEvent](references/web-platform/focus-event.md)
+- [FontFace](references/web-platform/font-face.md)
+- [FormData](references/web-platform/form-data.md)
+- [Fullscreen API](references/web-platform/fullscreen-api.md)
+- [Gamepad](references/web-platform/gamepad.md)
+- [Geolocation](references/web-platform/geolocation.md)
+- [GestureEvent](references/web-platform/gesture-event.md)
+- [getComputedStyle](references/web-platform/get-computed-style.md)
+- [getScreenDetails](references/web-platform/get-screen-details.md)
+- [getUserMedia](references/web-platform/get-user-media.md)
+- [Headers](references/web-platform/headers.md)
+- [HTMLInputElement.showPicker()](references/web-platform/html-input-element-show-picker.md)
+- [ImageBitmap](references/web-platform/image-bitmap.md)
+- [ImageData](references/web-platform/image-data.md)
+- [IndexedDB](references/web-platform/indexed-db.md)
+- [InputEvent](references/web-platform/input-event.md)
+- [&lt;input type=color&gt;](references/web-platform/input-type-color.md)
+- [&lt;input type=file&gt;](references/web-platform/input-type-file.md)
+- [inputmode](references/web-platform/inputmode.md)
+- [Clipboard](references/web-platform/interface-clipboard.md)
+- [DataTransferItem](references/web-platform/interface-data-transfer-item.md)
+- [DataTransferItemList](references/web-platform/interface-data-transfer-item-list.md)
+- [DOMRectReadOnly](references/web-platform/interface-dom-rect-read-only.md)
+- [FontFaceSetLoadEvent](references/web-platform/interface-font-face-set-load-event.md)
+- [GamepadEvent](references/web-platform/interface-gamepad-event.md)
+- [HTMLElement](references/web-platform/interface-html-element.md)
+- [HTMLImageElement](references/web-platform/interface-html-image-element.md)
+- [IDBCursorWithValue](references/web-platform/interface-idb-cursor-with-value.md)
+- [IDBKeyRange](references/web-platform/interface-idb-key-range.md)
+- [IDBRequest](references/web-platform/interface-idb-request.md)
+- [OfflineAudioContext](references/web-platform/interface-offline-audio-context.md)
+- [PermissionStatus](references/web-platform/interface-permission-status.md)
+- [Permissions](references/web-platform/interface-permissions.md)
+- [SVGElement](references/web-platform/interface-svg-element.md)
+- [WorkerLocation](references/web-platform/interface-worker-location.md)
+- [IntersectionObserver](references/web-platform/intersection-observer.md)
+- [KeyboardEvent](references/web-platform/keyboard-event.md)
+- [launchQueue](references/web-platform/launch-queue.md)
+- [localStorage](references/web-platform/local-storage.md)
+- [matchMedia](references/web-platform/match-media.md)
+- [MediaDevices](references/web-platform/media-devices.md)
+- [MediaMetadata](references/web-platform/media-metadata.md)
+- [MediaRecorder](references/web-platform/media-recorder.md)
+- [MediaStream](references/web-platform/media-stream.md)
+- [MessageChannel](references/web-platform/message-channel.md)
+- [MouseEvent](references/web-platform/mouse-event.md)
+- [MutationObserver](references/web-platform/mutation-observer.md)
+- [navigator.canShare](references/web-platform/navigator-can-share.md)
+- [navigator.clearAppBadge](references/web-platform/navigator-clear-app-badge.md)
+- [navigator.connection](references/web-platform/navigator-connection.md)
+- [navigator.getBattery](references/web-platform/navigator-get-battery.md)
+- [navigator.language](references/web-platform/navigator-language.md)
+- [navigator.languages](references/web-platform/navigator-languages.md)
+- [navigator.locks](references/web-platform/navigator-locks.md)
+- [navigator.maxTouchPoints](references/web-platform/navigator-max-touch-points.md)
+- [navigator.mediaSession](references/web-platform/navigator-media-session.md)
+- [navigator.permissions.query](references/web-platform/navigator-permissions-query.md)
+- [navigator.sendBeacon](references/web-platform/navigator-send-beacon.md)
+- [navigator.setAppBadge](references/web-platform/navigator-set-app-badge.md)
+- [navigator.share](references/web-platform/navigator-share.md)
+- [navigator.storage](references/web-platform/navigator-storage.md)
+- [navigator.userActivation](references/web-platform/navigator-user-activation.md)
+- [navigator.userAgentData](references/web-platform/navigator-user-agent-data.md)
+- [navigator.wakeLock](references/web-platform/navigator-wake-lock.md)
+- [navigator.windowControlsOverlay](references/web-platform/navigator-window-controls-overlay.md)
+- [Notification](references/web-platform/notification.md)
+- [OffscreenCanvas](references/web-platform/offscreen-canvas.md)
+- [onerror](references/web-platform/onerror.md)
+- [Passkeys](references/web-platform/passkeys.md)
+- [Path2D](references/web-platform/path2d.md)
+- [performance.mark](references/web-platform/performance-mark.md)
+- [performance.measure](references/web-platform/performance-measure.md)
+- [performance.memory](references/web-platform/performance-memory.md)
+- [performance.now()](references/web-platform/performance-now.md)
+- [PerformanceObserver](references/web-platform/performance-observer.md)
+- [performance.timeOrigin](references/web-platform/performance-time-origin.md)
+- [PointerEvent](references/web-platform/pointer-event.md)
+- [PointerEvent.altitudeAngle](references/web-platform/pointer-event-altitude-angle.md)
+- [PointerEvent.getCoalescedEvents()](references/web-platform/pointer-event-get-coalesced-events.md)
+- [PointerEvent.getPredictedEvents()](references/web-platform/pointer-event-get-predicted-events.md)
+- [PointerEvent.pointerType](references/web-platform/pointer-event-pointer-type.md)
+- [PointerEvent.pressure](references/web-platform/pointer-event-pressure.md)
+- [PointerEvent.tangentialPressure](references/web-platform/pointer-event-tangential-pressure.md)
+- [PointerEvent.tiltX](references/web-platform/pointer-event-tilt-x.md)
+- [PointerEvent.twist](references/web-platform/pointer-event-twist.md)
+- [Pointer Lock](references/web-platform/pointer-lock.md)
+- [pointerrawupdate](references/web-platform/pointerrawupdate.md)
+- [PressureObserver](references/web-platform/pressure-observer.md)
+- [prompt](references/web-platform/prompt.md)
+- [queueMicrotask](references/web-platform/queue-microtask.md)
+- [Range](references/web-platform/range.md)
+- [ReadableStream](references/web-platform/readable-stream.md)
+- [reportError](references/web-platform/report-error.md)
+- [Request](references/web-platform/request.md)
+- [requestAnimationFrame](references/web-platform/request-animation-frame.md)
+- [requestIdleCallback](references/web-platform/request-idle-callback.md)
+- [ResizeObserver](references/web-platform/resize-observer.md)
+- [Response](references/web-platform/response.md)
+- [scrollIntoView](references/web-platform/scroll-into-view.md)
+- [Selection](references/web-platform/selection.md)
+- [Service workers](references/web-platform/service-workers.md)
+- [sessionStorage](references/web-platform/session-storage.md)
+- [setInterval](references/web-platform/set-interval.md)
+- [setTimeout](references/web-platform/set-timeout.md)
+- [Shadow DOM](references/web-platform/shadow-dom.md)
+- [SharedWorker](references/web-platform/shared-worker.md)
+- [showpicker](references/web-platform/showpicker.md)
+- [&lt;sk-surface&gt;](references/web-platform/sk-surface.md)
+- [Smooth scrolling](references/web-platform/smooth-scrolling.md)
+- [Spatial audio](references/web-platform/spatial-audio.md)
+- [structuredClone](references/web-platform/structured-clone.md)
+- [SubtleCrypto](references/web-platform/subtle-crypto.md)
+- [TextDecoder](references/web-platform/text-decoder.md)
+- [TextEncoder](references/web-platform/text-encoder.md)
+- [TouchEvent](references/web-platform/touch-event.md)
+- [Touch hardware](references/web-platform/touch-hardware.md)
+- [TransformStream](references/web-platform/transform-stream.md)
+- [UIEvent](references/web-platform/ui-event.md)
+- [URL](references/web-platform/url.md)
+- [URLPattern](references/web-platform/url-pattern.md)
+- [URLSearchParams](references/web-platform/url-search-params.md)
+- [Vibration](references/web-platform/vibration.md)
+- [&lt;video&gt;](references/web-platform/video.md)
+- [View Transitions](references/web-platform/view-transitions.md)
+- [VirtualKeyboard API](references/web-platform/virtual-keyboard.md)
+- [Web Animations](references/web-platform/web-animations.md)
+- [Web Audio](references/web-platform/web-audio.md)
+- [Web Bluetooth](references/web-platform/web-bluetooth.md)
+- [Web Serial](references/web-platform/web-serial.md)
+- [WebSocket](references/web-platform/web-socket.md)
+- [WebSocketStream](references/web-platform/web-socket-stream.md)
+- [Web Workers](references/web-platform/web-workers.md)
+- [WebCodecs](references/web-platform/webcodecs.md)
+- [WebGL](references/web-platform/webgl.md)
+- [WebGL 2](references/web-platform/webgl-2.md)
+- [WebGPU](references/web-platform/webgpu.md)
+- [WebHID](references/web-platform/webhid.md)
+- [WebRTC](references/web-platform/webrtc.md)
+- [WebUSB](references/web-platform/webusb.md)
+- [WheelEvent](references/web-platform/wheel-event.md)
+- [window.open](references/web-platform/window-open.md)
+- [WritableStream](references/web-platform/writable-stream.md)
+- [XMLHttpRequest](references/web-platform/xml-http-request.md)
+- [XMLSerializer](references/web-platform/xml-serializer.md)
+
+## window-api
+
+- [appWindow.alwaysOnTop](references/window-api/always-on-top.md)
+- [app-region](references/window-api/app-region.md)
+- [appTray](references/window-api/app-tray.md)
+- [appWindow](references/window-api/app-window.md)
+- [appWindow.backdrop](references/window-api/backdrop.md)
+- [appWindow.center()](references/window-api/center.md)
+- [appWindow.chrome](references/window-api/chrome.md)
+- [navigator.clearAppBadge()](references/window-api/clear-app-badge.md)
+- [appWindow.close()](references/window-api/close.md)
+- [id](references/window-api/config-id.md)
+- [macos.icon](references/window-api/config-macos-icon.md)
+- [raiseOnSecondInstance](references/window-api/config-raise-on-second-instance.md)
+- [singleInstance](references/window-api/config-single-instance.md)
+- [window](references/window-api/config-window.md)
+- [window.alwaysOnTop](references/window-api/config-window-always-on-top.md)
+- [window.backdrop](references/window-api/config-window-backdrop.md)
+- [window.center](references/window-api/config-window-center.md)
+- [window.devtools](references/window-api/config-window-devtools.md)
+- [window.focus](references/window-api/config-window-focus.md)
+- [window.frame](references/window-api/config-window-frame.md)
+- [window.hdrOutput](references/window-api/config-window-hdr-output.md)
+- [window.height](references/window-api/config-window-height.md)
+- [window.lowLatencySurface](references/window-api/config-window-low-latency-surface.md)
+- [window.maximizable](references/window-api/config-window-maximizable.md)
+- [window.minHeight](references/window-api/config-window-min-height.md)
+- [window.minWidth](references/window-api/config-window-min-width.md)
+- [window.minimizable](references/window-api/config-window-minimizable.md)
+- [window.monitor](references/window-api/config-window-monitor.md)
+- [window.opacity](references/window-api/config-window-opacity.md)
+- [window.resizable](references/window-api/config-window-resizable.md)
+- [window.theme](references/window-api/config-window-theme.md)
+- [window.title](references/window-api/config-window-title.md)
+- [window.titleBarFallback](references/window-api/config-window-title-bar-fallback.md)
+- [window.titleBarHeight](references/window-api/config-window-title-bar-height.md)
+- [window.titleBarOverlay](references/window-api/config-window-title-bar-overlay.md)
+- [window.titleBarOverlay.color](references/window-api/config-window-title-bar-overlay-color.md)
+- [window.titleBarOverlay.height](references/window-api/config-window-title-bar-overlay-height.md)
+- [window.titleBarOverlay.symbolColor](references/window-api/config-window-title-bar-overlay-symbol-color.md)
+- [window.titleBarStyle](references/window-api/config-window-title-bar-style.md)
+- [window.visibleOnAllWorkspaces](references/window-api/config-window-visible-on-all-workspaces.md)
+- [window.width](references/window-api/config-window-width.md)
+- [window.x](references/window-api/config-window-x.md)
+- [window.y](references/window-api/config-window-y.md)
+- [windows.icon](references/window-api/config-windows-icon.md)
+- [defineWindow()](references/window-api/define-window.md)
+- [window.devicePixelRatio](references/window-api/device-pixel-ratio.md)
+- [@media (display-mode)](references/window-api/display-mode.md)
+- [document.hasFocus()](references/window-api/document-has-focus.md)
+- [document.title](references/window-api/document-title.md)
+- [document.visibilityState / hidden](references/window-api/document-visibility-state.md)
+- [appWindow.effectiveBackdrop](references/window-api/effective-backdrop.md)
+- [env(titlebar-area-*)](references/window-api/env-titlebar-area.md)
+- [backdropchange](references/window-api/event-backdropchange.md)
+- [beforeunload](references/window-api/event-beforeunload.md)
+- [blur](references/window-api/event-blur.md)
+- [change (MediaQueryList)](references/window-api/event-change.md)
+- [close-requested](references/window-api/event-close-requested.md)
+- [fullscreenchange (element)](references/window-api/event-document-fullscreenchange.md)
+- [focus](references/window-api/event-focus.md)
+- [fullscreencancel (appWindow)](references/window-api/event-fullscreencancel.md)
+- [fullscreenchange (appWindow)](references/window-api/event-fullscreenchange.md)
+- [fullscreenerror](references/window-api/event-fullscreenerror.md)
+- [fullscreenwillchange (appWindow)](references/window-api/event-fullscreenwillchange.md)
+- [geometrychange](references/window-api/event-geometrychange.md)
+- [DOMContentLoaded / load](references/window-api/event-load.md)
+- [maximize](references/window-api/event-maximize.md)
+- [minimize](references/window-api/event-minimize.md)
+- [move](references/window-api/event-move.md)
+- [moveend / resizeend](references/window-api/event-moveend.md)
+- [pagehide](references/window-api/event-pagehide.md)
+- [resize](references/window-api/event-resize.md)
+- [restore](references/window-api/event-restore.md)
+- [unload](references/window-api/event-unload.md)
+- [unmaximize](references/window-api/event-unmaximize.md)
+- [visibilitychange](references/window-api/event-visibilitychange.md)
+- [document.exitFullscreen()](references/window-api/exit-fullscreen.md)
+- [document.fullscreenElement](references/window-api/fullscreen-element.md)
+- [document.fullscreenEnabled](references/window-api/fullscreen-enabled.md)
+- [appWindow.getBounds()](references/window-api/get-bounds.md)
+- [appWindow.getContentBounds()](references/window-api/get-content-bounds.md)
+- [getCurrentWindow()](references/window-api/get-current-window.md)
+- [window.getScreenDetails()](references/window-api/get-screen-details.md)
+- [navigator.windowControlsOverlay.getTitlebarAreaRect()](references/window-api/get-titlebar-area-rect.md)
+- [appWindow.getWindowButtonsRect()](references/window-api/get-window-buttons-rect.md)
+- [appWindow.hdrOutput](references/window-api/hdr-output.md)
+- [appWindow.hide()](references/window-api/hide.md)
+- [window.innerWidth / innerHeight](references/window-api/inner-width.md)
+- [appWindow.isFocused()](references/window-api/is-focused.md)
+- [appWindow.isFullscreen()](references/window-api/is-fullscreen.md)
+- [appWindow.isMaximized()](references/window-api/is-maximized.md)
+- [appWindow.isMinimized()](references/window-api/is-minimized.md)
+- [appWindow.isVisible()](references/window-api/is-visible.md)
+- [window.matchMedia()](references/window-api/match-media.md)
+- [appWindow.maximize()](references/window-api/maximize.md)
+- [appWindow.minimize()](references/window-api/minimize.md)
+- [window.moveBy()](references/window-api/move-by.md)
+- [window.moveTo()](references/window-api/move-to.md)
+- [navigator.windowControlsOverlay.ongeometrychange](references/window-api/ongeometrychange.md)
+- [appWindow.opacity](references/window-api/opacity.md)
+- [window.outerWidth / outerHeight](references/window-api/outer-width.md)
+- [performCrash()](references/window-api/perform-crash.md)
+- [Element.requestFullscreen()](references/window-api/request-fullscreen.md)
+- [window.resizeBy()](references/window-api/resize-by.md)
+- [window.resizeTo()](references/window-api/resize-to.md)
+- [appWindow.restore()](references/window-api/restore.md)
+- [appWindow.scaleFactor](references/window-api/scale-factor.md)
+- [window.screen](references/window-api/screen.md)
+- [screen.orientation](references/window-api/screen-orientation.md)
+- [window.screenX / screenY](references/window-api/screen-x.md)
+- [navigator.setAppBadge()](references/window-api/set-app-badge.md)
+- [appWindow.setAspectRatio()](references/window-api/set-aspect-ratio.md)
+- [appWindow.setBounds()](references/window-api/set-bounds.md)
+- [appWindow.setContentBounds()](references/window-api/set-content-bounds.md)
+- [appWindow.setFullscreen()](references/window-api/set-fullscreen.md)
+- [appWindow.setMaxSize()](references/window-api/set-max-size.md)
+- [appWindow.setMinSize()](references/window-api/set-min-size.md)
+- [appWindow.setProgressBar()](references/window-api/set-progress-bar.md)
+- [appWindow.setTitleBarOverlay()](references/window-api/set-title-bar-overlay.md)
+- [appWindow.setTrafficLightPosition()](references/window-api/set-traffic-light-position.md)
+- [appWindow.setWindowButtonsVisible()](references/window-api/set-window-buttons-visible.md)
+- [appWindow.show()](references/window-api/show.md)
+- [&lt;SkWindow&gt;](references/window-api/sk-window.md)
+- [&lt;SkWindow activate&gt;](references/window-api/sk-window-activate.md)
+- [&lt;SkWindow alwaysOnTop&gt;](references/window-api/sk-window-always-on-top.md)
+- [&lt;SkWindow aspectRatio&gt;](references/window-api/sk-window-aspect-ratio.md)
+- [&lt;SkWindow backdrop&gt;](references/window-api/sk-window-backdrop.md)
+- [&lt;SkWindow bounds&gt;](references/window-api/sk-window-bounds.md)
+- [&lt;SkWindow chrome&gt;](references/window-api/sk-window-chrome.md)
+- [&lt;SkWindow contentProtection&gt;](references/window-api/sk-window-content-protection.md)
+- [&lt;SkWindow corner&gt;](references/window-api/sk-window-corner.md)
+- [&lt;SkWindow cover&gt;](references/window-api/sk-window-cover.md)
+- [SK_WINDOW_CREATION_TIME_PROPS](references/window-api/sk-window-creation-time-props.md)
+- [&lt;SkWindow&gt; el](references/window-api/sk-window-el.md)
+- [&lt;SkWindow @blur&gt;](references/window-api/sk-window-event-blur.md)
+- [&lt;SkWindow @close&gt;](references/window-api/sk-window-event-close.md)
+- [&lt;SkWindow @focus&gt;](references/window-api/sk-window-event-focus.md)
+- [&lt;SkWindow @hide&gt;](references/window-api/sk-window-event-hide.md)
+- [&lt;SkWindow @move&gt;](references/window-api/sk-window-event-move.md)
+- [&lt;SkWindow @open&gt;](references/window-api/sk-window-event-open.md)
+- [&lt;SkWindow @resize&gt;](references/window-api/sk-window-event-resize.md)
+- [&lt;SkWindow @show&gt;](references/window-api/sk-window-event-show.md)
+- [&lt;SkWindow&gt; focus()](references/window-api/sk-window-focus.md)
+- [&lt;SkWindow focusable&gt;](references/window-api/sk-window-focusable.md)
+- [&lt;SkWindow fullResolution&gt;](references/window-api/sk-window-full-resolution.md)
+- [&lt;SkWindow&gt; getBounds()](references/window-api/sk-window-get-bounds.md)
+- [&lt;SkWindow&gt; height](references/window-api/sk-window-height.md)
+- [&lt;SkWindow ignoreMouseEvents&gt;](references/window-api/sk-window-ignore-mouse-events.md)
+- [&lt;SkWindow lowLatencySurface&gt;](references/window-api/sk-window-low-latency-surface.md)
+- [&lt;SkWindow&gt; mapFromMain()](references/window-api/sk-window-map-from-main.md)
+- [&lt;SkWindow maxHeight&gt;](references/window-api/sk-window-max-height.md)
+- [&lt;SkWindow maxWidth&gt;](references/window-api/sk-window-max-width.md)
+- [&lt;SkWindow minHeight&gt;](references/window-api/sk-window-min-height.md)
+- [&lt;SkWindow minWidth&gt;](references/window-api/sk-window-min-width.md)
+- [&lt;SkWindow monitor&gt;](references/window-api/sk-window-monitor.md)
+- [&lt;SkWindow opacity&gt;](references/window-api/sk-window-opacity.md)
+- [&lt;SkWindow resizable&gt;](references/window-api/sk-window-resizable.md)
+- [&lt;SkWindow&gt; scale](references/window-api/sk-window-scale.md)
+- [&lt;SkWindow shadow&gt;](references/window-api/sk-window-shadow.md)
+- [&lt;SkWindow taskbar&gt;](references/window-api/sk-window-taskbar.md)
+- [&lt;SkWindow title&gt;](references/window-api/sk-window-title.md)
+- [&lt;SkWindow titleBarHeight&gt;](references/window-api/sk-window-title-bar-height.md)
+- [&lt;SkWindow trafficLightPosition&gt;](references/window-api/sk-window-traffic-light-position.md)
+- [&lt;SkWindow visible&gt;](references/window-api/sk-window-visible.md)
+- [&lt;SkWindow visibleOnAllWorkspaces&gt;](references/window-api/sk-window-visible-on-all-workspaces.md)
+- [&lt;SkWindow&gt; width](references/window-api/sk-window-width.md)
+- [&lt;SkWindow&gt; windowId](references/window-api/sk-window-window-id.md)
+- [appWindow.startDragging()](references/window-api/start-dragging.md)
+- [appWindow.startResizeDragging()](references/window-api/start-resize-dragging.md)
+- [appWindow.theme](references/window-api/theme.md)
+- [appWindow.title](references/window-api/title.md)
+- [appWindow.toggleMaximize()](references/window-api/toggle-maximize.md)
+- [appWindow.unmaximize()](references/window-api/unmaximize.md)
+- [navigator.windowControlsOverlay.visible](references/window-api/visible.md)
+- [appWindow.visibleOnAllWorkspaces](references/window-api/visible-on-all-workspaces.md)
+- [window.blur()](references/window-api/window-blur.md)
+- [window.close()](references/window-api/window-close.md)
+- [--window-control](references/window-api/window-control.md)
+- [navigator.windowControlsOverlay](references/window-api/window-controls-overlay.md)
+- [window.focus()](references/window-api/window-focus.md)
+- [window.open()](references/window-api/window-open.md)

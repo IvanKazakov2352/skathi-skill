@@ -13,6 +13,13 @@ Source: https://skathi.land/css/animation/
 
 - Per-property keyframe timelines, every fill mode, direction and play state are supported.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `spin 1s linear infinite` | Supported | 0.2.0 |  |
+| `none` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Spin a loading indicator

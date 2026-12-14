@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/session-storage/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/sessionStorage
 
+## Syntax
+
+```ts
+sessionStorage: Storage
+```
+
 ## Examples
 
 ### Keep a wizard's progress while the app runs

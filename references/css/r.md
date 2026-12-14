@@ -9,6 +9,13 @@ Source: https://skathi.land/css/r/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/r
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `5px` | Supported | 0.6.0 |  |
+| `50%` | Supported | 0.6.0 |  |
+
 ## Examples
 
 ### Scale a circle with its viewport

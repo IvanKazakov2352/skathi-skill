@@ -110,6 +110,7 @@ Pixel access works as in a browser. This eyedropper draws an image, then reads o
 ```vue title="Eyedropper.vue" framework="vue"
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
+import { Hex } from "skathi:encoding";
 
 const canvas = ref<HTMLCanvasElement | null>(null);
 const picked = ref("#000000");
@@ -130,8 +131,8 @@ function pick(e: MouseEvent) {
   const box = c.getBoundingClientRect();
   const x = Math.floor(((e.clientX - box.left) / box.width) * c.width);
   const y = Math.floor(((e.clientY - box.top) / box.height) * c.height);
-  const [r = 0, g = 0, b = 0] = c.getContext("2d")!.getImageData(x, y, 1, 1).data;
-  picked.value = "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
+  const rgba = c.getContext("2d")!.getImageData(x, y, 1, 1).data;
+  picked.value = "#" + Hex.encode(rgba.subarray(0, 3));
 }
 </script>
 
@@ -150,6 +151,8 @@ function pick(e: MouseEvent) {
 
 ```svelte title="Eyedropper.svelte" framework="svelte"
 <script lang="ts">
+  import { Hex } from "skathi:encoding";
+
   let canvas = $state<HTMLCanvasElement>();
   let picked = $state("#000000");
 
@@ -170,8 +173,8 @@ function pick(e: MouseEvent) {
     const box = canvas.getBoundingClientRect();
     const x = Math.floor(((e.clientX - box.left) / box.width) * canvas.width);
     const y = Math.floor(((e.clientY - box.top) / box.height) * canvas.height);
-    const [r = 0, g = 0, b = 0] = canvas.getContext("2d")!.getImageData(x, y, 1, 1).data;
-    picked = "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
+    const rgba = canvas.getContext("2d")!.getImageData(x, y, 1, 1).data;
+    picked = "#" + Hex.encode(rgba.subarray(0, 3));
   }
 </script>
 
@@ -204,7 +207,7 @@ A read-back such as `getImageData` rasterizes every command queued so far, on th
 | `getContext(id)`          | `"2d"` or `"webgpu"`. A canvas keeps the first kind it was given: asking for the other returns `null`. Any other id returns `null` and prints an advisory once. |
 | `toDataURL()`, `toBlob()` | Encode the bitmap as an image.                                                                                                                                  |
 
-That is the element's whole API. `transferControlToOffscreen()` and `captureStream()` do not exist. An `OffscreenCanvas` works, on the JavaScript thread: there are no workers to send it to. `getContext("webgl")` and `getContext("webgl2")` return `null` with an advisory.
+That is the element's whole API. `transferControlToOffscreen()` and `captureStream()` do not exist. An `OffscreenCanvas` works on the app's thread; a [worker](../guides/workers.md) has none, and one cannot be transferred to it. `getContext("webgl")` and `getContext("webgl2")` return `null` with an advisory.
 
 The element's children, the fallback content a browser shows when canvas is unsupported, are never drawn. The canvas takes events, `pointer-events`, `tabindex` and `:focus` styles like any element.
 
@@ -236,7 +239,7 @@ Before its first frame, an opaque WebGPU canvas paints a black box, and a `premu
 
 WebGPU needs the host's `webgpu` Cargo feature, on by default. Without it `navigator.gpu` is undefined and `getContext("webgpu")` returns `null`; see [Features and size](../embedding/features.md).
 
-The WebGPU API is typed by the official `@webgpu/types`, a dependency of `@skathi-native/runtime`, so an app type-checks `navigator.gpu`, `getContext("webgpu")` and every descriptor without installing anything. The types declare a few calls Skathi does not implement; the [WebGPU reference](../web-platform/webgpu.md#limitations) lists them.
+The WebGPU API is typed by the official `@webgpu/types`, a dependency of `@skathi-native/runtime`, so an app type-checks `navigator.gpu`, `getContext("webgpu")` and every descriptor without installing anything. The types declare a few calls Skathi does not implement; the [WebGPU reference](../web-platform/webgpu.md#limitations) lists them. The runtime adds the declarations of wgpu's native features on top: the `wgpu-…` feature names, `GPUBlas`, `GPUTlas`, `createMeshPipeline()` and the descriptor members they bring.
 
 ## Size and device pixels
 
@@ -259,7 +262,7 @@ A canvas is never skipped when it is off screen, and a subtree that contains one
 ## Compared with the browser
 
 - No WebGL; use WebGPU.
-- No `transferControlToOffscreen()`, `captureStream()` or workers.
+- No `transferControlToOffscreen()` or `captureStream()`, and no drawing from a worker.
 - `drawImage(video)` draws nothing yet.
 - A canvas is never tainted: pixels from cross-origin images can be read back.
 - 2D `filter` supports `blur()` only.

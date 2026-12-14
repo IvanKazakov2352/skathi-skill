@@ -4,9 +4,10 @@
 
 Source: https://skathi.land/comparison/
 
+
 Electron ships Chromium and Node.js inside every app. Tauri puts a web UI in the WebView the OS provides and gives it a Rust backend in another process. Skathi runs Vue or Svelte in JavaScriptCore and draws it with its own renderer, in one process with your Rust code.
 
-The measured tables use the same Vue app on one Windows machine. Bold values mark the lowest result in each numeric row of the three-framework tables, including ties. The platform and tooling tables draw on each project's documentation. [Sources](#sources)
+The measurements use the same Vue app on one Windows machine. Bold values mark the lowest result in each numeric row of the three-framework tables, including ties, and the charts highlight Skathi's bars. The platform and tooling tables draw on each project's documentation. [Sources](#sources)
 
 ## When to pick which
 
@@ -18,18 +19,22 @@ The measured tables use the same Vue app on one Windows machine. Bold values mar
 
 On November 22, 2026, each framework ran a 760 × 520 window with a heading, a counter button and 1,000 list rows. Twenty seconds after signalling its first frame, each app scrolls to the end on a timer. The main Skathi column uses a release JIT host built with the features this app needs. The other Skathi builds and runtime settings appear below.
 
-<div class="wide leaders">
+<div class="wide">
 
-| Size on Windows                           | Skathi       | Electron               | Tauri 2                                  |
-| ----------------------------------------- | ------------ | ---------------------- | ---------------------------------------- |
-| What runs                                 | One exe      | A folder with 73 files | One exe and WebView2                     |
-| On disk                                   | **73.8 MiB** | 357.0 MiB              | 882.1 MiB                                |
-| Download on a machine without the runtime | **29.8 MiB** | 155.0 MiB              | 282.2 MiB                                |
-| With the runtime fixed to one version     | —            | —                      | 682.2 MiB on disk, 298.2 MiB to download |
+**Size on Windows** (MiB · lower is better)
+
+| Group | Item | Value |
+| --- | --- | --- |
+| On disk | Skathi, One exe | 73.8 MiB |
+| On disk | Electron, A folder with 73 files | 357.0 MiB |
+| On disk | Tauri 2, One exe and WebView2 | 882.1 MiB |
+| Download on a machine without the runtime | Skathi | 29.8 MiB |
+| Download on a machine without the runtime | Electron | 155.0 MiB |
+| Download on a machine without the runtime | Tauri 2 | 282.2 MiB |
 
 </div>
 
-Sizes use the release files and their ZIPs. Tauri's app is 4.1 MiB (1.7 MiB zipped, 1.32 MiB as an NSIS installer). Evergreen WebView2 157.0.4341.60 adds 878.0 MiB on this machine, shared by all apps that use it. For a machine that needs the runtime, the download row includes Microsoft's 280.5 MiB standalone x64 installer retrieved on November 22. The fixed-version row uses the bundled runtime's extracted files and CAB. [WebView2 distribution options](https://v2.tauri.app/distribute/windows-installer/)
+Sizes use the release files and their ZIPs. Tauri's app is 4.1 MiB (1.7 MiB zipped, 1.32 MiB as an NSIS installer). Evergreen WebView2 157.0.4341.60 adds 878.0 MiB on this machine, shared by all apps that use it. For a machine that needs the runtime, the download includes Microsoft's 280.5 MiB standalone x64 installer retrieved on November 22. With the runtime fixed to one version, Tauri's app takes 682.2 MiB on disk and 298.2 MiB to download, counted from the bundled runtime's extracted files and CAB. [WebView2 distribution options](https://v2.tauri.app/distribute/windows-installer/)
 
 <div class="wide leaders">
 
@@ -99,17 +104,22 @@ The static list has no animated shader. With idle frame pacing enabled it used 0
 
 Each sample makes 10,000 serial calls to `add(a, b)`, then sends the length test a 1 MiB buffer 50 times. Skathi calls Rust directly. Electron and Tauri await one IPC reply before sending the next call.
 
-<div class="wide leaders">
+<div class="wide">
 
-| Native call, median of 5 | Skathi                  | Electron                     | Tauri 2                     |
-| ------------------------ | ----------------------- | ---------------------------- | --------------------------- |
-| Where the call runs      | **In the same process** | In the main process over IPC | In the app process over IPC |
-| `add(a, b)`, per call    | **0.054 µs**            | 117.8 µs                     | 995.9 µs                    |
-| 1 MiB to native code     | **<0.001 ms**           | 1.18 ms                      | 9.46 ms                     |
+**Native call, median of 5** (lower is better)
+
+| Group | Item | Value |
+| --- | --- | --- |
+| `add(a, b)`, per call | Skathi, In the same process | 0.054 µs |
+| `add(a, b)`, per call | Electron, In the main process over IPC | 117.8 µs |
+| `add(a, b)`, per call | Tauri 2, In the app process over IPC | 995.9 µs |
+| 1 MiB to native code | Skathi | <0.001 ms |
+| 1 MiB to native code | Electron | 1.18 ms |
+| 1 MiB to native code | Tauri 2 | 9.46 ms |
 
 </div>
 
-The Skathi column uses a native module with a borrowed `&[u8]` argument. Copying into a `Vec<u8>` took 0.015 ms. With the lower-level native API, the addition took 0.036 µs and reading the byte length took 0.002 ms. Electron sends a structured clone of a `Uint8Array`. Tauri sends a raw binary body. [Native modules](embedding/native-modules.md), [native API](embedding/native-api.md).
+Skathi's figures come from a native module with a borrowed `&[u8]` argument. Copying into a `Vec<u8>` took 0.015 ms. With the lower-level native API, the addition took 0.036 µs and reading the byte length took 0.002 ms. Electron sends a structured clone of a `Uint8Array`. Tauri sends a raw binary body. [Native modules](embedding/native-modules.md), [native API](embedding/native-api.md).
 
 ### How it was measured
 
@@ -148,7 +158,7 @@ The Skathi column uses a native module with a borrowed `&[u8]` argument. Copying
 4. WebView2 updates itself, WebKit comes with macOS and WebKitGTK with the distribution.
 5. One renderer, CSS engine, JavaScriptCore revision and sRGB colour pipeline on every OS. OS services vary; each [reference](web-platform.md) page lists its platforms.
 6. CSS and API support, GPU paths, colour handling and rendering bugs are each engine's own, and WebKitGTK has documented GPU problems on Linux.
-7. Flexbox, grid, Canvas 2D, WebGPU, `fetch`, WebSocket and IndexedDB. CSS can select lighter effects from the system power profile or CPU pressure. [Web platform](web-platform.md), [CSS](css.md), [adaptive effects](guides/adaptive-effects.md). No Web Workers, WebGL, WebRTC or Shadow DOM.
+7. Flexbox, grid, Canvas 2D, WebGPU, `fetch`, WebSocket, IndexedDB and [Web Workers](guides/workers.md). CSS can select lighter effects from the system power profile or CPU pressure. [Web platform](web-platform.md), [CSS](css.md), [adaptive effects](guides/adaptive-effects.md). No WebGL, WebRTC or Shadow DOM.
 8. Each WebView's own: WebGPU, for one, is partial in Safari.
 9. D3D11, D3D12 and shared Vulkan textures on Windows, Metal on macOS, CPU frames on Linux; composited like any element, with the UI on top.
 10. The experimental `sharedTexture` module (Electron 40 and later) turns a shared texture into a `VideoFrame` for a canvas or WebGPU.

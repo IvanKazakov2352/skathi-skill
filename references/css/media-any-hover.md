@@ -27,7 +27,7 @@ Source: https://skathi.land/css/media-any-hover/
 
 ## Edge cases
 
-- `(any-hover: hover)` always matches and `(any-hover: none)` never does, since the mouse can always hover.
+- `(any-hover: hover)` matches while a mouse is present and, on Windows, the device is not used as a tablet; otherwise `(any-hover: none)` matches.
 
 ## Related
 

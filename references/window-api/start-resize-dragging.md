@@ -7,7 +7,6 @@ Source: https://skathi.land/window-api/start-resize-dragging/
 - Kind: Method (Title bar and chrome)
 - Status in Skathi: Partial since 0.9.0
 - Platforms: Windows: supported, macOS: not planned, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
 - Skathi only: not part of the web platform. A browser does not have it, and code that uses it fails there.
 
 ## Syntax
@@ -26,6 +25,7 @@ Returns: `undefined`. An unknown direction throws a `TypeError`.
 
 - It hands the press to the platform's window resize, which follows the mouse and ends when the user releases the button. The minimum and maximum size and the aspect ratio apply during it.
 - On Windows the resize starts after the handler returns, and the page keeps running while the window resizes. It needs the left button still held then; after a release it does nothing.
+- On Windows a finger on a touch screen can start it too: the edge follows the finger until it lifts, within the same size limits, and the finger's contact ends with `pointercancel` when the resize begins.
 - It is for resize strips the app draws inside its own edges, under `titleBarStyle: "hidden"`. See [Custom title bar](../guides/custom-title-bar.md#resize-strips).
 - Like Tauri's `startResizeDragging()`.
 

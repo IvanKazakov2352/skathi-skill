@@ -12,6 +12,7 @@ Source: https://skathi.land/css/field-sizing/
 ## Behavior
 
 - Empty text fields use their placeholder or caret width. Textareas can grow vertically after wrapping. A select measures the selected option label and its control padding.
+- Content sizing applies to text inputs, textareas, and closed selects.
 
 ## Values
 

@@ -9,6 +9,13 @@ Source: https://skathi.land/css/border/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `1px solid red` | Supported | 0.2.0 |  |
+| `none` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Separate panes with a hairline

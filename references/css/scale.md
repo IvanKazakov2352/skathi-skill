@@ -9,6 +9,16 @@ Source: https://skathi.land/css/scale/
 - Platforms: Windows: planned, macOS: planned, Linux: planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scale
 
+## Behavior
+
+- Use `transform`.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `2` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: Shrink a button while pressed

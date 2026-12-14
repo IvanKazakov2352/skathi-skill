@@ -12,12 +12,16 @@ Source: https://skathi.land/css/grid-column/
 ## Behavior
 
 - Line numbers and `span` are supported.
+- Named lines are not mapped.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `named lines and areas` | Not planned | 0.2.0 | Place items by line number. |
+| `auto` | Supported | 0.2.0 |  |
+| `1 / 3` | Supported | 0.2.0 |  |
+| `a` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

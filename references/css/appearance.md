@@ -13,6 +13,13 @@ Source: https://skathi.land/css/appearance/
 
 - `none` strips a form control's native look.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `auto` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Draw a filter select without the native chevron

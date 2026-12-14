@@ -8,6 +8,29 @@ Source: https://skathi.land/web-platform/pointer-event/
 - Status in Skathi: Partial since 0.2.0
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/PointerEvent
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/uievents.rs)
+
+## Syntax
+
+```ts
+interface PointerEvent extends MouseEvent {
+    readonly pointerId: number;
+    readonly pointerType: string;
+    readonly isPrimary: boolean;
+    readonly width: number;
+    readonly height: number;
+    readonly pressure: number;
+    readonly tangentialPressure: number;
+    readonly tiltX: number;
+    readonly tiltY: number;
+    readonly twist: number;
+    readonly altitudeAngle: number;
+    readonly azimuthAngle: number;
+    getCoalescedEvents(): PointerEvent[];
+    getPredictedEvents(): PointerEvent[];
+}
+new PointerEvent(type: string, eventInitDict?: PointerEventInit): PointerEvent
+```
 
 ## Examples
 
@@ -43,8 +66,32 @@ const move = (e: PointerEvent) => dragging.value && (sidebarWidth.value = Math.m
 
 ## Limitations
 
-- Events from the host come from the mouse (`pointerType` `"mouse"`, `pointerId` `1`) or a pen (`"pen"`, `pointerId` `2`). There is no touch input. `isPrimary` is `true`, and `width` and `height` are `1`.
+- Events from the host come from the mouse (`pointerType` `"mouse"`, `pointerId` `1`), a pen (`"pen"`, `pointerId` `2`) or a finger (`"touch"`, a `pointerId` of its own per contact). The mouse and the pen are always primary; of the fingers, the first contact of a touch sequence is.
 - A mouse reports pressure `0.5` while a button is down and `0` on release. A macOS Force Touch trackpad also reports measured pressure during a press.
+- `width` and `height` are a finger's contact size where the touch screen reports it, and `1` otherwise and for the mouse and the pen.
+
+## Types
+
+### PointerEventInit
+
+```ts
+interface PointerEventInit extends MouseEventInit {
+    pointerId?: number;
+    pointerType?: string;
+    isPrimary?: boolean;
+    width?: number;
+    height?: number;
+    pressure?: number;
+    tangentialPressure?: number;
+    tiltX?: number;
+    tiltY?: number;
+    twist?: number;
+    altitudeAngle?: number;
+    azimuthAngle?: number;
+    coalescedEvents?: PointerEvent[];
+    predictedEvents?: PointerEvent[];
+}
+```
 
 ## Related
 

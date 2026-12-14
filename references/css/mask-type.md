@@ -14,6 +14,12 @@ Source: https://skathi.land/css/mask-type/
 - Set `mask-type: alpha` on the SVG mask to use opacity, including opaque black.
 - The SVG renderer reads this property from the element's inline style or a stylesheet inside the SVG. An app stylesheet cannot set it.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `luminance` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - An app rule such as `mask { mask-type: alpha }` is dropped. Use `<mask style="mask-type: alpha">` inside the SVG.

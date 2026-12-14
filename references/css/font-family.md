@@ -22,6 +22,8 @@ Source: https://skathi.land/css/font-family/
 | `ui-sans-serif` | Partial | 0.2.0 | Not resolved on its own; list a fallback after it. |
 | `emoji` | Partial | 0.2.0 | Not resolved on its own; list a fallback after it. |
 | `other newer generic families` | Partial | 0.2.0 | Not resolved on their own; list a fallback after them. |
+| `serif` | Supported | 0.2.0 |  |
+| `"Segoe UI", sans-serif` | Supported | 0.2.0 |  |
 
 ## Examples
 

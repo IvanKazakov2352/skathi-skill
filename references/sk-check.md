@@ -78,7 +78,8 @@ the check itself.
 - [SK0003](sk-check/sk0003.md) (error): the check configuration is invalid
 - [SK0004](sk-check/sk0004.md) (error): the production build fails, so the bundle's files are unknown
 - [SK0005](sk-check/sk0005.md) (error): an effect shader does not compile
-- [SK0006](sk-check/sk0006.md) (warning): the effect shaders could not be checked
+- [SK0006](sk-check/sk0006.md) (warning): the shaders could not be checked
+- [SK0007](sk-check/sk0007.md) (error): a window.gpu shader does not compile
 
 ## SK1xxx: Breaks under AOT
 
@@ -99,15 +100,24 @@ works under AOT, but slower.
 - [SK2004](sk-check/sk2004.md) (warning): import() with a computed specifier
 - [SK2005](sk-check/sk2005.md) (warning): a tight loop is bounded by a number that may not be an integer
 - [SK2006](sk-check/sk2006.md) (warning): a tight loop writes into a number[] by index
+- [SK2007](sk-check/sk2007.md) (warning): an array method with a small callback runs over and over
+- [SK2008](sk-check/sk2008.md) (warning): a `try` statement inside a tight loop
+- [SK2009](sk-check/sk2009.md) (warning): WebAssembly runs in its interpreter in an AOT build
+- [SK2010](sk-check/sk2010.md) (warning): `location.reload()` in an AOT build runs the app interpreted
+- [SK2011](sk-check/sk2011.md) (warning): a worker or worklet the build cannot see runs interpreted in an AOT build
 
 ## SK3xxx: Typing
 
-typing quality: compiles, but AOT gets no type information.
+typing quality: code the type checker cannot vouch for.
 
 - [SK3001](sk-check/sk3001.md) (warning): a dependency ships no type declarations
 - [SK3002](sk-check/sk3002.md) (warning): a dependency's declarations use `any` in what the app imports
 - [SK3003](sk-check/sk3003.md) (warning): the app's code uses `any` or suppresses type checking
 - [SK3004](sk-check/sk3004.md) (warning): an ambient catch-all or untyped JavaScript makes imports `any`
+- [SK3005](sk-check/sk3005.md) (warning): a double assertion: `as unknown as T`
+- [SK3006](sk-check/sk3006.md) (warning): a type assertion the checker cannot verify
+- [SK3007](sk-check/sk3007.md) (warning): a non-null or definite-assignment assertion
+- [SK3008](sk-check/sk3008.md) (warning): the app's tsconfig turns strict checks off
 
 ## SK4xxx: CSS
 
@@ -121,6 +131,7 @@ CSS support and rendering compatibility.
 - [SK4006](sk-check/sk4006.md) (warning): CSS rendering depends on the surrounding layout or paint
 - [SK4007](sk-check/sk4007.md) (warning): this CSS needs a Skathi 0.6 host
 - [SK4008](sk-check/sk4008.md) (warning): prefixed font-smoothing
+- [SK4009](sk-check/sk4009.md) (warning): color above SDR white that is clipped
 
 ## SK5xxx: Vue and Svelte
 
@@ -143,11 +154,18 @@ Vue and Svelte features that do not work, or work differently, in Skathi.
 
 permissions and modules that reach outside the app.
 
-- [SK6001](sk-check/sk6001.md) (error): `skathi:ffi` or `skathi:process` is imported, but the app allows nothing for it
+- [SK6001](sk-check/sk6001.md) (error): `skathi:ffi`, `skathi:process`, `skathi:serial`, `skathi:hid`, `skathi:usb` or a socket class of `skathi:network` is imported, but the app allows nothing for it
 - [SK6002](sk-check/sk6002.md) (error): `dlopen()` or `Process.spawn()` names something the app does not allow
 - [SK6003](sk-check/sk6003.md) (warning): the name given to `dlopen()` or `Process.spawn()` is not a literal
 - [SK6004](sk-check/sk6004.md) (warning): a "permissions.process" entry finds its program on PATH or takes any arguments
-- [SK6005](sk-check/sk6005.md) (warning): a dependency imports `skathi:ffi` or `skathi:process`
+- [SK6005](sk-check/sk6005.md) (warning): a dependency imports `skathi:ffi`, `skathi:process`, `skathi:fs`, `skathi:serial`, `skathi:hid`, `skathi:usb` or a socket class of `skathi:network`
+- [SK6008](sk-check/sk6008.md) (warning): an absolute path given to `fs.*` is not covered by "permissions.fs"
+- [SK6009](sk-check/sk6009.md) (warning): a "permissions.fs" entry opens the whole home folder or a whole disk
+- [SK6010](sk-check/sk6010.md) (warning): "permissions.serial" allows any serial port
+- [SK6011](sk-check/sk6011.md) (warning): a "permissions.serial" USB rule names only a vendor, or a "permissions.hid" or "permissions.usb" rule names no product
+- [SK6012](sk-check/sk6012.md) (warning): a "permissions.usb" rule opens protected interfaces
+- [SK6013](sk-check/sk6013.md) (warning): a literal address given to `TcpSocket.connect()` is not covered by "permissions.network"
+- [SK6014](sk-check/sk6014.md) (warning): a "permissions.network" rule lets the app connect to any host
 
 ## SK7xxx: the number types of skathi:numeric
 

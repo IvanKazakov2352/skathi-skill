@@ -8,15 +8,20 @@ Source: https://skathi.land/std/mime/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { Mime } from "skathi:encoding";
 
+/** The type for a file name or path by its extension, as `File.type` gives it; `""` when unknown. */
 Mime.fromName(name: string): string
+/** The extensions of a type, without the dot, the usual one first. `image/*` lists them all. */
 Mime.extensions(type: string): string[]
+/** The type a file's first bytes show, or `null`. A few dozen bytes are enough for most formats. */
 Mime.sniff(bytes: BufferSource): string | null
+/** Whether `type` fits an accept list such as `"image/*, .pdf"`. */
 Mime.matches(type: string, accept: string): boolean
 ```
 

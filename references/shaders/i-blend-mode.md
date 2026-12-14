@@ -1,22 +1,24 @@
 # IBlendMode
 
-> A blend function B(Cb, Cs) on straight colours: what `blend<M>` is specialised for.
+> A separable or non-separable blend function, B(Cb, Cs) in the spec: straight (not premultiplied) colours in, the blended colour out.
 
 Source: https://skathi.land/shaders/i-blend-mode/
 
 - Kind: Interface (sk.blend)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.blend;
+
 interface IBlendMode
 {
+    /// The blended colour of `above` (the source) over `below` (the backdrop), straight rgb.
     static float3 apply(float3 below, float3 above);
-};
+}
 ```
 
 ## Behavior

@@ -9,6 +9,17 @@ Source: https://skathi.land/css/font-optical-sizing/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-optical-sizing
 
+## Behavior
+
+- Always `auto`.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `none` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Let a variable font's optical size follow the heading size

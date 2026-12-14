@@ -9,6 +9,16 @@ Source: https://skathi.land/css/grid/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid
 
+## Behavior
+
+- Use the longhands.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto / 1fr 1fr` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: declare a grid with the longhands

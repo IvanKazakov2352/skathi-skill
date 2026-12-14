@@ -8,6 +8,7 @@ Source: https://skathi.land/std/memory-layout/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
@@ -40,6 +41,17 @@ interface MemoryLayout {
 | `i32` | Supported | 0.7.0 | 4 bytes, signed. |
 | `f32` | Supported | 0.7.0 | 4 bytes, IEEE 754 single precision. |
 | `f64` | Supported | 0.7.0 | 8 bytes, IEEE 754 double precision. |
+
+## Types
+
+### Element
+
+```ts
+// `skathi:memory`: native memory JS uses without a copy and frees when it says so. The host
+// installs `NativeBuffer` and `Arena`; `MemoryView` is JS because its per-element `get` and `set`
+// cost less over a `DataView` than a call into the host would.
+export type Element = "u8" | "i8" | "u16" | "i16" | "u32" | "i32" | "f32" | "f64";
+```
 
 ## Related
 

@@ -7,18 +7,27 @@ Source: https://skathi.land/shaders/cubic-bezier/
 - Kind: Struct (sk.ease)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-CubicBezier(float x1, float y1, float x2, float y2);
-static CubicBezier CubicBezier.ease();        // cubic-bezier(0.25, 0.1, 0.25, 1)
-static CubicBezier CubicBezier.easeIn();      // cubic-bezier(0.42, 0, 1, 1)
-static CubicBezier CubicBezier.easeOut();     // cubic-bezier(0, 0, 0.58, 1)
-static CubicBezier CubicBezier.easeInOut();   // cubic-bezier(0.42, 0, 0.58, 1)
-float at(float t);
+import sk.ease;
+
+/// CSS `cubic-bezier(x1, y1, x2, y2)`. x1 and x2 are clamped to 0..1 as CSS requires; y may overshoot. Outside 0..1 the curve continues along its end tangents, as CSS defines.
+struct CubicBezier : IEasing
+{
+    float x1;
+    float y1;
+    float x2;
+    float y2;
+    __init(float x1, float y1, float x2, float y2);
+    static CubicBezier ease();
+    static CubicBezier easeIn();
+    static CubicBezier easeOut();
+    static CubicBezier easeInOut();
+    float at(float t);
+}
 ```
 
 | Parameter | Type | Description |

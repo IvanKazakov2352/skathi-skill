@@ -1,19 +1,22 @@
 # curl
 
-> Curl noise: the rotated gradient of a noise or of its `fbm`, a divergence-free 2D flow for advection and warps that never bunch up.
+> Curl noise: the rotated gradient (dN/dy, -dN/dx) of `N`, a divergence-free 2D flow for advecting particles or warping without bunching. Magnitude 0 to about 8 for one octave.
 
 Source: https://skathi.land/shaders/curl/
 
 - Kind: Function (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.noise;
+
+/// Curl noise: the rotated gradient (dN/dy, -dN/dx) of `N`, a divergence-free 2D flow for advecting particles or warping without bunching. Magnitude 0 to about 8 for one octave.
 float2 curl<N : INoise>(float2 p);
+/// Curl of `fbm<N>`: a divergence-free flow with detail at several scales.
 float2 curl<N : INoise>(float2 p, float octaves, float lacunarity = 2.0, float gain = 0.5);
 ```
 

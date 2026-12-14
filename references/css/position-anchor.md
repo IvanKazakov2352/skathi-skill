@@ -9,6 +9,12 @@ Source: https://skathi.land/css/position-anchor/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-anchor
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `--a` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: place a tooltip under its button from script

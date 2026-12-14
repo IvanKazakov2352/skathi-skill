@@ -7,14 +7,18 @@ Source: https://skathi.land/shaders/sdf-gradient/
 - Kind: Function (sk.sdf)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-float2 Sdf.gradient<S : ISdf>(S field, float2 p, float h = 0.5);
-float2 Sdf.normal<S : ISdf>(S field, float2 p, float h = 0.5);
+import sk.sdf;
+
+// Sdf
+/// The gradient of any field by central differences `h` px apart (four evaluations).
+float2 gradient<S : ISdf>(S field, float2 p, float h = 0.5);
+/// `gradient` normalised: the outward normal of the nearest edge. (0, 0) where it vanishes.
+float2 normal<S : ISdf>(S field, float2 p, float h = 0.5);
 ```
 
 ## Behavior

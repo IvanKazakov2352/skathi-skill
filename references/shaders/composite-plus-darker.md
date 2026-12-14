@@ -7,18 +7,31 @@ Source: https://skathi.land/shaders/composite-plus-darker/
 - Kind: Struct (sk.blend)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-float4 r = composite<Composite.PlusDarker>(below, above);   // see notes
+import sk.blend;
+
+// Composite
+struct PlusDarker : ICompositeOp
+{
+    static float4 apply(float4 below, float4 above);
+}
 ```
 
 ## Behavior
 
 - The draft's printed formula does not leave the backdrop unchanged under a transparent source; this is Core Graphics' `plus-darker` (`1 − ((1 − S) + (1 − D))` for opaque layers) carried to premultiplied alpha, which does.
+
+## Examples
+
+### Usage
+
+```slang
+float4 r = composite<Composite.PlusDarker>(below, above);   // see notes
+```
 
 ## Related
 

@@ -8,14 +8,16 @@ Source: https://skathi.land/std/crc64/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { CRC64 } from "skathi:binary";
 
-CRC64.compute(bytes: BufferSource, variant?: "ecma" | "nvme"): bigint
-CRC64.create(variant?: "ecma" | "nvme"): { update(bytes: BufferSource): void; digest(): bigint }
+/** `"ecma"` is CRC-64/XZ (the ECMA-182 polynomial, as xz and Go compute it); `"nvme"` is CRC-64/NVME. */
+CRC64.compute(bytes: Bytes, variant?: "ecma" | "nvme"): bigint
+CRC64.create(variant?: "ecma" | "nvme"): { update(bytes: Bytes): void; digest(): bigint; }
 ```
 
 | Parameter | Type | Description |
@@ -60,6 +62,16 @@ stream.digest().toString(16); // "ae8b14860a799888"
 
 - A `variant` other than `"ecma"` or `"nvme"` throws a `TypeError`.
 - A `bytes` argument that is not an `ArrayBuffer`, a typed array, a `DataView` or a `NativeBuffer` throws a `TypeError`; a freed `NativeBuffer` throws `InvalidStateError`.
+
+## Types
+
+### Bytes
+
+Bytes read in place: a `NativeBuffer` freed by then throws `InvalidStateError`.
+
+```ts
+export type Bytes = BufferSource | NativeBuffer;
+```
 
 ## Related
 

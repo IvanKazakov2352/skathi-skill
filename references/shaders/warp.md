@@ -1,18 +1,19 @@
 # warp
 
-> Domain warping: the point moved by two `fbm`s of a noise, for marbled, smoky patterns. Feed the result to any noise.
+> Domain warp: p moved by `strength` times two `fbm`s of `N`, for marbled, smoky patterns. Returns the moved point; feed it to any noise. Costs two `fbm`s.
 
 Source: https://skathi.land/shaders/warp/
 
 - Kind: Function (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.noise;
+
 float2 warp<N : INoise>(float2 p, float strength, float octaves = 4.0);
 ```
 

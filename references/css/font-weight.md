@@ -9,6 +9,13 @@ Source: https://skathi.land/css/font-weight/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-weight
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `bold` | Supported | 0.2.0 |  |
+| `450` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Weight a dialog's title, body and emphasis

@@ -9,6 +9,10 @@ Source: https://skathi.land/css/mix-blend-mode/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mix-blend-mode
 
+## Behavior
+
+- `plus-lighter` blends the old and new view transition images.
+
 ## Values
 
 | Value | Status | Since | Notes |

@@ -7,21 +7,34 @@ Source: https://skathi.land/shaders/xyz-d50/
 - Kind: Struct (sk.color)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-struct XyzD50 : IColorSpace { ... };
+import sk.color;
 
-float3 c = color.to<XyzD50>();       // X, Y, Z
-Color back = Color.from<XyzD50>(c, alpha);
+struct XyzD50 : IColorSpace
+{
+    static float3 fromLinearSrgb(float3 rgb);
+    static float3 toLinearSrgb(float3 c);
+    static int hueIndex();
+    static bool achromatic(float3 c);
+}
 ```
 
 ## Behavior
 
 - D50 is the white point CIE Lab and LCH are defined against.
+
+## Examples
+
+### Usage
+
+```slang
+float3 c = color.to<XyzD50>();       // X, Y, Z
+Color back = Color.from<XyzD50>(c, alpha);
+```
 
 ## Related
 

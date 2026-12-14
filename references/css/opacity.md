@@ -14,6 +14,13 @@ Source: https://skathi.land/css/opacity/
 
 - A number or a percentage.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0.5` | Supported | 0.2.0 |  |
+| `50%` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Fade a toast in and out

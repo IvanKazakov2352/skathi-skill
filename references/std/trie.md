@@ -8,23 +8,33 @@ Source: https://skathi.land/std/trie/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/collections.rs)
 
 ## Syntax
 
 ```ts
 import { Trie } from "skathi:collections";
 
-new Trie<V>()
-
-readonly trie.size: number
-trie.set(key: string, value: V): this
-trie.get(key: string): V | undefined
-trie.has(key: string): boolean
-trie.delete(key: string): boolean
-trie.withPrefix(prefix: string): IterableIterator<[string, V]>
-trie.longestPrefix(text: string): string | undefined
-trie.clear(): void
-trie[Symbol.iterator](): Iterator<[string, V]>
+export interface Trie<V> extends Iterable<[
+    string,
+    V
+]> {
+    readonly size: number;
+    set(key: string, value: V): this;
+    get(key: string): V | undefined;
+    has(key: string): boolean;
+    delete(key: string): boolean;
+    /** The entries whose key starts with `prefix`, in key order. */
+    withPrefix(prefix: string): IterableIterator<[
+        string,
+        V
+    ]>;
+    /** The longest key that `text` starts with. */
+    longestPrefix(text: string): string | undefined;
+    clear(): void;
+}
+new Trie<V>(): Trie<V>
 ```
 
 ## Behavior

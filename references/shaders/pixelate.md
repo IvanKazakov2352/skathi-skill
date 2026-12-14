@@ -7,13 +7,16 @@ Source: https://skathi.land/shaders/pixelate/
 - Kind: Function (sk.sample)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.sample;
+
+/// A pixelated (mosaic) source: the colour at the centre of each `cell`-pixel square. 1 read.
 float4 pixelate<S : ISampler>(S src, float2 px, float2 cell);
+/// The centre of the `cell`-pixel square holding `px`: read there for a mosaic.
 float2 cellCenter(float2 px, float2 cell);
 ```
 

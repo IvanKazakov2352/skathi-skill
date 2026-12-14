@@ -7,7 +7,6 @@ Source: https://skathi.land/app-api/shell-open-path/
 - Kind: Method (Shell)
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported since 0.2.0, macOS: supported since 0.9.0, Linux: supported since 0.2.0
-- New in 0.9: macOS support arrived in 0.9.0.
 - Skathi only: not part of the web platform. A browser does not have it, and code that uses it fails there.
 
 ## Syntax

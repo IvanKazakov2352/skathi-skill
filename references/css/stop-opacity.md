@@ -9,6 +9,13 @@ Source: https://skathi.land/css/stop-opacity/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stop-opacity
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0.5` | Supported | 0.6.0 |  |
+| `50%` | Supported | 0.6.0 |  |
+
 ## Examples
 
 ### Fade a gradient stop

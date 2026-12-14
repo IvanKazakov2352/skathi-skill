@@ -23,8 +23,8 @@ Returns: The state as the system and the app's stored answer give it now.
 
 ## Behavior
 
-- `prompt` means asking would show a question: the app's own dialog on Windows, the system's on macOS. On Linux nothing reads `prompt`.
-- It reads the state each call; there is no cache to go stale.
+- `prompt` normally means a request can show a question. On Linux nothing reads `prompt`.
+- For macOS notifications the synchronous query reads the latest system snapshot and can initially return `prompt`. Await `appNotifications.capabilities()` first for a refreshed snapshot. The host also refreshes it when the app becomes active.
 
 ## Examples
 

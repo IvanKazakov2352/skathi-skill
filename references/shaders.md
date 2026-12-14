@@ -1,6 +1,6 @@
 # Shader library
 
-> The Slang modules an effect imports: sk, the effect contract with its attributes, EffectInput and helpers, and sk.color, colours with their encoding in the type, conversions between CSS colour spaces, mixing, contrast and harmonies.
+> Public Slang modules for writing Skathi shaders and the signatures of built-in CSS effects.
 
 Source: https://skathi.land/shaders/
 
@@ -9,32 +9,37 @@ They import Skathi's shader modules by name; `sk build`, `sk dev` and `sk check`
 there is nothing to install or copy into the app.
 
 ```slang
-import sk;        // the effect contract: attributes, IEffect, EffectInput
-import sk.color;  // Color, colour spaces, mixing, contrast
-import sk.math;   // SK_PI, floorMod, safeDiv, remap
-import sk.blend;  // CSS blend modes and Porter-Duff compositing
-import sk.sdf;    // 2D signed distance fields: shapes, operations, strokes
-import sk.ease;   // CSS easing, Penner curves, springs, time envelopes
-import sk.noise;  // hashes, Perlin, simplex, Worley, fbm, curl, dither
-import sk.sample; // blurs, dispersion, displacement, bicubic over the engine's samplers
-import sk.light;  // normals, bevels, Fresnel, refraction, highlights, shadows
-import sk.tone;   // tone curves, exposure, soft clip, nits, PQ and HLG
+import sk;       // EffectInput and IEffect
+import sk.color; // Color and colour-space conversions
 ```
 
-| Module                   | What it gives                                                                                     |
-| ------------------------ | ------------------------------------------------------------------------------------------------- |
-| [`sk`](#sk)              | `[SkEffect]` and the other attributes, `IEffect`, `EffectInput`, `SkTexture`, the `sk_` helpers   |
-| [`sk.color`](#skcolor)   | `Color`, sRGB to OKLCH conversions, `mix`, lighten and darken, `contrast`, ΔE, harmonies          |
-| [`sk.math`](#skmath)     | `SK_PI`, `SK_TAU`, `floorMod`, `safeDiv`, `safeAtan2`, `remap`                                    |
-| [`sk.blend`](#skblend)   | `blend<M>` with the sixteen CSS blend modes, `composite<Op>` with the Porter-Duff operators       |
-| [`sk.sdf`](#sksdf)       | `Sdf.circle` to `Sdf.star`, unions and smooth unions, repetition, `coverage`, `stroke`, `glow`    |
-| [`sk.ease`](#skease)     | `CubicBezier`, `Steps`, `LinearStops`, `Spring`, `easeOutCubic` and the Penner set, `progress`    |
-| [`sk.noise`](#sknoise)   | `pcg`, `hash`, `Perlin`, `Simplex`, `ValueNoise`, `worley`, `fbm<N>`, `curl<N>`, `dither`         |
-| [`sk.sample`](#sksample) | `ISampler`, `gaussian<K>`, `box`, `disc<N>`, `dispersion`, `displace`, `catmullRom`, `sharpen`    |
-| [`sk.light`](#sklight)   | `bevelNormal`, `refractionOffset`, `fresnelSchlick`, `blinnPhong`, `ggx`, `dropShadow`, `Light`   |
-| [`sk.tone`](#sktone)     | `Reinhard`, `Hable`, `AcesFitted`, `byLuminance`, `exposure`, `softClip`, `pqEncode`, `hlgEncode` |
-
 The [shader library guide](guides/shader-library.md) walks through writing an effect with them.
+
+Shaders for `window.gpu` that an app imports from `.slang` files use the same modules apart from
+`sk` and `sk.sample`, which read the inputs of a CSS effect: they import `sk.gpu` in place of `sk`,
+and `sk.gpu.sample` for the kernels over a texture. A pass or compute kernel can be a single struct
+that implements `IFullscreenPass` or `IComputeKernel`. The [GPU shaders guide](guides/gpu-shaders.md)
+walks through writing one, its bind groups and vertex buffers, and how it ships.
+
+| Module                                    | What it gives                                                                                                 |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [`sk`](#sk)                               | Effect attributes, `IEffect`, pixel coordinates and backdrop sampling through `EffectInput`, and `SkTexture`. |
+| [`sk.color`](#skcolor)                    | Colour-space conversions, mixing, contrast, colour differences, harmonies, spectra, kelvin and white balance. |
+| [`sk.math`](#skmath)                      | `SK_PI`, `SK_TAU`, `floorMod`, `safeDiv`, `safeAtan2` and `remap`.                                            |
+| [`sk.blend`](#skblend)                    | CSS blend modes with `blend<M>` and Porter-Duff compositing with `composite<Op>`.                             |
+| [`sk.sdf`](#sksdf)                        | Distance fields for shapes, smooth unions, repetition, strokes and glows.                                     |
+| [`sk.ease`](#skease)                      | CSS easing curves, stepped timing, springs and time envelopes.                                                |
+| [`sk.noise`](#sknoise)                    | Hashes, Perlin, simplex and Worley noise, fractals, curl and dithering.                                       |
+| [`sk.sample`](#sksample)                  | Blur kernels, dispersion, displacement, bicubic sampling and sharpening.                                      |
+| [`sk.filter`](#sksample)                  | `ISampler` and the kernels themselves, which `sk.sample` and `sk.gpu.sample` re-export.                       |
+| [`sk.light`](#sklight)                    | Normals, bevels, refraction, highlights, shadows and scattering.                                              |
+| [`sk.tone`](#sktone)                      | Tone curves, ACES, AgX and PBR Neutral, bloom thresholds, exposure, soft clipping, nits and PQ/HLG encoding.  |
+| [`sk.gpu`](#skgpu)                        | `window.gpu` shaders: `[SkShader]`, `[SkWorkgroup]`, field hints, `IFullscreenPass` and `IComputeKernel`.     |
+| [`sk.gpu.fullscreen`](#skgpufullscreen)   | The fullscreen-triangle vertex stage.                                                                         |
+| [`sk.gpu.sample`](#skgpusample)           | Blur pyramids, edges, Kuwahara and the `sk.sample` kernels over a texture and sampler.                        |
+| [`sk.gpu.pack`](#skgpupack)               | Octahedral normals, linear depth, floats in RGBA8, RGBA8 and RGB9E5 in a `uint`.                              |
+| [`sk.gpu.grid`](#skgpugrid)               | Grid indices and cells for compute dispatches, bounds, wrapping and clamping.                                 |
+| [Built-in CSS effects](#built-in-effects) | Effect arguments, ranges and defaults for `--shading`.                                                        |
 
 ## Conventions
 
@@ -100,10 +105,13 @@ The contract every effect is written against: the attributes the compiler reads 
 | [`sk_value_noise`](shaders/sk-value-noise.md) | Supported | all | 0.2.0 |  |
 | [`sk_pointer_presence`](shaders/sk-pointer-presence.md) | Supported | all | 0.2.0 |  |
 | [`sk_quad_sdf`](shaders/sk-quad-sdf.md) | Supported | all | 0.2.0 |  |
+| [`SkBounds`](shaders/sk-skbounds.md) | Supported | all |  |  |
+| [`SkCorners`](shaders/sk-skcorners.md) | Supported | all |  |  |
+| [`SkCornerShapes`](shaders/sk-skcornershapes.md) | Supported | all |  |  |
 
 ## sk.color
 
-Colours with their encoding in the type: `Color` holds linear-light sRGB with straight alpha, constructors are named after what you hold, and conversions to sRGB, HSL, HSV, HWB, XYZ, Lab, LCH, OKLab and OKLCH follow CSS Color 4. Manipulation, `color-mix()`-style mixing, contrast, ΔE and harmonies. `import sk.color;`
+Colours with their encoding in the type: `Color` holds linear-light sRGB with straight alpha, constructors are named after what you hold, and conversions to sRGB, HSL, HSV, HWB, XYZ, Lab, LCH, OKLab and OKLCH follow CSS Color 4. Manipulation, `color-mix()`-style mixing, contrast, ΔE and harmonies; spectral colours from a wavelength or across a rainbow, black-body colour in kelvin, white balance, saturation about luminance and a heat-map ramp. `import sk.color;`
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
@@ -143,6 +151,12 @@ Colours with their encoding in the type: `Color` holds linear-light sRGB with st
 | [`Lch`](shaders/lch.md) | Supported | all | 0.9.0 |  |
 | [`Oklab`](shaders/oklab.md) | Supported | all | 0.9.0 |  |
 | [`Oklch`](shaders/oklch.md) | Supported | all | 0.9.0 |  |
+| [`wavelengthToSrgb`](shaders/sk-color-wavelengthtosrgb.md) | Supported | all |  |  |
+| [`spectrum`](shaders/sk-color-spectrum.md) | Supported | all |  |  |
+| [`kelvinToSrgb`](shaders/sk-color-kelvintosrgb.md) | Supported | all |  |  |
+| [`whiteBalance`](shaders/sk-color-whitebalance.md) | Supported | all |  |  |
+| [`scaleSaturation`](shaders/sk-color-scalesaturation.md) | Supported | all |  |  |
+| [`heatRamp`](shaders/sk-color-heatramp.md) | Supported | all |  |  |
 
 ## sk.math
 
@@ -320,7 +334,7 @@ Kernels over the engine's samplers: Gaussian, box, disc, directional and radial 
 
 ## sk.light
 
-Light for flat UI: normals from distances, bevels, height fields and normal maps; Fresnel and Snell refraction as a pixel offset; diffuse, Blinn-Phong, GGX, rim and anisotropic highlights; shadows that match CSS `box-shadow`. `import sk.light;`
+Light for flat UI: normals from distances, bevels, height fields and normal maps; Fresnel and Snell refraction as a pixel offset; diffuse, Blinn-Phong, GGX, rim and anisotropic highlights; shadows that match CSS `box-shadow`; the Henyey-Greenstein phase function for light scattered in fog and haze. `import sk.light;`
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
@@ -342,10 +356,11 @@ Light for flat UI: normals from distances, bevels, height fields and normal maps
 | [`edgeOcclusion`](shaders/edge-occlusion.md) | Supported | all | 0.9.0 |  |
 | [`Surface`](shaders/surface.md) | Supported | all | 0.9.0 |  |
 | [`addLight`](shaders/add-light.md) | Supported | all | 0.9.0 |  |
+| [`henyeyGreenstein`](shaders/sk-light-henyeygreenstein.md) | Supported | all |  |  |
 
 ## sk.tone
 
-Light above SDR white: Reinhard, extended Reinhard, filmic and ACES-fitted tone curves per channel or by luminance, exposure in stops, a soft clip that rolls highlights into the headroom left, nits conversions, and PQ and HLG. Pairs with `[SkBackdropLinear]`. `import sk.tone;`
+Light above SDR white: Reinhard, extended Reinhard, filmic and ACES-fitted tone curves per channel or by luminance, the colour display transforms ACES RRT + ODT, AgX and Khronos PBR Neutral, a soft-knee bloom threshold and luminance compression, exposure in stops, a soft clip that rolls highlights into the headroom left, nits conversions, and PQ and HLG. Pairs with `[SkBackdropLinear]`. `import sk.tone;`
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
@@ -361,3 +376,94 @@ Light above SDR white: Reinhard, extended Reinhard, filmic and ACES-fitted tone 
 | [`sceneToNits`](shaders/scene-to-nits.md) | Supported | all | 0.9.0 |  |
 | [`pqEncode`](shaders/pq-encode.md) | Supported | all | 0.9.0 |  |
 | [`hlgEncode`](shaders/hlg-encode.md) | Supported | all | 0.9.0 |  |
+| [`acesRrtOdt`](shaders/sk-tone-acesrrtodt.md) | Supported | all |  |  |
+| [`agx`](shaders/sk-tone-agx.md) | Supported | all |  |  |
+| [`pbrNeutral`](shaders/sk-tone-pbrneutral.md) | Supported | all |  |  |
+| [`softThreshold`](shaders/sk-tone-softthreshold.md) | Supported | all |  |  |
+| [`compressLuminance`](shaders/sk-tone-compressluminance.md) | Supported | all |  |  |
+
+## sk.gpu.fullscreen
+
+The vertex half of a fullscreen pass written by hand: one triangle over the whole target from three vertices and no vertex buffer, with a 0..1 `uv` whose origin is the top-left corner. For a pass with several fragment entry points or targets; `IFullscreenPass` uses it for you. `import sk.gpu.fullscreen;`
+
+| Name | Status | Platforms | Since | Notes |
+| --- | --- | --- | --- | --- |
+| [`FullscreenVarying`](shaders/sk-gpu-fullscreen-fullscreenvarying.md) | Supported | all |  |  |
+| [`fullscreenVertex`](shaders/sk-gpu-fullscreen-fullscreenvertex.md) | Supported | all |  |  |
+
+## sk.gpu.grid
+
+Compute dispatch arithmetic: a cell's index in a row-major grid and back, in 2D and 3D, whether a cell lies inside (the guard for workgroups that overhang the grid), the cell's centre in 0..1, and neighbours wrapped round a ring or torus or held at the edge. `import sk.gpu.grid;`
+
+| Name | Status | Platforms | Since | Notes |
+| --- | --- | --- | --- | --- |
+| [`gridIndex`](shaders/sk-gpu-grid-gridindex.md) | Supported | all |  |  |
+| [`gridCell`](shaders/sk-gpu-grid-gridcell.md) | Supported | all |  |  |
+| [`inGrid`](shaders/sk-gpu-grid-ingrid.md) | Supported | all |  |  |
+| [`cellUv`](shaders/sk-gpu-grid-celluv.md) | Supported | all |  |  |
+| [`wrapCell`](shaders/sk-gpu-grid-wrapcell.md) | Supported | all |  |  |
+| [`clampCell`](shaders/sk-gpu-grid-clampcell.md) | Supported | all |  |  |
+
+## sk.gpu.pack
+
+Values in fewer bits for G-buffers and storage buffers: octahedral unit normals, depth back to view distance for normal, reversed and infinite projections, a float's bits in an `rgba8unorm` texel, RGBA8 in a `uint`, and HDR colour in the `rgb9e5ufloat` layout. `import sk.gpu.pack;`
+
+| Name | Status | Platforms | Since | Notes |
+| --- | --- | --- | --- | --- |
+| [`encodeOctahedral`](shaders/sk-gpu-pack-encodeoctahedral.md) | Supported | all |  |  |
+| [`decodeOctahedral`](shaders/sk-gpu-pack-decodeoctahedral.md) | Supported | all |  |  |
+| [`linearDepth`](shaders/sk-gpu-pack-lineardepth.md) | Supported | all |  |  |
+| [`linearDepthReversed`](shaders/sk-gpu-pack-lineardepthreversed.md) | Supported | all |  |  |
+| [`linearDepthInfinite`](shaders/sk-gpu-pack-lineardepthinfinite.md) | Supported | all |  |  |
+| [`floatToRgba8`](shaders/sk-gpu-pack-floattorgba8.md) | Supported | all |  |  |
+| [`rgba8ToFloat`](shaders/sk-gpu-pack-rgba8tofloat.md) | Supported | all |  |  |
+| [`packRgba8`](shaders/sk-gpu-pack-packrgba8.md) | Supported | all |  |  |
+| [`unpackRgba8`](shaders/sk-gpu-pack-unpackrgba8.md) | Supported | all |  |  |
+| [`packRgb9e5`](shaders/sk-gpu-pack-packrgb9e5.md) | Supported | all |  |  |
+| [`unpackRgb9e5`](shaders/sk-gpu-pack-unpackrgb9e5.md) | Supported | all |  |  |
+
+## sk.gpu.sample
+
+Filter kernels over a texture and sampler (`TextureSource`, or any `ISampler`), for `window.gpu` passes: blur pyramids (13-read and Karis downsamples, tent and smooth upsamples, the dual filter), Sobel edges and the Kuwahara filter. It brings the kernels documented under `sk.sample` with it (Gaussian, box, disc, directional and radial blurs, chromatic aberration, dispersion, displacement, bicubic resampling, sharpening and mosaics): both modules re-export them from `sk.filter`. Points are in the source's pixels. `import sk.gpu.sample;`
+
+| Name | Status | Platforms | Since | Notes |
+| --- | --- | --- | --- | --- |
+| [`TextureSource`](shaders/sk-gpu-sample-texturesource.md) | Supported | all |  |  |
+| [`downsample13`](shaders/sk-gpu-sample-downsample13.md) | Supported | all |  |  |
+| [`downsample13Karis`](shaders/sk-gpu-sample-downsample13karis.md) | Supported | all |  |  |
+| [`upsampleTent`](shaders/sk-gpu-sample-upsampletent.md) | Supported | all |  |  |
+| [`upsampleSmooth`](shaders/sk-gpu-sample-upsamplesmooth.md) | Supported | all |  |  |
+| [`dualDown`](shaders/sk-gpu-sample-dualdown.md) | Supported | all |  |  |
+| [`dualUp`](shaders/sk-gpu-sample-dualup.md) | Supported | all |  |  |
+| [`sobel`](shaders/sk-gpu-sample-sobel.md) | Supported | all |  |  |
+| [`kuwahara`](shaders/sk-gpu-sample-kuwahara.md) | Supported | all |  |  |
+
+## sk.gpu
+
+The contract of a `window.gpu` shader imported from a `.slang` file: `[SkShader]` entry points, `[SkWorkgroup]`, the field hints `[SkDefault]`, `[SkRange]` and `[SkColor]` that become the defaults of `writer()`, and the two pass interfaces. A struct that implements `IFullscreenPass` (`float4 shade(PassInput input)`) or `IComputeKernel` (`void run(uint3 id)`) is the whole shader: its fields are bind group 0, named after the struct (a struct without fields takes no group), and the build writes its entry points, which `loadShader` hands back as `vertex` and `fragment`, or `compute` with `dispatchSize(width, height, depth)`. `import sk.gpu;`
+
+| Name | Status | Platforms | Since | Notes |
+| --- | --- | --- | --- | --- |
+| [`[SkShader]`](shaders/sk-gpu-skshader.md) | Supported | all |  |  |
+| [`[SkWorkgroup]`](shaders/sk-gpu-skworkgroup.md) | Supported | all |  |  |
+| [`[SkFeature]`](shaders/sk-gpu-skfeature.md) | Supported | all |  |  |
+| [`[SkVertex]`](shaders/sk-gpu-skvertex.md) | Supported | all |  |  |
+| [`[SkInstance]`](shaders/sk-gpu-skinstance.md) | Supported | all |  |  |
+| [`[SkNormalized]`](shaders/sk-gpu-sknormalized.md) | Supported | all |  |  |
+| [`[SkDynamic]`](shaders/sk-gpu-skdynamic.md) | Supported | all |  |  |
+| [`[SkFormat]`](shaders/sk-gpu-skformat.md) | Supported | all |  |  |
+| [`[SkUnfilterable]`](shaders/sk-gpu-skunfilterable.md) | Supported | all |  |  |
+| [`[SkNonFiltering]`](shaders/sk-gpu-sknonfiltering.md) | Supported | all |  |  |
+| [`PassInput`](shaders/sk-gpu-passinput.md) | Supported | all |  |  |
+| [`IFullscreenPass`](shaders/sk-gpu-ifullscreenpass.md) | Supported | all |  |  |
+| [`IComputeKernel`](shaders/sk-gpu-icomputekernel.md) | Supported | all |  |  |
+
+## Built-in effects
+
+CSS functions provided by the runtime for `--shading`. Parameter order, defaults and ranges come from the compiler's reflection of each effect.
+
+| Name | Status | Platforms | Since | Notes |
+| --- | --- | --- | --- | --- |
+| [`frost()`](shaders/builtin-frost.md) | Supported | all |  |  |
+| [`noise()`](shaders/builtin-noise.md) | Supported | all |  |  |
+| [`glow()`](shaders/builtin-glow.md) | Supported | all |  |  |

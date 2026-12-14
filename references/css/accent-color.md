@@ -9,6 +9,13 @@ Source: https://skathi.land/css/accent-color/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/accent-color
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `red` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Brand a volume slider

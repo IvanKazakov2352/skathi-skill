@@ -10,6 +10,13 @@ Source: https://skathi.land/css/column-gap/
 - Animates: interpolated.
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-gap
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.2.0 |  |
+| `10px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Separate a form's label column from its fields

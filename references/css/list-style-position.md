@@ -9,6 +9,13 @@ Source: https://skathi.land/css/list-style-position/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/list-style-position
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `inside` | Supported | 0.2.0 |  |
+| `outside` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Keep release-note bullets inside the column

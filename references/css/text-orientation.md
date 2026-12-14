@@ -9,6 +9,12 @@ Source: https://skathi.land/css/text-orientation/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-orientation
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `upright` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - `text-orientation: upright` logs an advisory and is not applied; `CSS.supports("text-orientation", "upright")` returns `false`.

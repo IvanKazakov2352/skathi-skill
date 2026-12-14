@@ -9,6 +9,13 @@ Source: https://skathi.land/css/stroke-width/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-width
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.2.0 |  |
+| `2` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Thicken the active line of a chart

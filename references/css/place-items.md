@@ -9,6 +9,13 @@ Source: https://skathi.land/css/place-items/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/place-items
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `center` | Supported | 0.2.0 |  |
+| `start end` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Center a loading spinner in its pane

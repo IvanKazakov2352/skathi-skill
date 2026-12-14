@@ -19,6 +19,8 @@ Source: https://skathi.land/css/white-space/
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `break-spaces` | Partial | 0.2.0 | Behaves as `pre-wrap`. |
+| `normal` | Supported | 0.2.0 |  |
+| `nowrap` | Supported | 0.2.0 |  |
 
 ## Examples
 

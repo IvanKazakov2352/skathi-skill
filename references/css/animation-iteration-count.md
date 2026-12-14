@@ -9,6 +9,13 @@ Source: https://skathi.land/css/animation-iteration-count/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-iteration-count
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `1` | Supported | 0.2.0 |  |
+| `infinite` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Flash a row three times after it updates

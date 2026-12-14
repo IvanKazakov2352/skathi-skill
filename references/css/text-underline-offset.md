@@ -9,6 +9,13 @@ Source: https://skathi.land/css/text-underline-offset/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-underline-offset
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `2px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Lower a link's underline clear of descenders

@@ -8,6 +8,7 @@ Source: https://skathi.land/web-platform/spatial-audio/
 - Status in Skathi: Partial since 0.4.0
 - Platforms: Windows: supported, macOS: planned, Linux: planned
 - Skathi only: not part of the web platform. A browser does not have it, and code that uses it fails there.
+- Editions: Desktop only. [Editions](../guides/editions.md)
 
 ## Behavior
 

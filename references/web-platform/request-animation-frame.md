@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/request-animation-frame/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/requestAnimationFrame
 
+## Syntax
+
+```ts
+requestAnimationFrame(callback: FrameRequestCallback): number
+```
+
 ## Behavior
 
 - Driven by the window's frame loop.
@@ -55,6 +61,14 @@ export function onSplitterMove(e: PointerEvent, apply: (x: number) => void) {
 - A callback registered from inside a callback runs in the next frame.
 - `cancelAnimationFrame` called from a callback does not stop another callback of the same frame; that one still runs. It does stop callbacks registered for the next frame.
 - While the window is minimized, hidden or fully covered, no callbacks run; they wait for the next drawn frame. Timers keep running.
+
+## Types
+
+### FrameRequestCallback
+
+```ts
+type FrameRequestCallback = (time: number) => void;
+```
 
 ## Related
 

@@ -1,20 +1,24 @@
 # Color.mix
 
-> CSS `color-mix(in <space>, this, other t)`: premultiplied interpolation in any colour space, with a hue method.
+> CSS `color-mix(in S, this, other t)`: `t` 0 is this colour, 1 is `other`. Premultiplied interpolation; a powerless hue takes the other colour's.
 
 Source: https://skathi.land/shaders/color-mix/
 
 - Kind: Method (sk.color)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.color;
+
+// Color
+/// CSS `color-mix(in S, this, other t)`: `t` 0 is this colour, 1 is `other`. Premultiplied interpolation; a powerless hue takes the other colour's.
 Color mix<S : IColorSpace>(Color other, float t, HueInterpolation hue = HueInterpolation.Shorter);
-Color mix(Color other, float t);   // mix<Oklab>
+/// `mix<Oklab>`: CSS `color-mix(in oklab, ...)`, the default interpolation space.
+Color mix(Color other, float t);
 ```
 
 | Parameter | Type | Description |

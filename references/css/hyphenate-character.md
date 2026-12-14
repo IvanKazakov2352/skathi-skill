@@ -9,6 +9,12 @@ Source: https://skathi.land/css/hyphenate-character/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphenate-character
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `"-"` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - `hyphenate-character: "-"` logs an advisory and is not applied.

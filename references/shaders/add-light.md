@@ -7,13 +7,16 @@ Source: https://skathi.land/shaders/add-light/
 - Kind: Function (sk.light)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.light;
+
+/// `amount` of white light added to a premultiplied, sRGB-encoded pixel, raising its alpha as much: `rgb + amount`, `a + amount (1 - a)`. Adds in encoded values, not light: the cheap form effects use for highlights, where the exact curve does not show.
 float4 addLight(float4 premultiplied, float amount);
+/// Linear `light` added to a colour, in light: the colour's premultiplied radiance plus `light`, its alpha raised by the brightest channel of it.
 Color addLight(Color c, float3 light);
 ```
 

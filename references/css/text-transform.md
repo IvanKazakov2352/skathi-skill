@@ -9,6 +9,13 @@ Source: https://skathi.land/css/text-transform/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-transform
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `uppercase` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Uppercase a button label without changing its text

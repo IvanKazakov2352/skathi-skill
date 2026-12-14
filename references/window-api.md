@@ -42,8 +42,8 @@ arrived in, examples and the edge cases worth knowing.
 | [`appWindow.isMinimized()`](window-api/is-minimized.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under Wayland, it always returns `false`. |
 | [`appWindow.isFullscreen()`](window-api/is-fullscreen.md) | Supported | all | 0.2.0 |  |
 | [`appWindow.isFocused()`](window-api/is-focused.md) | Supported | all | 0.2.0 |  |
-| [`appWindow.getBounds()`](window-api/get-bounds.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS and Linux, it equals the content bounds. On macOS, `x` and `y` are relative to the screen the window is on, and the frame includes the title bar. |
-| [`appWindow.getContentBounds()`](window-api/get-content-bounds.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS, it is the whole window frame, title bar included, with `x` and `y` relative to the screen the window is on. On Linux under Wayland, the position is not reported reliably. |
+| [`appWindow.getBounds()`](window-api/get-bounds.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS and Linux, it equals the content bounds. On macOS, the frame includes the title bar. |
+| [`appWindow.getContentBounds()`](window-api/get-content-bounds.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS, it is the whole window frame, title bar included. On Linux under Wayland, the position is not reported reliably. |
 | [`appWindow.setBounds()`](window-api/set-bounds.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under Wayland, the compositor places the window: a position is ignored with an advisory, and a size still applies. |
 | [`appWindow.setContentBounds()`](window-api/set-content-bounds.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under Wayland, the compositor places the window: a position is ignored with an advisory, and a size still applies. |
 | [`appWindow.title`](window-api/title.md) | Supported | all | 0.2.0 |  |
@@ -51,11 +51,12 @@ arrived in, examples and the edge cases worth knowing.
 | [`appWindow.effectiveBackdrop`](window-api/effective-backdrop.md) | Supported | all | 0.2.0 |  |
 | [`appWindow.theme`](window-api/theme.md) | Partial | Windows, macOS, Linux | 0.2.0 | On Linux, only `prefers-color-scheme` follows; nothing the OS draws changes. |
 | [`appWindow.alwaysOnTop`](window-api/always-on-top.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under Wayland, setting `true` prints an advisory, and the getter stays `false`. |
+| [`appWindow.hdrOutput`](window-api/hdr-output.md) | Partial | Windows, macOS | 0.12.0 | On Linux the window stays 8-bit. |
 | [`appWindow.scaleFactor`](window-api/scale-factor.md) | Supported | all | 0.2.0 |  |
 | [`document.title`](window-api/document-title.md) | Supported | all | 0.2.0 |  |
 | [`window.innerWidth / innerHeight`](window-api/inner-width.md) | Supported | all | 0.2.0 |  |
 | [`window.outerWidth / outerHeight`](window-api/outer-width.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS and Linux, it equals the content bounds. |
-| [`window.screenX / screenY`](window-api/screen-x.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS, the position is relative to the screen the window is on, and it is the content bounds. On Linux under Wayland, the position is not reported reliably. |
+| [`window.screenX / screenY`](window-api/screen-x.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS, it is the content bounds. On Linux under Wayland, the position is not reported reliably. |
 | [`window.devicePixelRatio`](window-api/device-pixel-ratio.md) | Supported | all | 0.2.0 |  |
 | [`window.resizeTo()`](window-api/resize-to.md) | Supported | all | 0.2.0 |  |
 | [`window.resizeBy()`](window-api/resize-by.md) | Supported | all | 0.2.0 |  |
@@ -66,7 +67,9 @@ arrived in, examples and the edge cases worth knowing.
 | [`window.blur()`](window-api/window-blur.md) | Not planned | all |  | Minimize the window with `appWindow.minimize()`, or hide it with `appWindow.hide()`. |
 | [`document.hasFocus()`](window-api/document-has-focus.md) | Supported | all | 0.2.0 |  |
 | [`document.visibilityState / hidden`](window-api/document-visibility-state.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On macOS and Linux, a window that is covered or on another desktop stays `visible`. On Linux under Wayland, the page is always `visible`: the compositor reports neither minimized nor hidden. |
-| [`window.screen`](window-api/screen.md) | Supported | all | 0.2.0 | There is no list of displays. For a window on another monitor, use `<SkWindow cover="monitor" :monitor>` on Windows. |
+| [`window.screen`](window-api/screen.md) | Supported | all | 0.2.0 |  |
+| [`performCrash()`](window-api/perform-crash.md) | Supported | all | 0.12.0 |  |
+| [`window.getScreenDetails()`](window-api/get-screen-details.md) | Partial | Windows, macOS, Linux | 0.11.0 | Linux: `label` is empty, `isInternal` is `false`, and `devicePixelRatio` is the main window's for every display. Under Wayland the displays have the compositor's positions, but the window's own position is unknown, so the two cannot be compared. |
 | [`screen.orientation`](window-api/screen-orientation.md) | Supported | all | 0.2.0 |  |
 | [`window.matchMedia()`](window-api/match-media.md) | Supported | all | 0.2.0 |  |
 | [`Element.requestFullscreen()`](window-api/request-fullscreen.md) | Supported | all | 0.2.0 |  |
@@ -76,7 +79,7 @@ arrived in, examples and the edge cases worth knowing.
 
 ## Window events
 
-Most host events are plain `Event`s. The transition events `fullscreenwillchange` and `fullscreencancel` include the destination in `detail.fullscreen`. For the other events, read the new state from `appWindow` in the handler, where the getters are already current. In one frame they fire in a fixed order: `resize`, `visibilitychange`, then `maximize` or `unmaximize`, `minimize` or `restore`, `fullscreenchange`, `backdropchange`, `focus` or `blur`, `move`, `geometrychange`, and last the media query `change` events. Verbs called inside a handler apply on the next frame. See [Closing and running in the background](guides/closing-and-background.md).
+Most host events are plain `Event`s. The transition events `fullscreenwillchange` and `fullscreencancel` include the destination in `detail.fullscreen`. For the other events, read the new state from `appWindow` in the handler, where the getters are already current. In one frame they fire in a fixed order: `resize`, `visibilitychange`, then `maximize` or `unmaximize`, `minimize` or `restore`, `fullscreenchange`, `backdropchange`, `focus` or `blur`, `move`, `geometrychange`, `moveend` or `resizeend`, and last the media query `change` events. Verbs called inside a handler apply on the next frame. See [Closing and running in the background](guides/closing-and-background.md).
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
@@ -94,7 +97,8 @@ Most host events are plain `Event`s. The transition events `fullscreenwillchange
 | [`unmaximize`](window-api/event-unmaximize.md) | Supported | all | 0.2.0 |  |
 | [`minimize`](window-api/event-minimize.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under Wayland, it never fires. Listen to `blur` there. |
 | [`restore`](window-api/event-restore.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under Wayland, it never fires. Listen to `focus` there. |
-| [`move`](window-api/event-move.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS, the position is relative to the current screen, so a move to another screen can report a jump. On Linux under Wayland, it is not verified. |
+| [`move`](window-api/event-move.md) | Partial | Windows, macOS, Linux | 0.2.0 |  |
+| [`moveend / resizeend`](window-api/event-moveend.md) | Partial | all | 0.11.0 | macOS: a drag of the system title bar (`titleBarStyle: "default"`) fires no `moveend`: AppKit moves the window without telling the app when the drag ends. Linux: if the pointer leaves the window as the drag ends (the window stopped at a screen edge), it fires when the pointer next moves over the window. |
 | [`fullscreenchange (appWindow)`](window-api/event-fullscreenchange.md) | Supported | all | 0.2.0 |  |
 | [`fullscreenchange (element)`](window-api/event-document-fullscreenchange.md) | Supported | all | 0.2.0 |  |
 | [`fullscreenerror`](window-api/event-fullscreenerror.md) | Not planned | all |  | Catch the rejection of the promise that `requestFullscreen()` returns. |
@@ -111,6 +115,7 @@ The `window` block of `sk.config.json` is read once, before the main window open
 | [`defineWindow()`](window-api/define-window.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS and Linux, `backdrop` falls back as described under `appWindow.backdrop`, and on Linux `theme` as under `appWindow.theme`. On macOS, `titleBarOverlay` is ignored. On Linux under Wayland, `alwaysOnTop` prints an advisory and does nothing. |
 | [`window`](window-api/config-window.md) | Supported | all | 0.2.0 |  |
 | [`window.lowLatencySurface`](window-api/config-window-low-latency-surface.md) | Partial | macOS | 0.6.0 |  |
+| [`window.hdrOutput`](window-api/config-window-hdr-output.md) | Partial | Windows, macOS | 0.12.0 | On Linux the window stays 8-bit. |
 | [`window.title`](window-api/config-window-title.md) | Supported | all | 0.2.0 |  |
 | [`window.width`](window-api/config-window-width.md) | Supported | all | 0.2.0 |  |
 | [`window.height`](window-api/config-window-height.md) | Supported | all | 0.2.0 |  |
@@ -151,6 +156,7 @@ With the default `titleBarStyle: "hidden"`, the app draws its own title bar unde
 | [`appWindow.setTitleBarOverlay()`](window-api/set-title-bar-overlay.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS the height repositions the native traffic lights. Custom button colours and host-drawn controls are unavailable. |
 | [`appWindow.startDragging()`](window-api/start-dragging.md) | Supported | all | 0.2.0; macOS, Linux 0.3.0 |  |
 | [`appWindow.startResizeDragging()`](window-api/start-resize-dragging.md) | Partial | Windows, Linux | 0.9.0 | macOS: it does nothing and logs an advisory once. AppKit has no call that starts a resize from inside the window; the window's own edges resize it. |
+| [`appWindow.setProgressBar()`](window-api/set-progress-bar.md) | Supported | all | 0.11.0 | Linux: a dock that does not read the Unity launcher entry (GNOME's own dash, for one) shows nothing. In a host built without the `badge` feature it throws a `NotSupportedError`. |
 | [`navigator.windowControlsOverlay`](window-api/window-controls-overlay.md) | Supported | all | 0.2.0 |  |
 | [`navigator.windowControlsOverlay.visible`](window-api/visible.md) | Supported | all | 0.2.0 |  |
 | [`navigator.windowControlsOverlay.getTitlebarAreaRect()`](window-api/get-titlebar-area-rect.md) | Supported | all | 0.2.0 |  |
@@ -163,10 +169,15 @@ With the default `titleBarStyle: "hidden"`, the app draws its own title bar unde
 
 ## Pop-out windows
 
-`<SkWindow>` paints part of the same component tree in a second OS window: one JS realm, one Vue or Svelte app, the same reactive state. Mounting the component opens the window and unmounting it closes it. CSS inside it is evaluated against the pop-out's own viewport, while `window.*` and `appWindow` still mean the main window. `taskbar`, `focusable` and `mapFromMain()` work on Windows and macOS, and `monitor` only on Windows. A Svelte app imports it from `@skathi-native/runtime/svelte`, where the events are callback props such as `onclose` and the exposed values are `bind:` props. See [Pop-out windows](guides/pop-out-windows.md).
+`<SkWindow>` paints part of the same component tree in a second OS window: one JS realm, one Vue or Svelte app, the same reactive state. Mounting the component opens the window and unmounting it closes it. CSS inside it is evaluated against the pop-out's own viewport, while `window.*` and `appWindow` still mean the main window. `taskbar`, `focusable` and `mapFromMain()` work on Windows and macOS, and `monitor` only on Windows. In Svelte the events are callback props such as `onclose` and the exposed values are `bind:` props. See [Pop-out windows](guides/pop-out-windows.md).
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
+| [`<SkWindow> getBounds()`](window-api/sk-window-get-bounds.md) | Partial | Windows, macOS, Linux | 0.11.0 |  |
+| [`<SkWindow> focus()`](window-api/sk-window-focus.md) | Partial | Windows, macOS, Linux | 0.11.0 |  |
+| [`<SkWindow @move>`](window-api/sk-window-event-move.md) | Partial | Windows, macOS, Linux | 0.11.0 |  |
+| [`<SkWindow corner>`](window-api/sk-window-corner.md) | Partial | Windows | 0.11.0 |  |
+| [`<SkWindow shadow>`](window-api/sk-window-shadow.md) | Partial | macOS | 0.11.0 |  |
 | [`<SkWindow maxWidth>`](window-api/sk-window-max-width.md) | Supported | all | 0.6.0 |  |
 | [`<SkWindow maxHeight>`](window-api/sk-window-max-height.md) | Supported | all | 0.6.0 |  |
 | [`<SkWindow aspectRatio>`](window-api/sk-window-aspect-ratio.md) | Supported | all | 0.6.0 |  |
@@ -211,7 +222,7 @@ With the default `titleBarStyle: "hidden"`, the app draws its own title bar unde
 
 ## Taskbar and dock
 
-The badge on the app icon is `navigator.setAppBadge()`. `appWindow` has no taskbar progress, overlay icon or skip-taskbar call; on Windows, `appWindow.hide()` removes the taskbar button with the window. The window and taskbar icon comes from `sk.config.json` at build time and cannot change at run time.
+The badge on the app icon is `navigator.setAppBadge()`, and the progress bar on it is [`appWindow.setProgressBar()`](window-api/set-progress-bar.md). `appWindow` has no overlay icon or skip-taskbar call; on Windows, `appWindow.hide()` removes the taskbar button with the window. The window and taskbar icon comes from `sk.config.json` at build time and cannot change at run time.
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |

@@ -1,18 +1,19 @@
 # sharpen
 
-> Unsharp masking: each pixel pushed away from its 3 × 3 tent blur by `amount`.
+> Unsharp masking: `px` pushed away from its 3x3 tent blur by `amount` (0.5 subtle, 2 strong). 5 reads, reach 2 px. Negative results are clamped to 0.
 
 Source: https://skathi.land/shaders/sharpen/
 
 - Kind: Function (sk.sample)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.sample;
+
 float4 sharpen<S : ISampler>(S src, float2 px, float amount);
 ```
 

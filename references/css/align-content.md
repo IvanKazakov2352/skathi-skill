@@ -9,12 +9,19 @@ Source: https://skathi.land/css/align-content/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-content
 
+## Behavior
+
+- `normal` and baseline alignment are not mapped.
+
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `normal` | Not planned | 0.2.0 | Prints an advisory and is not applied. |
 | `baseline values` | Not planned | 0.2.0 | Print an advisory and are not applied. |
+| `center` | Supported | 0.2.0 |  |
+| `space-between` | Supported | 0.2.0 |  |
+| `baseline` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

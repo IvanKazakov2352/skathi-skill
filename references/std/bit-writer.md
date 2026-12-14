@@ -8,17 +8,22 @@ Source: https://skathi.land/std/bit-writer/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/binary.rs)
 
 ## Syntax
 
 ```ts
 import { BitWriter } from "skathi:binary";
 
-new BitWriter(order?: "msb" | "lsb")
-
-writer.write(value: number, bits: number): this
-writer.writeMany(values: ArrayLike<number>, bits: number): this
-writer.finish(): Uint8Array
+export interface BitWriter {
+    /** The low `bits` bits (1 to 32) of `value`. */
+    write(value: number, bits: number): this;
+    writeMany(values: ArrayLike<number>, bits: number): this;
+    /** The bytes written, the last one padded with zero bits; the writer is empty again. */
+    finish(): Uint8Array;
+}
+new BitWriter(order?: BitOrder): BitWriter
 ```
 
 | Parameter | Type | Description |
@@ -52,6 +57,14 @@ new BitWriter("lsb").write(5, 3).writeMany([1, 2, 3], 2).finish();
 
 - A `bits` outside 1 to 32, or not an integer, throws a `RangeError`.
 - An `order` other than `"msb"` or `"lsb"` throws a `TypeError`.
+
+## Types
+
+### BitOrder
+
+```ts
+export type BitOrder = "msb" | "lsb";
+```
 
 ## Related
 

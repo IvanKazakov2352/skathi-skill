@@ -9,6 +9,17 @@ Source: https://skathi.land/css/mask/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask
 
+## Behavior
+
+- `url(#id)` references to an SVG `<mask>` are not applied; fixed-position descendants escape the mask.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `url(a.png) center / contain no-repeat` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Tint an SVG icon with the text color

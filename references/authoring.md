@@ -224,7 +224,7 @@ This example runs in the documentation website’s browser. A native application
 
 ## Make it readable by agents
 
-Each collection entry is exported as a Markdown source page and included in [/llms.txt](../INDEX.md) and [/llms-full.txt](../INDEX.md). Descriptive titles, self-contained examples, and explicit limitations help both readers and agents.
+Each collection entry is exported as a Markdown source page and included in [/llms.txt](../INDEX.md) and [/llms-full.txt](../CATALOG.md). Descriptive titles, self-contained examples, and explicit limitations help both readers and agents.
 
 The **Copy page** button copies the text source. The adjacent menu opens or downloads it. MDX sources also contain their component imports and markup, so explain an interactive example in prose as well.
 

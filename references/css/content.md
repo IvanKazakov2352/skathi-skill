@@ -9,6 +9,10 @@ Source: https://skathi.land/css/content/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/content
 
+## Behavior
+
+- A literal string; counters and `attr()` generate nothing.
+
 ## Values
 
 | Value | Status | Since | Notes |
@@ -18,6 +22,10 @@ Source: https://skathi.land/css/content/
 | `counter()` | Not planned | 0.2.0 | Render the value as a real element. |
 | `url()` | Not planned | 0.2.0 | Render the value as a real element. |
 | `open-quote` | Not planned | 0.2.0 | Render the value as a real element. |
+| `none` | Supported | 0.2.0 |  |
+| `"a"` | Supported | 0.2.0 |  |
+| `counter(n)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `attr(data-x)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

@@ -9,6 +9,13 @@ Source: https://skathi.land/css/background-position/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-position
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `center` | Supported | 0.2.0 |  |
+| `10px 20%` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Show one cell of a sprite sheet

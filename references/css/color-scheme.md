@@ -25,6 +25,7 @@ Source: https://skathi.land/css/color-scheme/
 | `dark` | Supported | 0.4.0 |  |
 | `light dark` | Supported | 0.4.0 | Follows the window theme. |
 | `only` | Supported | 0.4.0 | Accepted; Skathi never forces colors, so it changes nothing. |
+| `only dark` | Supported | 0.4.0 |  |
 
 ## Examples
 

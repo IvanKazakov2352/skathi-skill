@@ -8,6 +8,24 @@ Source: https://skathi.land/web-platform/offscreen-canvas/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/OffscreenCanvas
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/canvas2d/context.rs)
+
+## Syntax
+
+```ts
+interface OffscreenCanvas {
+    getContext(contextId: "webgpu"): GPUCanvasContext | null;
+}
+interface OffscreenCanvas extends EventTarget {
+    width: number;
+    height: number;
+    getContext(contextId: "2d", options?: CanvasRenderingContext2DSettings): OffscreenCanvasRenderingContext2D | null;
+    getContext(contextId: "webgl" | "webgl2" | "bitmaprenderer"): null;
+    convertToBlob(options?: ImageEncodeOptions): Promise<Blob>;
+    transferToImageBitmap(): ImageBitmap;
+}
+new OffscreenCanvas(width: number, height: number): OffscreenCanvas
+```
 
 ## Behavior
 
@@ -47,6 +65,34 @@ for (const p of particles) ctx.drawImage(dot, p.x - 16, p.y - 16);
 - `convertToBlob` on a canvas with zero width or height rejects with `IndexSizeError`.
 - `getContext("webgl")`, `"webgl2"` and `"bitmaprenderer"` return `null`; an unknown ID throws a `TypeError`.
 - A second `getContext` call with a different kind returns `null`.
+
+## Types
+
+### CanvasRenderingContext2DSettings
+
+```ts
+interface CanvasRenderingContext2DSettings {
+    alpha?: boolean;
+    willReadFrequently?: boolean;
+}
+```
+
+### ImageEncodeOptions
+
+```ts
+interface ImageEncodeOptions {
+    type?: string;
+    quality?: number;
+}
+```
+
+### OffscreenCanvasRenderingContext2D
+
+```ts
+interface OffscreenCanvasRenderingContext2D extends CanvasRenderingContext2D {
+    readonly canvas: OffscreenCanvas;
+}
+```
 
 ## Related
 

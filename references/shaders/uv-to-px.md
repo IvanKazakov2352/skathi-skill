@@ -1,18 +1,19 @@
 # uvToPx
 
-> A window UV, the space of `input.uv` and `backdropAt`, as a point in the element's pixels, the space kernels take.
+> A window UV (`input.uv` space) as a point in the element's pixels, the space kernels take.
 
 Source: https://skathi.land/shaders/uv-to-px/
 
 - Kind: Function (sk.sample)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.sample;
+
 float2 uvToPx(EffectInput input, float2 uv);
 ```
 

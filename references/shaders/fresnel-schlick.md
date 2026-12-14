@@ -7,14 +7,18 @@ Source: https://skathi.land/shaders/fresnel-schlick/
 - Kind: Function (sk.light)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.light;
+
+/// Schlick's Fresnel approximation: the reflected fraction at an angle whose cosine is `cosTheta` (clamped to 0..1). Range [f0, 1].
 float fresnelSchlick(float cosTheta, float f0);
+/// The exact Fresnel reflectance of unpolarised light from the outside medium into one `eta` times as refractive (n2 / n1), at incidence cosine `cosI`. 1 past the critical angle. Range [0, 1].
 float fresnelDielectric(float cosI, float eta);
+/// The reflectance at normal incidence between two media: ((n1 - n2) / (n1 + n2))^2. 0.04 for glass (1.5) in air.
 float f0FromIor(float ior, float outside = 1.0);
 ```
 

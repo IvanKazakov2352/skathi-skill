@@ -4,6 +4,7 @@
 
 Source: https://skathi.land/introduction/
 
+
 Skathi brings Vue to the desktop, with a native GPU renderer and JavaScriptCore running your code. Write Vue single-file components and TypeScript. Ship an application that runs without a browser engine.
 
 Your components, reactivity, and familiar development workflow come with you. The pixels are native.
@@ -14,9 +15,9 @@ bun create skathi my-app
 
 ## A familiar place to start
 
-A component is still a component. Declare your state, describe your interface, and let Vue connect the two.
+A component is still a component. Declare your state, describe your interface, and let Vue or Svelte connect the two. The code blocks have a tab for each, and the choice you make applies to every page.
 
-```vue
+```vue title="App.vue"
 <script setup lang="ts">
 import { ref } from "vue";
 
@@ -42,18 +43,47 @@ const count = ref(0);
 </style>
 ```
 
-The native entry point creates the application through the SDK runtime:
+```svelte title="App.svelte"
+<script lang="ts">
+  let count = $state(0);
+</script>
 
-```ts
+<main class="window">
+  <h1>A little more native.</h1>
+  <button onclick={() => count++}>Clicked {count} times</button>
+</main>
+
+<style>
+  .window {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    height: 100%;
+  }
+</style>
+```
+
+The native entry point mounts the root component through the SDK runtime:
+
+```ts title="main.ts" framework="vue"
 import { createApp } from "@skathi-native/runtime";
 import App from "./App.vue";
 
 createApp(App).mount();
 ```
 
+```ts title="main.ts" framework="svelte"
+import { mount } from "@skathi-native/runtime/svelte";
+import App from "./App.svelte";
+
+mount(App);
+```
+
 ## What happens under the hood
 
-Vue’s renderer connects your components to a native element tree. Rust handles layout, drawing, windows, and platform services. JavaScriptCore runs the application’s JavaScript.
+The Vue or Svelte renderer connects your components to a native element tree. Rust handles layout, drawing, windows, and platform services. JavaScriptCore runs the application’s JavaScript.
 
 There is no WebView in this rendering path. CSS and web-compatible APIs are implemented by the SDK, which means their support has explicit boundaries. Check [CSS coverage](css.md) and [web platform coverage](web-platform.md) when bringing an existing component over.
 
@@ -73,6 +103,6 @@ Already migrating an application? Keep the [CSS reference](css.md) and [platform
 
 ## Read with your agent
 
-Every page is available as Markdown through **Copy page** or the page menu. Point a coding agent at [/llms.txt](../INDEX.md) for the documentation index, or [/llms-full.txt](../INDEX.md) for all pages in one text file.
+Every page is available as Markdown through **Copy page** or the page menu. Point a coding agent at [/llms.txt](../INDEX.md) for the documentation index, or [/llms-full.txt](../CATALOG.md) for all pages in one text file.
 
 The HTML is rendered at build time, so readers and crawlers can access the content without running JavaScript.

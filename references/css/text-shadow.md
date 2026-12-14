@@ -14,6 +14,13 @@ Source: https://skathi.land/css/text-shadow/
 
 - Several shadows, with blur, are supported.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `1px 1px 2px red` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Keep a caption legible over video

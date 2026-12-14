@@ -8,6 +8,8 @@ Source: https://skathi.land/std/native-callback/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. There a blocking call holds only the worker, a `nonblocking` call settles in the worker, and a `NativeCallback` made there runs in the worker. When another thread calls it, a `void` callback still runs in the worker; one that returns a value answers 0 there without running. Once the worker ends, its callbacks return 0 without running anything, and they stop counting toward the 128 open callbacks as soon as its nonblocking calls have returned. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/ffi.rs)
 
 ## Syntax
 
@@ -36,7 +38,7 @@ callback.close(): void
 - A call that arrives after `close()` runs nothing and returns 0. A slot is reused as late as possible, so a pointer kept by mistake reaches nothing for a long time, but it must not be relied on.
 - An exception thrown inside the callback does not unwind through the library. The callback returns 0 to the library, later callbacks of the same call are skipped and return 0, and the exception is thrown from the `symbols` call that led to it, once the library returns.
 - A value of the wrong type returned from the callback is a `TypeError`, thrown the same way.
-- A library may call from a thread of its own. The JS function then runs on the JS thread, in the app's next frame: the arguments are taken on the calling thread (text is copied there), and the call returns to the library at once. So only a callback that returns `"void"` can be called from another thread. One that returns a value answers 0 there and logs a line. A `pointer` argument is passed as it is: the memory must still be valid a frame later.
+- A library may call from a thread of its own. The JS function then runs in the window or worker that made the callback, the next time that context takes its results (in a window, on the next frame): the arguments are taken on the calling thread (text is copied there), and the call returns to the library at once. So only a callback that returns `"void"` can be called from another thread. One that returns a value answers 0 there and logs a line. A `pointer` argument is passed as it is: the memory must still be valid when the function runs.
 - More than 4096 calls from other threads waiting for one frame are dropped, with a line in the log.
 
 ## Examples
@@ -97,6 +99,20 @@ window.addEventListener("pagehide", () => {
 - `TypeError`: the first argument is not a function, or the signature has a type a callback cannot receive or return.
 - `NotSupportedError`: all 128 slots are taken, or the host was built without the `ffi` feature.
 - `InvalidStateError`: reading `pointer` after `close()`. Calling `close()` again does nothing.
+
+## Types
+
+### CallbackSignature
+
+What a callback is called with and what it answers. A block of memory arrives as a `pointer`.
+
+```ts
+export interface CallbackSignature {
+    readonly args?: readonly Exclude<FFIType, "void" | "buffer">[];
+    /** `"void"` when left out. */
+    readonly returns?: Exclude<FFIType, "buffer" | Text>;
+}
+```
 
 ## Related
 

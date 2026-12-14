@@ -115,7 +115,7 @@ function resized(e: SkSurfaceEvent) {
 
 - `surfaceresize` reports the painted size in physical pixels. The producer sees the same size from Rust, in `info()`, so it can render 1:1 with the screen without the app passing anything.
 - Clicks on the surface go to the element and your listeners, never to the producer. Buttons that play, pause or seek call your program through a [native module](../embedding/native-modules.md).
-- Vue compiles every `sk-*` tag as a custom element, so there is nothing to register. In Vue the events are typed as the global `SkSurfaceEvent` and `SkSurfaceDisplayEvent`; in Svelte, `@skathi-native/runtime/svelte` types the element's `name` and its four events.
+- Vue compiles every `sk-*` tag as a custom element, so there is nothing to register. In Vue the events are typed as the global `SkSurfaceEvent` and `SkSurfaceDisplayEvent`; in Svelte, the element's `name` and its four events are typed too.
 
 ## One stream, two sizes
 

@@ -9,6 +9,13 @@ Source: https://skathi.land/css/mask-position/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-position
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `center` | Supported | 0.2.0 |  |
+| `10px 20%` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Center an icon in a larger button

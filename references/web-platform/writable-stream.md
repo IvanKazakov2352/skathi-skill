@@ -8,6 +8,18 @@ Source: https://skathi.land/web-platform/writable-stream/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/WritableStream
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/streams/writable.rs)
+
+## Syntax
+
+```ts
+interface WritableStream<W = unknown> {
+    getWriter(): WritableStreamDefaultWriter<W>;
+    close(): Promise<void>;
+    abort(reason?: unknown): Promise<void>;
+    readonly locked: boolean;
+}
+```
 
 ## Examples
 
@@ -47,6 +59,22 @@ async function track(event: string) {
 - `write()` after `close()` rejects with a `TypeError`. So do `write()`, `close()` and `abort()` on a writer after `releaseLock()`.
 - `abort()` and `close()` on a locked stream reject with a `TypeError`: call them on the writer.
 - A `size()` that returns a negative, `NaN` or infinite number errors the stream with a `RangeError`.
+
+## Types
+
+### WritableStreamDefaultWriter
+
+```ts
+interface WritableStreamDefaultWriter<W = unknown> {
+    write(chunk: W): Promise<void>;
+    close(): Promise<void>;
+    abort(reason?: unknown): Promise<void>;
+    releaseLock(): void;
+    readonly ready: Promise<void>;
+    readonly closed: Promise<void>;
+    readonly desiredSize: number | null;
+}
+```
 
 ## Related
 

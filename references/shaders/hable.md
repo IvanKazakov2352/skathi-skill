@@ -1,20 +1,25 @@
 # Hable
 
-> A filmic curve with a toe and a shoulder (the Hable form and its usual constants), scaled so `white` maps to 1.
+> A filmic curve with a toe and a shoulder (the Hable form with its usual constants), scaled so `white` maps to 1. 0 maps to 0; above `white` it rises slowly towards about 1.29 (white 11.2).
 
 Source: https://skathi.land/shaders/hable/
 
 - Kind: Struct (sk.tone)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-Hable(float white = 11.2);
-float at(float x);
+import sk.tone;
+
+struct Hable : ITone
+{
+    float white;
+    __init(float white = 11.2);
+    float at(float x);
+}
 ```
 
 | Parameter | Type | Description |

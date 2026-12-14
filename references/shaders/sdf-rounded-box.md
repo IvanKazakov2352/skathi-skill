@@ -7,14 +7,18 @@ Source: https://skathi.land/shaders/sdf-rounded-box/
 - Kind: Function (sk.sdf)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-float Sdf.roundedBox(float2 p, float2 halfSize, float radius);
-float Sdf.roundedBox(float2 p, float2 halfSize, float4 radii);   // top-left, top-right, bottom-right, bottom-left
+import sk.sdf;
+
+// Sdf
+/// A box with rounded corners, `radii` in CSS order: top-left, top-right, bottom-right, bottom-left (y down). Each radius is clamped to 0..min(halfSize).
+float roundedBox(float2 p, float2 halfSize, float4 radii);
+/// A box with every corner rounded by `radius` px.
+float roundedBox(float2 p, float2 halfSize, float radius);
 ```
 
 | Parameter | Type | Description |

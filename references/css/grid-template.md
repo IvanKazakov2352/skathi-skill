@@ -9,6 +9,16 @@ Source: https://skathi.land/css/grid-template/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template
 
+## Behavior
+
+- Use `grid-template-columns` / `-rows`.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: set rows and columns separately

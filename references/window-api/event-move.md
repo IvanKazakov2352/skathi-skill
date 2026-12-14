@@ -40,12 +40,8 @@ appWindow.addEventListener("move", () => {
 
 - On Windows, minimizing moves the window far off-screen, which may fire it.
 
-## Limitations
-
-- On macOS, the position is relative to the current screen, so a move to another screen can report a jump.
-- On Linux under Wayland, it is not verified.
-
 ## Related
 
 - [window.screenX / screenY](screen-x.md)
 - [appWindow.getBounds()](get-bounds.md)
+- [moveend / resizeend](event-moveend.md)

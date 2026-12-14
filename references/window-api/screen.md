@@ -38,12 +38,9 @@ appWindow.setContentBounds({ width, height });
 
 - `screen` never fires `change`.
 
-## Instead
-
-There is no list of displays. For a window on another monitor, use `<SkWindow cover="monitor" :monitor>` on Windows.
-
 ## Related
 
+- [window.getScreenDetails()](get-screen-details.md)
 - [screen.orientation](screen-orientation.md)
 - [appWindow.setBounds()](set-bounds.md)
 - [<SkWindow monitor>](sk-window-monitor.md)

@@ -7,13 +7,16 @@ Source: https://skathi.land/shaders/catmull-rom/
 - Kind: Function (sk.sample)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.sample;
+
+/// Catmull-Rom bicubic resampling: sharp, for upscaled history or content. 9 bilinear reads (the two middle taps of each axis merged). It can overshoot; negative results are clamped to 0.
 float4 catmullRom<S : ISampler>(S src, float2 px);
+/// Cubic B-spline resampling: smooth, never overshoots, softer than Catmull-Rom. 4 bilinear reads.
 float4 bspline<S : ISampler>(S src, float2 px);
 ```
 

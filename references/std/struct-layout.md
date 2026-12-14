@@ -8,17 +8,20 @@ Source: https://skathi.land/std/struct-layout/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
-import type { FieldType, StructLayout, StructOf } from "skathi:binary";
+import { type StructLayout, type FieldType, type StructOf } from "skathi:binary";
 
-type FieldType = "u8" | "i8" | "u16" | "i16" | "u32" | "i32" | "u64" | "i64" | "f32" | "f64"
-type StructLayout = Record<string, FieldType>
-type StructOf<L extends StructLayout> = {
-  [K in keyof L]: L[K] extends "u64" | "i64" ? bigint : number
-}
+export type StructLayout = Record<string, FieldType>;
+
+export type FieldType = "u8" | "i8" | "u16" | "i16" | "u32" | "i32" | "u64" | "i64" | "f32" | "f64";
+
+export type StructOf<L extends StructLayout> = {
+    [K in keyof L]: L[K] extends "u64" | "i64" ? bigint : number;
+};
 ```
 
 ## Behavior

@@ -9,6 +9,12 @@ Source: https://skathi.land/css/fill-opacity/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/fill-opacity
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0.5` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Shade the area under a chart line

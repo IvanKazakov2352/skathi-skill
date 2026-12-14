@@ -9,6 +9,10 @@ Source: https://skathi.land/css/text-box-trim/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-box-trim
 
+## Behavior
+
+- Applies to direct block text.
+
 ## Values
 
 | Value | Status | Since | Notes |

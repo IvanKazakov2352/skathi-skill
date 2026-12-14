@@ -7,14 +7,21 @@ Source: https://skathi.land/shaders/effect-input-backdrop-at/
 - Kind: Method (sk)
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk;
+
+// EffectInput
+/// The backdrop at a window UV (`input.uv` space), blurred to `[SkBackdropRadius]` when the effect declares one.
 float4 backdropAt(float2 uv);
+/// The backdrop at a point in this element's device pixels (`input.px` space), blurred like `backdropAt`.
 float4 backdropAtPx(float2 px);
+/// The untouched backdrop at a window UV, never blurred.
 float4 rawBackdropAt(float2 uv);
+/// The untouched backdrop at a point in this element's device pixels.
 float4 rawBackdropAtPx(float2 px);
 ```
 

@@ -14,6 +14,7 @@ Source: https://skathi.land/css/scroll-behavior/
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `smooth` | Supported | 0.2.0 |  |
+| `auto` | Supported | 0.2.0 |  |
 
 ## Examples
 

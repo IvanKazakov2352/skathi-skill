@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/html-input-element-show-picker/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/HTMLInputElement/showPicker
 
+## Syntax
+
+```ts
+HTMLInputElement.showPicker(): void
+```
+
 ## Behavior
 
 - Opens the color picker of `<input type=color>` and the file dialog of `<input type=file>`, after the `showpicker` event of a color input.

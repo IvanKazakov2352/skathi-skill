@@ -7,14 +7,18 @@ Source: https://skathi.land/shaders/sdf-repeat/
 - Kind: Function (sk.sdf)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-float2 Sdf.repeat(float2 p, float2 spacing);
-float2 Sdf.repeat(float2 p, float2 spacing, int2 count);
+import sk.sdf;
+
+// Sdf
+/// The point in its cell of an endless grid of `spacing` px, a copy centred on the origin. Exact while the shape stays inside its cell.
+float2 repeat(float2 p, float2 spacing);
+/// The point in its cell of a `count` grid of `spacing` px centred on the origin; outside it, the point sees the nearest edge copy.
+float2 repeat(float2 p, float2 spacing, int2 count);
 ```
 
 ## Behavior

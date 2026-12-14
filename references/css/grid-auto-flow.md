@@ -13,6 +13,13 @@ Source: https://skathi.land/css/grid-auto-flow/
 
 - `dense` is supported.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `row` | Supported | 0.2.0 |  |
+| `column` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Fill the holes a wide tile leaves in a gallery

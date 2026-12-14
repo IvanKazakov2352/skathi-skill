@@ -381,6 +381,20 @@ function onScroll(e: Event) {
 
 The handler writes one style on one element; the template is not involved. See [`position`](../css/position.md) for how `sticky` resolves its scroll container.
 
+## Keep touch listeners off scrolling content
+
+A `touchmove` listener on a scroll container or anything inside it runs every frame a finger pans it, and the host decides whether to scroll only after it returns.
+
+**Avoid** a `touchmove` listener that calls `preventDefault()` to stop a pan. **Do** say it in CSS: `touch-action: none` on what a finger drags, or `pan-y` on a sideways slider, settles it before any script runs.
+
+```css
+.sketch-area {
+  touch-action: none;
+}
+```
+
+**Do** mark a `touchstart` or `touchmove` listener that only watches `{ passive: true }`, and keep its work small.
+
 ## Do not put v-memo in a nested v-for
 
 Vue gives each `v-memo` in a template one cache. When the `v-memo` is on an inner `v-for`, every iteration of the outer `v-for` shares it: the inner list reuses the cached vnodes of the previous row whenever their keys and memo values match. That happens all the time in a grid, where the inner keys are column ids that repeat in every row. The same vnodes end up mounted in two rows, elements disappear from the screen, and a later update throws `TypeError: null is not an object (evaluating 'el.__vnode = n2')`.
@@ -529,6 +543,14 @@ Some browser behaviors have nothing to act on in a desktop app. Skathi keeps the
 - **Storage.** [`localStorage`](../web-platform/local-storage.md) and [IndexedDB](../web-platform/indexed-db.md) are saved to disk. To move them to another folder or encrypt them at rest, call `appStorage.setStorageFolder(path, { encrypted: true })` before the first `indexedDB` call, which fixes the folder for the run. `localStorage` reaches the disk at most once per frame and when the app quits; `appStorage.flush()` writes the pending change at once.
 - **Events the host does not deliver.** Adding a listener for one, or an `@event` handler, prints an advisory that the handler will never fire. Treat that advisory as a bug in your code, not as noise.
 
+## Read and write files in the right size
+
+`fs.readBytes()` and `fs.readText()` of [`skathi:fs`](../std/fs.md) hold the whole file in memory, and refuse one over 1 GiB. Read a file whose size the app does not control (a log, a download, something the user picked) with [`fs.readable()`](../std/fs-readable.md), which takes the same memory for any size, and write a large one with [`fs.writable()`](../std/fs-writable.md); `readable(a).pipeTo(writable(b))` copies without holding either. To hand a file to `fetch`, `FormData` or a decoder, give it [`fs.file()`](../std/fs-file.md) rather than its bytes. Keep the files the app reads at start small (split a log by day rather than growing one file), and do not read a file again on every frame or keystroke: keep what you read.
+
+Save settings, documents and anything the app reads back at start with `fs.write(path, data, { atomic: true })`. A plain write cuts the file and writes it again, so a crash or a full disk in between leaves it short; an atomic write leaves the old file whole until the new one is on disk. Use `fs.append()` for a log, not a read and a write of the whole file.
+
+Keep the app's files under [`dirs`](../std/fs-dirs.md) (`dirs.data`, `dirs.config`, `dirs.cache`), which need no permission, and list in `"permissions.fs"` only the folders the user's work lives in. An entry for the whole home folder lets every package in the app read the user's files; `sk check` warns about it (SK6009).
+
 ## Choose how much locale data to ship
 
 On Windows and Linux, `Intl`, `toLocaleString()`, `localeCompare()` and `Intl.Segmenter` read ICU's locale data. A published app carries only the root locale in its exe, and `sk build` and `sk publish` put the rest beside it as `icu.skpk`, about 12 MB. An app that shows no locale-formatted text, or formats it itself, can leave that file out with `"intl": "invariant"` in [sk.config.json](../sk-config.md#intl). `sk dev` and macOS apps always have every locale.
@@ -547,6 +569,16 @@ In invariant mode nothing throws, and anything that does not depend on a locale 
 | `Intl.Segmenter("ja", { granularity: "word" })` over `日本語の文章です` | 4 words              | 1 segment             |
 
 Dates come out ISO-like, numbers use `,` and `.` the English way, sorting follows the Unicode root order, display names are the codes you pass, and Chinese, Japanese, Thai, Khmer, Lao and Burmese text is not split into words. `resolvedOptions().locale` still reports the locale you asked for. Use invariant mode when the text the app formats is technical (logs, ISO timestamps, byte counts) or when the app brings its own formatting; keep the default when people read dates, numbers or sorted names in their own language.
+
+## Give long JavaScript work to a worker
+
+A [worker](workers.md) pays off for JavaScript that runs long enough to hold frames: a parse of a large file, a search over many records, an emulator's loop. It does not pay off for short jobs. A worker is a thread with a VM of its own: starting one takes about 50 to 60 ms and an idle one holds about 18 MB, and every message is copied on both sides. Start a worker once and send it job after job, transfer large `ArrayBuffer`s instead of copying them, and send back results rather than the state they came from. Work that is already off the UI thread, such as `fetch()`, image decoding and [`skathi:fs`](../std/fs.md) calls, needs no worker.
+
+## Pass changing shader values through uniforms
+
+In a [shader set](gpu-shaders.md), a value that changes while the app runs (a colour, a size, a time, a mode) belongs in a uniform: a data field of a `ParameterBlock`, written with its struct's writer and sent with `upload(device)` before the frame that reads it. Do not reach for a pipeline constant. A set declares none (`sk` refuses a `[SpecializationConstant]`, as it does any global outside a `ParameterBlock`), a pipeline whose descriptor passes `constants` never runs from the set's precompiled blobs, and a pipeline per value costs a compile for each new value.
+
+A handful of fixed variants that differ in code rather than in a number are separate entry points of one file, such as one fragment entry point per brush, each made into its pipeline once at start. A value that differs per draw goes in a buffer bound with `[SkDynamic]`, or in a bind group per value made once.
 
 ## Trade allocation speed for memory
 

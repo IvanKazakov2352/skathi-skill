@@ -8,13 +8,16 @@ Source: https://skathi.land/std/base16/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { Base16 } from "skathi:encoding";
 
+/** Lowercase hex, two digits a byte. */
 Base16.encode(bytes: BufferSource): string
+/** Either case. Throws a `SyntaxError` for an odd length or a character that is not a digit. */
 Base16.decode(text: string): Uint8Array
 ```
 

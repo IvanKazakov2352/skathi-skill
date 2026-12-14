@@ -14,6 +14,13 @@ Source: https://skathi.land/css/margin/
 
 - Negative margins and `auto` margins are supported.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `10px 20px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Push a toolbar's last buttons to the right

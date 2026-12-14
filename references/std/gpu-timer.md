@@ -8,6 +8,8 @@ Source: https://skathi.land/std/gpu-timer/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. There `loadShader()` makes the shader's module and layouts on the worker's own device, and structs, writers, `GpuTimer`, `readBuffer()` and `readTexture()` work as on the page. A worker imports `.slang` files as the page does. [Workers](../guides/workers.md)
+- Editions: Desktop only. [Editions](../guides/editions.md)
 
 ## Syntax
 
@@ -78,6 +80,24 @@ export function frame(): void {
 
   const times = timer.last;
   if (times) console.log(times.total.toFixed(2), "ms on the GPU", times.passes);
+}
+```
+
+## Types
+
+### GpuTimes
+
+```ts
+/// <reference types="@webgpu/types" />
+// The parts of `skathi:gpu` that talk to a device: pass timing and reading back.
+export interface GpuTimes {
+    /** From the start of the first timed pass to the end of the last, in milliseconds. */
+    total: number;
+    /** The time of each label, the longest first. Passes with one label are summed. */
+    passes: {
+        label: string;
+        ms: number;
+    }[];
 }
 ```
 

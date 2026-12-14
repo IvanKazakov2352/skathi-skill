@@ -1,20 +1,23 @@
 # exposure
 
-> Light scaled by `2^stops`: +1 doubles it, −1 halves it.
+> Light scaled by `2^stops`: +1 doubles it, -1 halves it. Any sign, any stops.
 
 Source: https://skathi.land/shaders/exposure/
 
 - Kind: Function (sk.tone)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.tone;
+
+/// Light scaled by `2^stops`: +1 doubles it, -1 halves it. Any sign, any stops.
 float exposure(float x, float stops);
-vector<float, N> exposure(vector<float, N> x, float stops);
+/// Per component `exposure`.
+vector<float, N> exposure<let N : int>(vector<float, N> x, float stops);
 ```
 
 | Parameter | Type | Description |

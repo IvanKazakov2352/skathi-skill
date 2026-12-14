@@ -9,6 +9,18 @@ Source: https://skathi.land/css/mask-image/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-image
 
+## Behavior
+
+- `url(#id)` references to an SVG `<mask>` are not applied.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `url(a.png)` | Supported | 0.2.0 |  |
+| `linear-gradient(#000, transparent)` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Replace an icon font with masked SVGs

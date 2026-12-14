@@ -13,6 +13,7 @@ Source: https://skathi.land/css/container-type/
 
 - The element gets size containment on the queried axes, so its size there does not depend on its content: give a `size` container a height, and an `inline-size` container in a shrink-to-fit place (a flex item that does not grow, an absolutely positioned box) a width.
 - A container whose size changes restyles the elements that queried it and lays them out again in the same frame, before `ResizeObserver` callbacks and paint.
+- Scroll-state container queries are not supported.
 
 ## Values
 

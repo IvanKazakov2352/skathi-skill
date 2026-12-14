@@ -7,14 +7,17 @@ Source: https://skathi.land/shaders/pq-encode/
 - Kind: Function (sk.tone)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-vector<float, N> pqEncode(vector<float, N> nits);
-vector<float, N> pqDecode(vector<float, N> signal);
+import sk.tone;
+
+/// SMPTE ST 2084 (PQ) signal 0..1 from absolute nits 0..10000 (clamped to that range).
+vector<float, N> pqEncode<let N : int>(vector<float, N> nits);
+/// Absolute nits 0..10000 from a PQ signal 0..1 (clamped to that range).
+vector<float, N> pqDecode<let N : int>(vector<float, N> signal);
 ```
 
 | Parameter | Type | Description |

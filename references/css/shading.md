@@ -14,6 +14,8 @@ Source: https://skathi.land/css/shading/
 
 - A custom property that browsers ignore.
 - It applies to its own element.
+- An app effect is compiled in the first frame that draws it, which can take that frame tens of milliseconds longer. [`"effects.prewarm"`](../sk-config.md#effects.prewarm) in sk.config.json builds effects when the window opens instead.
+- On Windows the compiled form is kept in the app's data folder, so later launches read it instead of compiling again. [`"effects.cache"`](../sk-config.md#effects.cache) turns that off.
 
 ## Examples
 
@@ -88,7 +90,7 @@ struct RippleGlass : IEffect
 
 ## Edge cases
 
-- Built in are `frost(<strength>, <radius>?, <tint>?)`, `noise(<amount>, <scale>?, <speed>?)` and `glow(<color>?, <radius>, <strength>)`; an app adds its own as `shaders/<name>.slang`, written against the [shader library](../shaders.md) (`sk` and `sk.color`; see [Writing effects with the shader library](../guides/shader-library.md)).
+- Built-in signatures: [`frost(<number:strength>, <length:radius>?, <color:tint>?)`](../shaders/builtin-frost.md), [`noise(<number:amount>, <length:scale>?, <number:speed>?)`](../shaders/builtin-noise.md), [`glow(<color>?, <length:radius>, <number:strength>)`](../shaders/builtin-glow.md). An app adds its own effect in `shaders/<name>.slang`. See [Writing effects with the shader library](../guides/shader-library.md).
 - A number outside the effect's range is clamped, with an advisory: `frost(1.4)` runs at strength `1`.
 - In an HDR window a backdrop effect, `frost` included, keeps the HDR light behind it instead of cutting it at SDR white. An effect marked `[SkBackdropLinear]` reads and returns linear light, blurs in it, and can shape highlights with [`sk.tone`](../shaders.md#sktone).
 - Only one effect function applies; the others are dropped with an advisory.

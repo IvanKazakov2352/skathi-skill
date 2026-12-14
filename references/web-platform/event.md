@@ -8,6 +8,37 @@ Source: https://skathi.land/web-platform/event/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Event
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/events.rs)
+
+## Syntax
+
+```ts
+interface Event {
+    readonly type: string;
+    readonly bubbles: boolean;
+    readonly cancelable: boolean;
+    readonly composed: boolean;
+    readonly defaultPrevented: boolean;
+    readonly isTrusted: boolean;
+    readonly timeStamp: number;
+    target: unknown;
+    currentTarget: unknown;
+    readonly eventPhase: number;
+    composedPath(): unknown[];
+    preventDefault(): void;
+    stopPropagation(): void;
+    stopImmediatePropagation(): void;
+}
+new Event(type: string, eventInitDict?: EventInit): Event
+```
+
+## Additional instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `initEvent` |
+| Read-only properties | `srcElement` |
+| Writable properties | `cancelBubble`, `returnValue` |
 
 ## Examples
 
@@ -35,6 +66,18 @@ export function guardUnsaved(editor: HTMLElement, isDirty: () => boolean) {
 - A listener that throws does not stop the dispatch; the remaining listeners run and the error is rethrown from a microtask afterwards.
 - Each input event from the host gets its own microtask checkpoint, so Vue has re-rendered before the next event's listeners run.
 - `wheel`, `mousewheel`, `touchstart` and `touchmove` listeners on `window`, `document` or `<body>` are passive unless `passive: false` is given, so their `preventDefault()` does nothing.
+
+## Types
+
+### EventInit
+
+```ts
+interface EventInit {
+    bubbles?: boolean;
+    cancelable?: boolean;
+    composed?: boolean;
+}
+```
 
 ## Related
 

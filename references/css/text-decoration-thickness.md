@@ -9,6 +9,13 @@ Source: https://skathi.land/css/text-decoration-thickness/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-thickness
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `1px` | Supported | 0.2.0 |  |
+| `2px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Draw a heavier underline under the active tab

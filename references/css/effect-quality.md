@@ -13,6 +13,7 @@ Source: https://skathi.land/css/effect-quality/
 
 - The default `auto` follows pressure, power scheme and available battery information. The property applies to effects declaring `[SkQuality]`.
 - See [adaptive effects](../guides/adaptive-effects.md) for the tier policy and shader code.
+- Local quality for a shader declaring [SkQuality].
 
 ## Values
 

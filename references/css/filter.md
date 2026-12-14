@@ -9,6 +9,10 @@ Source: https://skathi.land/css/filter/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/filter
 
+## Behavior
+
+- One `blur()`, one `drop-shadow()` and one same-document SVG `url(#id)`; the colour functions are not applied.
+
 ## Values
 
 | Value | Status | Since | Notes |
@@ -24,6 +28,17 @@ Source: https://skathi.land/css/filter/
 | `saturate()` | Partial | 0.2.0 | Works on a shape inside SVG through its own style or filter attribute. For an app box, use `--shading`. |
 | `hue-rotate()` | Partial | 0.2.0 | Works on a shape inside SVG through its own style or filter attribute. For an app box, use `--shading`. |
 | `opacity()` | Partial | 0.2.0 | Works on a shape inside SVG through its own style or filter attribute. For an app box, use `--shading`. |
+| `blur(2px)` | Supported | 0.2.0 |  |
+| `url(#f)` | Supported | 0.2.0 |  |
+| `grayscale(1)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `url(a.svg#f)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `sepia(1)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `brightness(2)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `contrast(2)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `saturate(2)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `hue-rotate(10deg)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `invert(1)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `opacity(0.5)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

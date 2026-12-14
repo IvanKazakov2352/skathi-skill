@@ -511,6 +511,23 @@ Keep the window above other windows.
 }
 ```
 
+#### `window.hdrOutput`
+
+Draw the window into an HDR target on a display in HDR mode, whatever the page shows. A window with a half-float <sk-surface> switches by itself.
+
+- Type: `boolean`
+- Default: `false`
+- Platforms: Windows: supported, macOS: supported, Linux: not planned
+- New in 0.12: Arrived in 0.12.0.
+- On Linux the window stays 8-bit.
+- Details: [window.hdrOutput in the Window API](window-api/config-window-hdr-output.md)
+
+```json
+{
+  "window": { "hdrOutput": true }
+}
+```
+
 #### `window.focus`
 
 "raise": window.focus() brings the window to the front and takes the keyboard. Without it, focus() only requests attention (a taskbar flash or Dock bounce). It does not change how the window opens.
@@ -639,6 +656,18 @@ Which of the app's effects are built on a background thread before the frame tha
 }
 ```
 
+##### `window.effects.cache`
+
+Whether the compiled form of the app's effects is kept in the app's data folder (cache/shaders/dxbc, beside cache/http) between launches, so an unchanged effect is not compiled again. Default true; false compiles them at every launch. Used on Windows, where an effect's HLSL goes through fxc.
+
+- Type: `boolean`
+
+```json
+{
+  "window": { "effects": { "cache": true } }
+}
+```
+
 ## Runtime
 
 Settings the host reads at start. Each also works inside `window`, where it wins over the top-level key.
@@ -741,7 +770,7 @@ How far a mouse-wheel notch scrolls scroll containers, text areas and the editor
 The app's own --shading effects.
 
 - Type: `object`
-- Default: `{ "prewarm": false }`
+- Default: `{ "prewarm": false, "cache": true }`
 - Constraints: Unknown keys are errors
 
 ```json
@@ -764,6 +793,22 @@ Which of the app's effects are built on a background thread before the frame tha
 ```json
 {
   "effects": { "prewarm": ["glass", "ripples"] }
+}
+```
+
+#### `effects.cache`
+
+Whether the compiled form of the app's effects is kept in the app's data folder (cache/shaders/dxbc, beside cache/http) between launches, so an unchanged effect is not compiled again. Default true; false compiles them at every launch. Used on Windows, where an effect's HLSL goes through fxc.
+
+- Type: `boolean`
+- Default: `true`
+- With `true` an app effect's compiled form is kept in the app's data folder, in `cache/shaders/dxbc` beside `cache/http`, and an unchanged effect is read from there at the next launch instead of compiled again. It follows `Builder::data_dir` and `SK_DATA_DIR`, and removing the app's data removes it.
+- It is used on Windows, where an effect's HLSL goes through fxc, which can take a second for a large effect. The entries are keyed by everything that decides fxc's output, so an edited effect or a new compiler gets a new entry; the folder is kept under 32 MB.
+- `false` compiles every effect at every launch and leaves the folder alone. `SK_SHADER_CACHE=0` does the same for one launch.
+
+```json
+{
+  "effects": { "cache": false }
 }
 ```
 
@@ -844,6 +889,26 @@ URL schemes the app registers for ("myapp" for myapp://...). Browser and Windows
 ## Build and packaging
 
 Read by `sk build`, `sk publish` and `sk check`: what goes into the package, how the bundle is built, and for which OSes.
+
+### `edition`
+
+The set of APIs the app is built for, and so the host sk dev runs and sk build packs it into. "desktop": the whole engine on Windows, macOS and Linux. "iot": Linux devices (arm64 and x64, under Wayland) with one app on screen, without WebGPU, tray, global hotkeys, notifications, dialogs, gamepad or webview; its host is under the Business Source License. "mobile" is reserved: sk dev and sk build refuse it for now.
+
+- Type: `"desktop" | "iot" | "mobile"`
+- Default: `"desktop"`
+- Allowed values:
+  - `"desktop"`: The whole engine, on Windows, macOS and Linux.
+  - `"iot"`: Linux devices under Wayland, with hosts for arm64 and x64. The host is under the [Business Source License](https://github.com/argon-chat/skathi/blob/master/iot/LICENSE), not Apache-2.0 or MIT, and `sk build` says so.
+  - `"mobile"`: Reserved for iOS and Android; `sk dev` and `sk build` refuse it for now.
+- An API the edition leaves out is missing the way it would be in a browser without it: `navigator.gpu` is undefined, Skathi objects such as `appTray` report `available: false`, and a `skathi:` module still imports but its calls throw.
+- `sk build` warns when the app imports a `skathi:` module the edition's host does not have.
+- [Editions](guides/editions.md) lists what each edition carries and how an app tells what it has.
+
+```json
+{
+  "edition": "iot"
+}
+```
 
 ### `platforms`
 
@@ -1162,6 +1227,141 @@ FileDescription in the exe's version info.
 }
 ```
 
+#### `windows.sign`
+
+Sign Windows binaries and MSIX packages after building them.
+
+- Type: `object`
+- Constraints: Unknown keys are errors; `provider = "pfx"` requires `file`; `provider = "windows-store"` requires `thumbprint`
+
+```json
+{
+  "windows": { "sign": { "provider": "azure-key-vault", "credentials": "powershell" } }
+}
+```
+
+##### `windows.sign.provider`
+
+Where Skathi finds the code-signing certificate and its private key.
+
+- Type: `"azure-key-vault" | "pfx" | "windows-store"` (required)
+- Allowed values:
+  - `"azure-key-vault"`
+  - `"pfx"`
+  - `"windows-store"`
+
+```json
+{
+  "windows": { "sign": { "provider": "azure-key-vault" } }
+}
+```
+
+##### `windows.sign.credentials`
+
+Read Azure credentials from command options and SIGN_* variables, or from PowerShell SecretManagement.
+
+- Type: `"direct" | "powershell"`
+- Default: `"direct"`
+- Allowed values:
+  - `"direct"`
+  - `"powershell"`
+
+```json
+{
+  "windows": { "sign": { "provider": "azure-key-vault", "credentials": "powershell" } }
+}
+```
+
+##### `windows.sign.file`
+
+Path to the PKCS#12 file containing the code-signing certificate and private key. Required for pfx. Relative paths start at the app root.
+
+- Type: `string`
+- Constraints: Not blank
+
+```json
+{
+  "windows": { "sign": { "provider": "pfx", "file": "../release-keys/notes.pfx" } }
+}
+```
+
+##### `windows.sign.passwordEnv`
+
+Name of the environment variable containing the PFX password.
+
+- Type: `string`
+- Default: `"SK_SIGN_PFX_PASSWORD"`
+- Constraints: Matches `/^[A-Za-z_][A-Za-z0-9_]*$/`
+
+```json
+{
+  "windows": {
+    "sign": {
+      "provider": "pfx",
+      "file": "../release-keys/notes.pfx",
+      "passwordEnv": "NOTES_SIGNING_PASSWORD"
+    }
+  }
+}
+```
+
+##### `windows.sign.thumbprint`
+
+SHA-1 thumbprint of the certificate in the Windows Personal (My) store. Required for windows-store.
+
+- Type: `string`
+- Constraints: Matches `/^[\s:\u200e]*(?:[0-9A-Fa-f][\s:\u200e]*){40}$/`
+
+```json
+{
+  "windows": {
+    "sign": {
+      "provider": "windows-store",
+      "thumbprint": "00112233445566778899AABBCCDDEEFF00112233"
+    }
+  }
+}
+```
+
+##### `windows.sign.storeLocation`
+
+Which Windows Personal (My) store contains the certificate.
+
+- Type: `"CurrentUser" | "LocalMachine"`
+- Default: `"CurrentUser"`
+- Allowed values:
+  - `"CurrentUser"`
+  - `"LocalMachine"`
+
+```json
+{
+  "windows": {
+    "sign": {
+      "provider": "windows-store",
+      "thumbprint": "00112233445566778899AABBCCDDEEFF00112233",
+      "storeLocation": "CurrentUser"
+    }
+  }
+}
+```
+
+##### `windows.sign.timestampUrl`
+
+The RFC 3161 timestamp endpoint.
+
+- Type: `string`
+
+```json
+{
+  "windows": {
+    "sign": {
+      "provider": "azure-key-vault",
+      "timestampUrl": "http://timestamp.digicert.com"
+    }
+  }
+}
+```
+
 #### `windows.console`
 
 Build a console-subsystem exe that keeps its console window.
@@ -1173,6 +1373,30 @@ Build a console-subsystem exe that keeps its console window.
 ```json
 {
   "windows": { "console": true }
+}
+```
+
+#### `windows.shaderModel`
+
+The shader model WebGPU runs at when no dxcompiler.dll is beside the exe, capped by what the GPU supports: the features of that model are offered and precompiled DXIL built for it or below runs, but WGSL compiled at run time fails; Skathi's own GPU work, such as showing a canvas, runs as usual. With a dxcompiler.dll beside the exe, WebGPU runs at the highest shader model it and the GPU support whether or not this is set. Absent, WGSL compiles with FXC at shader model 5.1.
+
+- Type: `"6.0" | "6.1" | "6.2" | "6.3" | "6.4" | "6.5" | "6.6" | "6.7" | "6.8" | "6.9"`
+- Allowed values:
+  - `"6.0"`
+  - `"6.1"`
+  - `"6.2"`
+  - `"6.3"`
+  - `"6.4"`
+  - `"6.5"`
+  - `"6.6"`
+  - `"6.7"`
+  - `"6.8"`
+  - `"6.9"`
+- [Shader models on Windows](guides/gpu-shaders.md#shader-models-on-windows) lists the features each model brings.
+
+```json
+{
+  "windows": { "shaderModel": "6.5" }
 }
 ```
 
@@ -2218,7 +2442,7 @@ How much memory the allocators in the process keep in reserve. "default": freed 
 
 ### `permissions`
 
-What the app's code may reach outside the web platform. Nothing is allowed without it. An embedded app has what its embedder allows instead.
+What the app's code may reach outside the web platform. Without it the app has only its own folders through skathi:fs, and nothing of the rest. An embedded app has what its embedder allows instead.
 
 - Type: `object`
 - Constraints: Unknown keys are errors
@@ -2280,3 +2504,181 @@ The arguments it may take. Left out or false: none. true: any (sk check warns, S
 
 - Type: `boolean | (string | object)[]`
 - Constraints: Each item: an object requires `pattern`; each item: an object with unknown keys is an error
+
+#### `permissions.fs`
+
+The paths skathi:fs may reach besides the app's own folders (dirs.data, config, cache, logs, temp), which need no entry. A folder covers everything under it; there are no patterns. The folders the host keeps for itself (storage, caches, the WebView profile) stay closed whatever is listed.
+
+- Type: `object`
+- Constraints: Unknown keys are errors
+
+##### `permissions.fs.read`
+
+Paths the app may read.
+
+- Type: `(string | object)[]`
+- Constraints: Each item: an object with unknown keys is an error
+
+##### `permissions.fs.write`
+
+Paths the app may write, and read: a path here need not be repeated under read.
+
+- Type: `(string | object)[]`
+- Constraints: Each item: an object with unknown keys is an error
+
+#### `permissions.serial`
+
+The serial ports skathi:serial may open. A port is allowed when a rule names the path given to serial.open(), the device a link there leads to (/dev/serial/by-id/… to /dev/ttyUSB0), or a link in /dev/serial that leads to the device. "*" in a rule stands for the rest of a name and never for a "/" ("/dev/ttyUSB*", "COM1*"); "*" alone, "/dev/*" or "COM*" allows any serial port (sk check warns, SK6010). A { "usb": { "vendorId": "0403", "productId": "6001", "serialNumber": "A50285BI" } } rule allows the ports of that USB device under any name. serial.list() and the connect and disconnect events show only the ports the rules allow. Only ports with a device behind them open: never a terminal, /dev/tty or a pseudo-terminal.
+
+- Type: `(string | object | object)[]`
+- Constraints: Each item: not empty; each item: an object with unknown keys is an error; each item: an object requires `usb`; each item: an object with unknown keys is an error
+
+#### `permissions.hid`
+
+The USB HID devices skathi:hid may open, each rule naming an interface by its USB ids. A rule with usagePage, and usage, opens only the collections that have them. Keyboards, mice, touch screens and security keys never open, whatever the rules say. hid.list() and the connect and disconnect events show only the devices and collections the rules allow.
+
+- Type: `object[]`
+- Constraints: Each item: unknown keys are errors
+
+##### `permissions.hid[].vendorId`
+
+Four hex digits, as lsusb and Device Manager print it: "1209".
+
+- Type: `string` (required)
+- Constraints: Matches `/^[0-9a-fA-F]{4}$/`
+
+##### `permissions.hid[].productId`
+
+Four hex digits: "0001".
+
+- Type: `string`
+- Constraints: Matches `/^[0-9a-fA-F]{4}$/`
+
+##### `permissions.hid[].serialNumber`
+
+The device's USB serial number, exactly as the device reports it; Windows reports it in capitals and compares it without letter case.
+
+- Type: `string`
+- Constraints: Not empty
+
+##### `permissions.hid[].interface`
+
+The USB interface number, for a device with several HID interfaces.
+
+- Type: `integer`
+- Constraints: >= 0
+
+##### `permissions.hid[].usagePage`
+
+Four hex digits: only the collections of this usage page open ("ff00" for a vendor page, "008c" for a barcode scanner).
+
+- Type: `string`
+- Constraints: Matches `/^[0-9a-fA-F]{4}$/`
+
+##### `permissions.hid[].usage`
+
+Four hex digits: only the collections of this usage, on usagePage, open.
+
+- Type: `string`
+- Constraints: Matches `/^[0-9a-fA-F]{4}$/`
+
+#### `permissions.usb`
+
+The USB devices skathi:usb may open, each rule naming a device by its USB ids. An app claims an interface a rule lists (every interface without "interfaces"), and an interface of a protected class (audio, cdc, dfu, hid, mass-storage, printer, smart-card, video, wireless) only when the rule names the class in "protectedInterfaces". Hubs, security keys and HID interfaces with a keyboard, a pointer or a security key never open, whatever the rules say. usb.list() and the connect and disconnect events show only the devices the rules allow.
+
+- Type: `object[]`
+- Constraints: Each item: unknown keys are errors
+
+##### `permissions.usb[].vendorId`
+
+Four hex digits, as lsusb and Device Manager print it: "1209".
+
+- Type: `string` (required)
+- Constraints: Matches `/^[0-9a-fA-F]{4}$/`
+
+##### `permissions.usb[].productId`
+
+Four hex digits: "0001".
+
+- Type: `string`
+- Constraints: Matches `/^[0-9a-fA-F]{4}$/`
+
+##### `permissions.usb[].serialNumber`
+
+The device's USB serial number, exactly as the device reports it; Windows reports it in capitals and compares it without letter case.
+
+- Type: `string`
+- Constraints: Not empty
+
+##### `permissions.usb[].interfaces`
+
+The interface numbers the app may claim; without it, every interface that is not of a protected class.
+
+- Type: `integer[]`
+- Constraints: Each item: >= 0
+
+##### `permissions.usb[].protectedInterfaces`
+
+Protected classes the app may claim on this device: "mass-storage" reads a disk past permissions.fs, "cdc" a serial port past permissions.serial, "dfu" changes the firmware.
+
+- Type: `("audio" | "cdc" | "dfu" | "hid" | "mass-storage" | "printer" | "smart-card" | "video" | "wireless")[]`
+- Constraints: No duplicates
+- Allowed values:
+  - `"audio"`
+  - `"cdc"`
+  - `"dfu"`
+  - `"hid"`
+  - `"mass-storage"`
+  - `"printer"`
+  - `"smart-card"`
+  - `"video"`
+  - `"wireless"`
+
+#### `permissions.network`
+
+Where the sockets of skathi:network may connect. Without it TcpSocket.connect() rejects with EFORBIDDEN. This is not a network sandbox: fetch, WebSocket and EventSource are not limited by it. Reading the connection status with network needs no permission.
+
+- Type: `object`
+- Constraints: Unknown keys are errors
+
+##### `permissions.network.tcp`
+
+The destinations TcpSocket.connect() may reach, each "host:port", checked before the name is resolved. The host is an IPv4 address ("192.168.1.50"), an IPv6 address in brackets ("[fe80::1]"), a subnet ("10.20.0.0/16", "[fd00::/8]"), a name ("broker.example.com", compared without case and without a trailing dot; other scripts in punycode), "*." and a name for every name at any depth under it but not the name itself ("*.plant.local"), or "*" for any host. A name rule does not open IP addresses, nor an address rule names; where a name resolves to is not checked. The port is a number, a range ("5000-5010") or "*". An IPv4-mapped IPv6 address is matched as its IPv4 address, and the zone of a link-local address is ignored. sk check warns about a rule that opens any host (SK6014).
+
+- Type: `string[]`
+- Constraints: Each item: at least 3 characters
+
+#### `permissions.media`
+
+The capture permissions a host built without dialogs grants when the app asks; it denies the rest, and never shows a window, on every platform including Linux. A host with dialogs keeps its platform's consent: it asks the user on Windows and macOS, and grants on Linux.
+
+- Type: `("microphone" | "camera")[]`
+- Constraints: No duplicates
+- Allowed values:
+  - `"microphone"`
+  - `"camera"`
+
+### `sentry`
+
+Where skathi-sentry upload sends the release and the source maps sk publish writes to .sk/symbols in the release folder. The token comes from SENTRY_AUTH_TOKEN.
+
+- Type: `object`
+- Constraints: Unknown keys are errors
+
+#### `sentry.url`
+
+The Sentry server. Default: https://sentry.io/.
+
+- Type: `string`
+
+#### `sentry.org`
+
+The organization slug.
+
+- Type: `string`
+
+#### `sentry.project`
+
+The project slug.
+
+- Type: `string`

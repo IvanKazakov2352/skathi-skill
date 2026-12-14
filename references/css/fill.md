@@ -14,6 +14,13 @@ Source: https://skathi.land/css/fill/
 
 - Colors and `none` are supported.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `red` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Tint an icon with the text color

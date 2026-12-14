@@ -8,6 +8,7 @@ Source: https://skathi.land/app-api/tray-available/
 - Status in Skathi: Partial since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: not planned
 - Skathi only: not part of the web platform. A browser does not have it, and code that uses it fails there.
+- Editions: Desktop only. [Editions](../guides/editions.md)
 
 ## Syntax
 

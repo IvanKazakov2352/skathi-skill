@@ -9,6 +9,12 @@ Source: https://skathi.land/css/transition-duration/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-duration
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `1s` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Show a toast faster than it hides

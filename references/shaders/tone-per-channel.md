@@ -7,13 +7,16 @@ Source: https://skathi.land/shaders/tone-per-channel/
 - Kind: Function (sk.tone)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.tone;
+
+/// The curve on each channel. Hue shifts and saturation drops towards white in highlights.
 float3 perChannel<T : ITone>(T curve, float3 rgb);
+/// The curve on BT.709 luminance, the colour scaled to match: hue and saturation kept, so a channel can end above the curve's range. Zero or negative luminance gives black.
 float3 byLuminance<T : ITone>(T curve, float3 rgb);
 ```
 

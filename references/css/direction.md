@@ -9,6 +9,16 @@ Source: https://skathi.land/css/direction/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/direction
 
+## Behavior
+
+- Left-to-right text only.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `rtl` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - `direction: rtl` logs an advisory and is not applied; `CSS.supports("direction", "rtl")` returns `false`.

@@ -9,6 +9,13 @@ Source: https://skathi.land/css/font-variant-ligatures/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-ligatures
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `normal` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Turn ligatures off in a code view

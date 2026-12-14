@@ -9,11 +9,17 @@ Source: https://skathi.land/css/user-select/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/user-select
 
+## Behavior
+
+- `contain` selects like `text`.
+
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `contain` | Partial | 0.2.0 | Behaves as `text`. |
+| `none` | Supported | 0.2.0 |  |
+| `text` | Supported | 0.2.0 |  |
 
 ## Examples
 

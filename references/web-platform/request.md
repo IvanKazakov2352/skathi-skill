@@ -8,6 +8,14 @@ Source: https://skathi.land/web-platform/request/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Request
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/request.rs)
+
+## Instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `clone`, `text`, `json`, `arrayBuffer`, `bytes` |
+| Read-only properties | `method`, `url`, `headers`, `redirect`, `credentials`, `mode`, `cache`, `integrity`, `keepalive`, `signal`, `bodyUsed` |
 
 ## Behavior
 

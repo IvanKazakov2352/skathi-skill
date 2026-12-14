@@ -8,6 +8,7 @@ Source: https://skathi.land/app-api/hotkeys-on-fired/
 - Status in Skathi: Partial since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: not planned
 - Skathi only: not part of the web platform. A browser does not have it, and code that uses it fails there.
+- Editions: Desktop only. [Editions](../guides/editions.md)
 
 ## Syntax
 
@@ -17,6 +18,7 @@ appHotkeys.onFired(listener: (event: HotkeyEvent) => void): () => void
 interface HotkeyEvent {
   readonly id: string;
   readonly phase: "down" | "up";
+  readonly cancelled?: true;
 }
 ```
 
@@ -25,6 +27,7 @@ Returns: A function that removes the listener. Calling it twice does nothing.
 ## Behavior
 
 - `down` fires when the chord completes, `up` when one of its buttons is released.
+- A synthetic `up` carries `cancelled: true` when a binding changes, capture starts, or the service interrupts a hold. Use it to stop a held action and skip actions that require a physical release.
 - Every listener gets the same event object. A listener that throws is logged and the others still run.
 - Events produced before a `setBindings()` that changed the set are dropped, except the `up` edges, so a held key is always released.
 - In Svelte, return the unsubscribe function from `$effect`; in Vue, call it in `onUnmounted`.

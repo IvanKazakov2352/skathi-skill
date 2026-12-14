@@ -8,13 +8,14 @@ Source: https://skathi.land/std/internet/
 - Status in Skathi: Partial since 0.7.0
 - Platforms: Windows: supported, macOS: partial, Linux: partial
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. There `network` reads the same state and fires `change`, `online` and `offline` as on the page, and `navigator.connection` is there too. Sockets connect under the same rules, and the ones a worker opened close when it ends. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
-import type { Internet } from "skathi:network";
+import { type Internet } from "skathi:network";
 
-type Internet = "full" | "limited" | "portal" | "none" | "unknown";
+export type Internet = "full" | "limited" | "portal" | "none" | "unknown";
 ```
 
 ## Behavior

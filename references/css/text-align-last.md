@@ -9,6 +9,12 @@ Source: https://skathi.land/css/text-align-last/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-align-last
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `center` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - `text-align-last: center` logs an advisory and is not applied; `CSS.supports("text-align-last", "center")` returns `false`.

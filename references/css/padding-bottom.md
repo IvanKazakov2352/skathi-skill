@@ -1,0 +1,17 @@
+# padding-bottom
+
+> The app stylesheet applies this property.
+
+Source: https://skathi.land/css/padding-bottom/
+
+- Kind: Property (Additional properties)
+- Status in Skathi: Supported
+- Platforms: Windows: supported, macOS: supported, Linux: supported
+- MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/padding-bottom
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported |  |  |
+| `10px` | Supported |  |  |

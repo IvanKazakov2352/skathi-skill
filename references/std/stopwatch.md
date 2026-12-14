@@ -8,21 +8,28 @@ Source: https://skathi.land/std/stopwatch/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/time.rs)
 
 ## Syntax
 
 ```ts
 import { Stopwatch } from "skathi:time";
 
-new Stopwatch()
+export interface Stopwatch {
+    readonly elapsed: TimeSpan;
+    readonly running: boolean;
+    start(): void;
+    /** Keeps what has elapsed; `start()` goes on from there. */
+    stop(): void;
+    /** Stops and clears. */
+    reset(): void;
+    /** Clears and starts. */
+    restart(): void;
+}
+new Stopwatch(): Stopwatch
+/** A stopwatch that is already running. */
 Stopwatch.startNew(): Stopwatch
-
-readonly stopwatch.elapsed: TimeSpan
-readonly stopwatch.running: boolean
-stopwatch.start(): void
-stopwatch.stop(): void
-stopwatch.reset(): void
-stopwatch.restart(): void
 ```
 
 ## Behavior

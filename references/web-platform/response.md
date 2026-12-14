@@ -8,6 +8,31 @@ Source: https://skathi.land/web-platform/response/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Response
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/fetch.rs)
+
+## Syntax
+
+```ts
+interface Response {
+    readonly ok: boolean;
+    readonly status: number;
+    readonly statusText: string;
+    readonly url: string;
+    readonly redirected: boolean;
+    readonly headers: Headers;
+    json(): Promise<unknown>;
+    text(): Promise<string>;
+    arrayBuffer(): Promise<ArrayBuffer>;
+    blob(): Promise<Blob>;
+}
+```
+
+## Additional instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `bytes`, `clone` |
+| Read-only properties | `bodyUsed`, `body`, `type` |
 
 ## Behavior
 

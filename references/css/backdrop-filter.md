@@ -9,11 +9,26 @@ Source: https://skathi.land/css/backdrop-filter/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backdrop-filter
 
+## Behavior
+
+- Only `blur()`.
+
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `blur()` | Supported | 0.2.0 |  |
+| `none` | Supported | 0.2.0 |  |
+| `blur(2px)` | Supported | 0.2.0 |  |
+| `grayscale(1)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `saturate(180%)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `brightness(2)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `contrast(2)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `sepia(1)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `hue-rotate(10deg)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `invert(1)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `opacity(0.5)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `drop-shadow(0 0 1px red)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

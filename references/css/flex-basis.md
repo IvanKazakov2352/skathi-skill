@@ -16,6 +16,9 @@ Source: https://skathi.land/css/flex-basis/
 | `content` | Not planned | 0.2.0 |  |
 | `min-content` | Not planned | 0.2.0 |  |
 | `calc-size()` | Supported | 0.4.0 | Starts from the item's measured size, such as `calc-size(content, size * 2)`. |
+| `auto` | Supported | 0.2.0 |  |
+| `10px` | Supported | 0.2.0 |  |
+| `calc-size(content, size * 2)` | Supported | 0.4.0 |  |
 
 ## Examples
 

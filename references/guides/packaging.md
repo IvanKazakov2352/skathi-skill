@@ -6,6 +6,14 @@ Source: https://skathi.land/guides/packaging/
 
 `sk build` and `sk publish` end at a folder with the program in it, or at a `.app` bundle on macOS. People install apps from a package: an MSIX on Windows, a disk image on macOS, an AppImage on Linux. `sk package` writes them from the `"package"` section of sk.config.json.
 
+## CPU requirements
+
+Apps packaged with the official Windows or Linux x64 host require **x86-64-v3** on the machine that runs them. Intel Core first reached this level with Haswell (2013), and AMD with Excavator (2015). Examples include the Core i5-4570, FX-8800P and first-generation Ryzen. A VM must expose the complete v3 instruction set to the guest, including AVX2, BMI2 and FMA. [Processor compatibility](https://developers.redhat.com/articles/2024/01/02/exploring-x86-64-v3-red-hat-enterprise-linux-10)
+
+Apps packaged with the official Linux arm64 host require **ARMv8.0-A with NEON** (Advanced SIMD), and no later extension.
+
+Skathi supports processor generations in prebuilt hosts for up to ten years from their introduction. Older processors can continue running releases whose instruction set they support. From 2030 onward, we plan to move Windows and Linux x64 prebuilds to **x86-64-v4**, which adds AVX-512 F, BW, CD, DQ and VL. AMD Zen 4 implements v4. Intel Alder Lake client processors, including the Core i5-12600K, lack official AVX-512 support, so they also fall outside the planned baseline. [x86-64 microarchitecture levels](https://gitlab.com/x86-psABIs/x86-64-ABI/-/blob/master/x86-64-ABI/low-level-sys-info.tex) · [Intel's Alder Lake AVX-512 guidance](https://www.intel.com/content/www/us/en/support/articles/000089918/processors.html)
+
 ## The command
 
 ```sh
@@ -24,6 +32,20 @@ It runs `sk publish`, then writes every format listed for the system it runs on 
 | `--json`                          | Print the written files as JSON.                                                                                                                                        |
 
 Before it builds anything, `sk package` reads the whole `"package"` section and stops with every mistake it finds, each with the key it is about. `sk check` reports the same mistakes as SK8001 (errors) and SK8002 (warnings), and each format's own codes, for the systems in `"platforms"`. A format that can be written only on its own system, such as a DMG, is refused on another one before anything is built, with `--platform` naming where to run it; an MSIX can be written on any system.
+
+## Application payloads and asset packs
+
+`sk build` puts the script, window configuration and bundled assets into an application payload. Its location depends on the target.
+
+| Target  | Application payload                    | Additional `.skpk` files |
+| ------- | -------------------------------------- | ------------------------ |
+| Windows | `SKPAYLOAD` resource in the executable | Beside the executable    |
+| Linux   | Appended to the executable             | Beside the executable    |
+| macOS   | `Contents/Resources/app.skpk`          | In `Contents/Resources/` |
+
+Ship the asset packs from the same build as the application. Its metadata records each pack's filename and index hash, and the host checks the hash before exposing its assets. On Windows and Linux, `"publishSingleFile": true` puts the assets and any required ICU data into the executable for a release build.
+
+For a Rust host that loads a standalone payload, run `sk build --payload-only` and take `app.skpk` and its companion files from the build's `.sk/` directory. The default standalone format is SkBank. Pass `--workload <exe>` to target a particular host. The CLI writes SkBank for a host that advertises `payloadFormat` 3 or higher and SKPK v1 for older hosts. Both formats use the `.skpk` extension.
 
 ## The package section
 
@@ -53,7 +75,7 @@ Most keys have defaults from the rest of the config, so a short section is enoug
 
 - **Identity.** `displayName` defaults to `productName`, `version` to the app's version, `description` to `windows.description`, and `publisher` to `windows.company`. `id` is the reverse-DNS name the systems know the package by; it defaults to `macos.bundleId`, else to the top-level `"id"`. Installers compare versions as numbers only, so a prerelease such as `1.4.0-beta.1` is packaged as `1.4.0`, with a warning.
 - **Icon.** A square PNG of 512px or more, or an `.ico` with PNG images. Each format scales it to the sizes it needs. It defaults to `macos.icon` or `windows.icon`.
-- **File types.** Each entry of `fileAssociations` names the extensions (without the dot), what users see as the type's name, and optionally its MIME type, its own icon and a `role` (`"editor"`, `"viewer"` or `"none"`, which macOS shows in Open With). When the installed app is opened with a file, the file's path arrives in `appLaunch.argv`.
+- **File types.** Each entry of `fileAssociations` names the extensions (without the dot), what users see as the type's name, and optionally its MIME type, its own icon and a `role` (`"editor"`, `"viewer"` or `"none"`, which macOS lists in Open With without making the app the default). When the installed app is opened with a file, the file's path arrives in `appLaunch.paths` (or a `launch` event while it runs). On macOS the types go into the bundle's `CFBundleDocumentTypes`, which `sk build` writes as well; a type's own icon is used on Windows and Linux only.
 - **URL schemes.** `protocols` defaults to the top-level `"protocols"`. Keep a scheme in both: the top-level list is what a build run without installing registers at start, and the package's list is what the installed package declares.
 - **Formats.** `formats` under `windows`, `macos` and `linux` lists what `sk package` writes on that system. Left out, it is every format the system has.
 
@@ -88,15 +110,95 @@ The value is written as Windows prints it: attributes joined by a comma and one 
 
 ### Signing
 
-The package is written unsigned. Sign it with `signtool` from the Windows SDK and the certificate whose subject is the publisher, with a timestamp so the signature outlives the certificate:
+`sk build` and `sk publish` sign Windows executables and DLLs after writing their resources. `sk package` packs the signed binaries, then signs the finished MSIX. Use `sk sign` to sign existing files in place. All three providers use SHA-256 and an RFC 3161 timestamp. To change the default DigiCert timestamp service, set `--timestamp-url`, `windows.sign.timestampUrl` or `SIGN_TR`, in descending order of precedence. Pass `--no-sign` to skip configured signing for one build or package.
 
-```powershell
-signtool sign /fd SHA256 /a /f .\certificate.pfx /p $password /tr http://timestamp.digicert.com /td SHA256 .\dist\package\com.example.notes_1.4.0.0_x64.msix
+A file that already carries a signature, such as a vendor's library among the app's `$APP` libraries, keeps it: yours is added beside it as a second signature. So `sk sign` run twice on one file leaves two of yours.
+
+Windows uses the system Authenticode APIs. To sign Windows files with Azure or a PFX on macOS or Linux, install Jsign on `PATH`. On a Mac, `brew install jsign` installs it. For a native macOS app, use the Developer ID identity in `macos.sign`. [Jsign installation](https://ebourg.github.io/jsign/)
+
+#### PFX file
+
+Supply a PKCS#12 file containing one private key with a currently valid certificate that allows code signing. Other certificates and keys may be present. For a password-protected PFX, set `SK_SIGN_PFX_PASSWORD` in your release environment. For a PFX with an empty password, leave the variable unset.
+
+On macOS and Linux, Skathi selects the signing identity with Java’s `keytool` from `JAVA_HOME/bin` or `PATH`. If macOS cannot find the Java runtime installed with Homebrew’s Jsign, point `JAVA_HOME` at its JDK.
+
+```sh
+jdk=$(brew deps jsign | grep -E '^openjdk(@[0-9]+)?$' | head -n 1)
+export JAVA_HOME="$(brew --prefix "$jdk")/libexec/openjdk.jdk/Contents/Home"
 ```
 
-A certificate in the user's store is picked with `/n "<subject CN>"` or `/sha1 <thumbprint>` instead of `/f`. To try a package on your own machine without a trusted certificate, sign it with a self-signed certificate whose subject is the publisher and add that certificate to Trusted People first.
+```powershell
+sk package . --platform windows --sign pfx --pfx ..\release-keys\notes.pfx
+```
 
-Then install it:
+To use a password already stored as a CI secret, pass its environment variable name with `--pfx-password-env` or set `passwordEnv` in the config. A `--pfx` path is relative to the current working directory. The config’s `file` path is relative to the app root.
+
+```json
+{
+  "windows": {
+    "sign": { "provider": "pfx", "file": "../release-keys/notes.pfx", "passwordEnv": "NOTES_SIGNING_PASSWORD" }
+  }
+}
+```
+
+#### Windows certificate store
+
+On Windows, select a code-signing certificate by its SHA-1 thumbprint. By default Skathi opens the current user's Personal store (`CurrentUser\My`). Use `--store-location LocalMachine` for a certificate in the machine's Personal store. The account running the command needs access to its private key.
+
+```powershell
+Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert | Select-Object Subject, Thumbprint
+sk package . --platform windows --sign windows-store --thumbprint 00112233445566778899AABBCCDDEEFF00112233
+```
+
+Replace the example thumbprint with the one printed for your certificate. To reuse a machine-store certificate for builds, set its location in the config. [PowerShell Certificate provider](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/about/about_certificate_provider)
+
+```json
+{
+  "windows": {
+    "sign": {
+      "provider": "windows-store",
+      "thumbprint": "00112233445566778899AABBCCDDEEFF00112233",
+      "storeLocation": "LocalMachine"
+    }
+  }
+}
+```
+
+#### Azure Key Vault
+
+With an RSA code-signing certificate in Azure Key Vault, the service principal needs permission to read the certificate and sign with its key (`certificates/get` and `keys/sign`). The private key stays in Azure.
+
+```powershell
+sk package . --platform windows --sign azure --kvu $kvu --kvc $kvc --kvi $kvi --kvs $kvs --kvt $kvt
+```
+
+In CI, set `SIGN_KVU` (vault URL), `SIGN_KVC` (certificate name), `SIGN_KVI` (client ID), `SIGN_KVS` (client secret) and `SIGN_KVT` (tenant ID), then run `sk package . --platform windows --sign azure`. An explicit option takes precedence over its environment variable. Using the environment keeps the client secret out of the command line.
+
+For interactive releases, store those same five text entries in a vault registered with the Microsoft.PowerShell.SecretManagement module. On macOS or Linux this also requires `pwsh`. Run the command in a terminal where the vault can prompt for its password. Skathi reads all five entries in one PowerShell session.
+
+```powershell
+sk package . --platform windows --powershell-vault
+```
+
+For existing files, supply the same Azure credentials to `sk sign`.
+
+```powershell
+sk sign --powershell-vault .\Notes.exe .\plugin.dll .\Notes.msix
+```
+
+To enable this by default for Windows builds and packages, add the provider to `sk.config.json`. Use `"credentials": "direct"` for environment variables or command options.
+
+```json
+{
+  "windows": {
+    "sign": { "provider": "azure-key-vault", "credentials": "powershell" }
+  }
+}
+```
+
+### Installing the signed package
+
+For a local test, sign with a self-signed certificate whose subject is the publisher and add that certificate to Trusted People on the test machine. Install the signed package with PowerShell.
 
 ```powershell
 Add-AppxPackage .\dist\package\com.example.notes_1.4.0.0_x64.msix
@@ -203,7 +305,7 @@ The image is named `<displayName>-<version>-x86_64.AppImage` unless `fileName` s
 
 ### Which distributions it runs on
 
-The program inside is the host `sk publish` stamped, linked against the C library of the machine it was built on, and it runs only where that glibc version or a newer one is installed. Skathi's published Linux hosts are built on Ubuntu 22.04 and need **glibc 2.35 or newer**:
+The program inside is the host `sk publish` stamped, linked against the C library of the machine it was built on, and it runs only where that glibc version or a newer one is installed. Skathi's published Linux hosts, x64 and arm64, are built on Ubuntu 22.04 and need **glibc 2.35 or newer**:
 
 | Runs on                                   | Does not run on                   |
 | ----------------------------------------- | --------------------------------- |

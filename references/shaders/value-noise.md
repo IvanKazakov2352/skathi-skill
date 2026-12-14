@@ -1,25 +1,32 @@
 # ValueNoise
 
-> Value noise: random heights at the lattice points blended smoothly. Blockier than gradient noise, and the cheapest base for a fractal.
+> Value noise: random values at the lattice points, quintic blend. Cheaper than gradient noise and blockier. 2D: 8 `pcg`; 3D: 24. Range [-1, 1].
 
 Source: https://skathi.land/shaders/value-noise/
 
 - Kind: Struct (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.noise;
+
 struct ValueNoise : INoise, INoise3
 {
+    /// Value noise at p, in [-1, 1].
     static float at(float2 p);
+    /// (value, d/dx, d/dy), analytic.
     static float3 derivatives(float2 p);
+    /// Value noise that repeats every `period` cells (rounded, at least 1) on each axis.
     static float tiled(float2 p, float2 period);
+    /// (value, d/dx, d/dy) of `tiled`.
     static float3 tiledDerivatives(float2 p, float2 period);
+    /// 3D value noise at p, in [-1, 1].
     static float at(float3 p);
+    /// (value, d/dx, d/dy, d/dz), analytic.
     static float4 derivatives(float3 p);
 }
 ```

@@ -7,7 +7,6 @@ Source: https://skathi.land/web-platform/webcodecs/
 - Kind: API (Graphics and media)
 - Status in Skathi: Partial since 0.9.0
 - Platforms: Windows: partial, macOS: partial, Linux: partial
-- New in 0.9: Arrived in 0.9.0.
 
 ## Behavior
 
@@ -16,6 +15,20 @@ Source: https://skathi.land/web-platform/webcodecs/
 ## Edge cases
 
 - `VideoEncoder`, `VideoDecoder`, `AudioEncoder` and `AudioDecoder` are `undefined`.
+
+## Types
+
+### BufferSource
+
+```ts
+type BufferSource = ArrayBufferView | ArrayBuffer;
+```
+
+### CanvasImageSource
+
+```ts
+type CanvasImageSource = HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas;
+```
 
 ## Related
 

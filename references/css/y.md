@@ -9,6 +9,13 @@ Source: https://skathi.land/css/y/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/y
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `10px` | Supported | 0.6.0 |  |
+| `50%` | Supported | 0.6.0 |  |
+
 ## Examples
 
 ### Inset a rectangle vertically

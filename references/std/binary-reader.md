@@ -8,23 +8,34 @@ Source: https://skathi.land/std/binary-reader/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/binary.rs)
 
 ## Syntax
 
 ```ts
 import { BinaryReader } from "skathi:binary";
 
-new BinaryReader(source: BufferSource | NativeBuffer, options?: { endian?: "little" | "big" })
+export interface BinaryReader {
+    /** The byte the next read starts at. Setting it past the end throws a `RangeError`. */
+    position: number;
+    readonly remaining: number;
+    /** The whole source, whatever the position. */
+    readonly view: DataView;
+    /** `count` elements as a new typed array of `type`, read in the reader's byte order. */
+    readArray<T extends NumberArray>(type: new (length: number) => T, count: number): T;
+    /** The layout's fields one after another, with no padding between them. */
+    readStruct<L extends StructLayout>(layout: L): StructOf<L>;
+    /** The next `n` bytes as a view of the source, not a copy. */
+    bytes(n: number): Uint8Array;
+    /** The next `n` bytes as text; `encoding` is a `TextDecoder` label, `"utf-8"` by default. */
+    string(n: number, encoding?: string): string;
+    /** `count` unsigned LEB128 values of up to 32 bits. */
+    varUints(count: number): Uint32Array;
+}
+new BinaryReader(source: Bytes, options?: { endian?: Endian; }): BinaryReader
 
-reader.position: number
-readonly reader.remaining: number
-readonly reader.view: DataView
-
-reader.readArray<T extends TypedArray>(type: new (length: number) => T, count: number): T
-reader.readStruct<L extends StructLayout>(layout: L): StructOf<L>
-reader.bytes(n: number): Uint8Array
-reader.string(n: number, encoding?: string): string
-reader.varUints(count: number): Uint32Array
+type NumberArray = Int8Array | Uint8Array | Uint8ClampedArray | Int16Array | Uint16Array | Int32Array | Uint32Array | Float16Array | Float32Array | Float64Array | BigInt64Array | BigUint64Array;
 ```
 
 | Parameter | Type | Description |
@@ -124,6 +135,16 @@ window.byteOffset; // 2
 - `readStruct` with an unknown field type throws a `TypeError` that names the field: `BinaryReader.readStruct: field "a" has the type "u24"; use u8, i8, u16, i16, u32, i32, u64, i64, f32 or f64`.
 - `string` with a label the host does not know throws a `RangeError`.
 - `varUints` throws a `RangeError` for a value cut short by the end, a value that does not fit 32 bits, or a `count` larger than the bytes that remain. `position` stays where it was.
+
+## Types
+
+### Bytes
+
+Bytes read in place: a `NativeBuffer` freed by then throws `InvalidStateError`.
+
+```ts
+export type Bytes = BufferSource | NativeBuffer;
+```
 
 ## Related
 

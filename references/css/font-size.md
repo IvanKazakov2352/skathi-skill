@@ -14,6 +14,13 @@ Source: https://skathi.land/css/font-size/
 
 - Lengths, `%`, keywords, `smaller` / `larger` and `calc()` are supported.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `12px` | Supported | 0.2.0 |  |
+| `larger` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Scale a panel's type from one base size

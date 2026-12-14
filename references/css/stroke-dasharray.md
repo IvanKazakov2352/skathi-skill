@@ -9,6 +9,13 @@ Source: https://skathi.land/css/stroke-dasharray/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-dasharray
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `4 2` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Draw a dashed selection rectangle

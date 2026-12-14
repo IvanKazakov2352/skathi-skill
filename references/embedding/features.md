@@ -37,32 +37,37 @@ Sizes are the release exe of a minimal embedder on Windows x64, a `main` that sp
 
 With every default feature on, the exe is **101.5 MB** and the graph **460 crates**. With all of them off but `prod`, it is **84.9 MB** and **354 crates**; add `icu-root` and `no-devtools` and it is **74.0 MB**.
 
-| Feature            | Default | What the app gets                                                                           | With it off                                                                             | Exe     | Crates | At build time                                                                             |
-| ------------------ | ------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------- | ------ | ----------------------------------------------------------------------------------------- |
-| `prod`             | on      | Runs a payload                                                                              | The exe boots the dev output in `SK_DIST` ([dev loop](dev-loop.md))            |         |        |                                                                                           |
-| `types`            | on      | `sk types` reads your native modules' TypeScript from the exe                               | Modules work; `sk types` says the exe was built without it                              | −0.7 MB | −5     | specta                                                                                    |
-| `audio`            | on      | [Web Audio](../web-platform/web-audio.md), `navigator.mediaDevices`, `getUserMedia`             | All three are absent                                                                    | −5.1 MB | −57    | firewheel, cpal, symphonia                                                                |
-| `spatial-audio`    | on      | [Spatial audio](../web-platform/spatial-audio.md): `panningModel = "spatial"` on Windows        | `"spatial"` is ignored and `AudioContext.spatialAudio` is absent                        | −0.1 MB | −1     | none                                                                                      |
-| `storages`         | on      | [localStorage](../web-platform/local-storage.md), sessionStorage, `appStorage`, cookies on disk | `localStorage` is undefined, `appStorage` inert; cookies and IndexedDB last for the run | −1.1 MB | −1     | none                                                                                      |
-| `clipboard`        | on      | [`navigator.clipboard`](../web-platform/async-clipboard.md)                                     | `navigator.clipboard` is undefined; copy and paste in text fields still work            | −0.2 MB | −1     | none                                                                                      |
-| `indexeddb`        | on      | [IndexedDB](../web-platform/indexed-db.md) and `navigator.storage`, encrypted SQLite on disk    | `indexedDB` is undefined                                                                | −1.4 MB | 0      | with `storages`: downloads SQLite3 Multiple Ciphers and compiles it (C)                   |
-| `webgpu`           | on      | [WebGPU](../web-platform/webgpu.md)                                                             | `navigator.gpu` is undefined                                                            | −5.3 MB | −26    | wgpu                                                                                      |
-| `native-dx12`      | on      | Windows: the Direct3D 12 renderer                                                           | Direct3D 11 renders instead; every API stays                                            | −0.1 MB | 0      | none                                                                                      |
-| `lottie`           | on      | `<lottie>` and `<sk-sticker>` (Lottie JSON, `.tgs`, and WebM with `video`)                  | Both are empty boxes and warn once                                                      | −2.9 MB | −9     | downloads a prebuilt ThorVG (C++), cached; compiles it when the download fails            |
-| `video`            | on      | [`<video>`](../web-platform/video.md) through the OS player; WebM stickers with `lottie`        | `<video>` is an empty box and warns once; a WebM sticker fires `error`                  | −0.6 MB | −3     | with `lottie`: compiles libvpx's VP9 decoder (C)                                          |
-| `hotkeys`          | on      | [`appHotkeys`](../app-api/app-hotkeys.md) and `skathi::hotkeys`                                 | `appHotkeys.available` is `false`; `skathi::hotkeys` does not exist                     | −0.3 MB | −1     | none                                                                                      |
-| `webview`          | on      | `<iframe>`, a document in the system webview under the app                                  | `<iframe>` is an empty box, fires `error` and warns once                                | −0.1 MB | −4     | webview2-com on Windows, objc2-web-kit on macOS                                           |
-| `icu-root`         | off     | Links only ICU's root locale; the rest can ship as `icu.skpk`                               | Every locale is in the exe                                                              | −9.1 MB | 0      | writes `icudt<NN>l.dat` (12 MB) beside the exe, for `sk build` to cut `icu.skpk` from     |
-| `no-devtools`      | off     | Compiles out the devtools protocol, the inspector and F12                                   | Present; they start off for a payload published without devtools                        | −1.6 MB | 0      | none                                                                                      |
-| `battery`          | off     | The Battery Status API                                                                      | `navigator.getBattery` is absent                                                        |         |        | none                                                                                      |
-| `process`          | off     | [`skathi:process`](../std/process-spawn.md): the programs `Builder::allow_process` lists        | `Process.spawn()` throws `NotSupportedError`; no spawning code is linked                |         |        | none                                                                                      |
-| `runtime-shaders`  | off     | macOS: Metal shaders compiled at start, for a machine without Xcode's Metal toolchain       | Shaders are compiled at build time                                                      |         |        | none                                                                                      |
-| `native-aot`       | off     | Loads native application images on Windows x64 and macOS arm64                              | Runs app source or cached bytecode                                                      |         |        | `REDJS_AOT_BUILTIN_TABLE_DIR`                                                             |
-| `native-inspector` | off     | Runs the devtools inspector from its native image                                           | Runs the inspector bundle from source or bytecode                                       |         |        | Matching inspector bundle and native manifest                                             |
-| `no-jit`           | off     | Links JavaScriptCore without JIT and requires a native image on Windows and macOS           | Includes the JIT compiler                                                               |         |        | `REDJS_NO_JIT_DIR`, from `bun scripts/aot/no-jit.ts --out <dir> --remove JIT`             |
-| `no-wasm`          | off     | Leaves out WebAssembly as well as the JIT                                                   | Includes WebAssembly                                                                    |         |        | `REDJS_NO_JIT_DIR`, from `bun scripts/aot/no-jit.ts --out <dir> --remove JIT,WebAssembly` |
+| Feature            | Default | What the app gets                                                                                           | With it off                                                                             | Exe     | Crates | At build time                                                                             |
+| ------------------ | ------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------- | ------ | ----------------------------------------------------------------------------------------- |
+| `prod`             | on      | Runs a payload                                                                                              | The exe boots the dev output in `SK_DIST` ([dev loop](dev-loop.md))            |         |        |                                                                                           |
+| `types`            | on      | `sk types` reads your native modules' TypeScript from the exe                                               | Modules work; `sk types` says the exe was built without it                              | −0.7 MB | −5     | specta                                                                                    |
+| `audio`            | on      | [Web Audio](../web-platform/web-audio.md), `navigator.mediaDevices`, `getUserMedia`                             | All three are absent                                                                    | −5.1 MB | −57    | firewheel, cpal, symphonia                                                                |
+| `spatial-audio`    | on      | [Spatial audio](../web-platform/spatial-audio.md): `panningModel = "spatial"` on Windows                        | `"spatial"` is ignored and `AudioContext.spatialAudio` is absent                        | −0.1 MB | −1     | none                                                                                      |
+| `storages`         | on      | [localStorage](../web-platform/local-storage.md), sessionStorage, `appStorage`, cookies on disk                 | `localStorage` is undefined, `appStorage` inert; cookies and IndexedDB last for the run | −1.1 MB | −1     | none                                                                                      |
+| `clipboard`        | on      | [`navigator.clipboard`](../web-platform/async-clipboard.md)                                                     | `navigator.clipboard` is undefined; copy and paste in text fields still work            | −0.2 MB | −1     | none                                                                                      |
+| `indexeddb`        | on      | [IndexedDB](../web-platform/indexed-db.md) and `navigator.storage`, encrypted SQLite on disk                    | `indexedDB` is undefined                                                                | −1.4 MB | 0      | with `storages`: downloads SQLite3 Multiple Ciphers and compiles it (C)                   |
+| `webgpu`           | on      | [WebGPU](../web-platform/webgpu.md)                                                                             | `navigator.gpu` is undefined                                                            | −5.3 MB | −26    | wgpu                                                                                      |
+| `native-dx12`      | on      | Windows: the Direct3D 12 renderer                                                                           | Direct3D 11 renders instead; every API stays                                            | −0.1 MB | 0      | none                                                                                      |
+| `lottie`           | on      | `<lottie>` and `<sk-sticker>` (Lottie JSON, `.tgs`, and WebM with `video`)                                  | Both are empty boxes and warn once                                                      | −2.9 MB | −9     | downloads a prebuilt ThorVG (C++), cached; compiles it when the download fails            |
+| `video`            | on      | OS playback for [`<video>` and `<audio>`](../elements/video.md), WebM stickers with `lottie`                    | `<video>` warns once, `<audio>` is silent, WebM stickers fire `error`                   | −0.6 MB | −3     | with `lottie`: compiles libvpx's VP9 decoder (C)                                          |
+| `hotkeys`          | on      | [`appHotkeys`](../app-api/app-hotkeys.md) and `skathi::hotkeys`                                                 | `appHotkeys.available` is `false`; `skathi::hotkeys` does not exist                     | −0.3 MB | −1     | none                                                                                      |
+| `webview`          | on      | `<iframe>`, a document in the system webview under the app                                                  | `<iframe>` is an empty box, fires `error` and warns once                                | −0.1 MB | −4     | webview2-com on Windows, objc2-web-kit on macOS                                           |
+| `icu-root`         | off     | Links only ICU's root locale; the rest can ship as `icu.skpk`                                               | Every locale is in the exe                                                              | −9.1 MB | 0      | writes `icudt<NN>l.dat` (12 MB) beside the exe, for `sk build` to cut `icu.skpk` from     |
+| `no-devtools`      | off     | Compiles out the devtools protocol, the inspector and F12                                                   | Present; they start off for a payload published without devtools                        | −1.6 MB | 0      | none                                                                                      |
+| `battery`          | off     | The Battery Status API                                                                                      | `navigator.getBattery` is absent                                                        |         |        | none                                                                                      |
+| `process`          | off     | [`skathi:process`](../std/process-spawn.md): the programs `Builder::allow_process` lists                        | `Process.spawn()` throws `NotSupportedError`; no spawning code is linked                |         |        | none                                                                                      |
+| `fs`               | off     | [`skathi:fs`](../std/fs.md): the app's folders and the paths `Builder::allow_fs_read` and `allow_fs_write` list | Every `fs.*` call rejects with `NotSupportedError`; `dirs` and `Path` stay              | +0.3 MB | 0      | none                                                                                      |
+| `serial`           | off     | [`skathi:serial`](../std/serial-open.md): the serial ports `Builder::allow_serial` lists                        | `serial.open()` rejects with `NotSupportedError`; no port code is linked                |         |        | none                                                                                      |
+| `sockets`          | off     | [`TcpSocket`](../std/tcp-socket-connect.md) of `skathi:network`: the hosts `Builder::allow_network` lists       | `TcpSocket.connect()` rejects with `NotSupportedError`; no socket code is linked        |         |        | none                                                                                      |
+| `runtime-shaders`  | off     | macOS: Metal shaders compiled at start, for a machine without Xcode's Metal toolchain                       | Shaders are compiled at build time                                                      |         |        | none                                                                                      |
+| `native-aot`       | off     | Loads native application images on Windows x64 and macOS arm64                                              | Runs app source or cached bytecode                                                      |         |        | `REDJS_AOT_BUILTIN_TABLE_DIR`                                                             |
+| `native-inspector` | off     | Runs the devtools inspector from its native image                                                           | Runs the inspector bundle from source or bytecode                                       |         |        | Matching inspector bundle and native manifest                                             |
+| `no-jit`           | off     | Links JavaScriptCore without JIT and requires a native image on Windows and macOS                           | Includes the JIT compiler                                                               |         |        | `REDJS_NO_JIT_DIR`, from `bun scripts/aot/no-jit.ts --out <dir> --remove JIT`             |
+| `no-wasm`          | off     | Leaves out WebAssembly as well as the JIT                                                                   | Includes WebAssembly                                                                    |         |        | `REDJS_NO_JIT_DIR`, from `bun scripts/aot/no-jit.ts --out <dir> --remove JIT,WebAssembly` |
 
 Removed together, the optional features save 16.5 MB, a little less than the column adds up to: some code serves more than one of them.
+
+The `fs` figure is from the release `sk-app` host with Skathi's own release profile, the defaults with and without `fs` (114.8 MB and 114.6 MB), not from the minimal embedder.
 
 What every build needs whatever the features: the JavaScriptCore prebuilt (a download of about 1.6 GB unpacked on Windows, cached), mimalloc, and on Windows the MSVC tools and `clang-cl`. None of the features above adds CMake, nasm or another toolchain: ThorVG, libvpx and SQLite are compiled by `cc` with the C and C++ compiler the build already needs.
 
@@ -79,14 +84,31 @@ On a clean target directory, with the JavaScriptCore prebuilt and the ThorVG arc
 
 The numbers in the table are measured on Windows. The crates behind a feature are the same on every platform, so what turns off is the same; the sizes are not.
 
+### WebGPU devices and shader sets
+
+Skathi makes the wgpu devices behind `navigator.gpu` itself, sharing the renderer's GPU where it can and on an adapter of their own where not; an embedder does not hand it one. Each device asks for wgpu's `Features::PASSTHROUGH_SHADERS` and `Features::PIPELINE_CACHE` where the adapter has them. JS never sees these two in `adapter.features` or `device.features`.
+
+[Shader sets](../guides/gpu-shaders.md) that an app imports from `.slang` files run their precompiled blobs only on a device with `PASSTHROUGH_SHADERS`, and from their WGSL on any other; the result on screen is the same. The host runs only blobs translated by its own naga version and binding scheme, and logs a warning and runs the WGSL for others, so build the payload with the sk that matches the host. Without the `webgpu` feature, `loadShader()` throws `NotSupportedError`.
+
+Two environment variables change this at run time:
+
+| Variable                  | Effect                                                                                                                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SK_GPU_PASSTHROUGH=0`    | Every shader set runs from its WGSL, blobs or not.                                                                                                                      |
+| `SK_GPU_PIPELINE_CACHE=0` | A Vulkan device keeps no pipeline cache. With `storages` it keeps one in `cache/shaders/pipelines` of the data folder ([`data_dir`](shipping.md#the-profile)). |
+
 ## What stays
 
 Some parts look optional and are not features, because the core needs them or they cost too little to be worth a switch:
 
 - **`--shading` effects** (sk-effects): the effect registry is part of the CSS engine, and its shaders are checked in as text (about 160 KB of source); nothing is compiled at build time.
 - **Image downscaling** (sk-resample): `<img>` uses it to keep large images small in memory.
-- **The tray, single instance, deep links, file dialogs, `appShell`** (sk-desktop) and **permissions** (sk-permissions): the embedding API is built on them, and on Windows they add no crate beyond the `windows` bindings the renderer already uses.
+- **Single instance, deep links, `appShell`** (sk-desktop) and **permissions** (sk-permissions) are part of the embedding API.
 - **The SDK's own text** (sk-locale): a few KB of strings for the consent and crash dialogs.
+
+## Desktop services
+
+The facade enables `tray`, `notifications`, `dialogs`, `share`, `webauthn`, `media-session`, `capture`, `network`, `badge` and `power` by default. Each feature enables the corresponding desktop service in the host. An embedder using `default-features = false` can select these individually. For example, enable `tray` to import `skathi::tray`, `dialogs` for native file dialogs and `power` for screen wake locks.
 
 ## Recipes
 
@@ -115,7 +137,7 @@ skathi = { version = "0.4", default-features = false, features = [
 ] }
 ```
 
-That is 101.1 MB and 454 crates, close to the defaults: the media engines are most of what is optional. `video` without `lottie` gives `<video>` and leaves libvpx out: it only decodes WebM stickers. If your own Rust renders the video (libmpv, a game engine), you may not need `video` at all: [`<sk-surface>`](native-frames.md) works in every feature set.
+That is 101.1 MB and 454 crates, close to the defaults: the media engines are most of what is optional. `video` on its own enables `<video>` and `<audio>` playback. WebM stickers use libvpx when both `video` and `lottie` are enabled. If your own Rust renders the video (libmpv, a game engine), you may not need `video` at all: [`<sk-surface>`](native-frames.md) works in every feature set.
 
 ### A headless-ish tool
 
@@ -123,10 +145,10 @@ A background service with a tray icon, global hotkeys, and a window that opens n
 
 ```toml title="Cargo.toml"
 [dependencies]
-skathi = { version = "0.4", default-features = false, features = ["prod", "types", "storages", "hotkeys", "native-dx12"] }
+skathi = { version = "0.4", default-features = false, features = ["prod", "types", "storages", "tray", "hotkeys", "native-dx12"] }
 ```
 
-86.2 MB and 361 crates. The tray needs no feature: it is part of the embedding API. See [Window, tray and hotkeys](desktop.md).
+See [Window, tray and hotkeys](desktop.md) for the Rust API.
 
 ## Check in CI what you linked
 

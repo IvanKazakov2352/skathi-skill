@@ -9,12 +9,17 @@ Source: https://skathi.land/css/text-indent/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-indent
 
+## Behavior
+
+- There is no first line to indent; use `padding-left`.
+
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `0` | Supported | 0.2.0 | Text starts at the edge of the block. |
 | `nonzero indent` | Not planned | 0.2.0 |  |
+| `10px` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

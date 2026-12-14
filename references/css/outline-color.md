@@ -9,6 +9,13 @@ Source: https://skathi.land/css/outline-color/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-color
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `red` | Supported | 0.2.0 |  |
+| `transparent` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Recolor a focus ring for a destructive button

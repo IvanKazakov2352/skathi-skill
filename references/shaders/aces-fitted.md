@@ -1,20 +1,24 @@
 # AcesFitted
 
-> A rational fit of the ACES film look (RRT and sRGB ODT) from scene light to SDR display light.
+> A rational fit of the ACES film look (RRT + sRGB ODT): 0..inf to 0..1, 1 reached near x = 10. The fit expects scene light already scaled by 0.6 relative to ACES; pass `exposure(x, -0.737)` to match ACES exactly.
 
 Source: https://skathi.land/shaders/aces-fitted/
 
 - Kind: Struct (sk.tone)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-AcesFitted();
-float at(float x);
+import sk.tone;
+
+struct AcesFitted : ITone
+{
+    __init();
+    float at(float x);
+}
 ```
 
 | Parameter | Type | Description |

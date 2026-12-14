@@ -13,6 +13,13 @@ Source: https://skathi.land/css/padding-inline/
 
 - Mapped left-to-right, top-to-bottom.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.2.0 |  |
+| `10px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Pad a list row on its sides only

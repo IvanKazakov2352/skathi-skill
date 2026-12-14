@@ -13,6 +13,7 @@ Source: https://skathi.land/css/transform/
 ## Behavior
 
 - 2D transforms are supported.
+- 2D only: rotation about the X or Y axis, depth and `perspective()` are not applied.
 
 ## Values
 
@@ -32,6 +33,14 @@ Source: https://skathi.land/css/transform/
 | `rotate3d()` | Planned | 0.2.0 |  |
 | `translateZ()` | Planned | 0.2.0 |  |
 | `matrix3d()` | Planned | 0.2.0 |  |
+| `none` | Supported | 0.2.0 |  |
+| `translate(1px) rotate(10deg)` | Supported | 0.2.0 |  |
+| `rotateX(10deg)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `rotateY(10deg)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `translateZ(1px)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `perspective(100px)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `rotate3d(1, 1, 0, 45deg)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

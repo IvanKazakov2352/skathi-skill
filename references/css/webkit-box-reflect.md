@@ -9,6 +9,12 @@ Source: https://skathi.land/css/webkit-box-reflect/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/-webkit-box-reflect
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `below` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - A declaration prints an advisory and changes nothing.

@@ -9,6 +9,16 @@ Source: https://skathi.land/css/place-content/
 - Platforms: Windows: planned, macOS: planned, Linux: planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/place-content
 
+## Behavior
+
+- Use the `align-*` / `justify-*` longhands.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `center` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: center a grid's tracks with the longhands

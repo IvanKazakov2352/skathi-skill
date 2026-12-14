@@ -9,6 +9,12 @@ Source: https://skathi.land/css/white-space-collapse/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/white-space-collapse
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `preserve` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: keep a breadcrumb on one line

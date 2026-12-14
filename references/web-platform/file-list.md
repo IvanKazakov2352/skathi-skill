@@ -8,6 +8,18 @@ Source: https://skathi.land/web-platform/file-list/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/FileList
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/file.rs)
+
+## Syntax
+
+```ts
+interface FileList extends Iterable<File> {
+    readonly length: number;
+    item(index: number): File | null;
+    readonly [index: number]: File;
+}
+new FileList(): FileList
+```
 
 ## Examples
 

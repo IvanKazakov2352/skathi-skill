@@ -14,6 +14,13 @@ Source: https://skathi.land/css/border-radius/
 
 - Lengths and `%` are supported, on the shorthand and the corner longhands.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `4px` | Supported | 0.2.0 |  |
+| `50%` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Round a card and clip its scrolling list

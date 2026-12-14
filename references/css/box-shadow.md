@@ -14,6 +14,15 @@ Source: https://skathi.land/css/box-shadow/
 
 - Several shadows, `inset`, spread and `none` are supported.
 - Shadow lists interpolate shadow by shadow, the shorter list padded with transparent shadows; a pair where only one is `inset` snaps.
+- A shadow coloured `currentColor` or a system colour is dropped.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `0 2px 4px red` | Supported | 0.2.0 |  |
+| `1px 2px` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

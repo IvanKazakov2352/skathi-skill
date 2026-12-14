@@ -9,6 +9,13 @@ Source: https://skathi.land/css/x/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/x
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `10px` | Supported | 0.6.0 |  |
+| `50%` | Supported | 0.6.0 |  |
+
 ## Examples
 
 ### Inset a rectangle horizontally

@@ -9,6 +9,10 @@ Source: https://skathi.land/css/clip-path/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clip-path
 
+## Behavior
+
+- Basic shapes and `path()`; `url()` is not applied.
+
 ## Values
 
 | Value | Status | Since | Notes |
@@ -22,6 +26,9 @@ Source: https://skathi.land/css/clip-path/
 | `url(#id)` | Partial | 0.2.0 | On an SVG shape, its inline style, presentation attribute or a stylesheet inside the SVG can reference a local `<clipPath>`. |
 | `xywh()` | Not planned | 0.2.0 |  |
 | `rect()` | Not planned | 0.2.0 |  |
+| `circle(50%)` | Supported | 0.2.0 |  |
+| `path("M0 0L10 10")` | Supported | 0.2.0 |  |
+| `url(#c)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

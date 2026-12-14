@@ -7,15 +7,19 @@ Source: https://skathi.land/shaders/lambert/
 - Kind: Function (sk.light)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.light;
+
+/// Lambert's diffuse term: max(n . l, 0). Range [0, 1].
 float lambert(float3 normal, float3 toLight);
+/// Diffuse light that wraps past the terminator by `wrap` (0 is Lambert, 1 lights half the back): a soft light for a pseudo-3D bevel. Range [0, 1].
 float wrapLambert(float3 normal, float3 toLight, float wrap);
-float lobe(float3 normal, float3 toLight, float exponent);   // max(n . l, 0)^exponent
+/// A glint where the normal faces the light: max(n . l, 0)^exponent. Range [0, 1].
+float lobe(float3 normal, float3 toLight, float exponent);
 ```
 
 | Parameter | Type | Description |

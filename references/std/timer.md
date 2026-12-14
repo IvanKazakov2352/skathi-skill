@@ -8,24 +8,25 @@ Source: https://skathi.land/std/timer/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { Timer } from "skathi:time";
 
-class Timer extends EventTarget
-
-new Timer(time: number | TimeSpan, options?: { repeat?: boolean })
-
-readonly timer.running: boolean
-readonly timer.remaining: number
-timer.start(): void
-timer.pause(): void
-timer.resume(): void
-timer.reset(): void
-
-timer.addEventListener("tick", listener)
+class Timer extends EventTarget {
+  constructor(time: number | TimeSpan, options?: { repeat?: boolean; });
+  readonly running: boolean;
+  /** Milliseconds until the next `tick`; it stands still while paused. */
+  readonly remaining: number;
+  /** Starts, or goes on after `pause()`. */
+  start(): void;
+  pause(): void;
+  resume(): void;
+  /** Stops and puts the full time back. */
+  reset(): void;
+}
 ```
 
 | Parameter | Type | Description |
@@ -96,3 +97,4 @@ export function autoHide(notice: HTMLElement): void {
 - [TimeSpan](time-span.md)
 - [Stopwatch](stopwatch.md)
 - [RateLimiter](rate-limiter.md)
+- [sleep()](sleep.md)

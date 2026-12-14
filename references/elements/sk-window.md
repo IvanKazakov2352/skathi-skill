@@ -7,7 +7,7 @@ Source: https://skathi.land/elements/sk-window/
 
 A floating color palette, an inspector the user drags to a second monitor, a find bar, a tooltip that hangs outside the main window, a countdown drawn over the desktop: each is a second window. In Skathi you get one by wrapping part of your template in `SkWindow`.
 
-There is no second app behind it, no message passing and no serialization. `SkWindow` is a component, imported from `@skathi-native/runtime` in Vue and `@skathi-native/runtime/svelte` in Svelte, not a custom element. It renders an ordinary `div`, and Skathi paints that `div` and everything inside it in a window of its own. The components inside keep running in the same app, on the same reactive state, so a click in the pop-out updates the main window in the same frame. It is also the only way to get a second window: `window.open()` returns `null`.
+There is no second app behind it, no message passing and no serialization. `SkWindow` is a component, not a custom element. It renders an ordinary `div`, and Skathi paints that `div` and everything inside it in a window of its own. The components inside keep running in the same app, on the same reactive state, so a click in the pop-out updates the main window in the same frame. It is also the only way to get a second window: `window.open()` returns `null`.
 
 [Pop-out windows](../guides/pop-out-windows.md) is the full guide: tooltips that follow the main window, click-through overlays, owned windows, focus, screen-capture protection, multiple monitors and the platform table. This page is the summary.
 
@@ -120,6 +120,7 @@ A palette edits what the main window shows. Leave `activate` off so it appears w
 import { ref } from "vue";
 import { SkWindow, type SkWindowBounds } from "@skathi-native/runtime";
 import { appWindow } from "skathi:app";
+import { os } from "skathi:os";
 
 const colors = ["#e5484d", "#f76b15", "#ffc53d", "#30a46c", "#0090ff", "#8e4ec6"];
 const ink = ref("#0090ff");
@@ -127,7 +128,7 @@ const open = ref(false);
 const bounds = ref<SkWindowBounds>({ width: 200, height: 260 });
 
 function showPalette() {
-  if (navigator.platform === "Win32") {
+  if (os.platform !== "linux") {
     const main = appWindow.getBounds();
     bounds.value = { x: main.x + main.width + 8, y: main.y, width: 200, height: 260 };
   }
@@ -186,6 +187,7 @@ function showPalette() {
 <script lang="ts">
   import { SkWindow, type SkWindowBounds } from "@skathi-native/runtime/svelte";
   import { appWindow } from "skathi:app";
+  import { os } from "skathi:os";
 
   const colors = ["#e5484d", "#f76b15", "#ffc53d", "#30a46c", "#0090ff", "#8e4ec6"];
   let ink = $state("#0090ff");
@@ -193,7 +195,7 @@ function showPalette() {
   let bounds = $state<SkWindowBounds>({ width: 200, height: 260 });
 
   function showPalette() {
-    if (navigator.platform === "Win32") {
+    if (os.platform !== "linux") {
       const main = appWindow.getBounds();
       bounds = { x: main.x + main.width + 8, y: main.y, width: 200, height: 260 };
     }

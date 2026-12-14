@@ -9,6 +9,12 @@ Source: https://skathi.land/css/stroke-miterlimit/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-miterlimit
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `4` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Keep sharp chevrons pointed

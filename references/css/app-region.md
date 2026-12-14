@@ -14,6 +14,7 @@ Source: https://skathi.land/css/app-region/
 - `app-region: drag` drags the window, as in an installed web app.
 - `window-drag` is read as the same property.
 - On Windows, the OS moves the window. On macOS and Linux, the host does, in the main window and in a popout with `chrome="hidden"`.
+- A window drag region, as in Electron.
 
 ## Values
 

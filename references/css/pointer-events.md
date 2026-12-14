@@ -5,9 +5,13 @@
 Source: https://skathi.land/css/pointer-events/
 
 - Kind: Property (Interaction)
-- Status in Skathi: Supported since 0.2.0
-- Platforms: Windows: supported, macOS: supported, Linux: supported
+- Status in Skathi: Partial since 0.2.0
+- Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/pointer-events
+
+## Behavior
+
+- Only `none` and `auto`.
 
 ## Values
 
@@ -15,6 +19,7 @@ Source: https://skathi.land/css/pointer-events/
 | --- | --- | --- | --- |
 | `auto` | Supported | 0.2.0 |  |
 | `none` | Supported | 0.2.0 |  |
+| `visiblePainted` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

@@ -9,11 +9,16 @@ Source: https://skathi.land/css/mask-origin/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-origin
 
+## Behavior
+
+- Only `border-box`.
+
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `border-box` | Supported | 0.2.0 |  |
+| `content-box` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

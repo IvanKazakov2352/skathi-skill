@@ -9,6 +9,10 @@ Source: https://skathi.land/css/display/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/display
 
+## Behavior
+
+- No line boxes; `contents` and the table values lay out as `block`.
+
 ## Values
 
 | Value | Status | Since | Notes |

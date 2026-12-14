@@ -15,6 +15,13 @@ Source: https://skathi.land/css/interpolate-size/
 - Inherited: set `interpolate-size: allow-keywords` on `:root` and `height: auto` transitions, in `@keyframes` and in `element.animate()`, as if it were `calc-size(auto, size)`.
 - Under `numeric-only`, the initial value, a keyword snaps.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `numeric-only` | Supported | 0.4.0 |  |
+| `allow-keywords` | Supported | 0.4.0 |  |
+
 ## Limitations
 
 - Only `auto` interpolates: `min-content`, `max-content` and `fit-content` are not sizes Skathi applies.

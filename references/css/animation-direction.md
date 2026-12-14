@@ -9,6 +9,13 @@ Source: https://skathi.land/css/animation-direction/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-direction
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `normal` | Supported | 0.2.0 |  |
+| `alternate` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Breathe a recording indicator in and out

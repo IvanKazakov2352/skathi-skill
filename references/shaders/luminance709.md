@@ -7,14 +7,17 @@ Source: https://skathi.land/shaders/luminance709/
 - Kind: Function (sk.tone)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-static const float3 SK_LUMA_709 = float3(0.2126, 0.7152, 0.0722);
+import sk.tone;
+
+/// BT.709 luminance of linear light, 1.0 at SDR white. Any sign.
 float luminance709(float3 rgb);
+/// BT.709 / sRGB luminance weights.
+static const float3 SK_LUMA_709 = float3(0.2126, 0.7152, 0.0722);
 ```
 
 | Parameter | Type | Description |

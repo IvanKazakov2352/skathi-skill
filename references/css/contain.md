@@ -22,6 +22,7 @@ Source: https://skathi.land/css/contain/
 | `strict` | Supported | 0.4.0 | Clips, and sizes the box as if it were empty. |
 | `size` | Supported | 0.4.0 | Sizes the box as if it were empty on both axes. |
 | `inline-size` | Supported | 0.4.0 | Sizes the box's width as if it were empty. |
+| `none` | Supported | 0.2.0 |  |
 
 ## Examples
 

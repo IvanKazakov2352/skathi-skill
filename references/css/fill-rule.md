@@ -9,6 +9,13 @@ Source: https://skathi.land/css/fill-rule/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/fill-rule
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `nonzero` | Supported | 0.2.0 |  |
+| `evenodd` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Cut the hole out of a ring icon

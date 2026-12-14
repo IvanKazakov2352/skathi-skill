@@ -7,15 +7,21 @@ Source: https://skathi.land/shaders/remap/
 - Kind: Function (sk.math)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.math;
+
+/// `x` mapped linearly from [from0, from1] to [to0, to1], unclamped. An empty source range (from0 == from1) maps everything to `to0`.
 float remap(float x, float from0, float from1, float to0, float to1);
+/// Per component `remap`.
+vector<float, N> remap<let N : int>(vector<float, N> x, vector<float, N> from0, vector<float, N> from1, vector<float, N> to0, vector<float, N> to1);
+/// `remap`, with the result held inside [to0, to1] (either order).
 float remapClamped(float x, float from0, float from1, float to0, float to1);
-// and per component on float2, float3 and float4
+/// Per component `remapClamped`.
+vector<float, N> remapClamped<let N : int>(vector<float, N> x, vector<float, N> from0, vector<float, N> from1, vector<float, N> to0, vector<float, N> to1);
 ```
 
 | Parameter | Type | Description |

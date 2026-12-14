@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/onerror/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/error_event
 
+## Syntax
+
+```ts
+onerror(...args: unknown[]): unknown
+```
+
 ## Behavior
 
 - Uncanceled errors reach the host's error report.

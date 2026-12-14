@@ -8,6 +8,8 @@ Source: https://skathi.land/std/image-encoder/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. There decoding and encoding run on the same task threads as on the page and settle in the worker. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/image.rs)
 
 ## Syntax
 
@@ -67,6 +69,16 @@ bitmap.close();
 ## Edge cases
 
 - `encode()` rejects with `NotSupportedError` for a type it does not write, `EncodingError` for an icon over 256 pixels a side, a `RangeError` for a `quality` outside 0 to 1, a `TypeError` for a source that is not an image, and `InvalidStateError` for a closed `Image` or `ImageBitmap`.
+
+## Types
+
+### EncodableImageType
+
+What `ImageEncoder` writes; an alias is answered with the first type of its group.
+
+```ts
+export type EncodableImageType = "image/png" | "image/jpeg" | "image/webp" | "image/gif" | "image/bmp" | "image/x-icon" | "image/vnd.microsoft.icon" | "image/tiff" | "image/x-portable-anymap" | "image/x-portable-bitmap" | "image/x-portable-graymap" | "image/x-portable-pixmap" | "image/qoi" | "image/x-tga" | "image/x-targa" | "image/vnd.radiance" | "image/x-farbfeld";
+```
 
 ## Related
 

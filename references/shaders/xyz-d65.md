@@ -7,21 +7,34 @@ Source: https://skathi.land/shaders/xyz-d65/
 - Kind: Struct (sk.color)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-struct XyzD65 : IColorSpace { ... };
+import sk.color;
 
-float3 c = color.to<XyzD65>();       // X, Y, Z
-Color back = Color.from<XyzD65>(c, alpha);
+struct XyzD65 : IColorSpace
+{
+    static float3 fromLinearSrgb(float3 rgb);
+    static float3 toLinearSrgb(float3 c);
+    static int hueIndex();
+    static bool achromatic(float3 c);
+}
 ```
 
 ## Behavior
 
 - The hub of the CSS conversions; values above 1 are kept.
+
+## Examples
+
+### Usage
+
+```slang
+float3 c = color.to<XyzD65>();       // X, Y, Z
+Color back = Color.from<XyzD65>(c, alpha);
+```
 
 ## Related
 

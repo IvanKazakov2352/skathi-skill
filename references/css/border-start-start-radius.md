@@ -9,6 +9,12 @@ Source: https://skathi.land/css/border-start-start-radius/
 - Platforms: Windows: planned, macOS: planned, Linux: planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-start-start-radius
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `4px` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: round a chat bubble's top-left corner

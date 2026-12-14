@@ -8,6 +8,17 @@ Source: https://skathi.land/web-platform/abort-controller/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/AbortController
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/abort.rs)
+
+## Syntax
+
+```ts
+interface AbortController {
+    readonly signal: AbortSignal;
+    abort(reason?: unknown): void;
+}
+new AbortController(): AbortController
+```
 
 ## Examples
 

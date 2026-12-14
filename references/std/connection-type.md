@@ -8,13 +8,14 @@ Source: https://skathi.land/std/connection-type/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. There `network` reads the same state and fires `change`, `online` and `offline` as on the page, and `navigator.connection` is there too. Sockets connect under the same rules, and the ones a worker opened close when it ends. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
-import type { ConnectionType } from "skathi:network";
+import { type ConnectionType } from "skathi:network";
 
-type ConnectionType = "ethernet" | "wifi" | "cellular" | "other" | "none" | "unknown";
+export type ConnectionType = "ethernet" | "wifi" | "cellular" | "other" | "none" | "unknown";
 ```
 
 ## Behavior

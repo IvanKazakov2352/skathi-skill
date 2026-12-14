@@ -9,6 +9,13 @@ Source: https://skathi.land/css/animation-play-state/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-play-state
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `running` | Supported | 0.2.0 |  |
+| `paused` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Pause a sync spinner from a button

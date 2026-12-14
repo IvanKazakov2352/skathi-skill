@@ -8,6 +8,8 @@ Source: https://skathi.land/std/struct/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. There `loadShader()` makes the shader's module and layouts on the worker's own device, and structs, writers, `GpuTimer`, `readBuffer()` and `readTexture()` work as on the page. A worker imports `.slang` files as the page does. [Workers](../guides/workers.md)
+- Editions: Desktop only. [Editions](../guides/editions.md)
 
 ## Syntax
 
@@ -71,6 +73,14 @@ const Vertex = struct(
 Vertex.size; // 20
 Vertex.offsets; // { position: 0, uv: 12, color: 16 }
 Vertex.vertexLayout({ color: 2 }).attributes; // [{ format: "unorm8x4", offset: 16, shaderLocation: 2 }]
+```
+
+## Types
+
+### StructLayout
+
+```ts
+export type StructLayout = "uniform" | "storage" | "vertex";
 ```
 
 ## Related

@@ -8,14 +8,17 @@ Source: https://skathi.land/std/base64/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { Base64 } from "skathi:encoding";
 
-Base64.encode(bytes: BufferSource, options?: { alphabet?: "base64" | "base64url"; omitPadding?: boolean }): string
-Base64.decode(text: string, options?: { alphabet?: "base64" | "base64url" }): Uint8Array
+Base64.encode(bytes: BufferSource, options?: { alphabet?: Base64Alphabet; omitPadding?: boolean; }): string
+/** Padding optional, whitespace skipped. Without `alphabet` the characters of both are taken;
+with it, the other one's throw a `SyntaxError`. */
+Base64.decode(text: string, options?: { alphabet?: Base64Alphabet; }): Uint8Array
 ```
 
 | Parameter | Type | Description |
@@ -76,6 +79,14 @@ export function jwtPayload(token: string): unknown {
 - An `alphabet` other than `"base64"` or `"base64url"` throws a `TypeError`.
 - A `bytes` argument that is not an `ArrayBuffer`, a typed array or a `DataView` throws a `TypeError`.
 - A `text` argument that is not a string throws a `TypeError`.
+
+## Types
+
+### Base64Alphabet
+
+```ts
+export type Base64Alphabet = "base64" | "base64url";
+```
 
 ## Related
 

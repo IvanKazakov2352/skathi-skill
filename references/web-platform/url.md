@@ -8,6 +8,32 @@ Source: https://skathi.land/web-platform/url/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/URL
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/url.rs)
+
+## Syntax
+
+```ts
+interface URL {
+    href: string;
+    readonly origin: string;
+    protocol: string;
+    username: string;
+    password: string;
+    host: string;
+    hostname: string;
+    port: string;
+    pathname: string;
+    search: string;
+    readonly searchParams: URLSearchParams;
+    hash: string;
+    toString(): string;
+    toJSON(): string;
+}
+new URL(url: string | URL, base?: string | URL): URL
+URL.canParse(url: string | URL, base?: string | URL): boolean
+URL.createObjectURL(obj: Blob): string
+URL.revokeObjectURL(url: string): void
+```
 
 ## Examples
 

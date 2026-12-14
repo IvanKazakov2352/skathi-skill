@@ -9,6 +9,13 @@ Source: https://skathi.land/css/container/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `card / inline-size` | Supported | 0.4.0 |  |
+| `none` | Supported | 0.4.0 |  |
+
 ## Edge cases
 
 - `container: card` alone sets the name and resets the type to `normal`.

@@ -1,18 +1,19 @@
 # smootherstep
 
-> Perlin's 6x⁵ − 15x⁴ + 10x³ between two edges: `smoothstep` with flat second derivatives at the ends too.
+> Ken Perlin's 6x⁵ − 15x⁴ + 10x³ between `edge0` and `edge1`, clamped like `smoothstep`; its first and second derivatives are 0 at both ends.
 
 Source: https://skathi.land/shaders/smootherstep/
 
 - Kind: Function (sk.ease)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.ease;
+
 float smootherstep(float edge0, float edge1, float x);
 ```
 

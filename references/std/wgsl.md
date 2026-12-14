@@ -8,6 +8,8 @@ Source: https://skathi.land/std/wgsl/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. There `loadShader()` makes the shader's module and layouts on the worker's own device, and structs, writers, `GpuTimer`, `readBuffer()` and `readTexture()` work as on the page. A worker imports `.slang` files as the page does. [Workers](../guides/workers.md)
+- Editions: Desktop only. [Editions](../guides/editions.md)
 
 ## Syntax
 
@@ -57,6 +59,14 @@ vec3f.vertexFormat; // "float32x3"
 
 wgsl.mat3x3f.size; // 48
 wgsl.array(wgsl.vec4(wgsl.f32), 8).size; // 128
+```
+
+## Types
+
+### VertexFormat
+
+```ts
+export type VertexFormat = "float32" | "float32x2" | "float32x3" | "float32x4" | "uint32" | "uint32x2" | "uint32x3" | "uint32x4" | "sint32" | "sint32x2" | "sint32x3" | "sint32x4" | "float16x2" | "float16x4" | NormalizedFormat;
 ```
 
 ## Related

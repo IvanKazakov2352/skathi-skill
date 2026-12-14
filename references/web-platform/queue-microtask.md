@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/queue-microtask/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/queueMicrotask
 
+## Syntax
+
+```ts
+queueMicrotask(cb: () => void): void
+```
+
 ## Examples
 
 ### Batch several state changes into one save

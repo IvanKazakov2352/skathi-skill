@@ -13,6 +13,13 @@ Source: https://skathi.land/css/inset-inline/
 
 - Mapped left-to-right, top-to-bottom.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `0` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Stretch a banner across the top of a pane

@@ -8,6 +8,16 @@ Source: https://skathi.land/web-platform/custom-event/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/CustomEvent
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/events.rs)
+
+## Syntax
+
+```ts
+interface CustomEvent<T = unknown> extends Event {
+    readonly detail: T;
+}
+new CustomEvent<T = unknown>(type: string, eventInitDict?: CustomEventInit<T>): CustomEvent<T>
+```
 
 ## Examples
 
@@ -53,6 +63,16 @@ const pick = (color: string, e: MouseEvent) =>
 ## Edge cases
 
 - A template listener such as `@swatch-pick` on a native element is not registered for an event the host does not deliver; `sk dev` says the handler will never fire. Add it with `addEventListener`, or use a component `emit`.
+
+## Types
+
+### CustomEventInit
+
+```ts
+interface CustomEventInit<T = unknown> extends EventInit {
+    detail?: T;
+}
+```
 
 ## Related
 

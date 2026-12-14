@@ -9,6 +9,13 @@ Source: https://skathi.land/css/stroke-linejoin/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-linejoin
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `round` | Supported | 0.2.0 |  |
+| `bevel` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Soften the corners of a line chart

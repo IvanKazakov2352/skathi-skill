@@ -13,6 +13,13 @@ Source: https://skathi.land/css/scroll-margin/
 
 - Grows the box snap positions and `scrollIntoView()` align.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.4.0 |  |
+| `10px` | Supported | 0.4.0 |  |
+
 ## Edge cases
 
 - It takes a length; `auto` and percentages are invalid and the declaration is dropped with an advisory, as in browsers.

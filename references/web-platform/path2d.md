@@ -8,6 +8,13 @@ Source: https://skathi.land/web-platform/path2d/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Path2D
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/path2d.rs)
+
+## Instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `moveTo`, `lineTo`, `closePath`, `bezierCurveTo`, `quadraticCurveTo`, `arc`, `arcTo`, `ellipse`, `rect`, `roundRect`, `addPath`, `toSegments` |
 
 ## Examples
 

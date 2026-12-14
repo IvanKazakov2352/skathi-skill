@@ -8,6 +8,22 @@ Source: https://skathi.land/web-platform/blob/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Blob
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/blob.rs)
+
+## Syntax
+
+```ts
+interface Blob {
+    readonly size: number;
+    readonly type: string;
+    arrayBuffer(): Promise<ArrayBuffer>;
+    bytes(): Promise<Uint8Array>;
+    text(): Promise<string>;
+    slice(start?: number, end?: number, contentType?: string): Blob;
+    stream(): ReadableStream<Uint8Array>;
+}
+new Blob(blobParts?: Iterable<BlobPart>, options?: BlobPropertyBag): Blob
+```
 
 ## Examples
 
@@ -49,6 +65,23 @@ onUnmounted(() => URL.revokeObjectURL(href.value));
 - Reading a picked file that changed on disk after it was picked rejects with `NotReadableError`.
 - `endings: "native"` turns every CR, LF and CRLF in string parts into the platform's line break. Any value but `"native"` or `"transparent"` throws a `TypeError`.
 - A file-backed Blob used as a `fetch` body, in `FormData` or in `WebSocket.send` is read on the UI thread; past 16 MiB an advisory names `stream()`.
+
+## Types
+
+### BlobPart
+
+```ts
+type BlobPart = Blob | ArrayBuffer | ArrayBufferView | string;
+```
+
+### BlobPropertyBag
+
+```ts
+interface BlobPropertyBag {
+    type?: string;
+    endings?: "transparent" | "native";
+}
+```
 
 ## Related
 

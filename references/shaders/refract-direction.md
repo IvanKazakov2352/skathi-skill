@@ -1,18 +1,19 @@
 # refractDirection
 
-> Snell's law: the direction a ray continues in after crossing a surface into another medium.
+> Snell's law: the unit direction `incident` (travelling towards the surface) continues in after crossing `normal` (unit, facing the incident side), `eta` = n1 / n2. Zero on total internal reflection.
 
 Source: https://skathi.land/shaders/refract-direction/
 
 - Kind: Function (sk.light)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.light;
+
 float3 refractDirection(float3 incident, float3 normal, float eta);
 ```
 

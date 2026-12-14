@@ -1,18 +1,20 @@
 # Color.from
 
-> From coordinates in a colour space: `Color.from<Oklch>(float3(0.7, 0.12, 200.0))`.
+> From coordinates in a colour space: `Color.from<Oklch>(float3(0.7, 0.1, 200.0))`.
 
 Source: https://skathi.land/shaders/color-from/
 
 - Kind: Method (sk.color)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.color;
+
+// Color
 static Color from<S : IColorSpace>(float3 coords, float alpha = 1.0);
 ```
 

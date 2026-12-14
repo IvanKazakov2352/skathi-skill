@@ -7,14 +7,18 @@ Source: https://skathi.land/shaders/color-delta-e/
 - Kind: Method (sk.color)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-float deltaEOK(Color other);     // about 0.02 is just noticeable
-float deltaE2000(Color other);   // about 2 is just noticeable
+import sk.color;
+
+// Color
+/// ΔE OK (CSS Color 4 `deltaEOK`): Euclidean distance in OKLab. About 0.02 is just noticeable.
+float deltaEOK(Color other);
+/// CIEDE2000 (CSS Color 4 `deltaE2000`) in D50 Lab. About 2 is just noticeable.
+float deltaE2000(Color other);
 ```
 
 ## Behavior

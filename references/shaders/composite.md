@@ -1,19 +1,22 @@
 # composite
 
-> A Porter-Duff operator applied to premultiplied `above` (the source) and `below` (the backdrop).
+> Porter-Duff `Op` of premultiplied `above` (the source) with premultiplied `below` (the backdrop).
 
 Source: https://skathi.land/shaders/composite/
 
 - Kind: Function (sk.blend)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.blend;
+
+/// Porter-Duff `Op` of premultiplied `above` (the source) with premultiplied `below` (the backdrop).
 float4 composite<Op : ICompositeOp>(float4 below, float4 above);
+/// `composite<Op>` on `Color`s, in sRGB-encoded values.
 Color composite<Op : ICompositeOp>(Color below, Color above);
 ```
 

@@ -9,6 +9,13 @@ Source: https://skathi.land/css/outline-style/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-style
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `solid` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Mark a drop target with a dashed ring

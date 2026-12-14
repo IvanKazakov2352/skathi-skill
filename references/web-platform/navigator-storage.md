@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/navigator-storage/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Navigator/storage
 
+## Syntax
+
+```ts
+navigator.storage: StorageManager
+```
+
 ## Examples
 
 ### Show how much space the app's data uses

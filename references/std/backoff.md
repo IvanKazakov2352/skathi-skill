@@ -8,17 +8,22 @@ Source: https://skathi.land/std/backoff/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/time.rs)
 
 ## Syntax
 
 ```ts
 import { Backoff } from "skathi:time";
 
-new Backoff(options?: BackoffOptions)
-
-readonly backoff.attempt: number
-backoff.next(): number
-backoff.reset(): void
+export interface Backoff {
+    /** Attempts taken since the last `reset()`. */
+    readonly attempt: number;
+    /** The next delay in milliseconds. */
+    next(): number;
+    reset(): void;
+}
+new Backoff(options?: BackoffOptions): Backoff
 ```
 
 | Parameter | Type | Description |

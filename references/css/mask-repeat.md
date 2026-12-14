@@ -9,6 +9,13 @@ Source: https://skathi.land/css/mask-repeat/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-repeat
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `repeat` | Supported | 0.2.0 |  |
+| `no-repeat` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Cut a row of stripes from a progress bar

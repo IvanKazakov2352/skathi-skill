@@ -9,6 +9,12 @@ Source: https://skathi.land/css/text-wrap-style/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap-style
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `balance` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: keep a short card title on one line

@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/pointer-event-tangential-pressure/
 - Platforms: Windows: partial, macOS: supported, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/PointerEvent/tangentialPressure
 
+## Syntax
+
+```ts
+readonly PointerEvent.tangentialPressure: number
+```
+
 ## Behavior
 
 - On macOS, it is the tablet event's `tangentialPressure`.

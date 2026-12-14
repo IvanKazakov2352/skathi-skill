@@ -8,6 +8,7 @@ Source: https://skathi.land/std/ffi-struct/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. There a blocking call holds only the worker, a `nonblocking` call settles in the worker, and a `NativeCallback` made there runs in the worker. When another thread calls it, a `void` callback still runs in the worker; one that returns a value answers 0 there without running. Once the worker ends, its callbacks return 0 without running anything, and they stop counting toward the 128 open callbacks as soon as its nonblocking calls have returned. [Workers](../guides/workers.md)
 
 ## Syntax
 
@@ -112,6 +113,34 @@ Vertex.unpack(bytes).color; // { r: 255, g: 0, b: 0, a: 255 }
 - `TypeError`: no fields, a field type that is not in the list, a value that does not fit its field's type, an array of another length, bytes of another size than the struct.
 - `RangeError`: an integer that does not fit its field, a struct over 65536 bytes, `unpack()` past the end of the bytes.
 - `NotAllowedError`: `unpack()` met a pointer that is not null, and the config has no `"ffiAddress"`.
+
+## Types
+
+### Packed
+
+What a struct is written from. A field left out is zero.
+
+```ts
+export type Packed<F extends StructFields> = {
+    readonly [K in keyof F]?: Given<F[K]>;
+};
+```
+
+### StructFields
+
+```ts
+export type StructFields = Readonly<Record<string, FieldType>>;
+```
+
+### Unpacked
+
+What a struct reads as.
+
+```ts
+export type Unpacked<F extends StructFields> = {
+    -readonly [K in keyof F]: Read<F[K]>;
+};
+```
 
 ## Related
 

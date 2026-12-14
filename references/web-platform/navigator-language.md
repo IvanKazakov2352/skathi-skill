@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/navigator-language/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Navigator/language
 
+## Syntax
+
+```ts
+readonly navigator.language: string
+```
+
 ## Behavior
 
 - The system's language preferences.

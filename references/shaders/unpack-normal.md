@@ -7,13 +7,16 @@ Source: https://skathi.land/shaders/unpack-normal/
 - Kind: Function (sk.light)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.light;
+
+/// A tangent-space normal from a `[SkLinear]` normal-map texel (rgb 0..1 holding -1..1), y down as in pixel space; `yUp` for maps baked y-up (OpenGL convention). Normalised.
 float3 unpackNormal(float4 texel, bool yUp = false);
+/// A unit normal as an rgb texel, 0..1: the inverse of `unpackNormal`.
 float4 packNormal(float3 n);
 ```
 

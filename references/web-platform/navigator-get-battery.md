@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/navigator-get-battery/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Navigator/getBattery
 
+## Syntax
+
+```ts
+navigator.getBattery?(): Promise<BatteryManager>
+```
+
 ## Examples
 
 ### Pause background sync on low battery

@@ -71,6 +71,30 @@ async function tinted(src: string, color: string): Promise<HTMLCanvasElement> {
 - `filter` applies `blur(<px>)` only; other filter functions log an advisory and draw unfiltered. Color emoji in `fillText` draw as outlines.
 - `toBlob` and `toDataURL` encode `image/webp` losslessly and ignore `quality`; an unknown type falls back to PNG. A canvas with zero width or height gives `"data:,"`.
 
+## Types
+
+### CanvasGradient
+
+```ts
+interface CanvasGradient {
+    addColorStop(offset: number, color: string): void;
+}
+```
+
+### CanvasImageSource
+
+```ts
+type CanvasImageSource = HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas;
+```
+
+### TextMetrics
+
+```ts
+interface TextMetrics {
+    readonly width: number;
+}
+```
+
 ## Related
 
 - [OffscreenCanvas](offscreen-canvas.md)

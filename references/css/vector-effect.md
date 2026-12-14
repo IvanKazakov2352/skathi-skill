@@ -9,6 +9,12 @@ Source: https://skathi.land/css/vector-effect/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/vector-effect
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `non-scaling-stroke` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - In an app stylesheet, `vector-effect` has no effect and `sk dev` prints an advisory. `CSS.supports("vector-effect", "non-scaling-stroke")` returns `false`.

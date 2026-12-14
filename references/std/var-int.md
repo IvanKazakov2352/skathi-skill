@@ -8,14 +8,18 @@ Source: https://skathi.land/std/var-int/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { VarInt } from "skathi:binary";
 
+/** LEB128. Values are integers within ±2^53; negative ones need `zigzag`. */
 VarInt.encodeAll(values: ArrayLike<number>, zigzag?: boolean): Uint8Array
-VarInt.decodeAll(bytes: BufferSource, zigzag?: boolean): Float64Array
+/** Every value in `bytes`. Throws a `RangeError` for a value cut short or beyond 2^53. */
+VarInt.decodeAll(bytes: Bytes, zigzag?: boolean): Float64Array
+/** The bytes `value` takes. */
 VarInt.size(value: number, zigzag?: boolean): number
 ```
 
@@ -53,6 +57,16 @@ VarInt.decodeAll(new Uint8Array([0xe5, 0x8e, 0x26, 0x7f])); // Float64Array [624
 - `encodeAll` and `size` throw a `RangeError` for a value that is not an integer, is beyond ±2^53, or is negative without `zigzag`.
 - `decodeAll` throws a `RangeError` for a value cut short by the end of `bytes`, a value longer than 64 bits, or a value beyond ±2^53. The message gives the byte the value starts at.
 - A `bytes` argument that is not an `ArrayBuffer`, a typed array, a `DataView` or a `NativeBuffer` throws a `TypeError`; a freed `NativeBuffer` throws `InvalidStateError`.
+
+## Types
+
+### Bytes
+
+Bytes read in place: a `NativeBuffer` freed by then throws `InvalidStateError`.
+
+```ts
+export type Bytes = BufferSource | NativeBuffer;
+```
 
 ## Related
 

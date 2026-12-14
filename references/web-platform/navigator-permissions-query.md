@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/navigator-permissions-query/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Permissions/query
 
+## Syntax
+
+```ts
+navigator.permissions.query(permissionDesc: { name: string; }): Promise<PermissionStatus>
+```
+
 ## Examples
 
 ### Explain the microphone permission in settings

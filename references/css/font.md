@@ -5,13 +5,21 @@
 Source: https://skathi.land/css/font/
 
 - Kind: Shorthand (Typography and text)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font
 
 ## Behavior
 
+- Longhands the declaration leaves out go back to their initial values, as in a browser. A `small-caps` in it is ignored, as `font-variant-caps` is.
 - A stylesheet inside an SVG can set `font` on SVG text.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `12px serif` | Supported | 0.2.0 |  |
+| `italic 700 15px/2 Rubik` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -31,10 +39,6 @@ Source: https://skathi.land/css/font/
 
 - In an app stylesheet, `font: 600 12px/16px Inter` logs an advisory and the element keeps its inherited font. A stylesheet inside an SVG can set the shorthand on its text.
 - `CSS.supports("font", "12px serif")` returns `false`.
-
-## Instead
-
-In app stylesheets, set the font longhands.
 
 ## Related
 

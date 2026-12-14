@@ -8,19 +8,24 @@ Source: https://skathi.land/std/angle/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/units.rs)
 
 ## Syntax
 
 ```ts
 import { Angle } from "skathi:units";
 
+export interface Angle {
+    readonly degrees: number;
+    readonly radians: number;
+    /** The same direction from 0° up to, not including, 360°. */
+    normalize(): Angle;
+    /** `"90°"`. */
+    toString(): string;
+}
 Angle.deg(value: number): Angle
 Angle.rad(value: number): Angle
-
-readonly angle.degrees: number
-readonly angle.radians: number
-angle.normalize(): Angle
-angle.toString(): string
 ```
 
 ## Behavior

@@ -15,6 +15,8 @@ Source: https://skathi.land/css/background-repeat/
 | --- | --- | --- | --- |
 | `space` | Partial | 0.2.0 | Repeats as `repeat`. |
 | `round` | Partial | 0.2.0 | Repeats as `repeat`. |
+| `repeat` | Supported | 0.2.0 |  |
+| `no-repeat` | Supported | 0.2.0 |  |
 
 ## Examples
 

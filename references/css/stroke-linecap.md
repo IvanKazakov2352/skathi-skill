@@ -9,6 +9,13 @@ Source: https://skathi.land/css/stroke-linecap/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-linecap
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `round` | Supported | 0.2.0 |  |
+| `butt` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Round the ends of a sparkline

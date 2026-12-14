@@ -9,6 +9,13 @@ Source: https://skathi.land/css/stop-color/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stop-color
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `red` | Supported | 0.6.0 |  |
+| `currentColor` | Supported | 0.6.0 |  |
+
 ## Examples
 
 ### Color a gradient stop from a theme

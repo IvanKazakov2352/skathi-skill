@@ -7,15 +7,18 @@ Source: https://skathi.land/shaders/bevel-normal/
 - Kind: Function (sk.light)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-enum BevelProfile { Circle, Squircle, Linear }
+import sk.light;
 
+/// The unit normal of a bevelled rim: `sd` a signed distance in pixels (negative inside), `gradient` its gradient (any length; `screenGradient(input.sd)`, `Sdf.gradient`), `width` the rim's width in pixels and `height` its rise relative to the width. (0, 0, 1) on the flat top.
 float3 bevelNormal(float sd, float2 gradient, float width, BevelProfile profile = BevelProfile.Circle, float height = 1.0);
+/// The cross-section of a bevel, from the edge inwards.
+enum BevelProfile { Circle, Squircle, Linear, }
+/// The bevel's height, 0 at the edge to 1 at `width` pixels in and beyond; 0 outside the shape. `sd` is a signed distance in pixels, negative inside (`input.sd`).
 float bevelHeight(float sd, float width, BevelProfile profile = BevelProfile.Circle);
 ```
 

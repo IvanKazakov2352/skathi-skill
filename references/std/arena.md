@@ -8,17 +8,23 @@ Source: https://skathi.land/std/arena/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/memory.rs)
 
 ## Syntax
 
 ```ts
 import { Arena } from "skathi:memory";
 
-new Arena(options?: { chunkSize?: number })
-
-arena.alloc(byteLength: number, alignment?: number): NativeBuffer
-readonly arena.used: number
-arena.reset(): void
+export interface Arena {
+    /** A zeroed buffer of `byteLength` bytes at a multiple of `alignment` (16 by default). */
+    alloc(byteLength: number, alignment?: number): NativeBuffer;
+    /** Bytes handed out since the last `reset()`. */
+    readonly used: number;
+    /** Frees every buffer the arena handed out and starts over in the same memory. */
+    reset(): void;
+}
+new Arena(options?: { chunkSize?: number; }): Arena
 ```
 
 | Parameter | Type | Description |

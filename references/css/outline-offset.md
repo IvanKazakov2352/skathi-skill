@@ -9,6 +9,13 @@ Source: https://skathi.land/css/outline-offset/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-offset
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.2.0 |  |
+| `2px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Push a focus ring off a rounded button

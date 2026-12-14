@@ -1,18 +1,19 @@
 # anisotropic
 
-> A Kajiya-Kay anisotropic highlight: a streak across the grooves of brushed metal or hair.
+> Kajiya-Kay anisotropic highlight: a streak across `tangent` (unit, along the grooves of brushed metal or hair), sin(t, h)^exponent times n . l. Range [0, 1].
 
 Source: https://skathi.land/shaders/anisotropic/
 
 - Kind: Function (sk.light)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.light;
+
 float anisotropic(float3 normal, float3 toLight, float3 tangent, float exponent, float3 toViewer = SK_VIEW);
 ```
 

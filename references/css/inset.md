@@ -13,6 +13,13 @@ Source: https://skathi.land/css/inset/
 
 - Including `calc()` with a percentage.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `0` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Cover a window with a modal scrim

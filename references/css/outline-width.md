@@ -9,6 +9,13 @@ Source: https://skathi.land/css/outline-width/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-width
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.2.0 |  |
+| `2px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Thicken the ring of a selected tile

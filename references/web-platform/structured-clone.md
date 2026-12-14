@@ -9,9 +9,16 @@ Source: https://skathi.land/web-platform/structured-clone/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/structuredClone
 
+## Syntax
+
+```ts
+structuredClone<T>(value: T, options?: StructuredSerializeOptions): T
+```
+
 ## Behavior
 
 - `FileSystemHandle` objects can be cloned too.
+- `{ transfer }` moves `ArrayBuffer`s, `MessagePort`s and `ImageBitmap`s instead of copying them.
 
 ## Examples
 
@@ -54,6 +61,16 @@ export function takeFrame(pixels: ArrayBuffer) {
 - Cycles and shared references are preserved: an object reachable twice is cloned once.
 - A graph too deep to walk throws a `RangeError`, as in a browser, instead of crashing the process.
 - Transferring an `ArrayBuffer` that is already detached throws a `DataCloneError`; any failure leaves every listed buffer intact.
+
+## Types
+
+### StructuredSerializeOptions
+
+```ts
+interface StructuredSerializeOptions {
+    transfer?: Transferable[];
+}
+```
 
 ## Related
 

@@ -13,6 +13,13 @@ Source: https://skathi.land/css/background/
 
 - Several layers are supported.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `red` | Supported | 0.2.0 |  |
+| `linear-gradient(red, blue)` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Cover a hero banner with an image

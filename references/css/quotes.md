@@ -9,6 +9,12 @@ Source: https://skathi.land/css/quotes/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/quotes
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - `quotes: none` logs an advisory and is not applied; `CSS.supports("quotes", "none")` returns `false`.

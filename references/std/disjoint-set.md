@@ -8,19 +8,25 @@ Source: https://skathi.land/std/disjoint-set/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/collections.rs)
 
 ## Syntax
 
 ```ts
 import { DisjointSet } from "skathi:collections";
 
-new DisjointSet(size: number)
-
-readonly sets.size: number
-readonly sets.count: number
-sets.find(element: number): number
-sets.union(a: number, b: number): boolean
-sets.connected(a: number, b: number): boolean
+export interface DisjointSet {
+    readonly size: number;
+    /** The number of separate sets. */
+    readonly count: number;
+    /** The element that stands for `element`'s set. It changes as sets merge. */
+    find(element: number): number;
+    /** Merges the two sets; `false` when they already were one. */
+    union(a: number, b: number): boolean;
+    connected(a: number, b: number): boolean;
+}
+new DisjointSet(size: number): DisjointSet
 ```
 
 | Parameter | Type | Description |

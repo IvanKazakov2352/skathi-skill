@@ -21,6 +21,7 @@ Source: https://skathi.land/css/overflow/
 | --- | --- | --- | --- |
 | `auto` | Supported | 0.2.0 | Overlay scrollbars. |
 | `scroll` | Supported | 0.2.0 | Overlay scrollbars. |
+| `hidden` | Supported | 0.2.0 |  |
 
 ## Examples
 

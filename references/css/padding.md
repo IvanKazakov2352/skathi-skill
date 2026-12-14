@@ -10,6 +10,13 @@ Source: https://skathi.land/css/padding/
 - Animates: interpolated.
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/padding
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.2.0 |  |
+| `10px 20px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Give a button room around its label

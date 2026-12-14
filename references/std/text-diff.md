@@ -8,6 +8,7 @@ Source: https://skathi.land/std/text-diff/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
@@ -142,6 +143,81 @@ if (conflicts.length) {
 - `TypeError`: a text is not a string or bytes (`words()`, `chars()` and `merge()` take strings only), an option is not one of its values, only one of `oldName` and `newName` is given, or `labels` is not three strings without line breaks.
 - `RangeError`: `context` is not a non-negative integer.
 - `changesAsync()` rejects with the same errors instead of throwing.
+
+## Types
+
+### DiffOptions
+
+```ts
+export interface DiffOptions {
+    /** `"histogram"` by default; `chars()` uses `"myers"`. */
+    algorithm?: "histogram" | "myers" | "patience";
+    ignoreWhitespace?: "none" | "trailing" | "amount" | "all";
+    ignoreCase?: boolean;
+    /** `\r\n` and `\n` are the same line ending. */
+    ignoreLineEndings?: boolean;
+    /** Unchanged lines kept around a change, 3 by default. */
+    context?: number;
+    /** For `changes()`: the parts that differ inside replaced lines, by words or by characters. */
+    inline?: "none" | "words" | "chars";
+}
+```
+
+### DiffSource
+
+A text to compare: a string, or bytes read as UTF-8.
+
+```ts
+export type DiffSource = string | Uint8Array | NativeBuffer;
+```
+
+### InlineChange
+
+Offsets in UTF-16 code units from the start of each text.
+
+```ts
+export interface InlineChange {
+    oldFrom: number;
+    oldTo: number;
+    newFrom: number;
+    newTo: number;
+}
+```
+
+### MergeOptions
+
+```ts
+export interface MergeOptions {
+    /** `"merge"` by default; `"diff3"` and `"zdiff3"` also show the base lines. */
+    style?: "merge" | "diff3" | "zdiff3";
+    /** The names after the markers, in argument order: base, ours, theirs. */
+    labels?: [
+        string,
+        string,
+        string
+    ];
+}
+```
+
+### MergeResult
+
+```ts
+export interface MergeResult {
+    /** With conflict markers where there are conflicts. */
+    text: string;
+    conflicts: MergeConflict[];
+}
+```
+
+### UnifiedDiffOptions
+
+```ts
+export interface UnifiedDiffOptions extends DiffOptions {
+    /** With both names the text starts with the `---` and `+++` lines. */
+    oldName?: string;
+    newName?: string;
+}
+```
 
 ## Related
 

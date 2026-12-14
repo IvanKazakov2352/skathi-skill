@@ -9,6 +9,10 @@ Source: https://skathi.land/css/mask-clip/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-clip
 
+## Behavior
+
+- Only `border-box`.
+
 ## Values
 
 | Value | Status | Since | Notes |

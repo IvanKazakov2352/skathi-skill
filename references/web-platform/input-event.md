@@ -8,6 +8,25 @@ Source: https://skathi.land/web-platform/input-event/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/InputEvent
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/uievents.rs)
+
+## Syntax
+
+```ts
+interface InputEvent extends UIEvent {
+    readonly data: string | null;
+    readonly inputType: string;
+    readonly isComposing: boolean;
+    getTargetRanges(): {
+        readonly startContainer: null;
+        readonly startOffset: number;
+        readonly endContainer: null;
+        readonly endOffset: number;
+        readonly collapsed: boolean;
+    }[];
+}
+new InputEvent(type: string, eventInitDict?: InputEventInit): InputEvent
+```
 
 ## Examples
 
@@ -46,6 +65,18 @@ export function onEditorInput(e: InputEvent, autosave: () => void) {
 - Enter and Shift+Enter in a `<textarea>` are `insertLineBreak` with `data` `null`; Backspace, Ctrl+Backspace and Delete are deletion types with no `data`, and with nothing to delete no event fires.
 - Paste and cut fire after their clipboard event, as `insertFromPaste` with the text and `deleteByCut`.
 - During an IME composition, `beforeinput` cannot be cancelled, and `v-model` leaves the model alone until the composition ends.
+
+## Types
+
+### InputEventInit
+
+```ts
+interface InputEventInit extends UIEventInit {
+    data?: string | null;
+    inputType?: string;
+    isComposing?: boolean;
+}
+```
 
 ## Related
 

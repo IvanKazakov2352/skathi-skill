@@ -12,6 +12,7 @@ Source: https://skathi.land/css/grid-template-rows/
 ## Behavior
 
 - Lengths, `%`, `fr`, `auto`, `min-content`, `max-content`, `minmax()` and `repeat()` including `auto-fill` / `auto-fit` are supported.
+- `none` cannot undo an earlier track list.
 
 ## Values
 
@@ -21,6 +22,9 @@ Source: https://skathi.land/css/grid-template-rows/
 | `named lines` | Partial | 0.2.0 | Track sizes are applied. The line names are ignored, so place items by line number. |
 | `subgrid` | Not planned | 0.2.0 |  |
 | `masonry` | Not planned | 0.2.0 |  |
+| `1fr 1fr` | Supported | 0.2.0 |  |
+| `repeat(3, 10px)` | Supported | 0.2.0 |  |
+| `none` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

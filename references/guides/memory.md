@@ -4,6 +4,7 @@
 
 Source: https://skathi.land/guides/memory/
 
+
 A Skathi app is one process: the host, the JS engine, the renderer and the GPU driver's user-mode part
 all live in it. This page says which of them holds what, which numbers to compare, and what you can
 turn down.
@@ -33,6 +34,11 @@ macOS.
 
 Press **Force GC** before you compare two readings: without it the JS heap holds garbage that the
 next collection would free anyway.
+
+From the app's own code, [`runtime.memoryUsage()`](../std/runtime-memory-usage.md) reads the process's
+resident memory and the JS heap, [`gc.stats()`](../std/gc-stats.md) the heap's figures and collections,
+and [`gc.collect()`](../std/gc-collect.md) does what **Force GC** does. The [`gc`](../std/gc.md) object's
+`pressure` event tells the app when the system runs low on memory, so it can drop its caches.
 
 This is the breakdown of a small app (one window, a few hundred elements) in a debug host on
 Windows 11 with an NVIDIA card, after a forced GC. Your numbers will differ; the proportions are
@@ -66,15 +72,23 @@ for a moment, because it is likely to be asked for again. `"memory": "low"` in
 - The same two settings are put into the process's environment (`MIMALLOC_PAGE_COMMIT_ON_DEMAND=1`,
   `MIMALLOC_PURGE_DELAY=0`) before the GPU driver loads, unless they are already set. NVIDIA's driver
   carries its own copy of the same allocator and reads them. Processes the app starts inherit them.
+  On macOS and Linux, the standalone `sk-app` executable sets these defaults at launch. When calling
+  `skathi::run_exe()` from your own executable, set them in its launch environment to configure the driver.
 
 The same app as above:
 
-|                         | `"default"` | `"low"` |
-| ----------------------- | ----------- | ------- |
-| Private bytes           | 256 MB      | 160 MB  |
-| Private working set     | 119 MB      | 79 MB   |
-| JS engine, committed    | 64 MB       | 29 MB   |
-| GPU driver and the rest | 134 MB      | 74 MB   |
+**The same app, `"default"` and `"low"`** (MB · lower is better)
+
+| Group | Item | Value |
+| --- | --- | --- |
+| `"default"` | Private bytes | 256 MB |
+| `"default"` | Private working set | 119 MB |
+| `"default"` | JS engine, committed | 64 MB |
+| `"default"` | GPU driver and the rest | 134 MB |
+| `"low"` | Private bytes | 160 MB (38% less) |
+| `"low"` | Private working set | 79 MB (34% less) |
+| `"low"` | JS engine, committed | 29 MB (2.2× less) |
+| `"low"` | GPU driver and the rest | 74 MB (45% less) |
 
 Of the 96 MB, 35 MB is the engine's and 60 MB the driver's. On a GPU whose driver does not use this
 allocator, expect the engine's share only, and almost all of it in commit, not in RAM.

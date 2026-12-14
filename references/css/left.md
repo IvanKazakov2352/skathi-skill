@@ -13,6 +13,13 @@ Source: https://skathi.land/css/left/
 
 - Including `calc()` with a percentage.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `10px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Center a tooltip over its trigger

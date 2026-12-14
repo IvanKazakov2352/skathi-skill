@@ -1,14 +1,13 @@
 # ITone
 
-> A tone curve as a value: `float at(float x)`, scene light in, display light out. `Reinhard`, `ReinhardExtended`, `Hable`, `AcesFitted` and `SoftClip` implement it.
+> A tone curve: scene light (0..inf) in, display light out.
 
 Source: https://skathi.land/shaders/i-tone/
 
 - Kind: Interface (sk.tone)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
@@ -18,7 +17,7 @@ import sk.tone;
 interface ITone
 {
     float at(float x);
-};
+}
 ```
 
 ## Behavior

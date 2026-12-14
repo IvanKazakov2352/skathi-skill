@@ -8,13 +8,16 @@ Source: https://skathi.land/std/endian/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { Endian } from "skathi:binary";
 
-readonly Endian.native: "little" | "big"
+/** This machine's byte order. */
+readonly Endian.native: Endian
+/** Reverses the bytes of every element in place. */
 Endian.swap16(array: Uint16Array | Int16Array | Float16Array): void
 Endian.swap32(array: Uint32Array | Int32Array | Float32Array): void
 Endian.swap64(array: BigUint64Array | BigInt64Array | Float64Array): void

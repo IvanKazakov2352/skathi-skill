@@ -9,6 +9,20 @@ Source: https://skathi.land/web-platform/pressure-observer/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - Experimental on the web.
 - MDN: https://developer.mozilla.org/docs/Web/API/PressureObserver
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/pressure_observer.rs)
+
+## Syntax
+
+```ts
+interface PressureObserver {
+    observe(source: PressureSource, options?: PressureObserverOptions): Promise<void>;
+    unobserve(source: PressureSource): void;
+    disconnect(): void;
+    takeRecords(): PressureRecord[];
+}
+new PressureObserver(callback: (records: PressureRecord[], observer: PressureObserver) => void): PressureObserver
+readonly PressureObserver.knownSources: readonly "cpu"[]
+```
 
 ## Behavior
 
@@ -16,8 +30,30 @@ Source: https://skathi.land/web-platform/pressure-observer/
 
 ## Limitations
 
-- Observers run in the application window. Worker observers and cross-origin permissions policies are outside this native window implementation.
+- Observers run in the application window; a worker has no `PressureObserver`. Cross-origin permissions policies are outside this native window implementation.
 - The only supported source is `cpu`. See [adaptive effects](../guides/adaptive-effects.md) for the platform signals and examples.
+
+## Types
+
+### PressureObserverOptions
+
+```ts
+interface PressureObserverOptions {
+    sampleInterval?: number;
+}
+```
+
+### PressureSource
+
+```ts
+type PressureSource = "cpu";
+```
+
+### PressureState
+
+```ts
+type PressureState = "nominal" | "fair" | "serious" | "critical";
+```
 
 ## Related
 

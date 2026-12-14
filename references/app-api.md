@@ -50,9 +50,11 @@ remove them in `onUnmounted` in Vue; in Svelte, return the unsubscribe function 
 | [`appPermissions`](app-api/app-permissions.md) | Yes                           | Microphone, camera, screen recording | Microphone                     |
 | [`appCapture`](app-api/app-capture.md)         | Yes                           | Yes                                  | No                             |
 | [`appLocale`](app-api/app-locale.md)           | Yes                           | Yes                                  | Yes                            |
-| [`appLaunch`](app-api/app-launch.md)           | Yes                           | Yes, no custom URL schemes yet       | Yes, no custom URL schemes yet |
+| [`appLaunch`](app-api/app-launch.md)           | Yes                           | Yes                                  | Yes, no custom URL schemes yet |
 | [`appHost`](app-api/app-host.md)               | When embedded                 | When embedded                        | When embedded                  |
 | [`appDevtools`](app-api/app-devtools.md)       | Yes                           | Yes                                  | Yes                            |
+
+The table is for the desktop edition. The [iot edition](guides/editions.md) has no tray, global hotkeys, notifications or screen capture: `appTray`, `appHotkeys`, `appNotifications` and `appCapture` are there and report that they are unavailable.
 
 ## Tray
 
@@ -65,6 +67,14 @@ remove them in `onUnmounted` in Vue; in Svelte, return the unsubscribe function 
 | [`appTray.set()`](app-api/tray-set.md) | Partial | Windows, macOS | 0.2.0 | A `TypeError` names what is wrong: an option of the wrong type, an empty or over-long label, a tooltip over 127 UTF-16 units, more than 512 menu items, menus nested deeper than 8, or an icon that cannot be read. On Linux, `appTray.available` is `false` and `set(options)` throws an `Error` named `NotSupportedError`. |
 | [`TrayOptions.icon`](app-api/tray-icon.md) | Partial | Windows, macOS | 0.2.0 | On Linux, `appTray.available` is `false` and `set(options)` throws an `Error` named `NotSupportedError`. |
 | [`TrayMenuItem`](app-api/tray-menu.md) | Partial | Windows, macOS | 0.2.0 | On Linux, `appTray.available` is `false` and `set(options)` throws an `Error` named `NotSupportedError`. |
+
+## Notifications
+
+`appNotifications` posts and withdraws desktop notifications. Use a stable ID to update a card and register a handler to receive opens, button clicks and replies.
+
+| Name | Status | Platforms | Since | Notes |
+| --- | --- | --- | --- | --- |
+| [`appNotifications`](app-api/app-notifications.md) | Partial | Windows, macOS, Linux | 0.10.0 | macOS requires an application bundle. An embedder that owns the notification delegate can post passive cards. A cold launch from a button or reply can show the initial window if macOS delivers the action after the first reveal. On Windows, the Skathi MSIX toast activator can relaunch the app from Notification Center. An unpackaged app can handle clicks on a visible banner while running. On Wayland, the XDG portal can deliver images and may advertise inline reply. The direct notification service has session-scoped IDs and may expose only plain text. Linux activation requires a running app. Application-defined visual grouping is unavailable. |
 
 ## Global hotkeys
 
@@ -129,7 +139,7 @@ remove them in `onUnmounted` in Vue; in Svelte, return the unsubscribe function 
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
-| [`appPermissions`](app-api/app-permissions.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS only the microphone, camera and screen recording have a state; on Linux only the microphone. The rest are `unsupported`. |
+| [`appPermissions`](app-api/app-permissions.md) | Partial | Windows, macOS, Linux | 0.2.0 | macOS reports states for the microphone, camera, screen recording and notifications in an app bundle. Linux reports a microphone state and returns `unsupported` for the other permissions. |
 | [`appPermissions.query()`](app-api/permissions-query.md) | Partial | Windows, macOS, Linux | 0.2.0 |  |
 | [`appPermissions.list()`](app-api/permissions-list.md) | Partial | Windows, macOS, Linux | 0.2.0 |  |
 | [`appPermissions.request()`](app-api/permissions-request.md) | Partial | Windows, macOS, Linux | 0.2.0 |  |
@@ -169,9 +179,9 @@ remove them in `onUnmounted` in Vue; in Svelte, return the unsubscribe function 
 | --- | --- | --- | --- | --- |
 | [`appLaunch`](app-api/app-launch.md) | Supported | all | 0.2.0 |  |
 | [`appLaunch.argv / cwd / paths`](app-api/launch-argv.md) | Supported | all | 0.2.0 |  |
-| [`appLaunch.url`](app-api/launch-url.md) | Partial | Windows | 0.2.0 | On macOS, the bundle declares the `"protocols"` schemes, but a link that opens the app is not delivered to `appLaunch` yet. On Linux, no scheme is registered. |
+| [`appLaunch.url`](app-api/launch-url.md) | Partial | Windows, macOS | 0.2.0 | On Linux, no scheme is registered. |
 | [`appLaunch.singleInstance`](app-api/launch-single-instance.md) | Supported | all | 0.2.0; macOS 0.3.0 |  |
-| [`appLaunch launch event`](app-api/launch-event.md) | Supported | all | 0.2.0; macOS 0.3.0 | Fires only with `"singleInstance": true`: otherwise each launch is its own process. |
+| [`appLaunch launch event`](app-api/launch-event.md) | Supported | all | 0.2.0; macOS 0.3.0 | Fires for a second launch only with `"singleInstance": true`: otherwise each launch is its own process. On macOS files and links the system opens the app with arrive without it, since macOS keeps one instance of a bundle. |
 | [`appLaunch.registerProtocol()`](app-api/launch-register-protocol.md) | Partial | Windows | 0.2.0 | On macOS and Linux, `registerProtocol()` throws an `Error` named `NotSupportedError`, and the other two return `false`: not implemented yet. |
 | [`appLaunch.unregisterProtocol()`](app-api/launch-unregister-protocol.md) | Partial | Windows | 0.2.0 | On macOS and Linux, `registerProtocol()` throws an `Error` named `NotSupportedError`, and the other two return `false`: not implemented yet. |
 | [`appLaunch.isProtocolRegistered()`](app-api/launch-is-protocol-registered.md) | Partial | Windows | 0.2.0 | On macOS and Linux, `registerProtocol()` throws an `Error` named `NotSupportedError`, and the other two return `false`: not implemented yet. |

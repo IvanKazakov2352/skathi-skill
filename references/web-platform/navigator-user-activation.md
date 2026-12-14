@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/navigator-user-activation/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Navigator/userActivation
 
+## Syntax
+
+```ts
+readonly navigator.userActivation: UserActivation
+```
+
 ## Examples
 
 ### Ask for a second click when the gesture has expired

@@ -48,7 +48,7 @@ addEventListener("pagehide", () => {
 
 ## Limitations
 
-- On macOS and Linux, it equals the content bounds. On macOS, `x` and `y` are relative to the screen the window is on, and the frame includes the title bar.
+- On macOS and Linux, it equals the content bounds. On macOS, the frame includes the title bar.
 
 ## Related
 

@@ -7,18 +7,45 @@ Source: https://skathi.land/shaders/worley/
 - Kind: Function (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-struct Cell { float f1; float f2; float2 cell; uint id; float2 toNearest; };
-struct Cell3 { float f1; float f2; float3 cell; uint id; };
+import sk.noise;
 
+/// Cellular (Worley) noise: one feature point per cell, searched over the 3x3 cells around p (9 `pcg3d`). `jitter` 0 is a square grid, 1 (default) fully random.
 Cell worley(float2 p, float jitter = 1.0);
+/// `worley` that repeats every `period` cells (rounded, at least 1) on each axis.
 Cell worley(float2 p, float jitter, float2 period);
+/// 3D cellular noise over the 27 cells around p (27 `pcg3d`).
 Cell3 worley(float3 p, float jitter = 1.0);
+/// The nearest and second-nearest feature points of cellular (Worley) noise at a point.
+struct Cell
+{
+    /// Distance to the nearest feature point, in cells: 0 at the point, about 0..1.1.
+    float f1;
+    /// Distance to the second-nearest, >= f1.
+    float f2;
+    /// The lattice cell of the nearest feature point (integer coordinates).
+    float2 cell;
+    /// A hash of that cell: the same across the whole Voronoi region, for a colour or a random value.
+    uint id;
+    /// From the point to the nearest feature point, in cells.
+    float2 toNearest;
+}
+/// Cellular noise in 3D, for a pattern that changes with time: `worley(float3(p, t))`.
+struct Cell3
+{
+    /// Distance to the nearest feature point, in cells.
+    float f1;
+    /// Distance to the second-nearest, >= f1.
+    float f2;
+    /// The lattice cell of the nearest feature point.
+    float3 cell;
+    /// A hash of that cell.
+    uint id;
+}
 ```
 
 | Parameter | Type | Description |

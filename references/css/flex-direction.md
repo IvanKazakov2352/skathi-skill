@@ -9,6 +9,13 @@ Source: https://skathi.land/css/flex-direction/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-direction
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `row` | Supported | 0.2.0 |  |
+| `column` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Stack a settings form vertically

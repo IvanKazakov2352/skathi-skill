@@ -8,18 +8,25 @@ Source: https://skathi.land/std/native-buffer/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/memory.rs)
 
 ## Syntax
 
 ```ts
 import { NativeBuffer } from "skathi:memory";
 
-static NativeBuffer.alloc(byteLength: number, options?: { zeroed?: boolean; alignment?: number }): NativeBuffer
-
-readonly buffer.byteLength: number
-readonly buffer.buffer: ArrayBuffer
-readonly buffer.freed: boolean
-buffer.free(): void
+export interface NativeBuffer {
+    /** 0 once freed. */
+    readonly byteLength: number;
+    /** An `ArrayBuffer` over the memory. Detached, and so empty, once the buffer is freed. */
+    readonly buffer: ArrayBuffer;
+    readonly freed: boolean;
+    /** Detaches `buffer` and every view of it, and gives the memory back. A second call does nothing. */
+    free(): void;
+}
+/** Zeroed unless `zeroed: false`; `alignment` is a power of two up to 65536, 16 by default. */
+NativeBuffer.alloc(byteLength: number, options?: { zeroed?: boolean; alignment?: number; }): NativeBuffer
 ```
 
 | Parameter | Type | Description |

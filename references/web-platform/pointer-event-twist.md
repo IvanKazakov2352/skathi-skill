@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/pointer-event-twist/
 - Platforms: Windows: supported, macOS: supported, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/PointerEvent/twist
 
+## Syntax
+
+```ts
+readonly PointerEvent.twist: number
+```
+
 ## Behavior
 
 - On Windows, it is the pen's `POINTER_PEN_INFO` rotation; most pens do not report one and read `0`.

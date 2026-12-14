@@ -14,6 +14,12 @@ Source: https://skathi.land/css/text-anchor/
 - The SVG renderer reads this property from the element's inline style or a stylesheet inside the SVG. An app stylesheet cannot set it.
 - The SVG presentation attribute `text-anchor` also works.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `middle` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: center a gauge's value label

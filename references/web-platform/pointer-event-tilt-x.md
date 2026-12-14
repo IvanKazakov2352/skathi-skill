@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/pointer-event-tilt-x/
 - Platforms: Windows: supported, macOS: supported, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/PointerEvent/tiltX
 
+## Syntax
+
+```ts
+readonly PointerEvent.tiltX: number
+```
+
 ## Behavior
 
 - `tiltX` leans toward the right, `tiltY` toward the user. Both are `0` for an upright pen and for the mouse.

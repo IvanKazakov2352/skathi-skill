@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/window-open/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/open
 
+## Syntax
+
+```ts
+window.open(url?: string, target?: string, features?: string): null
+```
+
 ## Behavior
 
 - Opens external URLs in the system browser.

@@ -8,17 +8,22 @@ Source: https://skathi.land/std/bit-reader/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/binary.rs)
 
 ## Syntax
 
 ```ts
 import { BitReader } from "skathi:binary";
 
-new BitReader(source: Uint8Array, order?: "msb" | "lsb")
-
-reader.read(bits: number): number
-reader.readMany(bits: number, count: number): Uint32Array
-reader.align(): void
+export interface BitReader {
+    /** The next `bits` bits (1 to 32) as an unsigned number. */
+    read(bits: number): number;
+    readMany(bits: number, count: number): Uint32Array;
+    /** Skips to the next byte boundary. */
+    align(): void;
+}
+new BitReader(source: Uint8Array, order?: BitOrder): BitReader
 ```
 
 | Parameter | Type | Description |
@@ -64,6 +69,14 @@ bits.readMany(2, 3); // Uint32Array [1, 2, 3]
 - A read past the end throws a `RangeError`: `BitReader.read: 1 bits wanted, 0 remain`.
 - A `bits` outside 1 to 32, or not an integer, throws a `RangeError`.
 - A `source` that is not a typed array throws a `TypeError`. So does an `order` other than `"msb"` or `"lsb"`.
+
+## Types
+
+### BitOrder
+
+```ts
+export type BitOrder = "msb" | "lsb";
+```
 
 ## Related
 

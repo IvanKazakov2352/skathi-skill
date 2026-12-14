@@ -9,6 +9,12 @@ Source: https://skathi.land/css/stroke-opacity/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-opacity
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0.5` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Draw faint grid lines

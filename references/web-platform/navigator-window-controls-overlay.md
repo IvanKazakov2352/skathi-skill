@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/navigator-window-controls-overlay/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Navigator/windowControlsOverlay
 
+## Syntax
+
+```ts
+readonly navigator.windowControlsOverlay: WindowControlsOverlay
+```
+
 ## Examples
 
 ### Keep the title bar clear of the window buttons
@@ -54,3 +60,17 @@ onUnmounted(() => wco.removeEventListener("geometrychange", update));
 - The rect keeps `x = 0` and loses the width of the window buttons, which sit at the right.
 - `getTitlebarAreaRect()` returns a plain object with `x`, `y`, `width`, `height`, `top`, `right`, `bottom` and `left`, not a `DOMRect`.
 - `ongeometrychange` runs before the listeners added with `addEventListener`.
+
+## Types
+
+### DOMRect
+
+```ts
+interface DOMRect extends DOMRectReadOnly {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+}
+new DOMRect(x?: number, y?: number, width?: number, height?: number): DOMRect
+```

@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/match-media/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/matchMedia
 
+## Syntax
+
+```ts
+matchMedia(query: string): MediaQueryList
+```
+
 ## Examples
 
 ### Follow the system's dark mode in a canvas
@@ -35,3 +41,14 @@ export function celebrate(badge: HTMLElement) {
 
 - A query that does not parse matches `false` and logs an advisory once per query.
 - `onchange` runs before the listeners added with `addEventListener`.
+
+## Types
+
+### MediaQueryListEvent
+
+```ts
+interface MediaQueryListEvent extends Event {
+    readonly matches: boolean;
+    readonly media: string;
+}
+```

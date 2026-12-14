@@ -9,6 +9,13 @@ Source: https://skathi.land/css/visibility/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/visibility
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `hidden` | Supported | 0.2.0 |  |
+| `visible` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Show a row's timestamp on hover without shifting the layout

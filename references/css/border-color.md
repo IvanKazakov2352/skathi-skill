@@ -10,6 +10,13 @@ Source: https://skathi.land/css/border-color/
 - Animates: interpolated.
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-color
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `red` | Supported | 0.2.0 |  |
+| `transparent` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Mark an invalid field

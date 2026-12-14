@@ -9,6 +9,13 @@ Source: https://skathi.land/css/justify-self/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/justify-self
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `center` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Pin one grid cell's content to the end

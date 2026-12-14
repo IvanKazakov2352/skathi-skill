@@ -9,6 +9,13 @@ Source: https://skathi.land/css/grid-auto-columns/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-auto-columns
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `1fr` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Size the columns a horizontal list creates

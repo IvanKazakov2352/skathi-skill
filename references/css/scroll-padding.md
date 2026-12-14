@@ -13,6 +13,14 @@ Source: https://skathi.land/css/scroll-padding/
 
 - Shrinks the area snap positions and `scrollIntoView()` align to. `auto` is 0.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.4.0 |  |
+| `10px` | Supported | 0.4.0 |  |
+| `10%` | Supported | 0.4.0 |  |
+
 ## Examples
 
 ### Keep snapped and scrolled-to rows clear of a sticky header

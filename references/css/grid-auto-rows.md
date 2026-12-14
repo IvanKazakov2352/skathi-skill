@@ -9,6 +9,13 @@ Source: https://skathi.land/css/grid-auto-rows/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-auto-rows
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `1fr` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Give rows a minimum height that grows with content

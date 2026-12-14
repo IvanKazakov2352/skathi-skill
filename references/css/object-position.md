@@ -9,6 +9,13 @@ Source: https://skathi.land/css/object-position/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-position
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `center` | Supported | 0.2.0 |  |
+| `10px 20%` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Keep faces in frame when cropping a cover photo

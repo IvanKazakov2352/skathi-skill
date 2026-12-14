@@ -5,9 +5,22 @@
 Source: https://skathi.land/css/align-self/
 
 - Kind: Property (Layout)
-- Status in Skathi: Supported since 0.2.0
-- Platforms: Windows: supported, macOS: supported, Linux: supported
+- Status in Skathi: Partial since 0.2.0
+- Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-self
+
+## Behavior
+
+- `auto` and `normal` cannot undo an earlier value.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `center` | Supported | 0.2.0 |  |
+| `stretch` | Supported | 0.2.0 |  |
+| `auto` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `normal` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

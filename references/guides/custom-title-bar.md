@@ -181,7 +181,7 @@ On Windows a drag region is the OS caption: Windows answers the hit test with `H
 
 On macOS the host handles the double-click and does what the user chose for a title bar double-click in System Settings, zoom or minimize. On Linux the host handles it and toggles maximize. With `"maximizable": false` or `"resizable": false`, a double-click does nothing.
 
-If a drag region is not enough, for example on a custom canvas, [`appWindow.startDragging()`](../window-api/start-dragging.md) starts the platform's window move from a `mousedown` handler.
+If a drag region is not enough, for example on a custom canvas, [`appWindow.startDragging()`](../window-api/start-dragging.md) starts the platform's window move from a `pointerdown` handler, for the mouse and, on Windows, a finger alike (a finger's `mousedown` comes only after it lifts from a tap).
 
 ## Size the bar with env() and display-mode
 
@@ -247,11 +247,12 @@ Set it in `sk.config.json` (`"titleBarOverlay": true` or an object), or at run t
 <script setup lang="ts">
 import { ref } from "vue";
 import { appWindow } from "skathi:app";
+import { os } from "skathi:os";
 
 const tabs = ref(["Inbox", "Drafts", "Archive"]);
 const active = ref("Inbox");
 
-if (navigator.platform !== "MacIntel") appWindow.setTitleBarOverlay(true);
+if (os.platform !== "darwin") appWindow.setTitleBarOverlay(true);
 </script>
 
 <template>
@@ -301,11 +302,12 @@ if (navigator.platform !== "MacIntel") appWindow.setTitleBarOverlay(true);
 ```svelte title="TabsTitleBar.svelte"
 <script lang="ts">
   import { appWindow } from "skathi:app";
+  import { os } from "skathi:os";
 
   const tabs = $state(["Inbox", "Drafts", "Archive"]);
   let active = $state("Inbox");
 
-  if (navigator.platform !== "MacIntel") appWindow.setTitleBarOverlay(true);
+  if (os.platform !== "darwin") appWindow.setTitleBarOverlay(true);
 </script>
 
 <div class="shell">

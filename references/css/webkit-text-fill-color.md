@@ -13,6 +13,13 @@ Source: https://skathi.land/css/webkit-text-fill-color/
 
 - Use it with `background-clip: text` for gradient text.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `red` | Supported | 0.2.0 |  |
+| `transparent` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Fill a welcome heading with a gradient

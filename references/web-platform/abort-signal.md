@@ -8,6 +8,22 @@ Source: https://skathi.land/web-platform/abort-signal/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/AbortSignal
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/abort.rs)
+
+## Syntax
+
+```ts
+interface AbortSignal extends EventTarget {
+    readonly aborted: boolean;
+    readonly reason: unknown;
+    onabort: ((ev: Event) => unknown) | null;
+    throwIfAborted(): void;
+}
+new AbortSignal(): AbortSignal
+AbortSignal.abort(reason?: unknown): AbortSignal
+AbortSignal.timeout(milliseconds: number): AbortSignal
+AbortSignal.any(signals: AbortSignal[]): AbortSignal
+```
 
 ## Behavior
 

@@ -9,6 +9,14 @@ Source: https://skathi.land/css/mask-size/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-size
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `contain` | Supported | 0.2.0 |  |
+| `16px 16px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Fit a status glyph inside its badge

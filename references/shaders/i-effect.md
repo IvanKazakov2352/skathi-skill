@@ -1,23 +1,28 @@
 # IEffect
 
-> The interface an effect struct implements: `shade`, and optionally `straightAlpha` and `update`.
+> Implement `shade` to colour a pixel. Override `straightAlpha` for straight-alpha output or `update` to write history.
 
 Source: https://skathi.land/shaders/i-effect/
 
 - Kind: Interface (sk)
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk;
+
 interface IEffect
 {
+    /// Returns the colour for this pixel — PREMULTIPLIED, unless the effect overrides `straightAlpha`.
     float4 shade(EffectInput input);
-    static bool straightAlpha();        // false unless overridden
-    float4 update(EffectInput input);   // [SkHistory]; defaults to shade
-};
+    /// Opt into authoring in STRAIGHT alpha:
+    static bool straightAlpha();
+    /// With `[SkHistory]`: the state to store for this texel, read back next step through `input.history`. Raw: not premultiplied, clamped or covered, kept at 16-bit float precision. Defaults to `shade`.
+    float4 update(EffectInput input);
+}
 ```
 
 ## Behavior

@@ -9,6 +9,13 @@ Source: https://skathi.land/css/font-variant-numeric/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-numeric
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `tabular-nums` | Supported | 0.2.0 |  |
+| `normal` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Keep a call timer's digits from jumping

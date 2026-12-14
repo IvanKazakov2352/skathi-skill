@@ -8,6 +8,7 @@ Source: https://skathi.land/app-api/hotkeys-request-accessibility/
 - Status in Skathi: Partial since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: not planned
 - Skathi only: not part of the web platform. A browser does not have it, and code that uses it fails there.
+- Editions: Desktop only. [Editions](../guides/editions.md)
 
 ## Syntax
 
@@ -28,11 +29,12 @@ Returns: Whether access is granted right now: always `true` on Windows, `false` 
 
 ```ts
 import { appHotkeys } from "skathi:app";
+import { sleep } from "skathi:time";
 
 export async function enableGlobalShortcuts(): Promise<boolean> {
   if (appHotkeys.requestAccessibility()) return appHotkeys.restart();
   for (let i = 0; i < 60; i++) {
-    await new Promise<void>((r) => setTimeout(r, 1000));
+    await sleep(1000);
     if (appHotkeys.status().accessibilityGranted) return appHotkeys.restart();
   }
   return false;

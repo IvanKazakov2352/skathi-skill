@@ -13,6 +13,13 @@ Source: https://skathi.land/css/transform-origin/
 
 - Lengths, percentages and keywords are supported.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `center` | Supported | 0.2.0 |  |
+| `0 0` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Grow a dropdown out of its corner

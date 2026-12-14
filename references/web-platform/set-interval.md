@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/set-interval/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/setInterval
 
+## Syntax
+
+```ts
+setInterval(fn: () => void, ms?: number): number
+```
+
 ## Examples
 
 ### Show a call's elapsed time

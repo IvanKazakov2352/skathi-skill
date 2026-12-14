@@ -9,6 +9,12 @@ Source: https://skathi.land/css/border-image/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-image
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `url(a.png) 10` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: Draw a gradient border

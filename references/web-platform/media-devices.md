@@ -8,6 +8,16 @@ Source: https://skathi.land/web-platform/media-devices/
 - Status in Skathi: Partial since 0.2.0
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/MediaDevices
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/mediadevices.rs)
+
+## Syntax
+
+```ts
+interface MediaDevices extends EventTarget {
+    getUserMedia(constraints?: MediaStreamConstraints): Promise<MediaStream>;
+    enumerateDevices(): Promise<MediaDeviceInfo[]>;
+}
+```
 
 ## Behavior
 
@@ -61,6 +71,27 @@ async function useSpeaker(audio: AudioContext, deviceId: string) {
 ## Limitations
 
 - No camera yet.
+
+## Types
+
+### MediaDeviceInfo
+
+```ts
+interface MediaDeviceInfo {
+    readonly kind: string;
+    readonly deviceId: string;
+    readonly label: string;
+}
+```
+
+### MediaStreamConstraints
+
+```ts
+interface MediaStreamConstraints {
+    audio?: boolean;
+    video?: boolean;
+}
+```
 
 ## Related
 

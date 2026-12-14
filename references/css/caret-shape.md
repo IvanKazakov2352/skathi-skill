@@ -10,6 +10,12 @@ Source: https://skathi.land/css/caret-shape/
 - Experimental on the web.
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-shape
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `block` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - A `caret-shape` declaration is dropped with an advisory, and `CSS.supports()` returns `false` for it.

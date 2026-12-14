@@ -7,19 +7,32 @@ Source: https://skathi.land/shaders/blend-color-dodge/
 - Kind: Struct (sk.blend)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-float4 r = blend<Blend.ColorDodge>(below, above);
-float3 b = Blend.ColorDodge.apply(cb, cs);   // B(Cb, Cs) on straight colours
+import sk.blend;
+
+// Blend
+struct ColorDodge : IBlendMode
+{
+    static float3 apply(float3 below, float3 above);
+}
 ```
 
 ## Behavior
 
 - A backdrop at or below 0 stays 0 and a source at or above 1 gives 1, so no division by zero reaches the result; the result stops at 1, also for an HDR backdrop.
+
+## Examples
+
+### Usage
+
+```slang
+float4 r = blend<Blend.ColorDodge>(below, above);
+float3 b = Blend.ColorDodge.apply(cb, cs);   // B(Cb, Cs) on straight colours
+```
 
 ## Related
 

@@ -30,7 +30,7 @@ Returns: `undefined`. A call the OS refuses changes nothing, without an error.
 - The window is neither raised nor activated.
 - The size is kept at 1 px or more and within the work area.
 - On Windows, the position is clamped into the work area of the monitor the new rectangle lands on, so the window can move to another monitor but not behind the taskbar.
-- On macOS and Linux, the position is not clamped. On macOS, `x` and `y` are relative to the screen the window is on, as `getBounds()` reports them.
+- On macOS and Linux, the position is not clamped.
 - An animated change lays out the content at each intermediate size. Use animate: true for 180 ms with ease-in-out, or provide duration in milliseconds and easing. Move and resize events reflect actual changes during the glide and at its final rectangle. A new bounds request replaces the running glide.
 
 ## Examples

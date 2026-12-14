@@ -41,7 +41,7 @@ export function windowInfo() {
 
 ## Limitations
 
-- On macOS, it is the whole window frame, title bar included, with `x` and `y` relative to the screen the window is on.
+- On macOS, it is the whole window frame, title bar included.
 - On Linux under Wayland, the position is not reported reliably.
 
 ## Related

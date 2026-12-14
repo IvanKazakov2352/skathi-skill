@@ -9,6 +9,12 @@ Source: https://skathi.land/css/forced-color-adjust/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/forced-color-adjust
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Edge cases
 
 - `forced-color-adjust: none` logs an advisory and is not applied; `CSS.supports("forced-color-adjust", "none")` returns `false`.

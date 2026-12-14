@@ -8,6 +8,29 @@ Source: https://skathi.land/web-platform/readable-stream/
 - Status in Skathi: Partial since 0.2.0
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/ReadableStream
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/streams/readable.rs)
+
+## Syntax
+
+```ts
+interface ReadableStream<R = unknown> extends AsyncIterable<R> {
+    getReader(): ReadableStreamDefaultReader<R>;
+    cancel(reason?: unknown): Promise<void>;
+    pipeTo(destination: WritableStream<R>, options?: {
+        preventClose?: boolean;
+        preventAbort?: boolean;
+        preventCancel?: boolean;
+        signal?: AbortSignal;
+    }): Promise<void>;
+    readonly locked: boolean;
+}
+```
+
+## Additional instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `tee`, `pipeThrough` |
 
 ## Behavior
 
@@ -62,6 +85,18 @@ await reader.cancel();
 ## Limitations
 
 - Byte streams are not supported: `type: "bytes"` and `getReader({ mode: "byob" })` throw a `TypeError`. Enqueue `Uint8Array` chunks on a default stream instead.
+
+## Types
+
+### ReadableStreamDefaultReader
+
+```ts
+interface ReadableStreamDefaultReader<R = unknown> {
+    read(): Promise<ReadableStreamReadResult<R>>;
+    cancel(reason?: unknown): Promise<void>;
+    releaseLock(): void;
+}
+```
 
 ## Related
 

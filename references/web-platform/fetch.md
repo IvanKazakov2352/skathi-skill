@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/fetch/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/fetch
 
+## Syntax
+
+```ts
+fetch(input: string | URL, init?: RequestInit): Promise<Response>
+```
+
 ## Behavior
 
 - HTTP/1.1 and HTTP/2, with an HTTP cache and a cookie jar.
@@ -82,6 +88,14 @@ watch(query, async (q) => {
 
 - Response bodies are buffered: `res.body` streams a body that has already arrived in full.
 - A `ReadableStream` body is refused with a `TypeError` by `fetch`, `new Request()` and `new Response()`. Collect the chunks into a `Blob` and send that.
+
+## Types
+
+### RequestInit
+
+```ts
+type RequestInit = Record<string, unknown>;
+```
 
 ## Related
 

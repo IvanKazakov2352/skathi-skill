@@ -9,6 +9,10 @@ Source: https://skathi.land/css/background-clip/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-clip
 
+## Behavior
+
+- Only `text`; the background fills the padding box.
+
 ## Values
 
 | Value | Status | Since | Notes |

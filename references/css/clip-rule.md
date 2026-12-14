@@ -14,6 +14,12 @@ Source: https://skathi.land/css/clip-rule/
 - The SVG renderer reads this property from the element's inline style or a stylesheet inside the SVG. An app stylesheet cannot set it.
 - The SVG presentation attribute `clip-rule` also works.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `nonzero` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: clip a badge to a ring with an attribute

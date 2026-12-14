@@ -1,19 +1,22 @@
 # displace
 
-> The source read at a displaced point: by an offset in pixels, or by a normal's tilt times a depth, as a normal-mapped pane of glass bends it.
+> The source displaced by `offset` pixels: compose with a field (`curl`, noise) or with `refractionOffset` from `sk.light`. 1 read.
 
 Source: https://skathi.land/shaders/displace/
 
 - Kind: Function (sk.sample)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.sample;
+
+/// The source displaced by `offset` pixels: compose with a field (`curl`, noise) or with `refractionOffset` from `sk.light`. 1 read.
 float4 displace<S : ISampler>(S src, float2 px, float2 offset);
+/// The source displaced by a unit normal's tilt times `depth` pixels, as a normal-mapped pane of glass bends it. 1 read, at most `depth` + 1 away.
 float4 displace<S : ISampler>(S src, float2 px, float3 normal, float depth);
 ```
 

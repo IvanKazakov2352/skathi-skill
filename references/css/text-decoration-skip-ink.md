@@ -9,6 +9,10 @@ Source: https://skathi.land/css/text-decoration-skip-ink/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-skip-ink
 
+## Behavior
+
+- The underline is one unbroken line.
+
 ## Values
 
 | Value | Status | Since | Notes |

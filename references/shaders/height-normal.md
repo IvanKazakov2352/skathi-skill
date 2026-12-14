@@ -7,15 +7,20 @@ Source: https://skathi.land/shaders/height-normal/
 - Kind: Function (sk.light)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-interface IHeightField { float height(float2 p); }
+import sk.light;
 
+/// A unit normal of a height field at p by central differences `step` pixels apart (4 calls).
 float3 heightNormal<H : IHeightField>(H field, float2 p, float step = 1.0, float strength = 1.0);
+/// A height function of a point in pixels, for `heightNormal`: a struct with `height`.
+interface IHeightField
+{
+    float height(float2 p);
+}
 ```
 
 | Parameter | Type | Description |

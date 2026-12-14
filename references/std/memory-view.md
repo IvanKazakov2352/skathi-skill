@@ -8,18 +8,23 @@ Source: https://skathi.land/std/memory-view/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { MemoryView } from "skathi:memory";
 
-new MemoryView(source: NativeBuffer | ArrayBuffer, layout: MemoryLayout)
-
-readonly view.length: number
-view.get(index: number): number
-view.set(index: number, value: number): void
-view.copyFrom(values: ArrayLike<number>, start?: number): void
+class MemoryView {
+  constructor(source: NativeBuffer | ArrayBuffer, layout: MemoryLayout);
+  readonly length: number;
+  /** Throws a `RangeError` outside `0 … length - 1`, and a `TypeError` once the memory is freed. */
+  get(index: number): number;
+  /** Converts `value` as a typed array of the type would. */
+  set(index: number, value: number): void;
+  /** Writes `values` to the elements from `start` on, in one call into the host. */
+  copyFrom(values: ArrayLike<number>, start?: number): void;
+}
 ```
 
 | Parameter | Type | Description |

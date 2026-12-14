@@ -4,6 +4,7 @@
 
 Source: https://skathi.land/embedding/shipping/
 
+
 Your exe is yours to package, sign and update. What Skathi needs from you at release time is short: the payload, a place for the profile, and on macOS the main thread.
 
 ## The payload
@@ -193,15 +194,19 @@ rustflags = ["-C", "target-feature=+crt-static"]
 
 With `rust-lld`, which ships with rustc, the crate's build script tells yours to fold identical JavaScriptCore functions the safe way (`/OPT:SAFEICF`), about 5 MB more. With `link.exe` it turns folding off, because folding there breaks `BigInt` and `Symbol`. The full override list, image and audio decoders included, is in the `[profile.release.package]` section of Skathi's own `Cargo.toml`.
 
-More levers, measured on a minimal embedder of 101.4 MB:
+More levers:
 
-| Lever              | Saves  | Costs                                                                        |
-| ------------------ | ------ | ---------------------------------------------------------------------------- |
-| `icu-root` feature | 9.1 MB | `Intl` formats in the root locale unless `icu.skpk` ships beside the payload |
-| no `webgpu`        | 5.3 MB | WebGPU                                                                       |
-| no `audio`         | 5.1 MB | Web Audio                                                                    |
-| no `lottie`        | 2.9 MB | `<lottie>` and `<sk-sticker>`                                                |
-| `no-devtools`      | 1.6 MB | F12 and the devtools protocol                                                |
+**What each lever saves** (MB · higher is better)
+
+| Item | Value |
+| --- | --- |
+| `icu-root` feature, Costs: `Intl` formats in the root locale unless `icu.skpk` ships beside the payload | 9.1 MB |
+| no `webgpu`, Costs: WebGPU | 5.3 MB |
+| no `audio`, Costs: Web Audio | 5.1 MB |
+| no `lottie`, Costs: `<lottie>` and `<sk-sticker>` | 2.9 MB |
+| `no-devtools`, Costs: F12 and the devtools protocol | 1.6 MB |
+
+Measured on a minimal embedder of 101.4 MB.
 
 Every feature, what the app sees without it, and feature sets for common programs: [Features and size](features.md).
 

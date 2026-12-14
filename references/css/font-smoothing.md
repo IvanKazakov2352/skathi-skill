@@ -20,6 +20,14 @@ Source: https://skathi.land/css/font-smoothing/
 - On Linux the values follow the Windows rules, with subpixel text when the GPU supports dual-source blending.
 - On macOS text is always grayscale, as in native apps. `auto` and `subpixel-antialiased` draw it the way AppKit does: CoreGraphics thickens each glyph by an amount its colour selects, light text the most. `antialiased` turns that thickening off, as `-webkit-font-smoothing: antialiased` does in Safari, so text is thinner, light text on a dark ground most of all. With font smoothing turned off in System Settings no text is thickened.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `antialiased` | Supported | 0.2.0 |  |
+| `subpixel-antialiased` | Supported | 0.2.0 |  |
+| `auto` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Grayscale text across the app

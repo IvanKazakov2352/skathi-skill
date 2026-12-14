@@ -8,15 +8,19 @@ Source: https://skathi.land/std/retry-policy/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { RetryPolicy } from "skathi:time";
 
-new RetryPolicy(options: { attempts: number; backoff?: BackoffOptions; retryIf?: (error: unknown) => boolean })
-
-policy.run<T>(run: (attempt: number, signal: AbortSignal) => Promise<T>, signal?: AbortSignal): Promise<T>
+class RetryPolicy {
+  constructor(options: { attempts: number; backoff?: BackoffOptions; retryIf?: (error: unknown) => boolean; });
+  /** Calls `run` with the attempt's number, from 1, and a signal to stop by. Rejects with the last
+error when the attempts run out or `retryIf` says no, and with the signal's reason when it aborts. */
+  run<T>(run: (attempt: number, signal: AbortSignal) => Promise<T>, signal?: AbortSignal): Promise<T>;
+}
 ```
 
 | Parameter | Type | Description |

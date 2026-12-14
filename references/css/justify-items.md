@@ -9,6 +9,13 @@ Source: https://skathi.land/css/justify-items/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/justify-items
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `normal` | Supported | 0.2.0 |  |
+| `center` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Center icons in their grid cells

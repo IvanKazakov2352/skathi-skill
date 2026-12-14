@@ -8,15 +8,39 @@ Source: https://skathi.land/web-platform/keyboard-event/
 - Status in Skathi: Partial since 0.2.0
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/KeyboardEvent
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/uievents.rs)
+
+## Syntax
+
+```ts
+interface KeyboardEvent extends UIEvent {
+    readonly ctrlKey: boolean;
+    readonly shiftKey: boolean;
+    readonly altKey: boolean;
+    readonly metaKey: boolean;
+    readonly key: string;
+    readonly code: string;
+    readonly location: number;
+    readonly repeat: boolean;
+    readonly isComposing: boolean;
+    getModifierState(keyArg: string): boolean;
+}
+new KeyboardEvent(type: string, eventInitDict?: KeyboardEventInit): KeyboardEvent
+```
 
 ## Examples
 
-### Save with Ctrl+S
+### Save with Ctrl+S, ⌘S on a Mac
+
+`e.code` names the physical key, so the shortcut also works on a Cyrillic or AZERTY layout, where `e.key` is another letter. For app shortcuts, [`defineKeymap`](../guides/recipes/keyboard-shortcuts.md) with `"Mod"` does this for you and draws the hint with `SkKbd`.
 
 ```ts
+import { os } from "skathi:os";
+
 export function bindSaveShortcut(save: () => void) {
   const onKey = (e: KeyboardEvent) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+    const mod = os.platform === "darwin" ? e.metaKey : e.ctrlKey;
+    if (mod && e.code === "KeyS") {
       e.preventDefault();
       save();
     }
@@ -50,6 +74,20 @@ const emit = defineEmits<{ close: [] }>();
 
 - Desktop keydown and keyup report the layout's `key`, the physical `code`, and the held modifier flags. `location` distinguishes left (1), right (2), and keypad (3) keys. Other keys use 0. Held keydown events set `repeat`.
 - Legacy `keyCode` and `charCode` are unavailable.
+
+## Types
+
+### KeyboardEventInit
+
+```ts
+interface KeyboardEventInit extends UIEventInit, EventModifierInit {
+    key?: string;
+    code?: string;
+    location?: number;
+    repeat?: boolean;
+    isComposing?: boolean;
+}
+```
 
 ## Related
 

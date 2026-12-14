@@ -13,6 +13,13 @@ Source: https://skathi.land/css/overflow-x/
 
 - Values: `visible`, `hidden`, `clip`, `auto`, `scroll`.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `hidden` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Scroll a wide table sideways

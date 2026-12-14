@@ -13,6 +13,15 @@ Source: https://skathi.land/css/tab-size/
 
 - A number is that many space widths of the tab's font, letter and word spacing included; a length is a fixed distance. Applies to text, `<textarea>` and `<sk-editor>`.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `4` | Supported | 0.8.0 |  |
+| `2.5` | Supported | 0.8.0 |  |
+| `24px` | Supported | 0.8.0 |  |
+| `1em` | Supported | 0.8.0 |  |
+
 ## Examples
 
 ### Indent code with four-space tabs

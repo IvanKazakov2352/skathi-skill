@@ -7,16 +7,25 @@ Source: https://skathi.land/shaders/scene-to-nits/
 - Kind: Function (sk.tone)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-static const float SK_SCRGB_WHITE_NITS = 80.0;          // Windows scRGB
-static const float SK_HDR_REFERENCE_WHITE_NITS = 203.0;  // BT.2408
+import sk.tone;
+
+/// Absolute nits from scene light with SDR white at `sdrWhiteNits` (80 in scRGB, 203 for HDR video). Any sign.
+vector<float, N> sceneToNits<let N : int>(vector<float, N> x, float sdrWhiteNits);
+/// Scalar `sceneToNits`.
 float sceneToNits(float x, float sdrWhiteNits);
-float nitsToScene(float nits, float sdrWhiteNits);       // and vector<float, N> forms
+/// Scene light (1.0 at SDR white) from absolute nits. `sdrWhiteNits` > 0.
+vector<float, N> nitsToScene<let N : int>(vector<float, N> nits, float sdrWhiteNits);
+/// Scalar `nitsToScene`.
+float nitsToScene(float nits, float sdrWhiteNits);
+/// Nits of SDR white in scRGB (Windows HDR): 1.0 is 80 nits.
+static const float SK_SCRGB_WHITE_NITS = 80.0;
+/// Nits of SDR white BT.2408 recommends for HDR video (HDR reference white).
+static const float SK_HDR_REFERENCE_WHITE_NITS = 203.0;
 ```
 
 | Parameter | Type | Description |

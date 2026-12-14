@@ -13,6 +13,14 @@ Source: https://skathi.land/css/flex-flow/
 
 - A half left out resets to its initial value: `flex-flow: wrap` is `row wrap`.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `row wrap` | Supported | 0.4.0 |  |
+| `column` | Supported | 0.4.0 |  |
+| `wrap-reverse` | Supported | 0.4.0 |  |
+
 ## Examples
 
 ### A wrapping row of tags

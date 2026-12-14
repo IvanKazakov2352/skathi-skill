@@ -7,7 +7,14 @@ Source: https://skathi.land/web-platform/navigator-clear-app-badge/
 - Kind: Method (System integration)
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: planned
+- Editions: Desktop only. [Editions](../guides/editions.md)
 - MDN: https://developer.mozilla.org/docs/Web/API/Navigator/clearAppBadge
+
+## Syntax
+
+```ts
+navigator.clearAppBadge(): Promise<void>
+```
 
 ## Behavior
 

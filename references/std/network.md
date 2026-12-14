@@ -8,20 +8,32 @@ Source: https://skathi.land/std/network/
 - Status in Skathi: Partial since 0.7.0
 - Platforms: Windows: supported, macOS: partial, Linux: partial
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. There `network` reads the same state and fires `change`, `online` and `offline` as on the page, and `navigator.connection` is there too. Sockets connect under the same rules, and the ones a worker opened close when it ends. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { network } from "skathi:network";
 
+/** `navigator.onLine`: the OS believes there is a network, not that the internet is reachable. */
 readonly network.online: boolean
-readonly network.internet: "full" | "limited" | "portal" | "none" | "unknown"
-readonly network.type: "ethernet" | "wifi" | "cellular" | "other" | "none" | "unknown"
+/** The OS's own connectivity check; Skathi sends no probe of its own. */
+readonly network.internet: Internet
+readonly network.type: ConnectionType
+/** The connection is billed by use. `null`: the OS cannot tell. */
 readonly network.metered: boolean | null
 readonly network.roaming: boolean | null
 readonly network.overDataLimit: boolean | null
+network.addEventListener<K extends keyof NetworkEvents>(type: K, listener: (event: NetworkEvents[K]) => void, options?: boolean | AddEventListenerOptions): void
+network.addEventListener(type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | AddEventListenerOptions): void
+network.removeEventListener(type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | EventListenerOptions): void
+network.dispatchEvent(event: Event): boolean
 
-network.addEventListener(type: "change" | "online" | "offline", listener: (event: Event) => void): void
+interface NetworkEvents {
+    change: Event;
+    online: Event;
+    offline: Event;
+}
 ```
 
 ## Behavior

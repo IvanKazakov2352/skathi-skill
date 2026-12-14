@@ -10,6 +10,13 @@ Source: https://skathi.land/css/text-decoration-color/
 - Animates: interpolated.
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-color
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `red` | Supported | 0.2.0 |  |
+| `transparent` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Fade a link's underline in on hover

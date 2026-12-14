@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/pointer-event-get-predicted-events/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/PointerEvent/getPredictedEvents
 
+## Syntax
+
+```ts
+PointerEvent.getPredictedEvents(): PointerEvent[]
+```
+
 ## Behavior
 
 - A `pointermove` from a pen or the mouse lists where the pointer is expected after its last reading: up to three predictions, 1/180 s apart, so at most about 17 ms ahead. Each has the predicted position, `movementX`/`movementY` from the one before and the predicted time as `timeStamp`; pressure, tilt and the buttons are the event's own.

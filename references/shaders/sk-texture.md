@@ -7,18 +7,23 @@ Source: https://skathi.land/shaders/sk-texture/
 - Kind: Struct (sk)
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk;
+
 struct SkTexture
 {
-    float2 size;                    // texels; (0, 0) while missing
+    /// The image's size in texels; (0, 0) while it is missing.
+    float2 size;
     bool loaded();
-    float4 sample(float2 uv);       // clamped to the edge
-    float4 sampleRepeat(float2 uv); // repeating
-};
+    /// The image at a 0..1 UV, clamped to its edge texels outside it.
+    float4 sample(float2 uv);
+    /// The image at a UV, repeating outside 0..1.
+    float4 sampleRepeat(float2 uv);
+}
 ```
 
 ## Behavior

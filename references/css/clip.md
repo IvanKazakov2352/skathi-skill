@@ -10,11 +10,17 @@ Source: https://skathi.land/css/clip/
 - Deprecated on the web.
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clip
 
+## Behavior
+
+- Only the empty rect of the visually-hidden idiom.
+
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `rect()` | Partial | 0.2.0 | Only the empty rect of the visually-hidden idiom. |
+| `rect(0, 0, 0, 0)` | Supported | 0.2.0 |  |
+| `rect(0, 10px, 10px, 0)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

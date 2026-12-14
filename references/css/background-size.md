@@ -9,6 +9,13 @@ Source: https://skathi.land/css/background-size/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-size
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `cover` | Supported | 0.2.0 |  |
+| `10px 20px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Fit an album cover without cropping

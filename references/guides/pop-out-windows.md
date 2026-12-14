@@ -136,9 +136,9 @@ function onResize(m: SkWindowMetrics) {
 
 ### In Svelte
 
-A Svelte app imports `SkWindow` from `@skathi-native/runtime/svelte`, as the Svelte tab of each sample does. The props keep their camelCase names (`alwaysOnTop`, `taskbar={false}`), and the events are callback props: `onopen`, `onclose`, `onfocus`, `onblur`, `onresize`, `onshow` and `onhide`. `bind:el`, `bind:windowId`, `bind:width`, `bind:height` and `bind:scale` read the exposed values, and `bind:this` gives an object with `mapFromMain()`.
+The props keep their camelCase names (`alwaysOnTop`, `taskbar={false}`). Events use callback props such as `onresize`, `onmove` and `onclose`. `bind:el`, `bind:windowId`, `bind:width`, `bind:height` and `bind:scale` read the exposed values. `bind:this` gives the component methods `focus()`, `getBounds()` and `mapFromMain()`.
 
-Svelte has no `<Teleport>`. Put the pop-out's content in its children, or mount a component into the root with `mount(Panel, { target: el })` from `@skathi-native/runtime/svelte` once `bind:el` has set `el`, and `unmount` it in `onclose`. That `mount` also unmounts it when the app reloads. A `class` you pass to `<SkWindow>` is not scoped to your component, so style it with `:global()` or wrap the content in an element of your own, as the samples do.
+Svelte has no `<Teleport>`. Put the pop-out's content in its children, or mount a component into the root with `mount(Panel, { target: el })` once `bind:el` has set `el`, and `unmount` it in `onclose`. That `mount` also unmounts it when the app reloads. A `class` you pass to `<SkWindow>` is not scoped to your component, so style it with `:global()` or wrap the content in an element of your own, as the samples do.
 
 ### The @close contract
 
@@ -257,6 +257,7 @@ A palette is a small window that edits the document in the main window. It shoul
 import { ref } from "vue";
 import { SkWindow, type SkWindowBounds } from "@skathi-native/runtime";
 import { appWindow } from "skathi:app";
+import { os } from "skathi:os";
 
 const colors = ["#e5484d", "#f76b15", "#ffc53d", "#30a46c", "#0090ff", "#8e4ec6"];
 const ink = ref("#0090ff");
@@ -264,7 +265,7 @@ const open = ref(false);
 const bounds = ref<SkWindowBounds>({ width: 200, height: 260 });
 
 function showPalette() {
-  if (navigator.platform === "Win32") {
+  if (os.platform !== "linux") {
     const main = appWindow.getBounds();
     bounds.value = { x: main.x + main.width + 8, y: main.y, width: 200, height: 260 };
   }
@@ -323,6 +324,7 @@ function showPalette() {
 <script lang="ts">
   import { SkWindow, type SkWindowBounds } from "@skathi-native/runtime/svelte";
   import { appWindow } from "skathi:app";
+  import { os } from "skathi:os";
 
   const colors = ["#e5484d", "#f76b15", "#ffc53d", "#30a46c", "#0090ff", "#8e4ec6"];
   let ink = $state("#0090ff");
@@ -330,7 +332,7 @@ function showPalette() {
   let bounds = $state<SkWindowBounds>({ width: 200, height: 260 });
 
   function showPalette() {
-    if (navigator.platform === "Win32") {
+    if (os.platform !== "linux") {
       const main = appWindow.getBounds();
       bounds = { x: main.x + main.width + 8, y: main.y, width: 200, height: 260 };
     }
@@ -383,7 +385,7 @@ function showPalette() {
 
 - `activate` is left at `false`, so the palette appears without taking focus, and the caret stays where it was in the main window.
 - `:taskbar="false"` makes the palette an owned window on Windows (no taskbar button, no Alt+Tab entry, always above the main window, and minimized with it) and a child window of the main window on macOS. See [Owned windows](#owned-windows).
-- On Windows the palette opens to the right of the main window. `appWindow.getBounds()` gives the main window's outer rect in CSS px of screen space, the same space as `bounds` when all monitors share one scale. On macOS `getBounds()` is relative to the current screen, so the sample passes only a size outside Windows.
+- The palette opens to the right of the main window. `appWindow.getBounds()` gives the main window's outer rect in CSS px of screen space, the same space as `bounds` when all monitors share one scale. Under Wayland the compositor places windows and the main window's position is unknown, so the sample passes only a size on Linux.
 - Use [`alwaysOnTop`](../window-api/sk-window-always-on-top.md) instead when the palette must stay above other apps' windows too. It does nothing under Wayland.
 
 An inspector is the same pattern with a bigger window and `resizable` left on. Either one can use `chrome="hidden"` and draw a compact caption with `app-region: drag` and `--window-control: close`, as in [Custom title bars](custom-title-bar.md). A pop-out never gets the host's caption buttons or fallback strip. With `chrome="hidden"`, its `env(titlebar-area-*)` always reports x and y 0, the window's width, and the `titleBarHeight` prop.
@@ -404,11 +406,12 @@ The usual host for such content is a transparent, click-through window that cove
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { SkWindow, type SkWindowTarget } from "@skathi-native/runtime";
 import { appWindow } from "skathi:app";
+import { os } from "skathi:os";
 
 type Rect = { x: number; y: number; width: number; height: number };
 type Overlay = { mapFromMain(target: SkWindowTarget | null): Rect | null };
 
-const isWindows = navigator.platform === "Win32";
+const isWindows = os.platform === "win32";
 const tracks = Array.from({ length: 40 }, (_, i) => `Track ${i + 1}`);
 const selected = ref<number | null>(null);
 const list = ref<SkWindowTarget | null>(null);
@@ -513,8 +516,9 @@ onBeforeUnmount(() => {
 <script lang="ts">
   import { SkWindow, type SkWindowExports, type SkWindowRect } from "@skathi-native/runtime/svelte";
   import { appWindow } from "skathi:app";
+  import { os } from "skathi:os";
 
-  const isWindows = navigator.platform === "Win32";
+  const isWindows = os.platform === "win32";
   const tracks = Array.from({ length: 40 }, (_, i) => `Track ${i + 1}`);
   let selected = $state<number | null>(null);
   let list = $state<HTMLElement>();
@@ -613,164 +617,123 @@ onBeforeUnmount(() => {
 - The tip hides when the selected row scrolls out of the list, by comparing the row with the list's own mapped rect.
 - `mapFromMain()` returns `null` before `@open`, after the window closes, and when either element is not painted.
 
-> **Note:** `mapFromMain()` works on Windows and macOS; on Linux it always returns `null`. The sample still mounts the overlay only on Windows, because on macOS and Linux a `cover` window is not made borderless. On macOS, place a small pop-out at the element instead, as the menu below does. On Linux, show the tooltip inside the main window.
+> **Note:** `mapFromMain()` works on Windows and macOS; on Linux it always returns `null`. The sample still mounts the overlay only on Windows, because on macOS and Linux a `cover` window is not made borderless. On macOS, a small pop-out can be placed at the element. On Linux, show the tooltip inside the main window.
 
 ## Menus past the window's edge
 
-A context menu or a dropdown can extend past the main window's edges, as native menus do, when it is a pop-out. It must not take the focus from the main window, it belongs to it, and it opens at the element or the point that was clicked.
+Use `SkContextMenu` for a menu that can extend past its owner's edges. Pass the `contextmenu` event to `open(event, context)` to open at the pointer. The Menu key and Shift+F10 anchor it to the focused element. For a dropdown button, use `open(element, context)` to open under the button. One menu can serve every row in a list. Its slot receives the value from the latest call as `context`.
 
 ```vue title="ContextMenu.vue"
 <script setup lang="ts">
-import { ref } from "vue";
-import { SkWindow, type SkWindowBounds, type SkWindowTarget } from "@skathi-native/runtime";
+import { ref, useTemplateRef } from "vue";
+import {
+  SkContextMenu,
+  SkMenuItem,
+  SkMenuSeparator,
+  SkSubmenu,
+  type SkContextMenuHandle,
+} from "@skathi-native/runtime";
 
-type Rect = { x: number; y: number; width: number; height: number };
-type Menu = { mapFromMain(target: SkWindowTarget | null): Rect | null };
-
-const actions = ["Cut", "Copy", "Paste"];
-const page = ref<SkWindowTarget | null>(null);
-const menu = ref<Menu | null>(null);
-const open = ref(false);
-const last = ref("nothing yet");
-const bounds = ref<SkWindowBounds>({ x: 100, y: 100, width: 160, height: 112 });
-
-function showAt(e: MouseEvent) {
-  const r = menu.value?.mapFromMain(page.value) ?? null;
-  if (!r) return;
-  const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
-  const { x = 0, y = 0 } = bounds.value;
-  bounds.value = { ...bounds.value, x: x + r.x + e.clientX - box.left, y: y + r.y + e.clientY - box.top };
-  open.value = true;
-}
-
-function pick(action: string) {
-  last.value = action;
-  open.value = false;
-}
+const menu = useTemplateRef<SkContextMenuHandle<string>>("menu");
+const files = ["Notes.txt", "Draft.txt"];
+const last = ref("");
 </script>
 
 <template>
-  <main ref="page" class="page" @contextmenu.prevent="showAt" @click="open = false">
-    <p>Right-click anywhere. Last action: {{ last }}.</p>
+  <main class="files">
+    <button
+      v-for="file in files"
+      :key="file"
+      @contextmenu.prevent="menu?.open($event, file)"
+      @click="menu?.open($event.currentTarget as Element, file)"
+    >
+      {{ file }}
+    </button>
+    <output>{{ last }}</output>
   </main>
-  <SkWindow
-    ref="menu"
-    title="Menu"
-    chrome="hidden"
-    backdrop="transparent"
-    :resizable="false"
-    :focusable="false"
-    :taskbar="false"
-    :visible="open"
-    :bounds="bounds"
-  >
-    <div class="menu">
-      <div v-for="a in actions" :key="a" class="item" @click="pick(a)">{{ a }}</div>
-    </div>
-  </SkWindow>
+  <SkContextMenu ref="menu" v-slot="{ context: file }" aria-label="File actions" backdrop="acrylic">
+    <SkMenuItem @select="last = 'Opened ' + file">Open</SkMenuItem>
+    <SkMenuItem disabled>Rename</SkMenuItem>
+    <SkMenuSeparator />
+    <SkSubmenu label="Copy">
+      <SkMenuItem @select="last = 'Copied ' + file">File name</SkMenuItem>
+    </SkSubmenu>
+  </SkContextMenu>
 </template>
 
 <style>
-.page {
-  height: 100%;
-  padding: 24px;
-}
-.menu {
+.files {
   display: flex;
   flex-direction: column;
-  padding: 4px;
-  border-radius: 8px;
-  background: #1b1b1bf0;
-  color: #ffffff;
-}
-.item {
-  padding: 6px 12px;
-  border-radius: 4px;
-}
-.item:hover {
-  background: #0090ff;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
 }
 </style>
 ```
 
 ```svelte title="ContextMenu.svelte"
 <script lang="ts">
-  import { SkWindow, type SkWindowBounds, type SkWindowExports } from "@skathi-native/runtime/svelte";
-
-  const actions = ["Cut", "Copy", "Paste"];
-  let page = $state<HTMLElement>();
-  let menu = $state<SkWindowExports>();
-  let open = $state(false);
-  let last = $state("nothing yet");
-  let bounds = $state<SkWindowBounds>({ x: 100, y: 100, width: 160, height: 112 });
-
-  function showAt(e: MouseEvent) {
-    e.preventDefault();
-    const r = menu?.mapFromMain(page) ?? null;
-    if (!r || !page) return;
-    const box = page.getBoundingClientRect();
-    const { x = 0, y = 0 } = bounds;
-    bounds = { ...bounds, x: x + r.x + e.clientX - box.left, y: y + r.y + e.clientY - box.top };
-    open = true;
-  }
-
-  function pick(action: string) {
-    last = action;
-    open = false;
-  }
+  import {
+    SkContextMenu,
+    SkMenuItem,
+    SkMenuSeparator,
+    SkSubmenu,
+    type SkContextMenuHandle,
+  } from "@skathi-native/runtime/svelte";
+  let menu: SkContextMenuHandle<string> | undefined = $state();
+  const files = ["Notes.txt", "Draft.txt"];
+  let last = $state("");
 </script>
 
-<svelte:window oncontextmenu={showAt} onclick={() => (open = false)} />
-
-<main bind:this={page} class="page">
-  <p>Right-click anywhere. Last action: {last}.</p>
+<main class="files">
+  {#each files as file (file)}
+    <button oncontextmenu={(e) => menu?.open(e, file)} onclick={(e) => menu?.open(e.currentTarget, file)}>{file}</button
+    >
+  {/each}
+  <output>{last}</output>
 </main>
-<SkWindow
-  bind:this={menu}
-  title="Menu"
-  chrome="hidden"
-  backdrop="transparent"
-  resizable={false}
-  focusable={false}
-  taskbar={false}
-  visible={open}
-  {bounds}
->
-  <div class="menu">
-    {#each actions as a (a)}
-      <button class="item" onclick={() => pick(a)}>{a}</button>
-    {/each}
-  </div>
-</SkWindow>
+<SkContextMenu bind:this={menu} aria-label="File actions" backdrop="acrylic">
+  {#snippet children({ context: file })}
+    <SkMenuItem onselect={() => (last = "Opened " + file)}>Open</SkMenuItem>
+    <SkMenuItem disabled>Rename</SkMenuItem>
+    <SkMenuSeparator />
+    <SkSubmenu label="Copy">
+      <SkMenuItem onselect={() => (last = "Copied " + file)}>File name</SkMenuItem>
+    </SkSubmenu>
+  {/snippet}
+</SkContextMenu>
 
 <style>
-  .page {
-    height: 100%;
-    padding: 24px;
-  }
-  .menu {
+  .files {
     display: flex;
     flex-direction: column;
-    padding: 4px;
-    border-radius: 8px;
-    background: #1b1b1bf0;
-    color: #ffffff;
-  }
-  .item {
-    padding: 6px 12px;
-    border-radius: 4px;
-    text-align: left;
-  }
-  .item:hover {
-    background: #0090ff;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px;
   }
 </style>
 ```
 
-- `:focusable="false"`: a click in the menu reaches it, while the main window stays the active one and gets no `blur`. Keys keep going to the main window, so handle arrows, Enter and Escape there and route them to the menu.
-- `:taskbar="false"`: the menu belongs to the main window. See [Owned windows](#owned-windows) for how that differs between Windows and macOS.
-- The menu is created once, hidden, and kept warm. `mapFromMain(page)` tells where the page is in the menu's own coordinates, so adding it, and the click's offset in the page, to the menu's current `bounds` position puts the menu's corner at the click. It works while the menu is hidden.
-- On macOS, a `:focusable="false"` pop-out with `chrome="hidden"` has no traffic lights.
+To open at a saved point, call `open({ x, y }, context)` with client coordinates in CSS pixels. They belong to the main window by default. Pass `{ x, y, owner: element }` to use the coordinates of the window containing that element. For an element anchor, `placement="above"` opens the menu above the element when there is room. The default is `"below"`.
+
+Use `SkMenuItem` for an action, `SkMenuSeparator` to group commands and `SkSubmenu` for another level. Items accept ordinary component content. Selecting an enabled item runs its `select` handler and closes the menu. Up and Down move between enabled items, Right opens a submenu, and Left or Escape returns to its parent. Escape at the top level, an outside press, or `close()` dismisses the menu.
+
+By default (`aim="wedge"`), the trigger stays highlighted as you move diagonally across neighboring rows into its open submenu, even if you pause or make a small correction along the way. Turn away to highlight another row, or click it to act immediately.
+
+The `aim` prop on the root `SkContextMenu` chooses that behavior, and submenus inherit it:
+
+- `"wedge"` (the default) holds the submenu while the pointer stays inside the region between its approach along the trigger and the submenu's near edge, however long it rests there.
+- `"motion"` holds it only while the pointer moves toward the submenu's near edge. A step onto another row, or a pause of about 75 ms on one, gives that row the highlight and its submenu. A fast vertical pass over the rows opens nothing until the pointer stops or lingers on one row.
+- `"none"` always gives the row under the pointer the highlight.
+
+The arrow keys also visit enabled `menuitemcheckbox` and `menuitemradio` rows. Mark a custom control's row with `data-sk-menu-row` to include it. Left and Right step an enabled range input on that row. For custom handling, listen on the row for the cancelable `menukeydown` keyboard event and call `preventDefault()` for the keys you handle. It carries Left, Right, Space and Enter. The owner window keeps keyboard focus and receives keys the menu leaves unhandled, including Space and Enter before a row is active.
+
+To inspect that movement, enable `debugAim` on the root `SkContextMenu` (Vue `<SkContextMenu debug-aim>`, Svelte `<SkContextMenu debugAim>`). The parent menu draws the hit-tested region in blue (with `aim="motion"`, only the trace) and traces the pointer. Green means a neighboring row yielded to the submenu. A red × marks the most recent sample that released it and stays visible even if another submenu opens. Closing the parent clears the trace. This overlay is off by default.
+
+Each level uses an owned popup that keeps the opening window active. The native host positions it in the monitor's work area. A submenu opens against the parent menu's outer edge, its first row level with the trigger, and flips to the other side at the edge of the work area. Wayland delegates placement to the compositor. If the host cannot open or place a native popup, Skathi draws subsequent menus inside the opening window for the rest of the session. The default `backdrop="acrylic"` uses the Windows system material, behind-window blur on macOS, and an opaque background on Linux. Use the `.sk-context-menu`, `.sk-menu-item` and `.sk-menu-separator` classes to style the menu.
+
+An open menu updates its `backdrop`, `corner` and `shadow` props live. Submenus inherit each setting unless they supply their own value. The default `corner="round"` preserves the usual menu shape. Windows accepts the DWM preferences `"system"`, `"none"`, `"small"` and `"round"` and controls its own shadow. On macOS, `shadow={false}` removes the panel shadow. The small and round corner settings clip its content to 4 and 8 points respectively. AppKit controls the outer window contour. Linux leaves native window decorations to the compositor.
 
 ## Click-through overlays
 
@@ -790,8 +753,9 @@ An overlay draws over the desktop, on top of other apps, without getting in the 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from "vue";
 import { SkWindow } from "@skathi-native/runtime";
+import { os } from "skathi:os";
 
-const isWindows = navigator.platform === "Win32";
+const isWindows = os.platform === "win32";
 const total = 10;
 const left = ref(0);
 let timer = 0;
@@ -867,8 +831,9 @@ const ring = computed(() => `conic-gradient(#0090ff ${(left.value / total) * 360
 ```svelte title="BreakOverlay.svelte"
 <script lang="ts">
   import { SkWindow } from "@skathi-native/runtime/svelte";
+  import { os } from "skathi:os";
 
-  const isWindows = navigator.platform === "Win32";
+  const isWindows = os.platform === "win32";
   const total = 10;
   let left = $state(0);
   let timer = 0;
@@ -964,6 +929,8 @@ On macOS it is a child window of the main window while it is shown. It stays abo
 That suits palettes, inspectors, find bars and menus. It is the only owner relationship Skathi has. Pop-outs are otherwise siblings: a `<SkWindow>` nested inside another is flattened to a sibling window, with an advisory. `taskbar` is creation-time, and on Linux it does nothing.
 
 ## Focus
+
+Call [`focus()`](../window-api/sk-window-focus.md) on the component ref to raise a visible, focusable pop-out without hiding and showing it.
 
 Focus is per window. An `<input>` in a pop-out holds the focus in that window while the main window keeps its own focused element.
 
@@ -1136,13 +1103,15 @@ All `<SkWindow>` numbers are CSS px. A few rules decide where a pop-out lands:
 
 - **With `x` and `y` in `bounds`**, the window opens there. `bounds` is the client area, and both `x` and `y` must be given. They are CSS px at the main window's scale; on Windows the pop-out opens on the monitor they fall on, also one other than the primary.
 - **Without them**, the pop-out opens centered on the main window's monitor, whether it opens visible or hidden. To open next to the main window, compute `x` and `y` from `appWindow.getBounds()`, as the palette sample does.
-- **Live `bounds` changes** convert the position and the size with the main window's scale. On Windows, with the pop-out on a monitor at another scale, a live `width` or `height` is off by the ratio of the two scales.
+- **Live `bounds` changes** use the main window's scale for position and size. On Windows this lets you save the client rectangle and reopen it on a display with a different scale. The pop-out's own viewport dimensions use its display's scale.
 - **`cover="monitor"`** covers the main window's monitor. `monitor` picks another by its index in the Windows display enumeration. That index is not the same as an index into `screen` or any other API. An index with no monitor behind it falls back to the main window's monitor with an advisory, and changing `monitor` moves a shown cover window live.
 - **`mapFromMain()`** maps through screen coordinates, so a tooltip overlay on one monitor can track an element of a main window on another.
 
-There is no list of displays: `window.getScreenDetails` is not defined. [`screen`](../window-api/screen.md) describes the main window's display, and `screen.isExtended` tells you whether there is more than one.
+[`window.getScreenDetails()`](../window-api/get-screen-details.md) lists the displays in the coordinates of `appWindow.getBounds()`, and [`screen`](../window-api/screen.md) describes the main window's display.
 
 ## Platform support
+
+On Windows 11, [`corner`](../window-api/sk-window-corner.md) selects the DWM frame preference (`system`, `none`, `small`, or `round`). Monitor-cover windows stay square. On macOS, [`shadow`](../window-api/sk-window-shadow.md) controls the AppKit window shadow. Both properties apply live where supported.
 
 | Feature                                               | Windows   | macOS                              | Linux                                          |
 | ----------------------------------------------------- | --------- | ---------------------------------- | ---------------------------------------------- |
@@ -1161,7 +1130,7 @@ There is no list of displays: `window.getScreenDetails` is not defined. [`screen
 | `monitor`                                             | Supported | No-op                              | No-op                                          |
 | `mapFromMain()`                                       | Supported | Supported                          | Returns `null`                                 |
 
-For code that must run everywhere, open and close with `v-if` or `{#if}` and keep the Windows-only props behind a platform check, as the samples above do with `navigator.platform`.
+For code that must run everywhere, open and close with `v-if` or `{#if}` and keep the Windows-only props behind a platform check, as the samples above do with [`os.platform`](../std/os.md) from `skathi:os`.
 
 ## Pitfalls
 
@@ -1169,7 +1138,7 @@ For code that must run everywhere, open and close with `v-if` or `{#if}` and kee
 - **Changing a creation-time prop.** `chrome`, `resizable`, `cover`, `taskbar`, `focusable` and `lowLatencySurface` print an advisory and keep their first value. Remount with a new `:key` (`{#key}` in Svelte).
 - **Calling `matchMedia()` for the pop-out.** It answers for the main window. Use CSS `@media`, or the pop-out's `@resize` and exposed `width`.
 - **Popping out the same node twice.** A second `<SkWindow>` on a node that is already popped out is refused.
-- **No position getter.** You can set `bounds`, but nothing reports where the user moved the pop-out. Only its size comes back, through `@resize`.
+- **Saving a window's position.** Read [`getBounds()`](../window-api/sk-window-get-bounds.md) or listen to [`@move`](../window-api/sk-window-event-move.md) (`onmove` in Svelte). Both return the client rectangle in the CSS px that `bounds` accepts. Wayland keeps screen positions private, so the getter returns `null` there and no move event fires.
 - **Unit tests.** In the unit-test harness the host functions are missing and mounting `<SkWindow>` throws. Stub the component in tests.
 
 ## See also

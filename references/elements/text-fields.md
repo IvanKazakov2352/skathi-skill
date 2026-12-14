@@ -258,7 +258,44 @@ A `<textarea>` is the same editor with several lines. Its initial value comes fr
 
 `minlength`, `pattern`, `min`, `max`, `step` and `required` are reflected as properties but not enforced, and no constraint validation runs: there is no `checkValidity()` or `validity`, and a form's `submit` fires whatever the fields hold.
 
-`autofocus` does nothing. `cols` and `wrap` are ignored: a textarea always wraps lines to its width. `spellcheck`, `autocorrect`, `autocapitalize`, `enterkeyhint` and `inputmode` are passed to the platform's text input, which ignores them on desktop: there is no spell-check underline.
+`autofocus` does nothing. `cols` and `wrap` are ignored: a textarea always wraps lines to its width. `spellcheck`, `autocorrect`, `autocapitalize` and `enterkeyhint` are passed to the platform's text input, which ignores them on desktop (Wayland hands the first three to the on-screen keyboard, below): there is no spell-check underline. `inputmode` and `virtualkeyboardpolicy` are for the touch keyboard, below.
+
+## Touch keyboard
+
+On a Windows touch screen, tapping a field with a finger or pen brings up the touch keyboard, and moving focus away from editable content puts it away, as in Chrome. Clicking with the mouse or calling `focus()` from script does not bring it up. A tap whose `touchend` the page cancels still brings it up when the tap moved the focus into a field. Windows has the last word: by default it shows nothing while a hardware keyboard is attached, following the user's touch keyboard setting. The host never takes focus from another window for it. Like Chrome, it asks Windows 10 version 1803 or later; on earlier versions the keyboard is not raised for you.
+
+A field gets the input scopes of its `type` and of its [`inputmode`](../web-platform/inputmode.md), as in Chrome. The layout follows them:
+
+| `inputmode`        | Or `type`  | Windows input scope                | Wayland content purpose |
+| ------------------ | ---------- | ---------------------------------- | ----------------------- |
+| `decimal`          | `number`   | `IS_NUMBER`                        | `number`                |
+| `numeric`          |            | `IS_DIGITS`                        | `digits`                |
+| `tel`              | `tel`      | `IS_TELEPHONE_FULLTELEPHONENUMBER` | `phone`                 |
+| `search`           | `search`   | `IS_SEARCH`                        | `normal`                |
+| `email`            | `email`    | `IS_EMAIL_SMTPEMAILADDRESS`        | `email`                 |
+| `url`              | `url`      | `IS_URL`                           | `url`                   |
+|                    | `password` | `IS_PRIVATE`                       | `password`              |
+| `text`, or nothing |            | `IS_DEFAULT`                       | `normal`                |
+
+So `<input type="password" inputmode="numeric">` gets `IS_PRIVATE` and `IS_DIGITS` on Windows, and `pin` under Wayland. The scopes are set on every Windows machine, touch screen or not, and Microsoft's Chinese, Japanese and Korean IMEs switch to direct input in an email, URL, number, telephone or password field, as they do in Chrome. When focus moves on, the window goes back to `IS_DEFAULT`.
+
+`inputmode="none"` keeps the keyboard away, for a field with its own keypad; setting it on the focused field puts the keyboard away. `virtualkeyboardpolicy="manual"` hands it to the page: a tap does not bring the keyboard up, [`navigator.virtualKeyboard`](../web-platform/virtual-keyboard.md)`.show()` and `.hide()` do. With pop-out windows, each window acts on them for its own focused field. When the keyboard covers the focused field, the field is scrolled up above it. Show and hide calls are spaced 300 ms apart as in Chrome, and a hide waits that long, so focus moving from one field to another through a button keeps the keyboard up.
+
+```vue
+<script setup lang="ts">
+const showKeyboard = () => navigator.virtualKeyboard.show();
+</script>
+
+<template>
+  <input inputmode="decimal" placeholder="Amount" />
+  <input type="email" />
+  <input virtualkeyboardpolicy="manual" @dblclick="showKeyboard" />
+</template>
+```
+
+On Linux under Wayland, the on-screen keyboard is the compositor's, raised through text-input-v3 while a field has focus; the compositor decides whether it appears (GNOME, for one, shows it after touch input). The field's purpose goes with it, from the table above, its `inputmode` (even `text`) winning over its `type`; `spellcheck`, `autocorrect` and `autocapitalize` become the protocol's hints (no casing in url, email and password fields), a `<textarea>` is marked multiline, and a password hidden and sensitive. A tap that asks for the keyboard, or `navigator.virtualKeyboard.show()`, sends `show_input_panel` where the compositor has text-input-v3 version 2, and enables text input again on version 1, which is what such compositors watch for, also right after the tap focused the field; `hide()` and `inputmode="none"` send `hide_input_panel` on version 2 and do nothing on version 1. While the keyboard is up, focus leaving editable content puts it away after 300 ms, so a button between two fields keeps it. A composition under way with a physical keyboard's input method is never reset for a show. No protocol tells the page where the keyboard is, so `boundingRect` stays empty there and covered fields are not scrolled up. X11 has no on-screen keyboard support.
+
+macOS has no touch keyboard.
 
 ## Keys
 

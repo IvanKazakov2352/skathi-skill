@@ -22,6 +22,9 @@ Source: https://skathi.land/css/aspect-ratio/
 | `<ratio>` | Supported | 0.2.0 | A number or a pair such as `16 / 9` sets the preferred ratio when a dimension is automatic. |
 | `auto` | Supported | 0.4.0 | Undoes an earlier ratio; a replaced element keeps its natural ratio. |
 | `auto <ratio>` | Supported | 0.4.0 | `<img>`, `<video>`, `<canvas>` and Lottie stickers keep their natural ratio; any other box takes the ratio. |
+| `1 / 1` | Supported | 0.2.0 |  |
+| `1.5` | Supported | 0.2.0 |  |
+| `auto 16 / 9` | Supported | 0.2.0 |  |
 
 ## Examples
 

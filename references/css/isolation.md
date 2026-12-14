@@ -9,6 +9,13 @@ Source: https://skathi.land/css/isolation/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/isolation
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `isolate` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Keep a card's badge under an open menu

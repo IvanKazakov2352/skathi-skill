@@ -1,22 +1,20 @@
 # [SkEffect]
 
-> Names the effect: `[SkEffect("ripple")]` is `--shading: ripple(...)` in CSS.
+> The CSS function name: `[SkEffect("ripple")]` -> `--shading: ripple(...)`. Required, exactly once, on the effect struct.
 
 Source: https://skathi.land/shaders/sk-effect/
 
 - Kind: Attribute (sk)
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
-[SkEffect("ripple")]
-struct Ripple : IEffect
-{
-    float4 shade(EffectInput input) { ... }
-};
+import sk;
+
+[SkEffect(string name)]
 ```
 
 | Parameter | Type | Description |
@@ -30,6 +28,16 @@ struct Ripple : IEffect
 - An app effect cannot take the name of a built-in (`frost`, `noise`, `glow`) or of another app effect.
 
 ## Examples
+
+### Usage
+
+```slang
+[SkEffect("ripple")]
+struct Ripple : IEffect
+{
+    float4 shade(EffectInput input) { ... }
+};
+```
 
 ### The smallest effect
 

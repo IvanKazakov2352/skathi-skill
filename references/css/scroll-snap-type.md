@@ -24,6 +24,9 @@ Source: https://skathi.land/css/scroll-snap-type/
 | `x, y, block, inline, both` | Supported | 0.4.0 |  |
 | `mandatory` | Supported | 0.4.0 |  |
 | `proximity` | Supported | 0.4.0 | Snaps within a third of the snapport of a snap position. |
+| `none` | Supported | 0.4.0 |  |
+| `x mandatory` | Supported | 0.4.0 |  |
+| `both proximity` | Supported | 0.4.0 |  |
 
 ## Examples
 
@@ -60,6 +63,7 @@ Source: https://skathi.land/css/scroll-snap-type/
 - A snap area longer than the snapport can be scrolled through freely; the container snaps again past its edges.
 - With `mandatory`, the container snaps on its first layout too.
 - A snap glide uses the same curve as `scrollTo({ behavior: "smooth" })`, and the user scrolling again stops it.
+- A finger pan snaps when the finger lifts. A fling is aimed at the snap position nearest to where it would have stopped, the end of the box included, and starts at the speed that coasts exactly there, so a nearer position makes a slower, shorter fling; when that position is behind the fling, the box glides there instead. A finger touching down anywhere in the window stops a fling or a snap glide a touch started; a `scrollTo()` or `scrollIntoView()` glide goes on.
 
 ## Limitations
 

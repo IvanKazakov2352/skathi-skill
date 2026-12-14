@@ -1,25 +1,32 @@
 # Simplex
 
-> Simplex noise in 2D and 3D: fewer corners than Perlin, no axis-aligned artefacts, analytic derivatives, and flow noise that swirls in place.
+> Simplex noise (Perlin 2001) on a triangle (2D) or tetrahedron (3D) lattice: fewer corners than Perlin's, no axis-aligned artefacts. 2D: 3 corners, 6 `pcg`; 3D: 4 corners, 12. Range [-1, 1].
 
 Source: https://skathi.land/shaders/simplex/
 
 - Kind: Struct (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.noise;
+
 struct Simplex : INoise, INoise3
 {
+    /// Simplex noise at p, in [-1, 1].
     static float at(float2 p);
+    /// (value, d/dx, d/dy), analytic.
     static float3 derivatives(float2 p);
+    /// Flow noise (Perlin and Neyret): simplex noise whose gradients turn by `angle` radians, half of them each way, so the pattern swirls in place. Periodic in `angle` over 2π.
     static float flow(float2 p, float angle);
+    /// (value, d/dx, d/dy) of `flow`.
     static float3 flowDerivatives(float2 p, float angle);
+    /// 3D simplex noise at p, in [-1, 1].
     static float at(float3 p);
+    /// (value, d/dx, d/dy, d/dz), analytic.
     static float4 derivatives(float3 p);
 }
 ```

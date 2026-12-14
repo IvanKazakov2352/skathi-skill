@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/pointer-event-get-coalesced-events/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/PointerEvent/getCoalescedEvents
 
+## Syntax
+
+```ts
+PointerEvent.getCoalescedEvents(): PointerEvent[]
+```
+
 ## Behavior
 
 - Moves are delivered once a frame. The readings since the last one each come back as a `PointerEvent` with its own position, pressure, tilt, `movementX`/`movementY` and `offsetX`/`offsetY`; the last one matches the event itself.

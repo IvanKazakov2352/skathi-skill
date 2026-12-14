@@ -9,6 +9,13 @@ Source: https://skathi.land/css/word-spacing/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/word-spacing
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `normal` | Supported | 0.2.0 |  |
+| `2px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Loosen the words of a tracked-out banner

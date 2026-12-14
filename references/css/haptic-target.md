@@ -12,3 +12,12 @@ Source: https://skathi.land/css/haptic-target/
 ## Behavior
 
 - auto follows the interaction. For keyboard activation the platform selects the current device. mouse includes touchpads.
+- Defaults to the interaction device. Mouse includes touchpads.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.6.0 |  |
+| `pen` | Supported | 0.6.0 |  |
+| `mouse` | Supported | 0.6.0 |  |

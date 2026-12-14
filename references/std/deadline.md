@@ -8,18 +8,24 @@ Source: https://skathi.land/std/deadline/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/time.rs)
 
 ## Syntax
 
 ```ts
 import { Deadline } from "skathi:time";
 
+export interface Deadline {
+    /** Aborts with a `TimeoutError` when the deadline passes; pass it to `fetch` and the like. */
+    readonly signal: AbortSignal;
+    /** Milliseconds left, 0 once passed. */
+    remaining(): number;
+    expired(): boolean;
+    /** Throws a `TimeoutError` `DOMException` once passed. */
+    throwIfExpired(): void;
+}
 Deadline.after(time: number | TimeSpan): Deadline
-
-readonly deadline.signal: AbortSignal
-deadline.remaining(): number
-deadline.expired(): boolean
-deadline.throwIfExpired(): void
 ```
 
 ## Behavior
@@ -53,13 +59,13 @@ export async function loadProfile(id: string): Promise<{ user: unknown; avatar: 
 ### What a passed deadline reports
 
 ```ts
-import { Deadline } from "skathi:time";
+import { Deadline, sleep } from "skathi:time";
 
 const deadline = Deadline.after(40);
 deadline.expired(); // false
 deadline.signal.aborted; // false
 
-await new Promise((resolve) => setTimeout(resolve, 80));
+await sleep(80);
 
 deadline.expired(); // true
 deadline.remaining(); // 0

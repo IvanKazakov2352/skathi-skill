@@ -7,15 +7,25 @@ Source: https://skathi.land/shaders/tone-soft-clip/
 - Kind: Function (sk.tone)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.tone;
+
+/// Identity up to `knee`, then an exponential roll-off that meets it with slope 1 and approaches `limit` without reaching it. Below `knee` any sign passes through. With `limit` <= `knee` it is `min(x, limit)`.
 float softClip(float x, float knee, float limit);
-vector<float, N> softClip(vector<float, N> x, float knee, float limit);
-SoftClip(float knee, float limit);   // the same as an ITone
+/// Per component `softClip`.
+vector<float, N> softClip<let N : int>(vector<float, N> x, float knee, float limit);
+/// `softClip` as a tone curve.
+struct SoftClip : ITone
+{
+    float knee;
+    float limit;
+    __init(float knee, float limit);
+    float at(float x);
+}
 ```
 
 | Parameter | Type | Description |

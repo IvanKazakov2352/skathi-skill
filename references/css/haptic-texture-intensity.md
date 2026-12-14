@@ -12,3 +12,11 @@ Source: https://skathi.land/css/haptic-texture-intensity/
 ## Behavior
 
 - Defaults to one. Zero is silent. Positive values scale on pens with adjustable intensity.
+- Strength of the pen texture on devices that support intensity.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.6.0 |  |
+| `0.35` | Supported | 0.6.0 |  |

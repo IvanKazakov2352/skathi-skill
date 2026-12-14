@@ -1,18 +1,19 @@
 # sk_clamp_extended
 
-> A premultiplied colour made valid for a half-float frame: alpha clamped to 0..1, rgb to 0..`alpha * headroom`.
+> `sk_clamp_premultiplied` for a half-float frame, where rgb above alpha is light above SDR white that the HDR output pass shows as such: rgb is cut at `alpha * headroom` (sRGB-encoded) instead, and at the largest half float.
 
 Source: https://skathi.land/shaders/sk-clamp-extended/
 
 - Kind: Function (sk)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk;
+
 float4 sk_clamp_extended(float4 color, float headroom);
 ```
 

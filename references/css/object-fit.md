@@ -9,6 +9,13 @@ Source: https://skathi.land/css/object-fit/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-fit
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `cover` | Supported | 0.2.0 |  |
+| `contain` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Crop avatars to a circle

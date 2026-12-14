@@ -9,6 +9,18 @@ Source: https://skathi.land/css/hyphens/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphens
 
+## Behavior
+
+- `auto` breaks only at soft hyphens.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `manual` | Supported | 0.2.0 |  |
+| `auto` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Let a long German label break at a soft hyphen

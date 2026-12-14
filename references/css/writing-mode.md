@@ -13,6 +13,13 @@ Source: https://skathi.land/css/writing-mode/
 
 - SVG text supports vertical writing with `vertical-rl` and `vertical-lr`.
 - The SVG renderer reads this property from the element's inline style or a stylesheet inside the SVG. An app stylesheet cannot set it.
+- Horizontal text only.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `vertical-rl` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Edge cases
 

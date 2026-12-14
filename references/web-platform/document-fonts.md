@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/document-fonts/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Document/fonts
 
+## Syntax
+
+```ts
+readonly document.fonts: FontFaceSet
+```
+
 ## Examples
 
 ### Measure text only after the fonts are in

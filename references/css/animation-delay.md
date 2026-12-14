@@ -14,6 +14,8 @@ Source: https://skathi.land/css/animation-delay/
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `negative values` | Supported | 0.3.0 | The animation starts part-way through. |
+| `1s` | Supported | 0.2.0 |  |
+| `-1s` | Supported | 0.2.0 |  |
 
 ## Examples
 

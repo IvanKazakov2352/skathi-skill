@@ -9,6 +9,17 @@ Source: https://skathi.land/css/font-width/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-width
 
+## Behavior
+
+- `font-stretch` under its new name.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `condensed` | Supported | 0.2.0 |  |
+| `75%` | Supported | 0.2.0 |  |
+
 ## Edge cases
 
 - `font-width` and `font-stretch` set the same value; `getComputedStyle` reports both as a percentage.

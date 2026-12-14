@@ -8,6 +8,13 @@ Source: https://skathi.land/web-platform/subtle-crypto/
 - Status in Skathi: Partial since 0.2.0
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/SubtleCrypto
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/crypto.rs)
+
+## Instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `digest` |
 
 ## Behavior
 
@@ -18,9 +25,10 @@ Source: https://skathi.land/web-platform/subtle-crypto/
 ### Hash a file to find duplicates
 
 ```ts
+import { Hex } from "skathi:encoding";
+
 async function sha256Hex(data: BufferSource): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+  return Hex.encode(await crypto.subtle.digest("SHA-256", data));
 }
 
 const id = await sha256Hex(await file.arrayBuffer());

@@ -8,6 +8,24 @@ Source: https://skathi.land/web-platform/intersection-observer/
 - Status in Skathi: Partial since 0.2.0
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/API/IntersectionObserver
+- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/dom.rs)
+
+## Syntax
+
+```ts
+interface IntersectionObserver {
+    observe(target: Element): void;
+    unobserve(target: Element): void;
+    disconnect(): void;
+}
+new IntersectionObserver(callback: IntersectionObserverCallback): IntersectionObserver
+```
+
+## Additional instance members
+
+| Kind | Members |
+| --- | --- |
+| Methods | `takeRecords` |
 
 ## Behavior
 
@@ -52,6 +70,14 @@ onBeforeUnmount(() => observer?.disconnect());
 ## Limitations
 
 - Only the `root` clips: a target scrolled out of an inner scroll container but still inside the window reads as intersecting. Pass that container as `root`.
+
+## Types
+
+### IntersectionObserverCallback
+
+```ts
+type IntersectionObserverCallback = (entries: IntersectionObserverEntry[], observer: IntersectionObserver) => void;
+```
 
 ## Related
 

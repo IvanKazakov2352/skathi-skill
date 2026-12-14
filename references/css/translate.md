@@ -10,6 +10,19 @@ Source: https://skathi.land/css/translate/
 - Animates: interpolated.
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/translate
 
+## Behavior
+
+- X and Y axes.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.7.0 |  |
+| `10px` | Supported | 0.7.0 |  |
+| `10% 2px` | Supported | 0.7.0 |  |
+| `10px 10px 5px` | Unsupported | 0.7.0 | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: Slide a drawer in with transform

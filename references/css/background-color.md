@@ -14,6 +14,13 @@ Source: https://skathi.land/css/background-color/
 
 - Several layers are supported.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `red` | Supported | 0.2.0 |  |
+| `transparent` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Highlight the selected row in a list

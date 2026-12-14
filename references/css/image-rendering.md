@@ -14,6 +14,7 @@ Source: https://skathi.land/css/image-rendering/
 - Native surfaces use bounded Catmull–Rom for enlargement with `auto` and nearest-neighbour with `pixelated`.
 - A `<canvas>` is scaled with bilinear filtering, and with nearest-neighbour under `pixelated`.
 - A stylesheet inside an SVG can set `image-rendering: pixelated` on an SVG `<image>`.
+- Sets the sampling filter on native surfaces.
 
 ## Values
 
@@ -21,6 +22,7 @@ Source: https://skathi.land/css/image-rendering/
 | --- | --- | --- | --- |
 | `auto` | Supported | 0.2.0 | Bounded Catmull–Rom for enlargement on native surfaces. |
 | `pixelated` | Supported | 0.2.0 | Nearest-neighbour on native surfaces and on a `<canvas>`. |
+| `crisp-edges` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Edge cases
 

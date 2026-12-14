@@ -7,15 +7,19 @@ Source: https://skathi.land/shaders/dither/
 - Kind: Function (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.noise;
+
+/// `rgb` plus triangular (TPDF) noise of +-1 step of 1/levels per channel, so a smooth gradient quantised to `levels` shows no bands. Use on what `shade` returns (sRGB-encoded, 255 steps).
 float3 dither(float3 rgb, float2 px, float levels = 255.0);
+/// `dither` with a different pattern every frame (`frame` a whole frame count).
 float3 dither(float3 rgb, float2 px, float frame, float levels);
-float triangular(float u);   // [0, 1) uniform -> (-1, 1) triangular
+/// A uniform value in [0, 1) reshaped to a triangular distribution in (-1, 1), mean 0.
+float triangular(float u);
 ```
 
 | Parameter | Type | Description |

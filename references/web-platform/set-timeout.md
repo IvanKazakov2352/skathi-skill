@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/set-timeout/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Window/setTimeout
 
+## Syntax
+
+```ts
+setTimeout(fn: () => void, ms?: number): number
+```
+
 ## Examples
 
 ### Hide a toast after a few seconds

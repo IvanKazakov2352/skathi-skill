@@ -9,6 +9,16 @@ Source: https://skathi.land/css/font-variant-caps/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-caps
 
+## Behavior
+
+- `font-feature-settings: "smcp"` where the font has it.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `small-caps` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: set an acronym in all small capitals

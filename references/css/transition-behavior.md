@@ -12,6 +12,7 @@ Source: https://skathi.land/css/transition-behavior/
 ## Behavior
 
 - The keyword also works in each entry of the `transition` shorthand. Overflow values switch halfway through eased progress. Display and content visibility keep content visible through exit transitions.
+- Discrete display, content visibility, cursor, flex flow and overflow.
 
 ## Values
 
@@ -19,6 +20,7 @@ Source: https://skathi.land/css/transition-behavior/
 | --- | --- | --- | --- |
 | `normal` | Supported | 0.7.0 |  |
 | `allow-discrete` | Supported | 0.7.0 |  |
+| `normal, allow-discrete` | Supported | 0.7.0 |  |
 
 ## Edge cases
 

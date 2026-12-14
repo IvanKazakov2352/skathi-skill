@@ -18,6 +18,9 @@ Source: https://skathi.land/css/scroll-snap-align/
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `none, start, end, center` | Supported | 0.4.0 |  |
+| `start` | Supported | 0.4.0 |  |
+| `none` | Supported | 0.4.0 |  |
+| `start end` | Supported | 0.4.0 |  |
 
 ## Edge cases
 

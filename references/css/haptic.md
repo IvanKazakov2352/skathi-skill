@@ -13,6 +13,16 @@ Source: https://skathi.land/css/haptic/
 
 - `haptic: press tick .4` sets the trigger, effect and intensity. Separate multiple bindings with commas. Theme variables can supply an effect and strength together.
 - The closest styled control handles the interaction, including a click on a child icon. Use `none` to silence a binding. Explicitly setting `haptic: none` suppresses ancestor bindings for this subtree.
+- Skathi gesture feedback.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.6.0 |  |
+| `press tick 0.4` | Supported | 0.6.0 |  |
+| `step tick 0.2, boundary edge 0.7` | Supported | 0.6.0 |  |
+| `activate pattern(--confirm)` | Supported | 0.6.0 |  |
 
 ## Related
 

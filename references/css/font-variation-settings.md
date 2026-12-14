@@ -15,6 +15,7 @@ Source: https://skathi.land/css/font-variation-settings/
 - The `@font-face` `font-variation-settings` descriptor applies too; the property overrides it axis by axis.
 - On macOS the axes are set on `@font-face` fonts; an installed variable font keeps the instance Core Text picks for its weight and style.
 - `font-weight`, `font-stretch` and `font-variation-settings` are not animated: they snap to the end value.
+- Any axis the font has, clamped to it, over what `font-weight`, `font-stretch` and `font-style` set; not animated.
 
 ## Values
 
@@ -22,6 +23,8 @@ Source: https://skathi.land/css/font-variation-settings/
 | --- | --- | --- | --- |
 | `normal` | Supported | 0.2.0 | Uses the axes `font-weight`, `font-stretch` and `font-style` set. |
 | `axis tag and value pairs` | Supported | 0.2.0 |  |
+| `"wght" 400` | Supported | 0.2.0 |  |
+| `"wdth" 75, "GRAD" 50` | Supported | 0.2.0 |  |
 
 ## Examples
 

@@ -14,6 +14,12 @@ Source: https://skathi.land/css/lighting-color/
 - The SVG renderer reads this property from the element's inline style or a stylesheet inside the SVG. An app stylesheet cannot set it.
 - The SVG presentation attribute `lighting-color` also works.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `red` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: color a lighting filter with an attribute

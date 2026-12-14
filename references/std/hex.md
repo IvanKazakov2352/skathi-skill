@@ -8,16 +8,21 @@ Source: https://skathi.land/std/hex/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { Hex } from "skathi:encoding";
 
-Hex.encode(bytes: BufferSource): string
-Hex.decode(text: string): Uint8Array
-Hex.dump(bytes: BufferSource, options?: { width?: number; offset?: number }): string
+/** Lines of offset, hex pairs and ASCII, as `xxd` prints them. `width` is bytes a line, 16 by default. */
+Hex.dump(bytes: BufferSource, options?: { width?: number; offset?: number; }): string
+/** `0x` and the digits, padded with zeros to `width` digits: `Hex.format(255, 4)` is `"0x00ff"`. */
 Hex.format(value: number | bigint, width?: number): string
+/** Lowercase hex, two digits a byte. */
+Hex.encode(bytes: BufferSource): string
+/** Either case. Throws a `SyntaxError` for an odd length or a character that is not a digit. */
+Hex.decode(text: string): Uint8Array
 ```
 
 | Parameter | Type | Description |
@@ -69,6 +74,20 @@ console.log(Hex.dump(packet, { width: 3, offset: 0x10 }));
 - `format` throws a `RangeError` for a `number` that is not an integer or is beyond ±2^53. Pass a `bigint` for larger values.
 - A `bytes` argument that is not an `ArrayBuffer`, a typed array or a `DataView` throws a `TypeError`.
 - A `text` argument that is not a string throws a `TypeError`.
+
+## Types
+
+### HexCodec
+
+```ts
+// `skathi:encoding`: bytes as text and back, and MIME types. The host installs the objects.
+export interface HexCodec {
+    /** Lowercase hex, two digits a byte. */
+    encode(bytes: BufferSource): string;
+    /** Either case. Throws a `SyntaxError` for an odd length or a character that is not a digit. */
+    decode(text: string): Uint8Array;
+}
+```
 
 ## Related
 

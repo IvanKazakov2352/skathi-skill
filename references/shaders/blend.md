@@ -1,22 +1,24 @@
 # blend
 
-> CSS `mix-blend-mode`: `above` blended with `below` by a mode, then composited source-over. Premultiplied in and out.
+> CSS `mix-blend-mode: M` of premultiplied `above` over premultiplied `below`: blend, then source-over. Premultiplied out, in the encoding the inputs share.
 
 Source: https://skathi.land/shaders/blend/
 
 - Kind: Function (sk.blend)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
 import sk.blend;
 
+/// CSS `mix-blend-mode: M` of premultiplied `above` over premultiplied `below`: blend, then source-over. Premultiplied out, in the encoding the inputs share.
 float4 blend<M : IBlendMode>(float4 below, float4 above);
+/// `blend<M>` with `opacity` (0..1) applied to `above` first, like CSS `opacity` on the blended layer.
 float4 blend<M : IBlendMode>(float4 below, float4 above, float opacity);
+/// `blend<M>` on `Color`s, in sRGB-encoded values as CSS blends.
 Color blend<M : IBlendMode>(Color below, Color above);
 ```
 

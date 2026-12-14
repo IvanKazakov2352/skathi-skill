@@ -9,6 +9,13 @@ Source: https://skathi.land/css/animation-name/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-name
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `spin` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Shake a field after a failed save

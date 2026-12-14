@@ -9,6 +9,12 @@ Source: https://skathi.land/web-platform/performance-now/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/Performance/now
 
+## Syntax
+
+```ts
+performance.now(): number
+```
+
 ## Examples
 
 ### Measure how long a sync takes
@@ -31,3 +37,4 @@ export async function timed<T>(label: string, work: () => Promise<T>): Promise<T
 ## Related
 
 - [performance.timeOrigin](performance-time-origin.md)
+- [performance.memory](performance-memory.md)

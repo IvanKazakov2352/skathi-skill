@@ -6,16 +6,16 @@ Source: https://skathi.land/css/media-any-pointer/
 
 - Kind: Media feature (Media features)
 - Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: supported, macOS: partial, Linux: partial
+- Platforms: Windows: supported, macOS: partial, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@media/any-pointer
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `fine` | Supported | 0.2.0 | Always matches. |
-| `coarse` | Partial | 0.2.0 | Matches on Windows when a touch screen or pen digitizer is present. |
-| `none` | Supported | 0.2.0 | Never matches. |
+| `fine` | Supported | 0.2.0 | Matches while a mouse is present, on Windows unless the device is used as a tablet. |
+| `coarse` | Partial | 0.2.0 | Matches while a touch screen is present (Windows; Linux on Wayland). |
+| `none` | Supported | 0.2.0 | Matches only with neither a mouse nor a touch screen. |
 
 ## Examples
 
@@ -36,11 +36,13 @@ Source: https://skathi.land/css/media-any-pointer/
 
 ## Edge cases
 
-- The digitizer check runs once, so a pen tablet plugged in later does not change the answer until the app restarts.
+- `coarse` follows the same check as `navigator.maxTouchPoints`: a touch screen counts, a pen tablet does not.
+- A touch screen plugged in or removed while the app runs changes the answer once the system reports the change.
+- On Windows, `fine` does not match while the device is used as a tablet (see `pointer`).
 
 ## Limitations
 
-- `coarse` never matches on macOS and Linux, even with a touch screen.
+- `coarse` never matches on macOS, whose touch input the host does not deliver.
 
 ## Related
 

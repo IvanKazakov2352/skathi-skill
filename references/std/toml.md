@@ -8,14 +8,20 @@ Source: https://skathi.land/std/toml/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
 
 ## Syntax
 
 ```ts
 import { TOML } from "skathi:toml";
 
+/** A TOML document as an object. Integers beyond ±2^53 are `bigint`; a date-time with an offset
+is a `Date`, the local forms are `Temporal.PlainDateTime`, `PlainDate` and `PlainTime`.
+Throws a `SyntaxError` with the line and column. */
 TOML.parse(text: string): Record<string, unknown>
-TOML.stringify(value: Record<string, unknown>, options?: { pretty?: boolean }): string
+/** An object as a TOML document. `undefined`, functions and symbols are left out, as by
+`JSON.stringify`; `null` throws a `TypeError` naming the key, since TOML has no null. */
+TOML.stringify(value: Record<string, unknown>, options?: { pretty?: boolean; }): string
 ```
 
 | Parameter | Type | Description |

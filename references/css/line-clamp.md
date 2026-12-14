@@ -9,6 +9,17 @@ Source: https://skathi.land/css/line-clamp/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/line-clamp
 
+## Behavior
+
+- `none` cannot undo an earlier clamp.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `2` | Supported | 0.2.0 |  |
+| `none` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Expand a clamped message preview on click

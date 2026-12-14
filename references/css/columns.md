@@ -9,6 +9,12 @@ Source: https://skathi.land/css/columns/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/columns
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `2` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: lay a link list out in three columns with grid

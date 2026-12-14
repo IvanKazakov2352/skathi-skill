@@ -9,6 +9,13 @@ Source: https://skathi.land/css/gap/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/gap
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `0` | Supported | 0.2.0 |  |
+| `10px 20px` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Space toolbar buttons without margins

@@ -1,25 +1,32 @@
 # Perlin
 
-> Perlin's improved gradient noise in 2D and 3D, with analytic derivatives and a tiling form.
+> Perlin's improved gradient noise: quintic fade, 0 at every integer lattice point. 2D: 4 corners, 8 `pcg`; 3D: 8 corners, 24 `pcg`. Range [-1, 1].
 
 Source: https://skathi.land/shaders/perlin/
 
 - Kind: Struct (sk.noise)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.noise;
+
 struct Perlin : INoise, INoise3
 {
+    /// Perlin noise at p, in [-1, 1]; 0 at integer points.
     static float at(float2 p);
-    static float3 derivatives(float2 p);                     // (value, d/dx, d/dy)
+    /// (value, d/dx, d/dy), analytic.
+    static float3 derivatives(float2 p);
+    /// Perlin noise that repeats every `period` cells (rounded, at least 1) on each axis.
     static float tiled(float2 p, float2 period);
+    /// (value, d/dx, d/dy) of `tiled`.
     static float3 tiledDerivatives(float2 p, float2 period);
+    /// 3D Perlin noise at p, in [-1, 1]; 0 at integer points.
     static float at(float3 p);
+    /// (value, d/dx, d/dy, d/dz), analytic.
     static float4 derivatives(float3 p);
 }
 ```

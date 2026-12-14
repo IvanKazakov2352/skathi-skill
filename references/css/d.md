@@ -9,6 +9,12 @@ Source: https://skathi.land/css/d/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/d
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `path("M0 0L10 10")` | Unsupported |  | Not applied by the app stylesheet mapper. |
+
 ## Examples
 
 ### Instead: redraw a sparkline from data

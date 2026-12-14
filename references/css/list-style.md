@@ -9,6 +9,13 @@ Source: https://skathi.land/css/list-style/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/list-style
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `disc inside` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Remove markers from a navigation list

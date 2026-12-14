@@ -43,7 +43,7 @@ export function showUnread(count: number) {
 ## Edge cases
 
 - A negative number, `NaN` or `Infinity` rejects with `TypeError`.
-- On Windows, the badge goes on the window that owns the current call. Which window that is from a timer or a pop-out's handler is not verified.
+- On Windows, the badge goes on the window that owns the current call.
 
 ## Limitations
 

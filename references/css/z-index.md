@@ -9,6 +9,13 @@ Source: https://skathi.land/css/z-index/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/z-index
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 |  |
+| `10` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Raise an open dropdown over the content below it

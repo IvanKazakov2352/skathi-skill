@@ -8,6 +8,8 @@ Source: https://skathi.land/std/patch/
 - Status in Skathi: Supported since 0.7.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
+- In workers: A worker can import it. [Workers](../guides/workers.md)
+- [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/text.rs)
 
 ## Syntax
 
@@ -128,6 +130,72 @@ const undone = patch.apply(edited, { reverse: true }).text; // draft again
 - `SyntaxError`: `parse()` meets a hunk whose header is malformed or whose lines do not match its counts; the message names the line.
 - `TypeError`: `new Patch()`; a text is not a string; `apply()` on a binary file; a pick is not an object or a line is not `[hunk, line]`.
 - `RangeError`: a file, hunk or line index that the patch does not have, or a negative or fractional `fuzz`.
+
+## Types
+
+### DiffSource
+
+A text to compare: a string, or bytes read as UTF-8.
+
+```ts
+export type DiffSource = string | Uint8Array | NativeBuffer;
+```
+
+### PatchApplyOptions
+
+```ts
+export interface PatchApplyOptions {
+    /** Which file of the patch, 0 by default. */
+    file?: number;
+    /** Context lines a hunk may drop at each end to find its place, 0 by default. */
+    fuzz?: number;
+    reverse?: boolean;
+}
+```
+
+### PatchPick
+
+```ts
+export interface PatchPick {
+    file: number;
+    /** Whole hunks, by index. */
+    hunks?: number[];
+    /** Single lines as `[hunk, line]`, indices into `files[file].hunks[hunk].lines`. */
+    lines?: [
+        number,
+        number
+    ][];
+}
+```
+
+### PatchResult
+
+```ts
+export interface PatchResult {
+    text: string;
+    /** The hunks that found no place, by index; the others are applied. */
+    rejected: number[];
+}
+```
+
+### PatchSelectOptions
+
+```ts
+export interface PatchSelectOptions {
+    /** The patch that takes the picked lines back out of the new side, as `git apply` takes it. */
+    reverse?: boolean;
+}
+```
+
+### UnifiedDiffOptions
+
+```ts
+export interface UnifiedDiffOptions extends DiffOptions {
+    /** With both names the text starts with the `---` and `+++` lines. */
+    oldName?: string;
+    newName?: string;
+}
+```
 
 ## Related
 

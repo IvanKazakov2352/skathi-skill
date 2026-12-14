@@ -7,13 +7,16 @@ Source: https://skathi.land/shaders/mirror-repeat/
 - Kind: Function (sk.sample)
 - Status in Skathi: Supported since 0.9.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.9: Arrived in 0.9.0.
-- Skathi only: not part of the web platform. It is Slang for Skathi's --shading effects, which browsers do not run.
+- Skathi only: not part of the web platform. This API belongs to Skathi's shaders: --shading effects and window.gpu shaders imported from .slang files.
 
 ## Syntax
 
 ```slang
+import sk.sample;
+
+/// `p` folded into [0, size] by mirroring at each edge, as a mirrored-repeat sampler addresses.
 float2 mirrorRepeat(float2 p, float2 size);
+/// `p` folded into one wedge of a kaleidoscope of `segments` mirrored wedges about `center`, the first starting at `rotation` radians: sample there.
 float2 kaleidoscope(float2 p, float2 center, int segments, float rotation = 0.0);
 ```
 

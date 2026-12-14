@@ -9,6 +9,13 @@ Source: https://skathi.land/css/outline/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 |  |
+| `2px solid red` | Supported | 0.2.0 |  |
+
 ## Examples
 
 ### Show a focus ring for keyboard users

@@ -16,6 +16,16 @@ Source: https://skathi.land/css/corner-shape/
 - Shapes interpolate along the curve's half corner, as browsers do.
 - The `corner` and `corner-top-left`-style shorthands that set radius and shape together are not supported, as in browsers.
 
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `round` | Supported | 0.4.0 |  |
+| `squircle` | Supported | 0.4.0 |  |
+| `bevel scoop` | Supported | 0.4.0 |  |
+| `notch square round superellipse(0.5)` | Supported | 0.4.0 |  |
+| `superellipse(infinity)` | Supported | 0.4.0 |  |
+
 ## Examples
 
 ### Give a tag a cut-corner look and morph it on hover
