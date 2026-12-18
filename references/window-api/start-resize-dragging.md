@@ -5,8 +5,8 @@
 Source: https://skathi.land/window-api/start-resize-dragging/
 
 - Kind: Method (Title bar and chrome)
-- Status in Skathi: Partial since 0.9.0
-- Platforms: Windows: supported, macOS: not planned, Linux: supported
+- Status in Skathi: Supported since 0.9.0
+- Platforms: Windows: supported since 0.9.0, macOS: supported since 0.13.0, Linux: supported since 0.9.0
 - Skathi only: not part of the web platform. A browser does not have it, and code that uses it fails there.
 
 ## Syntax
@@ -23,7 +23,8 @@ Returns: `undefined`. An unknown direction throws a `TypeError`.
 
 ## Behavior
 
-- It hands the press to the platform's window resize, which follows the mouse and ends when the user releases the button. The minimum and maximum size and the aspect ratio apply during it.
+- The edge follows the mouse until the user releases the button. The minimum and maximum size and the aspect ratio apply during the drag. Listen for `resizestart` and `resizeend` on `appWindow`.
+- On macOS, call it from a left-button press in the main window. Set a resize cursor on the grip so it also appears on a floating panel while another app is active.
 - On Windows the resize starts after the handler returns, and the page keeps running while the window resizes. It needs the left button still held then; after a release it does nothing.
 - On Windows a finger on a touch screen can start it too: the edge follows the finger until it lifts, within the same size limits, and the finger's contact ends with `pointercancel` when the resize begins.
 - It is for resize strips the app draws inside its own edges, under `titleBarStyle: "hidden"`. See [Custom title bar](../guides/custom-title-bar.md#resize-strips).
@@ -53,13 +54,11 @@ import { appWindow } from "skathi:app";
 ## Edge cases
 
 - A maximized or fullscreen window does not resize, and neither does one created with `resizable: false`.
-- From a pop-out, it resizes the main window, as `startDragging()` moves it.
-
-## Limitations
-
-- macOS: it does nothing and logs an advisory once. AppKit has no call that starts a resize from inside the window; the window's own edges resize it.
+- It targets the main window. On macOS a press in a pop-out cannot start a resize of the main window.
 
 ## Related
 
 - [appWindow.startDragging()](start-dragging.md)
 - [window.resizable](config-window-resizable.md)
+- [movestart / resizestart](event-movestart.md)
+- [moveend / resizeend](event-moveend.md)

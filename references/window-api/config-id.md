@@ -22,7 +22,7 @@ Source: https://skathi.land/window-api/config-id/
 ## Behavior
 
 - It names the single-instance lock and the URL scheme registration.
-- On Linux, it is also the Wayland app id and the X11 class of the main window, which the desktop matches to the `.desktop` entry for the icon and the dock slot.
+- On Linux, it is also the Wayland app id of the main window, which the desktop matches to the `.desktop` entry for the icon and the dock slot.
 
 ## Examples
 

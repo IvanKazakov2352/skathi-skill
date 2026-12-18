@@ -85,7 +85,7 @@ report from one package is a reason to look for another package. [Web platform](
 | `tauri.conf.json` → `app.windows`           | [`window` in sk.config.json](../sk-config.md#window)                                                                       |
 | `WebviewWindow` for more windows            | [`<SkWindow>`](pop-out-windows.md)                                                                               |
 | `data-tauri-drag-region`                    | `app-region: drag` in CSS                                                                                              |
-| `startResizeDragging(direction)`            | [`appWindow.startResizeDragging()`](../window-api/start-resize-dragging.md) with the same directions, on Windows and Linux |
+| `startResizeDragging(direction)`            | [`appWindow.startResizeDragging()`](../window-api/start-resize-dragging.md) with the same eight directions on all desktops |
 | The tray, global-shortcut and shell plugins | [`appTray`](../app-api/app-tray.md), [`appHotkeys`](../app-api/app-hotkeys.md), [`appShell`](../app-api/app-shell.md)              |
 | The dialog and fs plugins                   | [File System Access](../web-platform/file-system-access.md) pickers and handles, or a native module                        |
 | The store plugin                            | `localStorage` and IndexedDB, with [`appStorage`](../app-api/app-storage.md)                                               |
@@ -144,7 +144,7 @@ A Skathi app is one JavaScript realm and one component tree. A second window is
 [`<SkWindow>`](pop-out-windows.md) around a part of that tree:
 
 ```vue framework="vue"
-<SkWindow v-if="settingsOpen" title="Settings" :width="520" :height="640" @close="settingsOpen = false">
+<SkWindow v-if="settingsOpen" title="Settings" :bounds="{ width: 520, height: 640 }" @close="settingsOpen = false">
   <SettingsPanel />
 </SkWindow>
 ```

@@ -1,0 +1,300 @@
+# SIMD
+
+> Run arithmetic over whole typed arrays in native SIMD loops with skathi:intrinsics. When a batch beats a JavaScript loop, the Simd operations, kernels that fuse several of them into one pass, SSE, AVX and NEON by name, and what an AOT build compiles.
+
+Source: https://skathi.land/guides/simd/
+
+New in 0.13
+
+
+A processor can do the same arithmetic on several numbers with one instruction: eight floats in an AVX register, four in SSE or NEON. That is SIMD. JavaScript has no way to ask for it, so a loop over a `Float32Array` handles one element a turn.
+
+[`skathi:intrinsics`](../std/simd.md) hands the whole array to a native loop in one call.
+
+<LanesDiagram caption="The same eight multiply-adds. The loop takes them one by one, a 256-bit register takes them together." />
+
+## A first call
+
+```ts
+import { Simd } from "skathi:intrinsics";
+
+const samples = new Float32Array([0.25, 0.5, 0.75]);
+const gain = new Float32Array([2, 2, 2]);
+const bias = new Float32Array([-1, -1, -1]);
+
+Simd.mulAddF32(samples, samples, gain, bias); // [-0.5, 0, 0.5]
+```
+
+- **The destination comes first.** The call writes into it and returns nothing.
+- **In place is fine.** An input can be the destination, as `samples` is here.
+- **`Simd` picks the instructions.** AVX2, SSE or NEON, whatever this machine has, with plain scalar code as a last resort.
+- **It is synchronous.** The call is done before the next line runs, on the page or in a [worker](workers.md).
+
+## When it pays off
+
+A call into the host is not free: it crosses out of JavaScript and checks every buffer range. For a handful of numbers, the loop you would have written is faster.
+
+<BatchChart
+  id="guide-mul-add-f32"
+  title="Multiply and add · a × b + c"
+  elements={timings.elements}
+  nsPerCall={timings.app.nsPerCall.mulAddF32}
+  caption="Windows x64, a Ryzen 9 9950X, release. Rows marked NativeBuffer pass the buffers directly. The other rows use Float32Array views over the same memory."
+/>
+
+| Batch            | JavaScript loop | `Simd.mulAddF32` | Use            |
+| ---------------- | --------------- | ---------------- | -------------- |
+| 8 floats         | about 6 ns      | over 260 ns      | the loop       |
+| 1,024 floats     | about 490 ns    | about 310 ns     | `Simd`         |
+| 1,048,579 floats | about 520 µs    | about 131 µs     | `Simd`, by far |
+
+The table rounds the AOT rows of the chart. So: pass a whole batch in one call, never one call per element. And measure with the sizes your app really has. The crossover moves with the formula.
+
+## What Simd can do
+
+<Families />
+
+A few rules that are easy to trip on:
+
+- **`mulAdd` and `fma` differ.** `mulAddF32` rounds the product, then adds. `fmaF32` computes the fused result with one rounding at the end. The two can give different answers.
+- **Integers wrap.** `I32` arithmetic keeps the low 32 bits, as `Math.imul` does. Right shifts copy the sign bit, and a shift count is an integer from 0 to 31.
+- **Bytes saturate.** `addSaturateU8` and `subSaturateU8` clamp to 0 through 255. `andNotU8` computes `(~a) & b`.
+- **`shuffleBytes` works in 16-byte blocks.** Each mask byte picks an index from 0 to 15 with its low four bits. A set high bit writes zero.
+
+Brightening pixels without wrapping past white is one call:
+
+```ts
+const gray = new Uint8Array([0, 100, 240, 255]);
+const lift = new Uint8Array(gray.length).fill(20);
+Simd.addSaturateU8(gray, gray, lift); // [20, 120, 255, 255]
+```
+
+### Compare and choose
+
+A comparison writes a mask: every bit of a matching element set, every bit of the others clear. A select then takes each element from one of two sources.
+
+```ts
+const samples = new Float32Array([-1, 0.25, 0, 0.75]);
+const zeros = new Float32Array(samples.length);
+const mask = new Int32Array(samples.length);
+
+Simd.greaterThanF32(mask, samples, zeros);
+Simd.selectF32(samples, mask, samples, zeros); // [0, 0.25, 0, 0.75]
+```
+
+- **The mask is as wide as the values.** An `Int32Array` for `F32` and `I32`, a `BigInt64Array` for `F64`, holding `-1n` or `0n`.
+- **Integer comparisons are signed.**
+- **NaN compares false,** and positive and negative zero compare equal. `equalF64(valid, x, x)` is a quick test for "not NaN".
+
+### One number back
+
+`sum`, `dot`, `min` and `max` reduce a whole range to a number:
+
+```ts
+const v = new Float32Array([3, 4]);
+Math.sqrt(Simd.dotF32(v, v)); // 5
+```
+
+The sum is not added left to right. `sumF32` keeps eight running sums and `sumF64` four, then combines them in a fixed order, the same on every instruction set. It can differ from `reduce()`:
+
+```ts
+const values = Float64Array.of(1e20, 1, -1e20, 2);
+Simd.sumF64(values); // 3
+values.reduce((sum, value) => sum + value, 0); // 2
+```
+
+`min` and `max` return NaN if any input is NaN. An empty range gives +0 for `sum` and `dot`, `Infinity` for `min` and `-Infinity` for `max`. [Reductions](../std/simd-reductions.md) has the exact order.
+
+## Buffers
+
+Every operation takes typed arrays, [`NativeBuffer`](../std/native-buffer.md)s, or a mix of the two.
+
+| Suffix | Typed array                     | Bytes per element | In a `NativeBuffer`     |
+| ------ | ------------------------------- | ----------------- | ----------------------- |
+| `F32`  | `Float32Array`                  | 4                 | read as floats          |
+| `F64`  | `Float64Array`                  | 8                 | read as doubles         |
+| `I32`  | `Int32Array`                    | 4                 | read as signed integers |
+| `U8`   | `Uint8Array`                    | 1                 | read as bytes           |
+| mask   | `Int32Array` or `BigInt64Array` | 4 or 8            | as wide as the values   |
+
+- **Same byte length everywhere.** All ranges of one call must match.
+- **The same bytes, or none.** The destination may be exactly an input or completely apart from it. A partial overlap is a `RangeError`. Inputs may overlap one another.
+- **Views are free.** `subarray()`, or a typed array over `native.buffer`, picks a range without copying.
+- **No alignment to think about,** and no leftover handling: the host finishes the elements after the last full vector.
+- **Fixed, unshared memory.** A view over shared or resizable memory is a `TypeError`.
+
+```ts
+import { Simd } from "skathi:intrinsics";
+import { NativeBuffer } from "skathi:memory";
+
+const audio = NativeBuffer.alloc(4 * Float32Array.BYTES_PER_ELEMENT);
+try {
+  const samples = new Float32Array(audio.buffer);
+  samples.set([1, 0.5, 0.25, 1]);
+  Simd.sumF32(audio); // 2.75
+} finally {
+  audio.free();
+}
+```
+
+## Kernels
+
+Four `Simd` calls are four passes over the data, and the results in between need arrays to live in. A kernel describes the whole expression once and runs it in one pass.
+
+<KernelDiagram caption="The length of 1,048,579 2D vectors under AOT on Windows x64: four calls against one kernel over the same Float32Array views." />
+
+```ts
+import { Simd } from "skathi:intrinsics";
+
+const length2D = Simd.kernelF32((x, y) => x.mul(x).add(y.mul(y)).sqrt());
+
+const x = new Float32Array([3, 5]);
+const y = new Float32Array([4, 12]);
+const lengths = new Float32Array(x.length);
+length2D.run(lengths, x, y); // [5, 13]
+```
+
+The callback does not run per element. It describes a calculation, and the host turns it into a loop. Define a kernel once and reuse it for every batch.
+
+There is a kernel for each number type: [`kernelF32`](../std/simd-kernel-f32.md), [`kernelF64`](../std/simd-kernel-f64.md) and [`kernelI32`](../std/simd-kernel-i32.md).
+
+| In a kernel            | Methods                                                         |
+| ---------------------- | --------------------------------------------------------------- |
+| Arithmetic             | `add`, `sub`, `mul`, and for floats `div`, `abs`, `sqrt`, `fma` |
+| Comparisons            | `equal`, `greaterThan`, `lessThan`, each returning a mask       |
+| Choosing               | `mask.select(whenTrue, whenFalse)`                              |
+| Ending with one number | `sum()`, `min()`, `max()`, `dot(rhs)`                           |
+
+What a kernel may be:
+
+- A synchronous function with up to three plain parameters.
+- An expression, or a block of local `const` bindings followed by one `return`.
+- Up to 64 operations and 16 distinct numeric constants.
+- No captured variables, no branches, no loops, no side effects. Use `select` where you would write `if`.
+
+### Numbers in place of buffers
+
+The first input sets the batch length. The other two can each be a buffer or a plain number, used for every element, and you can switch on any call:
+
+```ts
+const adjust = Simd.kernelF32((x, gain, bias) => x.mul(gain).add(bias));
+const samples = Float32Array.of(3, 8);
+const dst = new Float32Array(samples.length);
+
+adjust.run(dst, samples, 2, 0.5); // [6.5, 16.5]
+adjust.run(dst, samples, 0.5, Float32Array.of(1, -1)); // [2.5, 3]
+```
+
+A number saves the memory and the reading of a whole array of identical coefficients. On a million samples, two numbers in place of two coefficient arrays took 73 µs against 258 µs.
+
+A value that never changes can be a literal in the expression: `x.mul(2).add(0.5)`.
+
+### Choosing per element
+
+```ts
+const scaleAbove = Simd.kernelI32((v, limit, factor) => v.greaterThan(limit).select(v.mul(factor), v));
+
+const readings = Int32Array.of(-3, 10, 12);
+const limits = Int32Array.of(-5, 10, 10);
+const factors = Int32Array.of(2, 3, 4);
+scaleAbove.run(readings, readings, limits, factors); // [-6, 10, 48]
+```
+
+Both sides of a `select` are computed for every element, then one is kept. A mask can only go into `select`.
+
+### Reducing
+
+End a kernel with `sum()`, `min()`, `max()` or `dot(rhs)` and `run()` takes no destination and returns the number:
+
+```ts
+const distance = Simd.kernelF32((x, y) => x.sub(y).abs().sum());
+
+const a = Float32Array.of(1, 3, 6);
+const b = Float32Array.of(3, 6, 10);
+distance.run(a, b); // 9
+```
+
+No array of differences is ever written. For a sum of squared differences, `const d = x.sub(y)` and return `d.dot(d)`.
+
+### Under AOT
+
+How a kernel runs depends on how it was written and how the app was built:
+
+| Kernel                               | Under the JIT          | With `sk build --aot`                                       |
+| ------------------------------------ | ---------------------- | ----------------------------------------------------------- |
+| A common shape, such as a length     | a built-in native loop | a built-in native loop                                      |
+| An inline arrow with its own formula | a plan, run in blocks  | a loop of its own: AVX2 on Windows x64, NEON on macOS arm64 |
+| A named function passed in           | a plan, run in blocks  | a plan, run in blocks                                       |
+
+A plan processes the batch in blocks and keeps the values in between in a small scratch area. A generated loop keeps them in registers. On a relative difference, `|x − y| / (|x| + |y|)`, over a million pairs, the inline kernel took 93 µs under AOT and the named one 223 µs.
+
+So write the arrow inline in the `Simd.kernelF32(…)` call when the formula is yours. A generated loop is small: around 120 bytes for that formula. The [AOT guide](aot.md#tight-loops) covers the build side.
+
+The build checks kernels in JIT and AOT builds alike:
+
+- **[SK7002](../sk-check/sk7002.md)** stops the build on a kernel that captures a variable, branches, loops, has side effects or goes over a limit.
+- **[SK7003](../sk-check/sk7003.md)** stops it when `run()` provably gets the wrong inputs: a wrong count, a number where a buffer must be, unequal sizes.
+
+Neither can be switched off with `check.allow`.
+
+## Instruction sets by name
+
+`Simd` chooses for you. When you want to choose, every set is importable under its own name, with the same operations:
+
+```ts
+import { Avx2, Simd } from "skathi:intrinsics";
+
+const counters = new Int32Array(1024);
+const ones = new Int32Array(1024).fill(1);
+
+if (Avx2.isSupported) Avx2.addI32(counters, counters, ones);
+else Simd.addI32(counters, counters, ones);
+```
+
+<Sets />
+
+- **Import anything anywhere.** `Neon` imports on x64, and `Avx2` on a Mac. Read `isSupported` first: calling a method of an unavailable set throws `NotSupportedError`.
+- **A set still takes the whole range.** `Avx2.addI32` loops over all 1,024 elements, eight at a time.
+- **Each set knows its width.** `vectorBytes`, `lanesF32`, `lanesF64`, `lanesI32` and `lanesU8`.
+- **The check can vanish.** `sk build` folds `Avx2.isSupported` or `Cpu.supports("avx2")` to a constant when the target host guarantees the answer, and the dead branch goes with it.
+
+The official Windows and Linux x64 hosts [require x86-64-v3](packaging.md#cpu-requirements), so AVX2 and FMA are always there. Checks matter for other architectures and for custom hosts.
+
+[`Cpu`](../std/cpu.md) reports what the process has:
+
+```ts
+import { Cpu } from "skathi:intrinsics";
+
+Cpu.arch; // "x64"
+[...Cpu.features]; // ["sse", "sse2", …, "avx2", "fma"]
+Cpu.supports("sse4.1"); // true
+```
+
+## In a worker
+
+`skathi:intrinsics` runs on the thread that calls it. A big batch on the page is still a pause on the page. Transfer the buffer to a [worker](workers.md), process it in place there, and transfer it back:
+
+```ts
+// in the worker
+import { Simd } from "skathi:intrinsics";
+
+const total = Simd.kernelF32((x) => x.abs().sum());
+
+self.onmessage = (event) => {
+  const samples = new Float32Array(event.data);
+  self.postMessage(total.run(samples));
+};
+```
+
+When only a total is needed, as here, post the number and keep the buffer.
+
+## When a call throws
+
+| Error               | Cause                                                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TypeError`         | The wrong typed array kind, a view over shared or resizable memory, a string or boxed number as a scalar                                                      |
+| `RangeError`        | Unequal byte lengths, a partial element or shuffle block, a destination that partly overlaps an input, a shift count outside 0 to 31, a view of 4 GiB or more |
+| `InvalidStateError` | A detached view, a freed native buffer, or a buffer lent to an asynchronous native call                                                                       |
+| `NotSupportedError` | A method of an instruction set this processor does not have                                                                                                   |
+
+The host checks every range before it writes anything.

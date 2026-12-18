@@ -55,8 +55,7 @@ export function toolFor(e: PointerEvent): "ink" | "select" | "erase" {
 
 ## Limitations
 
-- On macOS and on Linux under X11 the host delivers no touch input; `"touch"` comes on Windows and under Wayland. X11 support is on its way out of Skathi, so its touch (XInput2) will not be built.
-- On Linux under X11, a pen moves the core pointer and arrives as the mouse.
+- On macOS the host delivers no touch input; `"touch"` comes on Windows and under Wayland.
 
 ## Related
 

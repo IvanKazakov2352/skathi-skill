@@ -59,7 +59,7 @@ knob.addEventListener("touchmove", (e) => {
 
 - `touchstart` fires after a text field has handled the press: it has taken focus and placed its caret, and cancelling `touchstart` does not undo that, unlike in Chrome. Elsewhere a cancelled `touchstart` keeps focus where it was, clears `:active`, and leaves a range input's thumb and a closed `<select>` as they were.
 - A finger panning a `<textarea>` or `<sk-editor>` scrolls the page or container around it, not the field.
-- macOS has no touch input: Macs have no touch screens, so no `TouchEvent` comes from the host there (see Touch hardware). On Linux it comes only under Wayland: X11 support is on its way out of Skathi, so X11 touch (XInput2) will not be built.
+- macOS has no touch input: Macs have no touch screens, so no `TouchEvent` comes from the host there (see Touch hardware). On Linux it comes under Wayland.
 - `altitudeAngle`, `azimuthAngle` and `touchType` keep their defaults.
 
 ## Related

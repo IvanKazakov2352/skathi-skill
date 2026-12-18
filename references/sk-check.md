@@ -167,11 +167,13 @@ permissions and modules that reach outside the app.
 - [SK6013](sk-check/sk6013.md) (warning): a literal address given to `TcpSocket.connect()` is not covered by "permissions.network"
 - [SK6014](sk-check/sk6014.md) (warning): a "permissions.network" rule lets the app connect to any host
 
-## SK7xxx: the number types of skathi:numeric
+## SK7xxx: numeric types and SIMD kernels
 
-the number types of skathi:numeric.
+numeric types and SIMD kernels.
 
 - [SK7001](sk-check/sk7001.md) (error): two `skathi:numeric` types meet in one operator
+- [SK7002](sk-check/sk7002.md) (error): the Simd.kernelF32, Simd.kernelF64 or Simd.kernelI32 callback cannot be compiled
+- [SK7003](sk-check/sk7003.md) (error): a SIMD kernel or reduction receives the wrong arguments in run()
 
 ## SK8xxx: installable packages: sk.config.json "package"
 

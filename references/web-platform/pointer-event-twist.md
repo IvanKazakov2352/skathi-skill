@@ -21,10 +21,6 @@ readonly PointerEvent.twist: number
 - On macOS, it is the tablet event's `rotation`.
 - On Linux with Wayland, it is the tablet tool's rotation axis.
 
-## Limitations
-
-- On Linux under X11, a pen arrives as the mouse and reads `0`.
-
 ## Related
 
 - [PointerEvent.tiltX](pointer-event-tilt-x.md)

@@ -46,5 +46,6 @@ return mixed.toPremultiplied();
 
 ## Related
 
+- [ColorRamp](color-ramp.md)
 - [HueInterpolation](hue-interpolation.md)
 - [IColorSpace](i-color-space.md)

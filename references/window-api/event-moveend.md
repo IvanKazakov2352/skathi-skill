@@ -19,8 +19,8 @@ appWindow.addEventListener("moveend" | "resizeend", (event: Event) => void)
 
 - A plain `Event` with no payload; read the new state from `appWindow`, whose getters are already current in the handler.
 - After `startDragging()` the system runs its own move and the page gets no `pointerup`: this is the event that says the button is up. It fires once per drag, after the last `move` or `resize`, also when the window did not end up moving.
-- Windows: every move and resize loop of the window, from the title bar, an edge, `app-region: drag`, `startDragging()`, `startResizeDragging()` or a finger, as `WM_EXITSIZEMOVE`. A loop that changed the size is a `resizeend`, any other a `moveend`.
-- macOS: `moveend` after a drag started by `startDragging()` or an `app-region: drag` area, and `resizeend` when a live resize from the window's edges ends.
+- Windows: every move and resize loop of the window, from the title bar, an edge, `app-region: drag`, `startDragging()` or `startResizeDragging()`, as `WM_EXITSIZEMOVE`. It ends what the loop started (see `movestart`): a resize, a move, or both. A loop that did neither ends as a `moveend`.
+- On macOS, `moveend` follows a drag started by `startDragging()` or an `app-region: drag` area. Releasing a resize grip or the window's edge fires `resizeend`.
 - Linux: after `startDragging()`, `startResizeDragging()`, `app-region: drag` or a resize edge, at the first pointer movement over the window without a button held, which is when the compositor hands the pointer back.
 
 ## Examples
@@ -48,6 +48,7 @@ appWindow.addEventListener("moveend", () => {
 
 ## Related
 
+- [movestart / resizestart](event-movestart.md)
 - [move](event-move.md)
 - [appWindow.startDragging()](start-dragging.md)
 - [appWindow.startResizeDragging()](start-resize-dragging.md)

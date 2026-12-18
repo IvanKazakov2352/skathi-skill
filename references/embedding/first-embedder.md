@@ -22,9 +22,15 @@ notes/
 | ----------- | ------------------------------------------------------------------------------------------------------------------ |
 | Windows x64 | Rust (MSVC toolchain), the MSVC build tools and Windows SDK, `clang-cl` from LLVM on `PATH`, [bun](https://bun.sh) |
 | macOS arm64 | Rust, Xcode with its Metal toolchain, `MACOSX_DEPLOYMENT_TARGET=13.0` or later, bun                                |
-| Linux x64   | Rust, clang, the development packages of Wayland, X11 (xcb, xkbcommon), fontconfig, ALSA and libudev, bun          |
+| Linux x64   | Rust, clang, the development packages of Wayland, xkbcommon, fontconfig, ALSA and libudev, bun                     |
 
 bun builds the app; the Rust side does not need it.
+
+### Windows system requirements
+
+Hardware rendering requires a graphics adapter with a Direct3D 12 driver (WDDM 2.0 or later) and feature level `11_0` or higher. If no adapter can create a Direct3D 12 device at startup, Skathi tries WARP, the Windows software renderer. WARP runs on the CPU and can be slower. If WARP also fails, the app asks the user to update the graphics driver and exits.
+
+If you [present GPU frames](gpu-frames.md) from another device, create it on the renderer's adapter. A hardware decoder's textures may be unavailable to WARP.
 
 ## 1. The app
 
@@ -162,7 +168,6 @@ The window that opens belongs to your process. Close it and `wait` returns; your
 | `clipboard`       | on      | `navigator.clipboard`                                                            |
 | `indexeddb`       | on      | IndexedDB                                                                        |
 | `webgpu`          | on      | WebGPU                                                                           |
-| `native-dx12`     | on      | The Direct3D 12 renderer on Windows; off, Direct3D 11                            |
 | `lottie`          | on      | `<lottie>` and `<sk-sticker>`                                                    |
 | `video`           | on      | `<video>`, and WebM stickers with `lottie`                                       |
 | `hotkeys`         | on      | Global hotkeys: `appHotkeys` and `skathi::hotkeys`                               |
@@ -177,14 +182,5 @@ With `icu-root`, `Intl` and `toLocale*` format in the root locale unless the ful
 What each feature adds to the exe and the build, what an app sees with it off, and feature sets for common kinds of program are on [Features and size](features.md).
 
 The `prod` feature is also how the [dev loop](dev-loop.md) works: a build without it runs the app `sk dev` is building, with hot reload.
-
-## The async-task patch
-
-Skathi's own builds patch `async-task` to a merged but unreleased fix (smol-rs/async-task#108) that keeps some idle tasks from being polled again and again. Until it is released, your workspace can do the same:
-
-```toml title="Cargo.toml"
-[patch.crates-io]
-async-task = { git = "https://github.com/smol-rs/async-task", rev = "41fd3359c75e221bd8b187a8ee361aa309c1714c" }
-```
 
 Next: [Native modules](native-modules.md).

@@ -25,7 +25,7 @@ float progress(float time, float start, float duration);
 
 ## Behavior
 
-- Pass the result through an easing: `CubicBezier.easeOut().at(progress(input.time, clickedAt, 0.4))`.
+- Pass the result through an easing: `CubicBezier.easeOut().at(progress(input.time, press.z, 0.4))`.
 
 ## Related
 

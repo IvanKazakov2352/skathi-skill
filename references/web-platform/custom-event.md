@@ -8,7 +8,6 @@ Source: https://skathi.land/web-platform/custom-event/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/API/CustomEvent
-- [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/events.rs)
 
 ## Syntax
 

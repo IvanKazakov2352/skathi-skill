@@ -80,6 +80,7 @@ function sendFrame(ws: WebSocket, frame: Uint8Array): boolean {
 
 ## Edge cases
 
+- WebSocket connections go directly to the server in the app and in isolates. They ignore system proxy settings and the `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` environment variables.
 - `send()` while `CONNECTING` throws `InvalidStateError`. While `CLOSING` or `CLOSED` it sends nothing but still adds to `bufferedAmount`.
 - `close(code)` throws `InvalidAccessError` unless the code is 1000 or in 3000–4999, and `SyntaxError` for a reason over 123 UTF-8 bytes.
 - `binaryType` defaults to `"blob"`. A message over 64 MiB closes the connection with code 1009.
@@ -102,6 +103,11 @@ new CloseEvent(type: string, eventInitDict?: EventInit & { code?: number; reason
 ### MessageEvent
 
 ```ts
+interface MessageEvent<T = unknown> extends Event {
+    readonly data: T;
+    readonly origin: string;
+    readonly lastEventId: string;
+}
 interface MessageEvent<T = unknown> extends Event {
     readonly data: T;
     readonly origin: string;

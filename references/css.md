@@ -274,7 +274,7 @@ behavior.
 | [`box-shadow`](css/box-shadow.md) | Partial | all | 0.2.0 | `currentColor` is not supported inside `box-shadow`. A list of more than six shadows snaps instead of animating. |
 | [`opacity`](css/opacity.md) | Supported | all | 0.2.0 |  |
 | [`filter`](css/filter.md) | Partial | all | 0.2.0 | App stylesheets support `blur()`, `drop-shadow()` and a local `url(#id)` referencing an SVG `feColorMatrix`. Color filters on SVG shapes must be set inside the SVG. |
-| [`backdrop-filter`](css/backdrop-filter.md) | Partial | all | 0.2.0 | Only `blur()` applies; other functions are dropped. |
+| [`backdrop-filter`](css/backdrop-filter.md) | Partial | all | 0.2.0 | Use `blur()` and `saturate()` alone or together in either order. Other functions are dropped. |
 | [`mix-blend-mode`](css/mix-blend-mode.md) | Partial | all | 0.2.0 |  |
 | [`isolation`](css/isolation.md) | Supported | all | 0.2.0 |  |
 | [`clip-path`](css/clip-path.md) | Partial | all | 0.2.0 | App stylesheets cannot use a `url()` clip reference, `xywh()` or `rect()`. |

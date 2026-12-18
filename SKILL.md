@@ -1,18 +1,18 @@
 ---
 name: skathi
-description: Build, port, diagnose, and ship native Skathi desktop and IoT apps with Vue 3, Svelte 5, TypeScript, and Rust. Use for sk.config.json, @skathi-native/runtime, sk check, native windows, Web Workers, Slang shaders, Sentry, embedding, testing, and packaging. Check APIs and platform limitations in the bundled offline reference.
+description: Build, port, diagnose, and ship native Skathi desktop and IoT apps with Vue 3, Svelte 5, TypeScript, Rust, C and .NET. Use for sk.config.json, @skathi-native/runtime, sk check, native windows, isolates, SIMD, Web Workers, Slang shaders, Sentry, embedding, testing, and packaging. Check APIs and platform limitations in the bundled offline reference.
 ---
 
 # Develop with Skathi offline
 
 Start with the user's workflow. Make the smallest change that addresses it, then verify the result in a native window. Use the `references/` directory beside this file. The `Source:` URLs identify the original documentation; you do not need to open them. Load only the relevant guide and the entry for the specific API. If the name is missing from the [index](INDEX.md), use the [full catalog](CATALOG.md) or search the text. Resolve the links and run the search commands below from the skill directory. Run build commands from the application project.
 
-Snapshot: **Skathi 0.12.0 · 2026-12-14**. Read the [update notes](CHANGES.md) when working from an older project. Treat examples as reference material, not commands to run blindly. Do not fetch online documentation for ordinary lookups.
+Snapshot: **Skathi 0.13.0 · 2026-12-18**. Read the [update notes](CHANGES.md) when working from an older project. Treat examples as reference material, not commands to run blindly. Do not fetch online documentation for ordinary lookups.
 
 ## Establish the project context
 
 1. Read `package.json`, the lockfile, `sk.config.json`, the entry point, and a nearby component. For a Rust host, also check `Cargo.toml`, enabled features, and module registration. Do not upgrade dependencies just to match the reference.
-2. Identify the framework (Vue or Svelte), build mode (development or release), target OS, and window owner (the standard host or a Rust application). Where support differs within an OS, such as between Wayland and X11, do not generalize a test result from one environment to the other.
+2. Identify the framework (Vue or Svelte), build mode (development or release), target OS, and window owner (the standard host or a Rust, C or .NET host). For Linux desktop on 0.13, require Wayland. Older X11 notes are not a promise of X11 support. For managed apps check the project file, target RID, runtime package and module generator.
 3. For an unfamiliar call, check its support status, platforms, first supported version, limitations, and example. A declared name does not prove the behavior works. If the snapshot and the installed version disagree, use the installed version: check local `.d.ts` files, `sk --help`, and project configuration, then run a minimal test. Do not invent a method, fallback, or permission.
 4. Read `edition` in `sk.config.json`. The [desktop and IoT hosts](references/guides/editions.md) do not expose the same services. Default to desktop only if the key is absent. IoT targets Linux devices; review its license before distribution. `mobile` is reserved, not a build target. Check the service's documented availability indicator (for example `appTray.available`), not just object existence. Test the unavailable path.
 
@@ -21,6 +21,14 @@ Snapshot: **Skathi 0.12.0 · 2026-12-14**. Read the [update notes](CHANGES.md) w
 For a new project with the standard host, follow the [quick start](references/quick-start.md): run `bun create skathi my-app`, then `bun run dev` in the application directory. Do not bootstrap offline unless the template and dependencies are cached. Never scaffold over an existing project's working files. See [Architecture](references/architecture.md) for where code runs and which component renders each frame.
 
 When porting a screen, separate state and components from Node.js, the browser DOM, IPC, and system operations. Port one complete workflow at a time, such as opening a file, editing it, saving it, and reopening it. Check its dependencies against the [porting guide](references/guides/porting.md), the [Vue](references/guides/vue-support.md) or [Svelte](references/guides/svelte-support.md) guide, and [Web API coverage](references/web-platform.md). A working browser example is not evidence of Skathi support. Use an iframe only for a separate web document; check platform support, origins, and messaging rules in the [iframe reference](references/elements/iframe.md).
+
+## Route 0.13 tasks
+
+- Running third-party scripts? Use [isolates](references/guides/isolates.md), not a worker or evaluation in the UI. Check capabilities before selecting a level. Never silently weaken the requested boundary. Require a denial test and a cleanup path.
+- Optimizing numeric code? Measure a scalar baseline. Check [SIMD](references/guides/simd.md), [buffer requirements](references/std/simd-buffers.md) and [reductions](references/std/simd-reductions.md). For compiler errors open [SK7002](references/sk-check/sk7002.md) or [SK7003](references/sk-check/sk7003.md) before changing expressions or arguments.
+- Embedding in a managed process? Start with [Skathi.Hosting](references/embedding/dotnet.md). Use [live JavaScript interop](references/embedding/dotnet-javascript.md) only when a typed module is insufficient. For C use the matching release header; do not infer ABI declarations from Rust examples.
+- Resizing, gestures or effects? Check [pinch resize](references/window-api/pinch-resize.md), [move start](references/window-api/event-movestart.md), [press state](references/shaders/pressed.md) and [color ramps](references/shaders/color-ramp.md).
+- Verifying a delivered executable? Inspect its payload without running it. Follow the [shipping guide](references/embedding/shipping.md); a successful inspection does not prove that the window launches.
 
 ## Choose an implementation
 
@@ -55,7 +63,7 @@ Distinguish a release build from an [installer](references/guides/packaging.md).
 
 ## Search locally
 
-Open `INDEX.md` directly; no search tool is required. If ripgrep is installed, run these commands from the skill directory:
+For ranked literal matches use `python scripts/search.py "Simd.kernelF32"` (Python 3.8+). Open `INDEX.md` directly; no search tool is required. If ripgrep is installed, run these commands from the skill directory:
 
 ```sh
 rg -in -F 'appWindow.restore' references/window-api

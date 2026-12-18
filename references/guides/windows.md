@@ -28,7 +28,7 @@ Every `appWindow` verb is synchronous and returns `undefined`. There are no prom
 ## The lifecycle, from launch to quit
 
 1. **Launch.** With [`"singleInstance": true`](../window-api/config-single-instance.md), a second launch hands its arguments to the running copy and exits without opening a window.
-2. **Create.** The host reads the `window` block of `sk.config.json` and creates the window at that size and in its place: centred on the primary display unless [`x`, `y` and `monitor`](#start-position-and-monitor) say otherwise. On Windows, macOS and X11, the host keeps the window hidden during setup. Wayland maps the window when the compositor receives its first buffer.
+2. **Create.** The host reads the `window` block of `sk.config.json` and creates the window at that size and in its place: centred on the primary display unless [`x`, `y` and `monitor`](#start-position-and-monitor) say otherwise. On Windows and macOS, the host keeps the window hidden during setup. Wayland maps the window when the compositor receives its first buffer.
 3. **Run your bundle.** `appWindow` already works at the top level of `main.ts`. Reads return the initial state; verbs are queued and applied at the top of the first frame. [`DOMContentLoaded` and `load`](../window-api/event-load.md) fire once, after the bundle has run.
 4. **First frame.** The queued verbs are applied and window `resize` fires once. On Windows the host paints the first styled frame and only then shows the window, so there is no blank flash.
 5. **Running.** State changes arrive as events and as reactive reads, covered in [Reactive reads and events](#reactive-reads-and-events).
@@ -898,7 +898,7 @@ The getter returns the material actually applied. Set `"blur"` and it reads `"ac
 | Icon                            | [`windows.icon`](../window-api/config-windows-icon.md), [`macos.icon`](../window-api/config-macos-icon.md) at build time | yes                        | yes                    | from the `.desktop` entry matched by [`id`](../window-api/config-id.md) |
 | Badge                           | [`navigator.setAppBadge()`](../window-api/set-app-badge.md)                                                          | a red overlay icon         | the Dock badge         | not available                                                       |
 | Progress                        | [`appWindow.setProgressBar()`](../window-api/set-progress-bar.md)                                                    | the taskbar button fills   | a bar on the Dock icon | KDE Plasma, Dash to Dock and Plank                                  |
-| Ask for attention               | [`window.focus()`](../window-api/window-focus.md)                                                                    | flashes the taskbar button | bounces the Dock icon  | X11 urgency hint; nothing on Wayland                                |
+| Ask for attention               | [`window.focus()`](../window-api/window-focus.md)                                                                    | flashes the taskbar button | bounces the Dock icon  | No attention request                                                |
 | Tray icon                       | [`appTray`](../window-api/app-tray.md)                                                                               | yes                        | menu bar               | not available                                                       |
 | Remove the taskbar button       | [`hide()`](../window-api/hide.md)                                                                                    | yes                        | hides the window       | yes; minimizes instead on Wayland                                   |
 
@@ -937,12 +937,15 @@ Set the minimum and aspect ratio on the native content area, in CSS pixels. Pass
 ```ts
 appWindow.setMinSize({ width: 240, height: 135 });
 appWindow.setAspectRatio(16 / 9);
+appWindow.pinchResize = {};
 appWindow.alwaysOnTop = true;
 appWindow.visibleOnAllWorkspaces = true;
 appWindow.setBounds({ width: 420 }, { animate: { duration: 180, easing: "ease-out" } });
 ```
 
-On macOS both pinning properties together move the existing content into a nonactivating panel above other apps’ fullscreen Spaces. Clicking a field can give it keyboard focus while the other app keeps its menu bar. Clearing either property returns the content to its original window. Windows keeps the player above ordinary borderless fullscreen windows on its current desktop. Exclusive display modes, secure desktops and other topmost windows have their own ordering. X11 delegates both requests to the window manager. Wayland assigns stacking and workspace membership itself.
+[`pinchResize`](../window-api/pinch-resize.md) scales the player about its centre from the frame where the pinch began. Cancel `gesturestart` when `event.altKey` is set to reserve Alt or Option plus pinch for [zooming the picture](pen-input.md#trackpad-zoom). Assign `null` to leave every pinch to the page.
+
+On macOS both pinning properties together move the existing content into a nonactivating panel above other apps’ fullscreen Spaces. Clicking a field can give it keyboard focus while the other app keeps its menu bar. Clearing either property returns the content to its original window. Windows keeps the player above ordinary borderless fullscreen windows on its current desktop. Exclusive display modes, secure desktops and other topmost windows have their own ordering. Wayland assigns stacking and workspace membership itself.
 
 For a player that hides its controls when idle, use the caption-button rectangle before hiding the cursor. This example assumes a custom title bar extending across the viewport.
 

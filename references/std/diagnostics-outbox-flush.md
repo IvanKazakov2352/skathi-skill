@@ -7,7 +7,6 @@ Source: https://skathi.land/std/diagnostics-outbox-flush/
 - Kind: Function (skathi:diagnostics)
 - Status in Skathi: Supported since 0.12.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.12: Arrived in 0.12.0.
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
 - In workers: Not in a worker: importing it there stops the build. Use it on the page and send the worker what it needs. [Workers](../guides/workers.md)
 - [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/diagnostics.rs)

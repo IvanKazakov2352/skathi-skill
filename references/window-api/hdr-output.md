@@ -7,7 +7,6 @@ Source: https://skathi.land/window-api/hdr-output/
 - Kind: Property (Main window)
 - Status in Skathi: Partial since 0.12.0
 - Platforms: Windows: supported, macOS: supported, Linux: not planned
-- New in 0.12: Arrived in 0.12.0.
 - Skathi only: not part of the web platform. A browser does not have it, and code that uses it fails there.
 
 ## Syntax

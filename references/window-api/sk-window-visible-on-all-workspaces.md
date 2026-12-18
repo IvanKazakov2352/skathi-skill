@@ -1,6 +1,6 @@
 # <SkWindow visibleOnAllWorkspaces>
 
-> Lets a floating mini player join fullscreen Spaces on macOS. X11 requests all desktops.
+> Lets a floating mini player join fullscreen Spaces on macOS.
 
 Source: https://skathi.land/window-api/sk-window-visible-on-all-workspaces/
 

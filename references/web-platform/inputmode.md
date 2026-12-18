@@ -21,7 +21,7 @@ Source: https://skathi.land/web-platform/inputmode/
 ## Limitations
 
 - Which layouts the touch keyboard actually offers for each scope is up to Windows.
-- Which layouts a Linux on-screen keyboard offers is up to it. X11 gets none of this.
+- Which layouts a Linux on-screen keyboard offers is up to it.
 - macOS has no touch keyboard, so the attribute changes nothing there.
 
 ## Related

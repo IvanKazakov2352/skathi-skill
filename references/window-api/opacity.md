@@ -18,4 +18,4 @@ appWindow.opacity: number
 ## Behavior
 
 - Use 0 for transparent and 1 for opaque. A fade restores this target opacity when the window is shown again. Direct writes cancel an active fade.
-- Windows uses layered window alpha, macOS uses AppKit alphaValue and X11 requests compositor opacity. Wayland uses the compositor’s normal opacity.
+- Windows uses layered window alpha, macOS uses AppKit alphaValue. Wayland uses the compositor’s normal opacity.

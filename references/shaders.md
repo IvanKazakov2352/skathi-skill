@@ -71,6 +71,7 @@ The contract every effect is written against: the attributes the compiler reads 
 | [`[SkRange]`](shaders/sk-range.md) | Supported | all | 0.2.0 |  |
 | [`[SkLength]`](shaders/sk-length.md) | Supported | all | 0.2.0 |  |
 | [`[SkColor]`](shaders/sk-color.md) | Supported | all | 0.2.0 |  |
+| [`SkColors`](shaders/sk-colors.md) | Supported | all | 0.13.0 |  |
 | [`[SkOptional]`](shaders/sk-optional.md) | Supported | all | 0.2.0 |  |
 | [`[SkSlot]`](shaders/sk-slot.md) | Supported | all | 0.2.0 |  |
 | [`[SkBleed]`](shaders/sk-bleed.md) | Supported | all | 0.2.0 |  |
@@ -81,6 +82,8 @@ The contract every effect is written against: the attributes the compiler reads 
 | [`[SkAnimatedFor]`](shaders/sk-animated-for.md) | Supported | all | 0.2.0 |  |
 | [`[SkPointer]`](shaders/sk-pointer.md) | Supported | all | 0.2.0 |  |
 | [`[SkPointerTimes]`](shaders/sk-pointer-times.md) | Supported | all | 0.2.0 |  |
+| [`[SkPress]`](shaders/sk-press.md) | Supported | all | 0.13.0 |  |
+| [`[SkRelease]`](shaders/sk-release.md) | Supported | all | 0.13.0 |  |
 | [`[SkLinear]`](shaders/sk-linear.md) | Supported | all | 0.2.0 |  |
 | [`[SkQuality]`](shaders/sk-quality.md) | Supported | all | 0.7.0 |  |
 | [`IEffect`](shaders/i-effect.md) | Supported | all | 0.2.0 |  |
@@ -132,6 +135,7 @@ Colours with their encoding in the type: `Color` holds linear-light sRGB with st
 | [`Color.rotate`](shaders/color-rotate.md) | Supported | all | 0.9.0 |  |
 | [`Color.withAlpha`](shaders/color-with-alpha.md) | Supported | all | 0.9.0 |  |
 | [`Color.mix`](shaders/color-mix.md) | Supported | all | 0.9.0 |  |
+| [`ColorRamp`](shaders/color-ramp.md) | Supported | all | 0.13.0 |  |
 | [`HueInterpolation`](shaders/hue-interpolation.md) | Supported | all | 0.9.0 |  |
 | [`Color.luminance`](shaders/color-luminance.md) | Supported | all | 0.9.0 |  |
 | [`Color.contrast`](shaders/color-contrast.md) | Supported | all | 0.9.0 |  |
@@ -281,6 +285,9 @@ Easing as CSS defines it, `cubic-bezier()`, `steps()` and `linear()`, the Penner
 | [`linearstep`](shaders/linearstep.md) | Supported | all | 0.9.0 |  |
 | [`smootherstep`](shaders/smootherstep.md) | Supported | all | 0.9.0 |  |
 | [`inverseSmoothstep`](shaders/inverse-smoothstep.md) | Supported | all | 0.9.0 |  |
+| [`sincePress`](shaders/since-press.md) | Supported | all | 0.13.0 |  |
+| [`sinceRelease`](shaders/since-release.md) | Supported | all | 0.13.0 |  |
+| [`pressed`](shaders/pressed.md) | Supported | all | 0.13.0 |  |
 | [`progress`](shaders/progress.md) | Supported | all | 0.9.0 |  |
 | [`loop`](shaders/loop.md) | Supported | all | 0.9.0 |  |
 | [`pingPong`](shaders/ping-pong.md) | Supported | all | 0.9.0 |  |

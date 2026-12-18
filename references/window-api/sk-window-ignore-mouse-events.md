@@ -49,7 +49,7 @@ const locked = ref(true);
 
 ## Limitations
 
-- On Linux under X11, it does nothing. Under Wayland it works.
+- On Linux it works under Wayland.
 
 ## Related
 

@@ -22,10 +22,6 @@ readonly PointerEvent.tiltX: number
 - On macOS, they are the tablet event's `tilt`, scaled from -1..1 to degrees.
 - On Linux with Wayland, they are the tablet tool's tilt axis.
 
-## Limitations
-
-- On Linux under X11, a pen arrives as the mouse and reads `0`.
-
 ## Related
 
 - [PointerEvent.altitudeAngle](pointer-event-altitude-angle.md)

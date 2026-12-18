@@ -110,6 +110,11 @@ interface MessageEvent<T = unknown> extends Event {
     readonly data: T;
     readonly origin: string;
     readonly lastEventId: string;
+}
+interface MessageEvent<T = unknown> extends Event {
+    readonly data: T;
+    readonly origin: string;
+    readonly lastEventId: string;
     /** The ports the message transferred, in the order of its transfer list. */
     readonly ports: readonly MessagePort[];
 }

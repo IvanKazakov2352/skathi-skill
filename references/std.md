@@ -28,6 +28,8 @@ import { Runtime, runtime } from "skathi:runtime";
 | [`skathi:gpu`](#skathigpu) | `wgsl` types, `struct()`, `GpuTimer`, `readTexture()`, `readBuffer()` for WebGPU | A worker can import it. There `loadShader()` makes the shader's module and layouts on the worker's own device, and structs, writers, `GpuTimer`, `readBuffer()` and `readTexture()` work as on the page. A worker imports `.slang` files as the page does. |
 | [`skathi:hid`](#skathihid) | The USB HID devices the config allows: `hid.list()`, `connect` and `disconnect`, and `hid.open()` with input reports as events, output and feature reports | Not in a worker: importing it there stops the build. Use it on the page and send the worker what it needs. |
 | [`skathi:image`](#skathiimage) | `ImageDecoder`, `ImageEncoder`, `Image` for metadata, frame decoding and encoding off-thread | A worker can import it. There decoding and encoding run on the same task threads as on the page and settle in the worker. |
+| [`skathi:intrinsics`](#skathiintrinsics) | CPU features and SIMD operations on typed arrays and native buffers | A worker can import it. |
+| [`skathi:isolator`](#skathiisolator) | Runs plugin modules in a separate VM with explicit module and host-function grants. | Not in a worker: importing it there stops the build. Use it on the page and send the worker what it needs. |
 | [`skathi:memory`](#skathimemory) | `NativeBuffer`, `Arena`, `MemoryView` for native memory without a copy, freed on demand | A worker can import it. |
 | [`skathi:network`](#skathinetwork) | Online, internet reachability, connection type, metered and roaming; `TcpSocket` to the hosts the config allows | A worker can import it. There `network` reads the same state and fires `change`, `online` and `offline` as on the page, and `navigator.connection` is there too. Sockets connect under the same rules, and the ones a worker opened close when it ends. |
 | [`skathi:numeric`](#skathinumeric) | Fixed-width integers and floats from `i8` to `u64`, plus `f16` and `f32` | A worker can import it. |
@@ -40,6 +42,9 @@ import { Runtime, runtime } from "skathi:runtime";
 | [`skathi:toml`](#skathitoml) | `TOML.parse()`, `TOML.stringify()`, and `import config from "./config.toml"` | A worker can import it. |
 | [`skathi:units`](#skathiunits) | `DataSize`, `Frequency`, `Angle` | A worker can import it. |
 | [`skathi:usb`](#skathiusb) | The USB devices the config allows: `usb.list()`, `connect` and `disconnect`, and `usb.open()` with interface claims, control, bulk and interrupt transfers | Not in a worker: importing it there stops the build. Use it on the page and send the worker what it needs. |
+
+Use [`skathi:isolator`](guides/isolates.md) to run code apart from your app, in a realm, a VM or a process of its own, and grant it
+individual modules or functions.
 
 A name Skathi has no module for is a build error that lists the ones there are. The modules are
 part of the host, so they work the same under `sk dev` and in a built app. A module the embedding
@@ -265,6 +270,57 @@ Read image dimensions and orientation, decode still images and animated frames, 
 | [`ImageEncoder`](std/image-encoder.md) | Supported | all | 0.7.0 |  |
 | [`ImageType`](std/image-image-type.md) | Declared in SDK |  |  |  |
 
+## skathi:intrinsics
+
+Apply a single operation to a typed array or native buffer, or combine operations in a reusable [F32](std/simd-kernel-f32.md), [F64](std/simd-kernel-f64.md) or [I32](std/simd-kernel-i32.md) kernel. [Simd](std/simd.md) chooses the implementation for the processor. You can also check [CPU features](std/cpu.md) and select an instruction set yourself. The [SIMD guide](guides/simd.md) shows when a batch beats a JavaScript loop.
+
+| Name | Status | Platforms | Since | Notes |
+| --- | --- | --- | --- | --- |
+| [`Simd`](std/simd.md) | Supported | all | 0.13.0 |  |
+| [`F32Buffer, F64Buffer, I32Buffer, I64Buffer, U8Buffer`](std/simd-buffers.md) | Supported | all | 0.13.0 |  |
+| [`Simd.kernelF32()`](std/simd-kernel-f32.md) | Supported | all | 0.13.0 |  |
+| [`Simd.kernelF64()`](std/simd-kernel-f64.md) | Supported | all | 0.13.0 |  |
+| [`Simd.kernelI32()`](std/simd-kernel-i32.md) | Supported | all | 0.13.0 |  |
+| [`Simd reductions for F32 and F64`](std/simd-reductions.md) | Supported | all | 0.13.0 |  |
+| [`Cpu`](std/cpu.md) | Supported | all | 0.13.0 |  |
+| [`Instruction sets`](std/instruction-sets.md) | Supported | all | 0.13.0 |  |
+
+## skathi:isolator
+
+Experimental. Run code apart from the app, in a realm, a VM or a process of its own, with only the access you grant. See [Isolates](guides/isolates.md) for levels, grants, messages and limits.
+
+| Name | Status | Platforms | Since | Notes |
+| --- | --- | --- | --- | --- |
+| [`isolator`](guides/isolates.md) | Supported | all | 0.13.0 |  |
+| [`IsolateLevel`](guides/isolates.md) | Supported | all | 0.13.0 |  |
+| [`Isolate`](guides/isolates.md) | Supported | all | 0.13.0 |  |
+| [`IsolateModule`](guides/isolates.md) | Supported | all | 0.13.0 |  |
+| [`IsolateError`](guides/isolates.md) | Supported | all | 0.13.0 |  |
+| [`StorageGrant`](guides/isolates.md) | Supported | all | 0.13.0 |  |
+| [`NetGrant`](guides/isolates.md) | Supported | all | 0.13.0 |  |
+| [`IsolatePartition`](guides/isolates.md) | Supported | all | 0.13.0 |  |
+| [`IsolateLocal`](guides/isolates.md) | Supported | all | 0.13.0 |  |
+| [`SharedPool`](guides/isolates.md) | Supported | all | 0.13.0 |  |
+| [`Slot`](guides/isolates.md) | Supported | all | 0.13.0 |  |
+| [`FsGrant`](std/isolator-fs-grant.md) | Declared in SDK |  |  |  |
+| [`GrantedPool`](std/isolator-granted-pool.md) | Declared in SDK |  |  |  |
+| [`HostFunction`](std/isolator-host-function.md) | Declared in SDK |  |  |  |
+| [`IsolateCookie`](std/isolator-isolate-cookie.md) | Declared in SDK |  |  |  |
+| [`IsolateCookieInit`](std/isolator-isolate-cookie-init.md) | Declared in SDK |  |  |  |
+| [`IsolateCookies`](std/isolator-isolate-cookies.md) | Declared in SDK |  |  |  |
+| [`IsolateExit`](std/isolator-isolate-exit.md) | Declared in SDK |  |  |  |
+| [`IsolateLimits`](std/isolator-isolate-limits.md) | Declared in SDK |  |  |  |
+| [`IsolateMemory`](std/isolator-isolate-memory.md) | Declared in SDK |  |  |  |
+| [`IsolateNetworkEvent`](std/isolator-isolate-network-event.md) | Declared in SDK |  |  |  |
+| [`IsolateOptions`](std/isolator-isolate-options.md) | Declared in SDK |  |  |  |
+| [`IsolateSupport`](std/isolator-isolate-support.md) | Declared in SDK |  |  |  |
+| [`ModuleSource`](std/isolator-module-source.md) | Declared in SDK |  |  |  |
+| [`PartitionKind`](std/isolator-partition-kind.md) | Declared in SDK |  |  |  |
+| [`PartitionUsage`](std/isolator-partition-usage.md) | Declared in SDK |  |  |  |
+| [`QuotaGrant`](std/isolator-quota-grant.md) | Declared in SDK |  |  |  |
+| [`SharedPoolOptions`](std/isolator-shared-pool-options.md) | Declared in SDK |  |  |  |
+| [`SlotWaitOptions`](std/isolator-slot-wait-options.md) | Declared in SDK |  |  |  |
+
 ## skathi:memory
 
 Native memory JS reads and writes without a copy and frees when it says so: buffers the host allocates, an arena that frees a frame's buffers at once, and strided views over them. FFI, `skathi:binary` and `skathi:gpu` take the buffers as they are.
@@ -282,6 +338,7 @@ Whether there is a connection, whether it reaches the internet, what kind it is,
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
+| [`certificatePins`](std/certificate-pins.md) | Supported | all | 0.13.0 | Pins apply to `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, the diagnostics sender and network image loads through `<img>` and CSS `url()`. Only `fetch` and `WebSocket` can trigger a diagnostic handshake. For `skathi:image`, fetch the bytes first. Direct `<video>` and `<audio>` URLs go to Media Foundation on Windows, AVFoundation on macOS and GStreamer on Linux. Those players and embedded WebViews use their own trust settings. `TcpSocket` has no TLS support. |
 | [`network`](std/network.md) | Partial | Windows, macOS, Linux | 0.7.0 | On macOS, `internet` reads `"none"` without a network and `"unknown"` with one: the system has no connectivity check to ask. `roaming` and `overDataLimit` read `null`. On Linux, `internet` and `metered` come from NetworkManager; on a system without it they read `"unknown"` and `null`. `roaming` and `overDataLimit` read `null`. Windows needs Windows 10 2004 or later. Before it `online` reads `true`, `internet` reads `"unknown"`, the three flags read `null` and no event fires. |
 | [`Internet`](std/internet.md) | Partial | Windows, macOS, Linux | 0.7.0 | On macOS the value is `"none"` without a network and `"unknown"` with one: the system has no connectivity check to ask. On Linux without NetworkManager the value is `"unknown"`. On Windows before Windows 10 2004 the value is `"unknown"`. |
 | [`ConnectionType`](std/connection-type.md) | Supported | all | 0.7.0 |  |

@@ -78,6 +78,7 @@ watch(query, async (q) => {
 
 ## Edge cases
 
+- Network requests connect directly in the app and in isolates. System proxy settings and the `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` environment variables have no effect.
 - An HTTP error status such as `404` or `503` resolves with `ok: false`. Only a request that fails rejects, with a `TypeError` whose message starts with `Failed to fetch`.
 - A relative path that is not in the app's package resolves with status `404` and logs an advisory. It never falls through to the working directory.
 - Cookies are sent and stored only with `credentials: "include"`. The default, `same-origin`, sends none to any network URL, because the app's origin (`app://redjs`) is opaque. `Set-Cookie` never appears in `res.headers`.

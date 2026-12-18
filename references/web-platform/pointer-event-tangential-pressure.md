@@ -23,7 +23,6 @@ readonly PointerEvent.tangentialPressure: number
 ## Limitations
 
 - On Windows, pen input has no barrel pressure, so it is always `0`.
-- On Linux under X11, a pen arrives as the mouse and reads `0`.
 
 ## Related
 

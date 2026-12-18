@@ -23,6 +23,7 @@ Returns: `true` while the app's code runs from its [native image](../guides/aot.
 
 ## Behavior
 
+- The result is available as soon as the entry module starts, before the app mounts or awaits a promise.
 - It is `false` under `sk dev`, in a build without `--aot`, and with the environment variable `SK_APP_ENGINE=jit`.
 - It is `false` after a reload, which runs the bundle. The native entry runs once per process.
 - The `native-aot` name in [`runtime.features`](runtime.md) says the host can load a native image. `isAot()` says the app is running from one now.

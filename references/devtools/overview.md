@@ -60,7 +60,7 @@ Each tab answers a different question about your app:
 - **"What just happened?"** [Console](console.md): errors, warnings and advisories as they arrive, and a prompt that runs JavaScript in the app.
 - **"What did it send, what did it keep?"** [Network and storage](network-and-storage.md): every `fetch`, `XMLHttpRequest` and WebSocket with headers and bodies, and `localStorage`, `sessionStorage` and IndexedDB.
 - **"Why does it stutter?"** [Performance](performance.md): a live frame chart, recorded frames with their calls, and the advisories that name the component at fault.
-- **"How should this effect look?"** [Effects](effects.md): sliders for every parameter of a `--shading` effect, applied live, with the CSS to copy.
+- **"How should this effect look?"** [Effects](effects.md) lets you adjust `--shading` parameters live and copy the CSS.
 - **"Can a script do this?"** [Scripting the app](scripting.md): every panel's data and real input from the command line, for tests and coding agents.
 - **"What ships to users?"** [Release builds](release-builds.md): turning devtools off, and what `sk publish` leaves out.
 

@@ -36,3 +36,4 @@ import sk;
 
 - [Color.fromSrgb](color-from-srgb.md)
 - [sk_premultiply](sk-premultiply.md)
+- [SkColors](sk-colors.md)

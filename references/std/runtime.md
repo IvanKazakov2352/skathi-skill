@@ -85,7 +85,7 @@ export type Edition = "desktop" | "iot" | "mobile";
 A part a host can be built without, or how its engine was built.
 
 ```ts
-export type Feature = "audio" | "spatial-audio" | "storages" | "clipboard" | "indexeddb" | "webgpu" | "lottie" | "video" | "hotkeys" | "gamepad" | "webview" | "battery" | "ffi" | "fs" | "process" | "serial" | "hid" | "usb" | "sockets" | "tray" | "notifications" | "dialogs" | "share" | "webauthn" | "media-session" | "capture" | "network" | "badge" | "power" | "x11" | "accessibility" | "xdg-portal" | "keyring" | "devtools" | "native-aot" | "no-jit" | "no-wasm";
+export type Feature = "audio" | "spatial-audio" | "storages" | "clipboard" | "indexeddb" | "webgpu" | "lottie" | "video" | "hotkeys" | "gamepad" | "webview" | "battery" | "ffi" | "fs" | "process" | "serial" | "hid" | "usb" | "sockets" | "tray" | "notifications" | "dialogs" | "share" | "webauthn" | "media-session" | "capture" | "network" | "badge" | "power" | "accessibility" | "xdg-portal" | "keyring" | "devtools" | "native-aot" | "no-jit" | "no-wasm";
 ```
 
 ### MemoryUsage

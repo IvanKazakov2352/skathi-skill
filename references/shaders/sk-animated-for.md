@@ -1,6 +1,6 @@
 # [SkAnimatedFor]
 
-> Every component is a time on the effect clock; the window repaints until `seconds` after the latest.
+> Repaint until `seconds` after the latest time. Use `.z` for `[SkPress]` and `[SkRelease]` and all components for other fields.
 
 Source: https://skathi.land/shaders/sk-animated-for/
 

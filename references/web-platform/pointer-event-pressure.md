@@ -34,10 +34,6 @@ export function strokeWidth(e: PointerEvent): number {
 }
 ```
 
-## Limitations
-
-- On Linux under X11, a pen arrives as the mouse and reads `0.5` while pressed.
-
 ## Related
 
 - [PointerEvent.pointerType](pointer-event-pointer-type.md)

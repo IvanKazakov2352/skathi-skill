@@ -1,6 +1,6 @@
 # [SkWorkgroup]
 
-> The workgroup size of a compute entry point or an `IComputeKernel`; `y` and `z` default to 1.
+> The workgroup size of a compute entry point, as Slang's `[numthreads]`; `y` and `z` default to 1, and without it the workgroup is one invocation.
 
 Source: https://skathi.land/shaders/sk-gpu-skworkgroup/
 
@@ -14,5 +14,7 @@ Source: https://skathi.land/shaders/sk-gpu-skworkgroup/
 ```slang
 import sk.gpu;
 
+/// The workgroup size of a compute entry point, as Slang's `[numthreads]`; `y` and `z` default to 1, and without it the workgroup is one invocation.
+[SkWorkgroup(int x, int y = 1, int z = 1)]
 [SkWorkgroup(int x, int y = 1, int z = 1)]
 ```

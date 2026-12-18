@@ -518,7 +518,6 @@ Draw the window into an HDR target on a display in HDR mode, whatever the page s
 - Type: `boolean`
 - Default: `false`
 - Platforms: Windows: supported, macOS: supported, Linux: not planned
-- New in 0.12: Arrived in 0.12.0.
 - On Linux the window stays 8-bit.
 - Details: [window.hdrOutput in the Window API](window-api/config-window-hdr-output.md)
 

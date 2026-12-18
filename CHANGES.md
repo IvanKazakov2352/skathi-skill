@@ -1,53 +1,146 @@
-# Snapshot update · 2026-12-14
+# From Skathi 0.12.0 to 0.13.0
 
-The previous English archive had 1,392 reference paths. This one has 1,798. All previous paths are present; 406 paths were added. All articles were imported from the new exports, including those at unchanged paths. Path counts describe documentation coverage, not the number of new runtime features.
+The release was announced on 15 December 2026. This English snapshot was assembled on 18 December 2026. See [migration and checks](WORKFLOWS.md) and the [official release announcement](https://skathi.land/blog/skathi-0-13/) (optional, online).
 
-## Added primary articles
+Compared with the December 14 archive, 42 paths are new, 93 existing reference files have different SHA-256 hashes, 1705 are byte-identical and 0 were removed. A change to links or formatting also changes a hash; this is not a breaking-change count.
 
-- [SkContextMenu](references/elements/sk-context-menu.md)
-- [SkKbd](references/elements/sk-kbd.md)
-- [Editions](references/guides/editions.md)
-- [Writing window.gpu shaders in Slang](references/guides/gpu-shaders.md)
-- [App and system](references/guides/recipes/app-and-system.md)
-- [Files and links](references/guides/recipes/files-and-links.md)
-- [Keyboard shortcuts](references/guides/recipes/keyboard-shortcuts.md)
-- [Reporting errors to Sentry](references/guides/sentry.md)
-- [Workers](references/guides/workers.md)
+## New pages
 
-## New paths by section
+- [Run a Skathi app from .NET](references/embedding/dotnet.md) — `embedding/dotnet`
+- [Use the live JavaScript page from C#](references/embedding/dotnet-javascript.md) — `embedding/dotnet-javascript`
+- [Isolates](references/guides/isolates.md) — `guides/isolates`
+- [SIMD](references/guides/simd.md) — `guides/simd`
+- [ColorRamp](references/shaders/color-ramp.md) — `shaders/color-ramp`
+- [pressed](references/shaders/pressed.md) — `shaders/pressed`
+- [sincePress](references/shaders/since-press.md) — `shaders/since-press`
+- [sinceRelease](references/shaders/since-release.md) — `shaders/since-release`
+- [SkColors](references/shaders/sk-colors.md) — `shaders/sk-colors`
+- [SkPress](references/shaders/sk-press.md) — `shaders/sk-press`
+- [SkRelease](references/shaders/sk-release.md) — `shaders/sk-release`
+- [SK7002: the Simd.kernelF32, Simd.kernelF64 or Simd.kernelI32 callback cannot be compiled](references/sk-check/sk7002.md) — `sk-check/sk7002`
+- [SK7003: a SIMD kernel or reduction receives the wrong arguments in run()](references/sk-check/sk7003.md) — `sk-check/sk7003`
+- [certificatePins](references/std/certificate-pins.md) — `std/certificate-pins`
+- [Cpu](references/std/cpu.md) — `std/cpu`
+- [Instruction sets](references/std/instruction-sets.md) — `std/instruction-sets`
+- [FsGrant](references/std/isolator-fs-grant.md) — `std/isolator-fs-grant`
+- [GrantedPool](references/std/isolator-granted-pool.md) — `std/isolator-granted-pool`
+- [HostFunction](references/std/isolator-host-function.md) — `std/isolator-host-function`
+- [IsolateCookie](references/std/isolator-isolate-cookie.md) — `std/isolator-isolate-cookie`
+- [IsolateCookieInit](references/std/isolator-isolate-cookie-init.md) — `std/isolator-isolate-cookie-init`
+- [IsolateCookies](references/std/isolator-isolate-cookies.md) — `std/isolator-isolate-cookies`
+- [IsolateExit](references/std/isolator-isolate-exit.md) — `std/isolator-isolate-exit`
+- [IsolateLimits](references/std/isolator-isolate-limits.md) — `std/isolator-isolate-limits`
+- [IsolateMemory](references/std/isolator-isolate-memory.md) — `std/isolator-isolate-memory`
+- [IsolateNetworkEvent](references/std/isolator-isolate-network-event.md) — `std/isolator-isolate-network-event`
+- [IsolateOptions](references/std/isolator-isolate-options.md) — `std/isolator-isolate-options`
+- [IsolateSupport](references/std/isolator-isolate-support.md) — `std/isolator-isolate-support`
+- [ModuleSource](references/std/isolator-module-source.md) — `std/isolator-module-source`
+- [PartitionKind](references/std/isolator-partition-kind.md) — `std/isolator-partition-kind`
+- [PartitionUsage](references/std/isolator-partition-usage.md) — `std/isolator-partition-usage`
+- [QuotaGrant](references/std/isolator-quota-grant.md) — `std/isolator-quota-grant`
+- [SharedPoolOptions](references/std/isolator-shared-pool-options.md) — `std/isolator-shared-pool-options`
+- [SlotWaitOptions](references/std/isolator-slot-wait-options.md) — `std/isolator-slot-wait-options`
+- [Simd](references/std/simd.md) — `std/simd`
+- [F32Buffer, F64Buffer, I32Buffer, I64Buffer, U8Buffer](references/std/simd-buffers.md) — `std/simd-buffers`
+- [Simd.kernelF32()](references/std/simd-kernel-f32.md) — `std/simd-kernel-f32`
+- [Simd.kernelF64()](references/std/simd-kernel-f64.md) — `std/simd-kernel-f64`
+- [Simd.kernelI32()](references/std/simd-kernel-i32.md) — `std/simd-kernel-i32`
+- [Simd reductions for F32 and F64](references/std/simd-reductions.md) — `std/simd-reductions`
+- [movestart / resizestart](references/window-api/event-movestart.md) — `window-api/event-movestart`
+- [appWindow.pinchResize](references/window-api/pinch-resize.md) — `window-api/pinch-resize`
 
-| Section | Before | Now | Added |
-|---|---:|---:|---:|
-| topics | 14 | 14 | 0 |
-| app-api | 64 | 65 | 1 |
-| css | 549 | 729 | 180 |
-| devtools | 8 | 8 | 0 |
-| elements | 15 | 17 | 2 |
-| embedding | 18 | 18 | 0 |
-| guides | 20 | 27 | 7 |
-| shaders | 241 | 300 | 59 |
-| sk-check | 54 | 72 | 18 |
-| std | 78 | 184 | 106 |
-| web-platform | 162 | 184 | 22 |
-| window-api | 169 | 180 | 11 |
+## Updated pages
 
-## Newly indexed diagnostics
-
-- [SK0007: a window.gpu shader does not compile](references/sk-check/sk0007.md)
-- [SK2007: an array method with a small callback runs over and over](references/sk-check/sk2007.md)
-- [SK2008: a `try` statement inside a tight loop](references/sk-check/sk2008.md)
-- [SK2009: WebAssembly runs in its interpreter in an AOT build](references/sk-check/sk2009.md)
-- [SK2010: `location.reload()` in an AOT build runs the app interpreted](references/sk-check/sk2010.md)
-- [SK2011: a worker or worklet the build cannot see runs interpreted in an AOT build](references/sk-check/sk2011.md)
-- [SK3005: a double assertion: `as unknown as T`](references/sk-check/sk3005.md)
-- [SK3006: a type assertion the checker cannot verify](references/sk-check/sk3006.md)
-- [SK3007: a non-null or definite-assignment assertion](references/sk-check/sk3007.md)
-- [SK3008: the app's tsconfig turns strict checks off](references/sk-check/sk3008.md)
-- [SK4009: color above SDR white that is clipped](references/sk-check/sk4009.md)
-- [SK6008: an absolute path given to `fs.*` is not covered by "permissions.fs"](references/sk-check/sk6008.md)
-- [SK6009: a "permissions.fs" entry opens the whole home folder or a whole disk](references/sk-check/sk6009.md)
-- [SK6010: "permissions.serial" allows any serial port](references/sk-check/sk6010.md)
-- [SK6011: a "permissions.serial" USB rule names only a vendor, or a "permissions.hid" or "permissions.usb" rule names no product](references/sk-check/sk6011.md)
-- [SK6012: a "permissions.usb" rule opens protected interfaces](references/sk-check/sk6012.md)
-- [SK6013: a literal address given to `TcpSocket.connect()` is not covered by "permissions.network"](references/sk-check/sk6013.md)
-- [SK6014: a "permissions.network" rule lets the app connect to any host](references/sk-check/sk6014.md)
+- [CSS coverage](references/css.md) — `css`
+- [backdrop-filter](references/css/backdrop-filter.md) — `css/backdrop-filter`
+- [--shading](references/css/shading.md) — `css/shading`
+- [Effects](references/devtools/effects.md) — `devtools/effects`
+- [Devtools](references/devtools/overview.md) — `devtools/overview`
+- [Form controls](references/elements/form-controls.md) — `elements/form-controls`
+- [&lt;lottie&gt;](references/elements/lottie.md) — `elements/lottie`
+- [SkContextMenu](references/elements/sk-context-menu.md) — `elements/sk-context-menu`
+- [&lt;sk-surface&gt;](references/elements/sk-surface.md) — `elements/sk-surface`
+- [&lt;input&gt; and &lt;textarea&gt;](references/elements/text-fields.md) — `elements/text-fields`
+- [&lt;video&gt;](references/elements/video.md) — `elements/video`
+- [Window, tray and hotkeys](references/embedding/desktop.md) — `embedding/desktop`
+- [Dev loop and devtools](references/embedding/dev-loop.md) — `embedding/dev-loop`
+- [Features and size](references/embedding/features.md) — `embedding/features`
+- [Your first embedder](references/embedding/first-embedder.md) — `embedding/first-embedder`
+- [GPU frames on Windows](references/embedding/gpu-frames.md) — `embedding/gpu-frames`
+- [Native APIs in the setup hook](references/embedding/native-api.md) — `embedding/native-api`
+- [Native frames: &lt;sk-surface&gt;](references/embedding/native-frames.md) — `embedding/native-frames`
+- [Shipping an embedded app](references/embedding/shipping.md) — `embedding/shipping`
+- [Troubleshooting embedding](references/embedding/troubleshooting.md) — `embedding/troubleshooting`
+- [Ahead-of-time compilation](references/guides/aot.md) — `guides/aot`
+- [Custom title bars](references/guides/custom-title-bar.md) — `guides/custom-title-bar`
+- [Editions](references/guides/editions.md) — `guides/editions`
+- [Pop-out windows](references/guides/pop-out-windows.md) — `guides/pop-out-windows`
+- [Porting from Electron or Tauri](references/guides/porting.md) — `guides/porting`
+- [Reporting errors to Sentry](references/guides/sentry.md) — `guides/sentry`
+- [Writing effects with the shader library](references/guides/shader-library.md) — `guides/shader-library`
+- [Windows](references/guides/windows.md) — `guides/windows`
+- [Workers](references/guides/workers.md) — `guides/workers`
+- [Your first native app](references/quick-start.md) — `quick-start`
+- [Shader library](references/shaders.md) — `shaders`
+- [Color.mix](references/shaders/color-mix.md) — `shaders/color-mix`
+- [CubicBezier](references/shaders/cubic-bezier.md) — `shaders/cubic-bezier`
+- [IEffect](references/shaders/i-effect.md) — `shaders/i-effect`
+- [progress](references/shaders/progress.md) — `shaders/progress`
+- [[SkAnimatedFor]](references/shaders/sk-animated-for.md) — `shaders/sk-animated-for`
+- [[SkColor]](references/shaders/sk-color.md) — `shaders/sk-color`
+- [[SkDefault]](references/shaders/sk-default.md) — `shaders/sk-default`
+- [[SkShader]](references/shaders/sk-gpu-skshader.md) — `shaders/sk-gpu-skshader`
+- [[SkWorkgroup]](references/shaders/sk-gpu-skworkgroup.md) — `shaders/sk-gpu-skworkgroup`
+- [sk check](references/sk-check.md) — `sk-check`
+- [SK7001: two `skathi:numeric` types meet in one operator](references/sk-check/sk7001.md) — `sk-check/sk7001`
+- [sk.config.json](references/sk-config.md) — `sk-config`
+- [Skathi modules](references/std.md) — `std`
+- [diagnostics](references/std/diagnostics.md) — `std/diagnostics`
+- [diagnostics.context()](references/std/diagnostics-context.md) — `std/diagnostics-context`
+- [diagnostics.debugIds()](references/std/diagnostics-debug-ids.md) — `std/diagnostics-debug-ids`
+- [diagnostics.onHostEvent()](references/std/diagnostics-on-host-event.md) — `std/diagnostics-on-host-event`
+- [diagnostics.outbox.enqueue()](references/std/diagnostics-outbox-enqueue.md) — `std/diagnostics-outbox-enqueue`
+- [diagnostics.outbox.flush()](references/std/diagnostics-outbox-flush.md) — `std/diagnostics-outbox-flush`
+- [diagnostics.outbox.hold()](references/std/diagnostics-outbox-hold.md) — `std/diagnostics-outbox-hold`
+- [diagnostics.session()](references/std/diagnostics-session.md) — `std/diagnostics-session`
+- [diagnostics.setConsent()](references/std/diagnostics-set-consent.md) — `std/diagnostics-set-consent`
+- [diagnostics.sourceSections()](references/std/diagnostics-source-sections.md) — `std/diagnostics-source-sections`
+- [diagnostics.updateSession()](references/std/diagnostics-update-session.md) — `std/diagnostics-update-session`
+- [NativeBuffer](references/std/native-buffer.md) — `std/native-buffer`
+- [runtime](references/std/runtime.md) — `std/runtime`
+- [Runtime.isAot()](references/std/runtime-is-aot.md) — `std/runtime-is-aot`
+- [Web platform coverage](references/web-platform.md) — `web-platform`
+- [BroadcastChannel](references/web-platform/broadcast-channel.md) — `web-platform/broadcast-channel`
+- [CustomEvent](references/web-platform/custom-event.md) — `web-platform/custom-event`
+- [fetch](references/web-platform/fetch.md) — `web-platform/fetch`
+- [inputmode](references/web-platform/inputmode.md) — `web-platform/inputmode`
+- [MessageChannel](references/web-platform/message-channel.md) — `web-platform/message-channel`
+- [navigator.maxTouchPoints](references/web-platform/navigator-max-touch-points.md) — `web-platform/navigator-max-touch-points`
+- [PointerEvent.altitudeAngle](references/web-platform/pointer-event-altitude-angle.md) — `web-platform/pointer-event-altitude-angle`
+- [PointerEvent.pointerType](references/web-platform/pointer-event-pointer-type.md) — `web-platform/pointer-event-pointer-type`
+- [PointerEvent.pressure](references/web-platform/pointer-event-pressure.md) — `web-platform/pointer-event-pressure`
+- [PointerEvent.tangentialPressure](references/web-platform/pointer-event-tangential-pressure.md) — `web-platform/pointer-event-tangential-pressure`
+- [PointerEvent.tiltX](references/web-platform/pointer-event-tilt-x.md) — `web-platform/pointer-event-tilt-x`
+- [PointerEvent.twist](references/web-platform/pointer-event-twist.md) — `web-platform/pointer-event-twist`
+- [Pointer Lock](references/web-platform/pointer-lock.md) — `web-platform/pointer-lock`
+- [&lt;sk-surface&gt;](references/web-platform/sk-surface.md) — `web-platform/sk-surface`
+- [TouchEvent](references/web-platform/touch-event.md) — `web-platform/touch-event`
+- [VirtualKeyboard API](references/web-platform/virtual-keyboard.md) — `web-platform/virtual-keyboard`
+- [WebSocket](references/web-platform/web-socket.md) — `web-platform/web-socket`
+- [Web Workers](references/web-platform/web-workers.md) — `web-platform/web-workers`
+- [Window API](references/window-api.md) — `window-api`
+- [appWindow](references/window-api/app-window.md) — `window-api/app-window`
+- [id](references/window-api/config-id.md) — `window-api/config-id`
+- [window.hdrOutput](references/window-api/config-window-hdr-output.md) — `window-api/config-window-hdr-output`
+- [moveend / resizeend](references/window-api/event-moveend.md) — `window-api/event-moveend`
+- [window.getScreenDetails()](references/window-api/get-screen-details.md) — `window-api/get-screen-details`
+- [appWindow.hdrOutput](references/window-api/hdr-output.md) — `window-api/hdr-output`
+- [appWindow.opacity](references/window-api/opacity.md) — `window-api/opacity`
+- [performCrash()](references/window-api/perform-crash.md) — `window-api/perform-crash`
+- [appWindow.setAspectRatio()](references/window-api/set-aspect-ratio.md) — `window-api/set-aspect-ratio`
+- [&lt;SkWindow&gt; focus()](references/window-api/sk-window-focus.md) — `window-api/sk-window-focus`
+- [&lt;SkWindow ignoreMouseEvents&gt;](references/window-api/sk-window-ignore-mouse-events.md) — `window-api/sk-window-ignore-mouse-events`
+- [&lt;SkWindow visibleOnAllWorkspaces&gt;](references/window-api/sk-window-visible-on-all-workspaces.md) — `window-api/sk-window-visible-on-all-workspaces`
+- [appWindow.startResizeDragging()](references/window-api/start-resize-dragging.md) — `window-api/start-resize-dragging`
+- [appWindow.visibleOnAllWorkspaces](references/window-api/visible-on-all-workspaces.md) — `window-api/visible-on-all-workspaces`
+- [window.focus()](references/window-api/window-focus.md) — `window-api/window-focus`

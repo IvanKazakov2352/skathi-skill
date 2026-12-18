@@ -7,7 +7,6 @@ Source: https://skathi.land/web-platform/web-workers/
 - Kind: API (Language and scheduling)
 - Status in Skathi: Supported since 0.12.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.12: Arrived in 0.12.0.
 - MDN: https://developer.mozilla.org/docs/Web/API/Worker
 
 ## Behavior
@@ -59,6 +58,11 @@ interface EventListenerOptions {
 ### MessageEvent
 
 ```ts
+interface MessageEvent<T = unknown> extends Event {
+    readonly data: T;
+    readonly origin: string;
+    readonly lastEventId: string;
+}
 interface MessageEvent<T = unknown> extends Event {
     readonly data: T;
     readonly origin: string;

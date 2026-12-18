@@ -1,0 +1,545 @@
+# Isolates
+
+> Run code you did not write, or do not want near your app's objects, in a realm, a VM or a process of its own. Levels, loading code, grants for functions, files, network and storage, messages, limits and exits.
+
+Source: https://skathi.land/guides/isolates/
+
+Status: Experimental
+
+New in 0.13
+
+
+An isolate is a second JavaScript world inside your app. It has its own globals, its own built-in prototypes and its own module registry, and it starts with the language and little else: no `fetch`, no files, no `skathi:` modules, no way to reach the app's objects. The app hands over exactly what the code needs, sets limits, and can stop it at any moment.
+
+Here are a few ways to use isolates.
+
+<Uses />
+
+Everything lives in [`skathi:isolator`](../std.md#skathiisolator). Isolates are experimental: what is described here works, and the API and the limits below may move.
+
+## A first isolate
+
+```ts
+import { IsolateLevel, isolator } from "skathi:isolator";
+
+const sandbox = await isolator.create({
+  level: IsolateLevel.Moderate,
+  name: "formatter",
+  expose: { preferences: { locale: () => "en" } },
+  limits: { memory: 32 * 1024 * 1024, taskTime: 250 },
+});
+try {
+  sandbox.define(
+    "format",
+    `
+    import { locale } from "host:preferences";
+    export async function format(n) {
+      return new Intl.NumberFormat(await locale()).format(n);
+    }
+  `,
+  );
+  const format = await sandbox.import("format");
+  console.log(await format.call("format", 12345)); // "12,345"
+} finally {
+  await sandbox.terminate();
+}
+```
+
+Four things happened there:
+
+1. `create` made a VM with a 32 MiB heap and 250 ms for any one task.
+2. `expose` gave it one function, importable as `host:preferences`. It can call nothing else of yours.
+3. `define` and `import` loaded a module from a string.
+4. `call` ran an export and brought the result back as a copy.
+
+## Pick a level
+
+The level decides how far the isolate stands from your app. A further one costs more to start and survives more.
+
+<LevelsDiagram caption="Low shares the app's VM. Moderate gets a VM and a thread inside the app's process. Max gets a process." />
+
+<LevelCards />
+
+A full dot means the isolate keeps that to itself, an empty one that it shares it with the app. A loop that never ends is stopped by `taskTime` at every level.
+
+The helper runs with the user's OS permissions. Skathi's grants are what keep an isolate in bounds at every level.
+
+Ask before you create:
+
+```ts
+const support = isolator.supports(IsolateLevel.Max);
+if (!support.available) console.warn(support.reason);
+```
+
+`supports(level)` also reports `jit`, `wasm`, `taskTime` and `memoryLimit`: `"hard"`, `"polled"`, `"soft"` or `"none"`. A few cases to know:
+
+- An app running from a [native image](aot.md) has no Low level: its VM runs no other source. Use Moderate there.
+- Max needs Linux 5.11 or later. On macOS it is unavailable inside App Sandbox, and an app embedded through the C interface reports it unavailable.
+- A host built with `no-interpreter` reports every level unavailable.
+- A custom host has to [route the helper](#the-helper-in-your-own-host) for Max.
+
+## Load code
+
+An isolate runs source you give it as text. It never reads modules from disk or the network by itself.
+
+```ts
+sandbox.define("math", "export const double = (n) => n * 2;");
+sandbox.define("main", { source: mainSource, url: "app://extensions/main.js" });
+
+const main = await sandbox.import("main");
+main.exports; // ["default", "run"]
+await main.call("run", { rows: 3 });
+await main.get("version");
+
+await sandbox.evaluate("1 + 1"); // 2
+```
+
+- **`define(specifier, source)`** registers a module: a string, or `{ source, url }` when stacks should show a URL.
+- **`resolve(specifier, referrer)`** in the options answers imports you did not define ahead of time. Return the source, or a promise of it, or `null`.
+- **`import(specifier)`** links the module and returns an `IsolateModule`.
+- **`exports`** lists the string export names as `Object.keys` of the module namespace would, in UTF-16 code-unit order. Named re-exports, names from `export *` and `default` are included.
+- **`get(name)`** reads a cloned value, **`call(name, ...args)`** invokes an export.
+- **`evaluate(source, { url })`** runs a script and awaits its result.
+
+Arguments and results cross as structured clones. Neither side ever holds the other's objects.
+
+## Grant access
+
+Everything an isolate can reach is listed in `create`. Leave an option out and that door does not exist: the global is absent, and the import fails while linking.
+
+<GrantsDiagram caption="An isolate starts with the language alone. Each option of create() opens one door, and the app checks every call that goes through it." />
+
+`limits` sets `memory` in bytes and `taskTime` in milliseconds; [Limits](#limits) has the details.
+
+Use a `"process"` isolate for WebAssembly. A loop inside a module can run without reaching an interruption point, so only a separate helper can guarantee a stop. At that level WebAssembly is on when the host provides it. Pass `wasm: false` to turn it off. For `"realm"` and `"vm"`, `supports(level).wasm` is false and requesting `wasm: true` rejects with `unsupported`.
+
+A grant your app could not use itself is refused: `create` rejects with `denied`. A grant the host cannot honour rejects with `unsupported`.
+
+### Your own functions
+
+Functions in `expose` become asynchronous exports of `host:<namespace>`. A call runs in the app and carries the authority of the function you exposed, so expose narrow ones: `readSettings()`, not `readFile(path)`.
+
+Callbacks work in both directions. Pass a function as an argument, or return one from a call, and the other side gets a function that returns a promise.
+
+- Each direction holds up to 4,096 live callbacks and 1,024 pending calls.
+- A live callback sent twice arrives as the same function.
+- A function nested inside an object cannot be cloned. Pass it directly.
+
+### Standard modules
+
+List full specifiers in `modules`. These are pure and accepted at every level:
+
+`skathi:binary`, `skathi:collections`, `skathi:encoding`, `skathi:numeric`, `skathi:text`, `skathi:time`, `skathi:toml`, `skathi:units`
+
+[`skathi:image`](#images), [`skathi:fs`](#files) and [`skathi:network`](#network) come with grants of their own, described below. A module that may not be granted rejects with `denied`.
+
+### Native modules
+
+Grant a module your embedder registered by listing `native:<name>`. Calls run through the app, so the parent owns the registrations and the service instances, at Max too.
+
+A Rust handler can take `skathi::Caller` to tell the app from an isolate and read the isolate's ID and name. Write `caller: skathi::Caller` in full, even after `use skathi::Caller`: the module macro treats a bare `Caller` as a data argument.
+
+## Files
+
+```ts
+import { dirs } from "skathi:fs";
+
+const sandbox = await isolator.create({
+  level: IsolateLevel.Moderate,
+  modules: ["skathi:fs"],
+  fs: { read: [dirs.data + "/settings.json"], write: [dirs.data + "/exports"] },
+});
+```
+
+The isolate imports `fs` as your app does and sees only those paths.
+
+- **Files or whole trees.** Each entry is one file or a folder with everything under it.
+- **`write` includes reading**, as the app's own `permissions.fs.write` does.
+- **Your own storage folders are yours to give**, even with an empty filesystem grant in the manifest. Any other path needs a matching manifest or embedder permission.
+- **Paths are resolved first.** Symbolic links and `..` are followed before the check, and the path must also lie under a grant as written. A link elsewhere that leads into a grant is refused.
+- **Atomic writes need the folder.** An atomic write puts a temporary file beside its target. With a grant on the file alone, write without `atomic`.
+
+An isolate can have 64 file calls waiting, 32 open files and 8 watchers. Isolates together leave a share of the file workers, handles and watchers to the app. Calls still waiting when the isolate ends are not run. A recursive copy or remove stops between entries, and refuses trees more than 256 folders deep.
+
+## Network
+
+```ts
+const sandbox = await isolator.create({
+  level: IsolateLevel.Max,
+  net: {
+    fetch: ["https://api.example.com/v1/*"],
+    websocket: ["wss://api.example.com/events"],
+  },
+});
+```
+
+`net.fetch` and `net.websocket` switch on their globals. Each is a list of URLPattern strings. For IPv6, escape the colons in the address. For example, use `"http://[\\:\\:1]:8080/*"` for a local server.
+
+- **Every redirect must match** a pattern too. Fetch accepts encoded dots and path separators only when the matching pattern grants the whole path (`/*` or `*`).
+- **Plaintext is opt-in.** Name `http` or `ws` explicitly.
+- **Private addresses are opt-in.** A private or loopback address needs a pattern that names the address literally, or `localhost` for loopback. To fetch by name, grant both the name and the literal address for the same scheme, port and path. The host checks DNS answers on each connection. If the grant excludes every answer, the app's isolate handle receives trusted `network` events for the refused addresses. A successful connection produces none. Read `kind` (`"address-refused"`), `host`, `address` and `port` in `onnetwork`. The isolate learns only that the addresses fell outside the grant. These events stay out of console and diagnostics output.
+- **Its own connections.** Fetch uses a connection pool per isolate. By default it bypasses the HTTP cache and sends no cookies.
+- **Six at a time.** An isolate can have six active fetch or WebSocket requests, and all isolates together 48.
+
+While the app is busy, each isolate queues up to 32 distinct address and certificate refusals in total. Repeats are coalesced. If more reports arrive, a single trusted `network` event with `kind: "reports-dropped"` follows the batch. Its `count` tells the app how many reports it missed.
+
+For raw sockets, list `skathi:network` and grant `net.tcp`. Each rule must fit inside the app's own TCP permissions, and an isolate holds up to 16 sockets. DNS answers are checked before connecting: a name that resolves only to addresses outside the grant fails as a name that does not resolve.
+
+`fetch` and `WebSocket` connect directly, in the app and in every isolate. They ignore system proxy settings and the `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` variables. If a service has to go through a proxy, expose a function that calls it with your own client.
+
+### Certificate pins
+
+An isolate has no access to the app's [certificate pins](../std/certificate-pins.md). Give it the SHA-256 fingerprint of the server's DER leaf certificate in `net.pins`. Read the fingerprint on the server with `openssl x509 -in server.pem -noout -fingerprint -sha256`. Use the 64 hex digits, with or without the colons. For a certificate change, give an array containing both verified fingerprints.
+
+```ts
+const origin = "https://192.168.1.20:8443";
+const media = await isolator.create({
+  net: {
+    fetch: [origin + "/library/*"],
+    pins: { [origin]: verifiedFingerprint },
+  },
+});
+```
+
+A match replaces the system's chain, expiry and hostname checks for this exact scheme, host and port. Even a publicly trusted certificate fails if its fingerprint differs. Each redirect uses the destination's rules. Give WebSockets their own `wss://` origin. Creation rejects a pin outside the fetch and WebSocket patterns. Paths and private address rules still apply. A pin grants no socket access.
+
+At every level the app can listen for a trusted `network` event on the isolate handle. Subscribe before starting the request. The isolate sees only a connection failure. Its console and messages cannot generate this event. Skathi sends neither the report nor its fingerprint to logs or diagnostics. Your app controls whether to share it.
+
+```ts
+media.onnetwork = (event) => {
+  if (event.kind === "certificate-refused") showCertificateForReview(event.origin, event.fingerprint);
+};
+```
+
+Delivery is asynchronous and a full host notification queue can drop reports. A pin mismatch reports the leaf from that handshake. When Skathi recognizes a certificate verification error and the platform supplies no leaf, it can retry the same permitted IP address and port without another DNS lookup. This diagnostic handshake has at most 500 ms within the remaining connection budget. It sends no request and may see a different certificate. If it fails, the original error stands and the fingerprint may be absent. Verify the fingerprint independently before granting it.
+
+## Images
+
+Grant `skathi:image` in `modules` to decode, resize and encode images at every level.
+
+- An isolate can have four image calls in flight. Two workers per process serve isolates, and the app's own image workers stay free.
+- Each side of a source image is at most 4,096 pixels, even with `maxSide`.
+- Decoder input, pixel buffers, encoder output and scratch space share the isolate's [byte budget](#limits). A call that cannot fit rejects with `QuotaExceededError`.
+- An RGB JPEG needs three bytes per source pixel plus the decoder’s copy of the input. A thumbnail shrinks the RGB frame before converting it to RGBA (four bytes per output pixel). A quarter turn needs another frame at the reduced size.
+- Resizing uses 16 bytes per pixel of the box-filtered image, the vertical pass and the target, plus row buffers. JPEG encoding uses three bytes per pixel for RGB. Every encoder charges its output as it grows, including the old and new storage during reallocation. At 1920 × 1080 the input RGBA is 7.91 MiB. WebP and TGA use another four bytes per pixel, GIF and QOI five, farbfeld eight and Radiance HDR twelve plus scanlines. ICO allows at most 256 × 256.
+- `ImageBitmap` does not exist in an isolate. Pass an `Image` to `ImageEncoder.encode()`, and close decoders and images when you are done.
+- An SVG can embed images with `data:` URLs. A file reference needs a matching `fs` grant, with the same path checks as `fs.readBytes()`. The renderer loads at most 16 distinct file references of up to 2 MiB each.
+
+For a 4096 × 4096 source and `maxSide: 300`, a non-interlaced still PNG uses scanlines, the first GIF frame uses one byte per indexed pixel, and SVG renders at the target size. JPEG and DDS DXT1 decode to 48 MiB of RGB before shrinking. The encoded file also has to fit.
+
+Some codecs decode an entire frame even for a thumbnail. These are measured peak Rust allocations for solid 4096 × 4096 RGBA fixtures, excluding the encoded input and the thumbnail. A 64 MiB frame alone fills the default budget. Use a smaller source or convert it before sending it to the isolate.
+
+| Format        | Decoder peak | Encoded input |
+| ------------- | -----------: | ------------: |
+| QOI           |       64 MiB |       264 KiB |
+| Lossless WebP |       64 MiB |       6.6 KiB |
+| TGA           |       64 MiB |       640 KiB |
+| BMP, PAM      |       64 MiB |   over 64 MiB |
+| TIFF          |      128 MiB |   over 64 MiB |
+| Radiance HDR  |      192 MiB |      1.05 MiB |
+| farbfeld      |      128 MiB |  over 128 MiB |
+
+Interlaced PNG, animated images and DDS with alpha can also need full RGBA canvases. Animation adds compositing buffers. Input size and pixel format vary with the file.
+
+When the isolate exits, its queued image jobs are dropped.
+
+## Partitions
+
+An isolate forgets everything when it ends. A partition is a named place for what should stay: cookies, `localStorage`, IndexedDB and an HTTP cache.
+
+```ts
+const session = await isolator.create({
+  level: IsolateLevel.Moderate,
+  partition: "account-1",
+  net: { fetch: ["https://api.example.com/*"], cookies: "own", cache: true },
+  storage: { local: true, session: true, indexedDB: true },
+});
+```
+
+- **You choose the ID**: 1 to 64 ASCII letters, digits, dots, underscores or hyphens, case-sensitive. Use one per extension or per account.
+- **The isolate never learns it.** Code inside receives neither the ID nor the folder paths, and cannot pick a partition. The isolate's `name` plays no part.
+- **Naming one grants nothing.** Cookies, storage and cache each still need their own grant.
+- **It needs the host's `storages` feature.** Without it, `create` rejects with `unsupported`.
+
+The app manages partitions from outside, with or without a live isolate:
+
+```ts
+const ids = await isolator.partitions(); // IDs with data on disk
+const account = isolator.partition("account-1");
+const bytes = await account.usage(); // { cookies, local, indexedDB, cache }
+await account.clear(["cookies"]);
+await account.clear();
+await account.delete();
+```
+
+`clear(kinds)` empties those kinds for every live isolate, and everything when you leave the argument out. `delete()` removes the partition's folders, and rejects while any isolate holds the partition. `usage()` counts local storage in UTF-16 bytes.
+
+On disk a partition lives under `<storage>/isolates/`, in a folder named by the hex encoding of its ID, with disposable cache data under `<cache>/isolates/`.
+
+Low and Moderate isolates can share a partition's disk data at the same time, and must agree on each shared quota. A Max helper needs the disk storage and cache to itself until it exits. Cookie access alone takes no such claim.
+
+### Cookies
+
+To let the code sign in somewhere, grant at least one `net.fetch` or `net.websocket` pattern and set `net.cookies` to `"own"`. The default, `"none"`, ignores cookies even with `credentials: "include"`.
+
+Neither mode opens the app's jar. The host also drops `Cookie` and `Cookie2` headers a script sets, and hides `Set-Cookie` from it.
+
+With `"own"`:
+
+- Each granted redirect hop and WebSocket handshake sends and stores cookies for its own URL.
+- Fetch uses the jar for `"same-origin"` (the default) and `"include"`. `"omit"` skips both sending and storing.
+- There is no top-level page, so requests count as first-party for SameSite. `SameSite=None` requires `Secure`.
+- A response can set a domain cookie only within the literal host suffix of a fetch or WebSocket grant, ignoring leading wildcard labels. A parent outside that scope, or on the engine's public suffix list, yields a host-only cookie.
+
+Without a `partition`, the jar is fresh, in memory, and gone with the isolate. With one, isolates on the same partition share a live jar across all levels. Session cookies last until the app exits. Persistent ones are sealed in the partition's folder, and stay in memory when there is no encryption provider.
+
+The app can open a jar before, during or after an isolate's life, HttpOnly cookies included:
+
+```ts
+const cookies = isolator.partition("account-1").cookies;
+const url = "https://api.example.com/";
+
+cookies.set({ url, name: "theme", value: "dark", secure: true, path: "/" });
+cookies.get(url, "theme"); // the first match, or null
+cookies.getAll(url); // in request order
+cookies.delete(url, "theme"); // how many were removed
+cookies.clear();
+```
+
+Leave `domain` out for a host-only cookie and `expires` (Unix milliseconds) for a session cookie. Changes apply to the next request.
+
+Seed only credentials meant for that code: its requests carry every matching cookie for a granted URL, and a Max helper can read and write cookies for those URLs. At Max the jar stays with the app, which checks each cookie operation against the helper's URL grants.
+
+To sign out, terminate every isolate on the partition first, so a response still in flight cannot restore the session. `clear()` empties the live jar at once and removes the sealed file on the next background write, or when the app quits.
+
+A jar holds up to 180 cookies per domain and 3,300 in total. A name and value together can use 4,096 bytes and a record 8,192. The host reads up to 256 `Set-Cookie` fields per response. Expired cookies go first, then the least recently used. Each isolate using a jar sets aside 4 MiB of its byte budget for it.
+
+### Web Storage
+
+`storage: { local: true, session: true }` exposes both Storage objects. Leave a key out and that global is absent.
+
+- **`sessionStorage`** starts empty, needs no partition and ends with the isolate.
+- **`localStorage`** needs a partition and follows the app's encryption setting.
+- **Quota.** 5 MiB per area by default. Write `{ quota: bytes }` for another limit, up to 16 MiB, and each area holds up to 16,384 entries. Keys and values cost two bytes per UTF-16 code unit.
+- **Over the limit.** A write past the quota, the entry count or the isolate's remaining byte budget throws `QuotaExceededError` and leaves the area as it was.
+- **No `storage` events.** Named properties and enumeration work as in the app.
+
+The app can read and edit the same area, even while a helper holds it:
+
+```ts
+const area = isolator.partition("account-1").local;
+await area.set("theme", "dark");
+await area.get("theme"); // null for a missing key
+await area.keys();
+await area.delete("theme");
+await area.clear();
+```
+
+These calls can reject while a helper starts or stops, and a value too large for a helper message rejects the operation.
+
+Writes are batched in the background, and the host waits for a final flush when the isolate exits, a time or memory limit included. Check `storageError` on the result of `terminate()` or `exited` for a flush that failed or was not confirmed. Reload and quit wait up to two seconds across all isolates. While the app keeps running, a slow writer goes on in the background and keeps the partition claimed. A crash or a forced process exit can lose pending writes.
+
+### IndexedDB
+
+`storage: { indexedDB: true }` grants the partition's databases with a 64 MiB quota, or `{ quota: bytes }` for another. The host needs both `storages` and `indexeddb`. Without the grant, `indexedDB` and the IDB interfaces are absent.
+
+- **What counts.** Database files, metadata, keys, values, index entries and room for the SQLite write-ahead log. A transaction over quota fails with a `QuotaExceededError` carrying `quota` and `requested`.
+- **How much at once.** 64 connections, 128 live transactions and 256 cursors across them. An encoded key or serialized value can be up to 16 MiB.
+- **Keep transactions small.** A write transaction sets aside 20 MiB of the isolate's byte budget. Keep growth below 8 MiB per transaction, page overhead included, and split larger imports.
+- **After a smaller quota,** deletes and clears still work.
+
+`indexedDB.databases()` lists this partition only. Connections on one partition coordinate upgrades through `versionchange` and `blocked`. Termination aborts outstanding transactions and closes connections. `await account.clear(["indexedDB"])` sends `versionchange`, closes connections and removes the databases.
+
+### HTTP cache
+
+`net.cache` needs at least one fetch pattern and a partition. `true` means 32 MiB, `{ quota: bytes }` another size.
+
+- The cache evicts older entries to stay within its bytes and 4,096 entries. One entry can use up to an eighth of the quota.
+- It follows the app's encryption setting, with a key of its own. The app and other partitions keep separate caches.
+- Every hop is checked against the current patterns, cached redirects included.
+- A cacheable response is available to the next fetch as soon as its body has been read. A cache hit works offline, with no DNS lookup. Resolved addresses are checked before any connection, background revalidation included.
+
+With the grant, fetch supports `default`, `no-store`, `reload`, `no-cache`, `force-cache` and `only-if-cached` (with `mode: "same-origin"`). Without it, requests bypass every cache and `only-if-cached` rejects. `await account.clear(["cache"])` empties it.
+
+## Messages
+
+For anything that is not a call, both sides have `postMessage(value, transfer)` and `onmessage`. Queued messages share the byte budget. The pending call count does not apply to them, even with `taskTime`. At Max, allow room for both the wire frame and decoded message, including buffer metadata, until delivery is acknowledged. If the next message cannot fit, the app's `postMessage` throws an `IsolateError` with code `busy` before transferring any buffers. The isolate stays alive. Wait for delivery or send a smaller message.
+
+```ts
+sandbox.onmessage = (event) => console.log(event.data);
+sandbox.onerror = (event) => console.error(event.message);
+sandbox.postMessage({ pixels: buffer }, [buffer]);
+```
+
+- **Low and Moderate** move an ordinary `ArrayBuffer` without a copy. Resizable and externally backed buffers are copied and then detached.
+- **Max** sends buffers over a private pipe. A transfer still detaches the sender's buffer, and the copied bytes count against the isolate's budget while the message is in flight.
+- **One way only at Max.** The app can send a regular expression or a resizable buffer to a helper. Sending either back raises `DataCloneError` in the helper.
+- **Errors keep their shape.** A thrown error carries its name and message, and an error from inside the isolate also carries its stack. `onerror` hears errors nobody caught there.
+
+Console output from an isolate carries its name. After 1,000 lines or 1 MiB in a second, the host receives one `output dropped` line.
+
+## Shared pools
+
+For frames, audio blocks and other large buffers that go back and forth, a `SharedPool` maps memory that both sides use in place, with no copy per message. A pool is a fixed set of slots. Each slot belongs to one side at a time, and only that side can reach its bytes. `supports(level).shared` tells whether a level can take pools.
+
+```ts
+import { isolator, SharedPool } from "skathi:isolator";
+
+const frames = new SharedPool({ slots: 3, slotSize: 3840 * 2160 * 4 });
+const filter = await isolator.create({ level: "vm", shared: { frames } });
+filter.define(
+  "filter",
+  `import frames from "shared:frames";
+  void (async () => {
+    for await (const slot of frames) {
+      invert(new Uint8Array(slot.bytes, 0, slot.byteLength));
+      slot.send(slot.byteLength, slot.tag);
+    }
+  })();`,
+);
+await filter.import("filter");
+
+const slot = await frames.acquire();
+draw(new Uint8Array(slot.bytes));
+slot.send(slot.bytes.byteLength, frameNumber);
+
+const done = await frames.receive();
+show(new Uint8Array(done.bytes, 0, done.byteLength), done.tag);
+done.release();
+```
+
+The app grants a pool under a name in `shared`, and the isolate imports it as `shared:<name>`. A pool goes to one isolate, once, under one name.
+
+| Call                         | What it does                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------------- |
+| `new SharedPool(options)`    | `slots` (1 to 1,024) slots of `slotSize` bytes, rounded up to 4 KiB                           |
+| `pool.acquire({ signal })`   | Waits for a free slot. Both sides wait in one line, in order of arrival                       |
+| `pool.receive({ signal })`   | Waits for the next slot the other side sent, in send order                                    |
+| `for await (slot of pool)`   | `receive()` in a loop, until the pool closes                                                  |
+| `slot.send(byteLength, tag)` | Hands the slot over with a length up to `slotSize` (the default) and a 32-bit tag (default 0) |
+| `slot.release()`             | Returns the slot to the free slots                                                            |
+| `pool.close()`               | The app's alone: ends the pool on both sides                                                  |
+
+A slot has `index`, its place in the pool, and `bytes`, a new `ArrayBuffer` over the whole slot each time a side gets it. `byteLength` and `tag` are what the sender passed. An acquired slot reads `slotSize` and 0.
+
+- **Handing over empties every view.** `send()` and `release()` detach `bytes`, so every typed array, `DataView` and subarray over it reads as empty before the other side gets the slot. If a native call is still using the bytes, both throw `InvalidStateError` and the slot stays yours.
+- **A forgotten slot comes back.** When a slot's `bytes` is collected without `send()` or `release()`, the slot returns to the free slots.
+- **Slots do not cross other channels.** Cloning or posting a `Slot` or a `SharedPool` throws `DataCloneError`, and so does `slot.bytes` in any transfer list: `postMessage` to an isolate, a `Worker` or a `MessagePort`, or `structuredClone`. `structuredClone(slot.bytes)`, `slice()` and `transfer()` copy the bytes into an ordinary buffer.
+- **Native code borrows a slot for one call.** A library call or a native module function given `slot.bytes` reads it in place until it returns. `NativePointer.of()` on a slot throws `TypeError`, since an address kept after the call could outlive the slot's hand-over.
+- **Waiting costs nothing.** A wait blocks neither thread and does not count toward `taskTime`. Each side can have 1,024 waits and calls pending together. Aborting a wait before it settles takes nothing from the pool.
+- **Slots are not cleared.** A slot holds what was last written to it, whichever side wrote it. Clear it before `release()` if the next holder should not see those bytes.
+
+`limits.shared` caps the bytes the granted pools map together: 128 MiB by default, enough for three 4K RGBA frames, and up to 1 GiB. `create()` rejects with `denied` when the pools need more. Pool memory does not count toward the byte budget or the `memory` limit, and `await sandbox.memory()` reports it as `shared`.
+
+`pool.close()` rejects every wait on both sides with `InvalidStateError`, ends the isolate's `for await` and empties the slots the isolate holds. Slots the app holds keep their bytes until it releases them. The memory is unmapped once the last one is released or collected.
+
+When the isolate ends, the app's waits reject with an `IsolateError` carrying the reason, and the slots the isolate held become free. The app can still `acquire()` and release slots, but not send or receive. Pools whose isolate ended, or that were closed, cannot be granted again.
+
+What a pool protects:
+
+- The app keeps the record of which side holds each slot and checks every request from the isolate. An isolate that sends a request the record does not allow ends with `crashed`, and the record and the app's slots stay intact.
+- A side can reach a slot's bytes from script only while it holds the slot. Lengths, tags and the record never live in the shared memory, so writing to a slot changes nothing but its bytes.
+
+What it does not:
+
+- Bytes from the isolate are whatever it wrote. Check sizes, headers and offsets inside a slot as you would any untrusted input.
+- At Low and Moderate the memory is in the app's process. It is as far from the isolate's code as the app's own memory is at that level.
+- At Max, `supports("process").shared` is false and a grant rejects with `unsupported`.
+
+## Limits
+
+Every isolate has one **byte budget** of 64 MiB. It covers data in transit, pending operations, defined sources, resolved modules, buffered fetch responses, the Blobs and bodies it holds, WebSocket messages it has not read, Web Storage and image buffers.
+
+- Fetch buffers the entire response before it resolves. Reading `res.body` does not stream from the network. For a large file, request part of it with a `Range` header on a server that supports byte ranges. If a body cannot fit, that fetch rejects with `QuotaExceededError` and the isolate keeps running.
+- An image call or a storage write that cannot fit throws `QuotaExceededError`.
+- An optional cache write is skipped.
+- An app message that cannot fit is [rejected before delivery](#messages).
+- Anything else over the budget ends the isolate with reason `memory`.
+
+You can set these limits when creating an isolate.
+
+| Setting     | Low                                                   | Moderate                                              | Max                                               |
+| ----------- | ----------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------- |
+| `wasm`      | unavailable (`"realm"`)                               | unavailable (`"vm"`)                                  | available when `supports("process").wasm` is true |
+| `memory`    | rejected with `unsupported`: the heap is the app's    | a soft heap limit, checked by the collector           | the whole helper process, engine start included   |
+| `taskTime`  | always on, 1,000 ms unless you say otherwise          | one uninterrupted task                                | each task, plus the helper's own CPU time         |
+| `startTime` | unsupported                                           | unsupported                                           | milliseconds for helper startup, default 120,000  |
+| `shared`    | bytes granted pools map, default 128 MiB, up to 1 GiB | bytes granted pools map, default 128 MiB, up to 1 GiB | unsupported                                       |
+
+`await sandbox.memory()` reports `heapSize`, `heapCapacity`, `external` and the `shared` pool bytes, and at Max the latest `process` sample in bytes.
+
+When a VM stops, Skathi revokes its grants immediately and allows one second for its thread to return and flush storage. If a native call or a flush takes longer, `exited` settles with the original reason and `lingering: true`. Pending calls reject with that reason. Skathi logs one warning. Both `isolator.list()` and `sk isolates` show the VM as `lingering`. It keeps its thread slot and partition claim until the thread finishes. Its handle then reads `closed` and it leaves both lists.
+
+## How an isolate ends
+
+```ts
+const exit = await sandbox.terminate();
+exit.reason; // "terminated"
+```
+
+`exited` resolves to the same record however the isolate ends. Each exit reason is also an `IsolateError.code`. The `busy` code only rejects a message and never appears in `exit.reason`.
+
+| `code`       | What happened                                                      |
+| ------------ | ------------------------------------------------------------------ |
+| `closed`     | The code inside called `close()`                                   |
+| `terminated` | The app called `terminate()`, or reloaded                          |
+| `timeout`    | A task ran past `taskTime`                                         |
+| `busy`       | The message did not fit. The isolate is still running.             |
+| `memory`     | The isolate ended after exceeding its memory limit or byte budget. |
+| `crashed`    | A Max helper died, with its `exitCode`                             |
+
+- Pending calls reject with an `IsolateError` carrying that reason as its `code`, along with `isolateId` and `isolateName`. Calls after the exit reject with `terminated`.
+- Reloading the app terminates its isolates.
+- A VM normally releases its slot and partition before `exited` settles. If `exit.lingering` is true, the thread is still finishing and storage writes are unconfirmed. See [Limits](#limits).
+- `isolator.list()` returns the live ones. An isolate is `AsyncDisposable`, so `await using` terminates it at the end of a block.
+
+`sk isolates` lists a running app's isolates with their levels, grants, limits, state, cookie mode, partition and its usage, and their shared pools with the slots each side holds.
+
+## More about Low
+
+A Low isolate is a second global object in the app's VM, with its own built-in prototypes, module registry, timers and microtask queue. Its promise handlers, timers and finalization callbacks run only during its own turns, never inside one of the app's tasks.
+
+- **Prefer plain data for results.** Running a getter, calling a thenable's `then` or reading an error's `message` runs the isolate's code, and counts toward its `taskTime`.
+- **A task has a deadline, always.** It runs on your thread, so a task past `taskTime` is stopped, the isolate ends with `timeout`, and the app goes on. A promise chain that never yields counts as one task. Each timer callback gets its own deadline. When several timers are due together, their running times add up and the app waits for all of them.
+- **`Atomics.wait` throws a `TypeError`**, as on a browser's main thread. Check for `Atomics.waitAsync` before using it.
+- **`Symbol.for` keys are shared** with the app's realm. That shares no object.
+- **The process is shared.** An engine crash, or a process-wide engine resource running out, ends the app.
+
+## More about Max
+
+The helper is another copy of the host executable. It loads its source independently of the app's AOT image, and its JIT is off: `supports("process").jit` is `false`. Pass `jit: true` to turn it on. A host built without a JIT rejects that with `unsupported`.
+
+The helper makes its own file calls and connections, under the same grants and per-isolate limits. The app resolves the grants before the helper starts. The shares the app keeps for itself do not apply to a helper.
+
+**What comes back is untrusted data.** A value from the helper holds at most 16,384 nodes, primitives included, nested at most 96 levels deep. A `DataCloneError` names the limit that was reached. Split a large result into batches, or send it as a string or a fixed-length `ArrayBuffer`. A module with more than 4,096 exports rejects on import with code `module`.
+
+**A crash ends only the helper.** `exited` settles once the process is gone, with reason `crashed` and its `exitCode` (a Unix signal as its negative number).
+
+**Memory covers the whole helper.** With local storage granted, the collector also holds the JavaScript heap back to leave up to 112 MiB for native data, the engine and the final flush, keeping at least 4 MiB for JavaScript when the process limit allows. Storage writes stream their data and seal it in chunks.
+
+**`taskTime` covers each task.** A request from the app must also start within `taskTime` of the helper having nothing to run. An async call can stay pending while the helper waits for a timer or a host promise. The host measures the helper's CPU time itself, and ends a helper that computes while it reports no task.
+
+|                          | Windows                                                    | Linux                                                           | macOS                       |
+| ------------------------ | ---------------------------------------------------------- | --------------------------------------------------------------- | --------------------------- |
+| Memory limit             | hard: job object                                           | hard with a delegated cgroup v2, otherwise polled resident size | polled physical footprint   |
+| Helper ends with the app | job object kill on close; the job admits no second process | parent-death signal and pipe close                              | parent watch and pipe close |
+| Inherited from the app   | the two pipe ends                                          | the socket pair                                                 | the socket pair             |
+| Environment              | `SystemRoot` only                                          | empty                                                           | empty                       |
+
+### The helper in your own host
+
+The standalone host and `Builder::run_host_exe()` route helper launches by themselves. A host with its own entry point has to let the helper through before anything else runs:
+
+- **Rust.** Call `skathi::isolator::run_helper_if_requested();` as the first statement of `main`. Anything written to standard output before this call corrupts the helper’s first message, including a startup banner.
+- **C.** Call `skathi_run_isolate_helper_if_requested()` at the start of `main`, before reading arguments or writing to standard output. It returns at once in the parent and runs the helper to completion in a child.
+- **.NET.** The SDK routes it for apphosts.
+
+Without routing, `supports("process").available` is `false`.
+
+Rust hosts with the `storages` feature reach partitions too. `skathi::isolate_partitions()?` lists the IDs, and `skathi::isolate_partition(id)?` returns a `skathi::IsolatePartition`:
+
+- `usage()?`, `clear(None)?`, `clear(Some(&[skathi::PartitionKind::Cookies]))?` and `delete()?`
+- `.cookies`, with `header_for(url)`, `get_all(url)`, `set(HostCookie)`, `remove(url, name)` and `clear()`
+- `.local()`, with the same methods as in JavaScript and synchronous results
+
+On first use the host moves a jar from the older `<storage>/isolate-cookies/<hex>/cookies.sealed` into the partition.

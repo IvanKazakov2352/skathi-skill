@@ -4,8 +4,6 @@
 
 Source: https://skathi.land/guides/sentry/
 
-New in 0.12
-
 `@skathi-native/sentry` reports your app's errors to [Sentry](https://sentry.io). It is a Sentry SDK built on `@sentry/core` for Skathi: events go through the host's outbox, stacks from JavaScriptCore are read as they are, and the host fills in the device, GPU and runtime.
 
 Use it instead of `@sentry/browser` or `@sentry/vue`. The browser SDKs wrap `fetch`, `console` and `addEventListener`, which an app compiled ahead of time cannot change. This package wraps nothing: it reads what the host reports through [`skathi:diagnostics`](../std/diagnostics.md).

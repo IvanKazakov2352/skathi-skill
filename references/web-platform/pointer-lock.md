@@ -6,7 +6,7 @@ Source: https://skathi.land/web-platform/pointer-lock/
 
 - Kind: API (DOM and events)
 - Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: supported, macOS: supported, Linux: partial
+- Platforms: Windows: supported, macOS: supported, Linux: planned
 - MDN: https://developer.mozilla.org/docs/Web/API/Element/requestPointerLock
 
 ## Behavior
@@ -46,4 +46,4 @@ function turn(e: MouseEvent) {
 
 ## Limitations
 
-- On Linux, X11 only.
+- Unavailable on Wayland.

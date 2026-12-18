@@ -1,6 +1,6 @@
 # [SkShader]
 
-> An entry point: `[SkShader("vertex")]`, `[SkShader("fragment")]` or `[SkShader("compute")]` on a function. Its name is the `entryPoint` in JS.
+> An entry point: `[SkShader("vertex")]`, `[SkShader("fragment")]` or `[SkShader("compute")]` on a function. Its name is the `entryPoint` in JS. Slang's own `[shader]` does the same.
 
 Source: https://skathi.land/shaders/sk-gpu-skshader/
 

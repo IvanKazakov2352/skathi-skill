@@ -20,6 +20,7 @@ arrived in, examples and the edge cases worth knowing.
 | [`appWindow.setMinSize()`](window-api/set-min-size.md) | Supported | all | 0.6.0 |  |
 | [`appWindow.setMaxSize()`](window-api/set-max-size.md) | Supported | all | 0.6.0 |  |
 | [`appWindow.setAspectRatio()`](window-api/set-aspect-ratio.md) | Supported | all | 0.6.0 |  |
+| [`appWindow.pinchResize`](window-api/pinch-resize.md) | Partial | Windows, macOS, Linux | 0.13.0 |  |
 | [`appWindow.setWindowButtonsVisible()`](window-api/set-window-buttons-visible.md) | Partial | Windows, macOS, Linux | 0.6.0 |  |
 | [`appWindow.getWindowButtonsRect()`](window-api/get-window-buttons-rect.md) | Partial | Windows, macOS, Linux | 0.6.0 |  |
 | [`appWindow.setTrafficLightPosition()`](window-api/set-traffic-light-position.md) | Partial | macOS | 0.6.0 |  |
@@ -63,7 +64,7 @@ arrived in, examples and the edge cases worth knowing.
 | [`window.moveTo()`](window-api/move-to.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under Wayland, it does nothing and prints an advisory: the compositor places the window. |
 | [`window.moveBy()`](window-api/move-by.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under Wayland, it does nothing and prints an advisory: the compositor places the window. |
 | [`window.close()`](window-api/window-close.md) | Supported | all | 0.2.0 |  |
-| [`window.focus()`](window-api/window-focus.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS, it bounces the Dock icon only when the app is not already active. On Linux under Wayland, the attention request does nothing. Under X11 it sets the urgency hint. |
+| [`window.focus()`](window-api/window-focus.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS, it bounces the Dock icon only when the app is not already active. On Linux, the attention request does nothing. |
 | [`window.blur()`](window-api/window-blur.md) | Not planned | all |  | Minimize the window with `appWindow.minimize()`, or hide it with `appWindow.hide()`. |
 | [`document.hasFocus()`](window-api/document-has-focus.md) | Supported | all | 0.2.0 |  |
 | [`document.visibilityState / hidden`](window-api/document-visibility-state.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On macOS and Linux, a window that is covered or on another desktop stays `visible`. On Linux under Wayland, the page is always `visible`: the compositor reports neither minimized nor hidden. |
@@ -79,7 +80,7 @@ arrived in, examples and the edge cases worth knowing.
 
 ## Window events
 
-Most host events are plain `Event`s. The transition events `fullscreenwillchange` and `fullscreencancel` include the destination in `detail.fullscreen`. For the other events, read the new state from `appWindow` in the handler, where the getters are already current. In one frame they fire in a fixed order: `resize`, `visibilitychange`, then `maximize` or `unmaximize`, `minimize` or `restore`, `fullscreenchange`, `backdropchange`, `focus` or `blur`, `move`, `geometrychange`, `moveend` or `resizeend`, and last the media query `change` events. Verbs called inside a handler apply on the next frame. See [Closing and running in the background](guides/closing-and-background.md).
+Most host events are plain `Event`s. The transition events `fullscreenwillchange` and `fullscreencancel` include the destination in `detail.fullscreen`. For the other events, read the new state from `appWindow` in the handler, where the getters are already current. In one frame they fire in a fixed order: `movestart` or `resizestart`, `resize`, `visibilitychange`, then `maximize` or `unmaximize`, `minimize` or `restore`, `fullscreenchange`, `backdropchange`, `focus` or `blur`, `move`, `geometrychange`, `moveend` or `resizeend`, and last the media query `change` events. Verbs called inside a handler apply on the next frame. See [Closing and running in the background](guides/closing-and-background.md).
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
@@ -98,6 +99,7 @@ Most host events are plain `Event`s. The transition events `fullscreenwillchange
 | [`minimize`](window-api/event-minimize.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under Wayland, it never fires. Listen to `blur` there. |
 | [`restore`](window-api/event-restore.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under Wayland, it never fires. Listen to `focus` there. |
 | [`move`](window-api/event-move.md) | Partial | Windows, macOS, Linux | 0.2.0 |  |
+| [`movestart / resizestart`](window-api/event-movestart.md) | Partial | all | 0.13.0 | macOS: a drag of the system title bar (`titleBarStyle: "default"`) fires neither event. A drag the app starts arrives together with its `moveend`, since AppKit runs it to the end before the next frame. Windows: a window drag a finger drives (`startDragging()` from a touch) fires neither event, nor `moveend`. |
 | [`moveend / resizeend`](window-api/event-moveend.md) | Partial | all | 0.11.0 | macOS: a drag of the system title bar (`titleBarStyle: "default"`) fires no `moveend`: AppKit moves the window without telling the app when the drag ends. Linux: if the pointer leaves the window as the drag ends (the window stopped at a screen edge), it fires when the pointer next moves over the window. |
 | [`fullscreenchange (appWindow)`](window-api/event-fullscreenchange.md) | Supported | all | 0.2.0 |  |
 | [`fullscreenchange (element)`](window-api/event-document-fullscreenchange.md) | Supported | all | 0.2.0 |  |
@@ -155,7 +157,7 @@ With the default `titleBarStyle: "hidden"`, the app draws its own title bar unde
 | [`appWindow.chrome`](window-api/chrome.md) | Supported | all | 0.2.0 |  |
 | [`appWindow.setTitleBarOverlay()`](window-api/set-title-bar-overlay.md) | Partial | Windows, macOS, Linux | 0.2.0 | On macOS the height repositions the native traffic lights. Custom button colours and host-drawn controls are unavailable. |
 | [`appWindow.startDragging()`](window-api/start-dragging.md) | Supported | all | 0.2.0; macOS, Linux 0.3.0 |  |
-| [`appWindow.startResizeDragging()`](window-api/start-resize-dragging.md) | Partial | Windows, Linux | 0.9.0 | macOS: it does nothing and logs an advisory once. AppKit has no call that starts a resize from inside the window; the window's own edges resize it. |
+| [`appWindow.startResizeDragging()`](window-api/start-resize-dragging.md) | Supported | all | 0.9.0; macOS 0.13.0 |  |
 | [`appWindow.setProgressBar()`](window-api/set-progress-bar.md) | Supported | all | 0.11.0 | Linux: a dock that does not read the Unity launcher entry (GNOME's own dash, for one) shows nothing. In a host built without the `badge` feature it throws a `NotSupportedError`. |
 | [`navigator.windowControlsOverlay`](window-api/window-controls-overlay.md) | Supported | all | 0.2.0 |  |
 | [`navigator.windowControlsOverlay.visible`](window-api/visible.md) | Supported | all | 0.2.0 |  |
@@ -200,7 +202,7 @@ With the default `titleBarStyle: "hidden"`, the app draws its own title bar unde
 | [`<SkWindow taskbar>`](window-api/sk-window-taskbar.md) | Partial | Windows, macOS | 0.2.0 | On Linux, it does nothing. |
 | [`<SkWindow lowLatencySurface>`](window-api/sk-window-low-latency-surface.md) | Partial | macOS | 0.6.0 |  |
 | [`<SkWindow fullResolution>`](window-api/sk-window-full-resolution.md) | Supported | all | 0.2.0 |  |
-| [`<SkWindow ignoreMouseEvents>`](window-api/sk-window-ignore-mouse-events.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under X11, it does nothing. Under Wayland it works. |
+| [`<SkWindow ignoreMouseEvents>`](window-api/sk-window-ignore-mouse-events.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux it works under Wayland. |
 | [`<SkWindow focusable>`](window-api/sk-window-focusable.md) | Partial | Windows, macOS, Linux | 0.2.0 | On Linux, it only keeps the pop-out from being activated when it is shown; a click still activates it. |
 | [`<SkWindow contentProtection>`](window-api/sk-window-content-protection.md) | Partial | Windows, macOS | 0.2.0; macOS 0.3.0 | On Linux, it does nothing. |
 | [`<SkWindow monitor>`](window-api/sk-window-monitor.md) | Partial | Windows | 0.2.0 | On macOS and Linux, it does nothing. |

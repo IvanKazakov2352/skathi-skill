@@ -36,7 +36,7 @@ export function onBuildResult(ok: boolean) {
 ## Limitations
 
 - On macOS, it bounces the Dock icon only when the app is not already active.
-- On Linux under Wayland, the attention request does nothing. Under X11 it sets the urgency hint.
+- On Linux, the attention request does nothing.
 
 ## Related
 

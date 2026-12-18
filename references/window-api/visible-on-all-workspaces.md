@@ -18,4 +18,4 @@ appWindow.visibleOnAllWorkspaces: boolean
 ## Behavior
 
 - When both alwaysOnTop and visibleOnAllWorkspaces are true, macOS hosts the existing content view in a nonactivating NSPanel. It floats on other apps’ fullscreen Spaces, can receive keyboard input and leaves the active app’s menu in place. Clearing either flag returns the content to its original window.
-- Windows topmost applies to the current virtual desktop. On X11 the window manager handles the all-desktops request. Wayland delegates workspace membership to the compositor.
+- Windows topmost applies to the current virtual desktop. Wayland delegates workspace membership to the compositor.

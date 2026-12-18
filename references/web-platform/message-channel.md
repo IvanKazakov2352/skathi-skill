@@ -7,7 +7,6 @@ Source: https://skathi.land/web-platform/message-channel/
 - Kind: Interface (Language and scheduling)
 - Status in Skathi: Supported since 0.12.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.12: Arrived in 0.12.0.
 - MDN: https://developer.mozilla.org/docs/Web/API/MessageChannel
 - [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/messaging.rs)
 
@@ -49,6 +48,11 @@ interface EventListenerOptions {
 ### MessageEvent
 
 ```ts
+interface MessageEvent<T = unknown> extends Event {
+    readonly data: T;
+    readonly origin: string;
+    readonly lastEventId: string;
+}
 interface MessageEvent<T = unknown> extends Event {
     readonly data: T;
     readonly origin: string;

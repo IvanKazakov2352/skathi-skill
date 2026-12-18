@@ -22,7 +22,7 @@ Source: https://skathi.land/web-platform/virtual-keyboard/
 ## Limitations
 
 - Needs Windows 10 version 1803 or later, as in Chrome; on earlier versions the keyboard is not raised for you.
-- Under Wayland, `boundingRect` stays all zeros and no `geometrychange` fires: no protocol tells an app where the on-screen keyboard is. With a version 1 compositor, `hide()` and `inputmode="none"` cannot put a keyboard away. Not tried with a compositor's keyboard yet; X11 has none of this.
+- Under Wayland, `boundingRect` stays all zeros and no `geometrychange` fires: no protocol tells an app where the on-screen keyboard is. With a version 1 compositor, `hide()` and `inputmode="none"` cannot put a keyboard away. Not tried with a compositor's keyboard yet.
 - Only a keyboard docked at the bottom of the window is reported; a floating one covers nothing as far as the page is told, which is what Windows reports for it.
 - The window does not shrink while the keyboard is up: a field nothing can scroll stays under it. Lay the page out from `boundingRect` with `overlaysContent` for that.
 - `env(keyboard-inset-*)` is not supported.

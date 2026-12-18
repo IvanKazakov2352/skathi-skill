@@ -214,30 +214,30 @@ A pop-out cannot refuse to close: it has no `close-requested` event. When the ma
 
 Some props are read once, when the window is created. Others are applied to the open window when they change. Live changes apply asynchronously, after `@open`.
 
-| Prop                                                                                             | Default           | Applies              | Effective on                                   |
-| ------------------------------------------------------------------------------------------------ | ----------------- | -------------------- | ---------------------------------------------- |
-| [`title`](../window-api/sk-window-title.md)                                                          | `"Skathi"`        | Live                 | All                                            |
-| [`bounds`](../window-api/sk-window-bounds.md)                                                        | 420 × 320         | Live                 | All; position not on Wayland                   |
-| [`backdrop`](../window-api/sk-window-backdrop.md)                                                    | Config `backdrop` | Live                 | All, resolved per OS                           |
-| [`alwaysOnTop`](../window-api/sk-window-always-on-top.md)                                            | `false`           | Live                 | All but Wayland                                |
-| [`titleBarHeight`](../window-api/sk-window-title-bar-height.md)                                      | 32                | Live                 | All                                            |
-| [`activate`](../window-api/sk-window-activate.md)                                                    | `false`           | Live, read each show | All                                            |
-| [`visible`](../window-api/sk-window-visible.md)                                                      | `true`            | Live                 | All; Wayland minimizes instead of hiding       |
-| [`fullResolution`](../window-api/sk-window-full-resolution.md)                                       | `false`           | Live                 | All                                            |
-| [`ignoreMouseEvents`](../window-api/sk-window-ignore-mouse-events.md)                                | `false`           | Live                 | Windows, macOS, Wayland                        |
-| [`contentProtection`](../window-api/sk-window-content-protection.md)                                 | `false`           | Live                 | Windows, macOS                                 |
-| [`monitor`](../window-api/sk-window-monitor.md)                                                      | Main's monitor    | Live, with `cover`   | Windows                                        |
-| [`chrome`](../window-api/sk-window-chrome.md)                                                        | `"default"`       | Creation; advises    | All                                            |
-| [`cover`](../window-api/sk-window-cover.md)                                                          | none              | Creation; advises    | Windows; display-sized elsewhere               |
-| [`taskbar`](../window-api/sk-window-taskbar.md)                                                      | `true`            | Creation; advises    | Windows, macOS                                 |
-| [`focusable`](../window-api/sk-window-focusable.md)                                                  | `true`            | Creation; advises    | Windows, macOS                                 |
-| [`resizable`](../window-api/sk-window-resizable.md)                                                  | `true`            | Creation; advises    | All                                            |
-| [`minWidth`](../window-api/sk-window-min-width.md), [`minHeight`](../window-api/sk-window-min-height.md) | none              | Live                 | All                                            |
-| [`maxWidth`](../window-api/sk-window-max-width.md), [`maxHeight`](../window-api/sk-window-max-height.md) | none              | Live                 | All                                            |
-| [`aspectRatio`](../window-api/sk-window-aspect-ratio.md)                                             | none              | Live                 | All                                            |
-| [`opacity`](../window-api/sk-window-opacity.md)                                                      | `1`               | Live                 | Windows, macOS and composited X11              |
-| [`visibleOnAllWorkspaces`](../window-api/sk-window-visible-on-all-workspaces.md)                     | `false`           | Live                 | macOS and X11 with a supporting window manager |
-| [`trafficLightPosition`](../window-api/sk-window-traffic-light-position.md)                          | automatic         | Live                 | macOS                                          |
+| Prop                                                                                             | Default           | Applies              | Effective on                             |
+| ------------------------------------------------------------------------------------------------ | ----------------- | -------------------- | ---------------------------------------- |
+| [`title`](../window-api/sk-window-title.md)                                                          | `"Skathi"`        | Live                 | All                                      |
+| [`bounds`](../window-api/sk-window-bounds.md)                                                        | 420 × 320         | Live                 | All; position not on Wayland             |
+| [`backdrop`](../window-api/sk-window-backdrop.md)                                                    | Config `backdrop` | Live                 | All, resolved per OS                     |
+| [`alwaysOnTop`](../window-api/sk-window-always-on-top.md)                                            | `false`           | Live                 | All but Wayland                          |
+| [`titleBarHeight`](../window-api/sk-window-title-bar-height.md)                                      | 32                | Live                 | All                                      |
+| [`activate`](../window-api/sk-window-activate.md)                                                    | `false`           | Live, read each show | All                                      |
+| [`visible`](../window-api/sk-window-visible.md)                                                      | `true`            | Live                 | All; Wayland minimizes instead of hiding |
+| [`fullResolution`](../window-api/sk-window-full-resolution.md)                                       | `false`           | Live                 | All                                      |
+| [`ignoreMouseEvents`](../window-api/sk-window-ignore-mouse-events.md)                                | `false`           | Live                 | Windows, macOS, Wayland                  |
+| [`contentProtection`](../window-api/sk-window-content-protection.md)                                 | `false`           | Live                 | Windows, macOS                           |
+| [`monitor`](../window-api/sk-window-monitor.md)                                                      | Main's monitor    | Live, with `cover`   | Windows                                  |
+| [`chrome`](../window-api/sk-window-chrome.md)                                                        | `"default"`       | Creation; advises    | All                                      |
+| [`cover`](../window-api/sk-window-cover.md)                                                          | none              | Creation; advises    | Windows; display-sized elsewhere         |
+| [`taskbar`](../window-api/sk-window-taskbar.md)                                                      | `true`            | Creation; advises    | Windows, macOS                           |
+| [`focusable`](../window-api/sk-window-focusable.md)                                                  | `true`            | Creation; advises    | Windows, macOS                           |
+| [`resizable`](../window-api/sk-window-resizable.md)                                                  | `true`            | Creation; advises    | All                                      |
+| [`minWidth`](../window-api/sk-window-min-width.md), [`minHeight`](../window-api/sk-window-min-height.md) | none              | Live                 | All                                      |
+| [`maxWidth`](../window-api/sk-window-max-width.md), [`maxHeight`](../window-api/sk-window-max-height.md) | none              | Live                 | All                                      |
+| [`aspectRatio`](../window-api/sk-window-aspect-ratio.md)                                             | none              | Live                 | All                                      |
+| [`opacity`](../window-api/sk-window-opacity.md)                                                      | `1`               | Live                 | Windows, macOS and composited X11        |
+| [`visibleOnAllWorkspaces`](../window-api/sk-window-visible-on-all-workspaces.md)                     | `false`           | Live                 | macOS with a supporting window manager   |
+| [`trafficLightPosition`](../window-api/sk-window-traffic-light-position.md)                          | automatic         | Live                 | macOS                                    |
 
 "Advises" means a change on an open window prints an advisory and does nothing. To change a creation-time prop, remount the window, for example with a `:key`, or a `{#key}` block in Svelte, that includes the value. [`SK_WINDOW_CREATION_TIME_PROPS`](../window-api/sk-window-creation-time-props.md) lists exactly the creation-time props.
 
@@ -930,7 +930,7 @@ That suits palettes, inspectors, find bars and menus. It is the only owner relat
 
 ## Focus
 
-Call [`focus()`](../window-api/sk-window-focus.md) on the component ref to raise a visible, focusable pop-out without hiding and showing it.
+Call [`focus()`](../window-api/sk-window-focus.md) on the component ref to raise a visible, focusable pop-out without hiding and showing it. `focus({ keyboard: false })` only brings it to the front of its level: the app is not activated, and the keyboard stays with whatever window has it. Use it to bring a settings or tool window back over another window while the user keeps typing elsewhere.
 
 Focus is per window. An `<input>` in a pop-out holds the focus in that window while the main window keeps its own focused element.
 

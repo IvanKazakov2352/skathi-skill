@@ -21,10 +21,6 @@ readonly navigator.maxTouchPoints: number
 - On Linux under Wayland, it is `10` while the seat has a touch capability and `0` without one, followed as the compositor adds or removes it. No Wayland protocol says how many contacts a screen tracks, and the input devices themselves are not readable by an app, so this is Chromium's fixed figure for Wayland.
 - On macOS it is always `0`, as in browsers there: Macs have no touch screens, the trackpad is the mouse, and a touch display's driver gives macOS mouse input.
 
-## Limitations
-
-- On Linux under X11 it is `0`: the host does not deliver touch input there.
-
 ## Related
 
 - [PointerEvent.pointerType](pointer-event-pointer-type.md)
