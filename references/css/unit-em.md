@@ -28,8 +28,8 @@ Change the badge's `font-size` and the padding, radius and gap scale with it.
 
 - In `font-size`, `em` is the parent's font size; in every other property it is the element's own, after its `font-size` applies.
 - A `:hover` rule that changes `font-size` also moves the hovered element's `em`-based padding and margins.
-- A custom property holding `2em` resolves on the element that reads it with `var()`, not on the one that declares it.
-- In an `@media` width or height test, `em` drops the whole block with an advisory.
+- An untyped custom property holding `2em` resolves where `var()` reads it. A registered `<length>` computes where the property is set.
+- In a media query, `1em` uses the initial font size of 16px.
 
 ## Related
 

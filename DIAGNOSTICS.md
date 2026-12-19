@@ -1,0 +1,80 @@
+# sk check · 76 active diagnostic pages
+
+Look up the exact code. Check severity and the allowed remedy, not just the range. SK4007 was retired. See [check reference](references/sk-check.md).
+
+- [SK0001: a file of the bundle cannot be read](references/sk-check/sk0001.md) — error
+- [SK0002: a file of the bundle does not parse](references/sk-check/sk0002.md) — warning
+- [SK0003: the check configuration is invalid](references/sk-check/sk0003.md) — error
+- [SK0004: the production build fails, so the bundle's files are unknown](references/sk-check/sk0004.md) — error
+- [SK0005: an effect shader does not compile](references/sk-check/sk0005.md) — error
+- [SK0006: the shaders could not be checked](references/sk-check/sk0006.md) — warning
+- [SK0007: a window.gpu shader does not compile](references/sk-check/sk0007.md) — error
+- [SK0008: a Vite plugin hook has limited native support](references/sk-check/sk0008.md) — warning
+- [SK1001: a built-in method or property is replaced or deleted](references/sk-check/sk1001.md) — error
+- [SK1002: a built-in is redefined through Object.defineProperty, Object.assign or Reflect](references/sk-check/sk1002.md) — error
+- [SK1003: the prototype of a built-in is changed](references/sk-check/sk1003.md) — error
+- [SK1004: a global built-in is replaced or deleted](references/sk-check/sk1004.md) — error
+- [SK2001: eval runs interpreted](references/sk-check/sk2001.md) — warning
+- [SK2002: the Function constructor runs interpreted](references/sk-check/sk2002.md) — warning
+- [SK2003: a timer is given a string of code](references/sk-check/sk2003.md) — warning
+- [SK2004: import() with a computed specifier](references/sk-check/sk2004.md) — warning
+- [SK2005: a tight loop is bounded by a number that may not be an integer](references/sk-check/sk2005.md) — warning
+- [SK2006: a tight loop writes into a number\[\] by index](references/sk-check/sk2006.md) — warning
+- [SK2007: an array method with a small callback runs over and over](references/sk-check/sk2007.md) — warning
+- [SK2008: a `try` statement inside a tight loop](references/sk-check/sk2008.md) — warning
+- [SK2009: WebAssembly runs in its interpreter in an AOT build](references/sk-check/sk2009.md) — warning
+- [SK2010: `location.reload()` in an AOT build runs the app interpreted](references/sk-check/sk2010.md) — warning
+- [SK2011: a worker or worklet the build cannot see runs interpreted in an AOT build](references/sk-check/sk2011.md) — warning
+- [SK3001: a dependency ships no type declarations](references/sk-check/sk3001.md) — warning
+- [SK3002: a dependency's declarations use `any` in what the app imports](references/sk-check/sk3002.md) — warning
+- [SK3003: the app's code uses `any` or suppresses type checking](references/sk-check/sk3003.md) — warning
+- [SK3004: an ambient catch-all or untyped JavaScript makes imports `any`](references/sk-check/sk3004.md) — warning
+- [SK3005: a double assertion: `as unknown as T`](references/sk-check/sk3005.md) — warning
+- [SK3006: a type assertion the checker cannot verify](references/sk-check/sk3006.md) — warning
+- [SK3007: a non-null or definite-assignment assertion](references/sk-check/sk3007.md) — warning
+- [SK3008: the app's tsconfig turns strict checks off](references/sk-check/sk3008.md) — warning
+- [SK4001: a CSS property Skathi does not support](references/sk-check/sk4001.md) — warning
+- [SK4002: a CSS value Skathi does not apply](references/sk-check/sk4002.md) — warning
+- [SK4003: a CSS selector that never matches in Skathi](references/sk-check/sk4003.md) — warning
+- [SK4004: a CSS at-rule Skathi does not support](references/sk-check/sk4004.md) — warning
+- [SK4005: CSS compatibility warnings in a dependency](references/sk-check/sk4005.md) — warning
+- [SK4006: CSS rendering depends on the surrounding layout or paint](references/sk-check/sk4006.md) — warning
+- [SK4008: prefixed font-smoothing](references/sk-check/sk4008.md) — warning
+- [SK4009: color above SDR white that is clipped](references/sk-check/sk4009.md) — warning
+- [SK5001: Vue Vapor mode](references/sk-check/sk5001.md) — error
+- [SK5002: custom elements (web components)](references/sk-check/sk5002.md) — error
+- [SK5003: HTML strings: `v-html`, `innerHTML`, `{@html}`](references/sk-check/sk5003.md) — error
+- [SK5004: CSS modules: `&lt;style module&gt;`, `useCssModule()`](references/sk-check/sk5004.md) — error
+- [SK5008: vue-router web and hash history](references/sk-check/sk5008.md) — warning
+- [SK5009: server-side rendering and hydration APIs](references/sk-check/sk5009.md) — warning
+- [SK5010: `v-model.lazy`](references/sk-check/sk5010.md) — warning
+- [SK5011: `&lt;style lang&gt;` preprocessors](references/sk-check/sk5011.md) — warning
+- [SK5012: JSX and TSX files in development](references/sk-check/sk5012.md) — warning
+- [SK5013: a dependency uses Vue or Svelte features Skathi does not support](references/sk-check/sk5013.md) — warning
+- [SK5015: feature unavailable in Svelte's native renderer](references/sk-check/sk5015.md) — error
+- [SK5016: Svelte version lacks custom renderers](references/sk-check/sk5016.md) — error
+- [SK6001: `skathi:ffi`, `skathi:process`, `skathi:serial`, `skathi:hid`, `skathi:usb` or a socket class of `skathi:network` is imported, but the app allows nothing for it](references/sk-check/sk6001.md) — error
+- [SK6002: `dlopen()` or `Process.spawn()` names something the app does not allow](references/sk-check/sk6002.md) — error
+- [SK6003: the name given to `dlopen()` or `Process.spawn()` is not a literal](references/sk-check/sk6003.md) — warning
+- [SK6004: a "permissions.process" entry finds its program on PATH or takes any arguments](references/sk-check/sk6004.md) — warning
+- [SK6005: a dependency imports `skathi:ffi`, `skathi:process`, `skathi:fs`, `skathi:sqlite`, `skathi:serial`, `skathi:hid`, `skathi:usb` or a socket class of `skathi:network`](references/sk-check/sk6005.md) — warning
+- [SK6008: an absolute path given to `fs.*` is not covered by "permissions.fs"](references/sk-check/sk6008.md) — warning
+- [SK6009: a "permissions.fs" entry opens the whole home folder or a whole disk](references/sk-check/sk6009.md) — warning
+- [SK6010: "permissions.serial" allows any serial port](references/sk-check/sk6010.md) — warning
+- [SK6011: a "permissions.serial" USB rule names only a vendor, or a "permissions.hid" or "permissions.usb" rule names no product](references/sk-check/sk6011.md) — warning
+- [SK6012: a "permissions.usb" rule opens protected interfaces](references/sk-check/sk6012.md) — warning
+- [SK6013: a literal address given to `TcpSocket.connect()` is not covered by "permissions.network"](references/sk-check/sk6013.md) — warning
+- [SK6014: a "permissions.network" rule lets the app connect to any host](references/sk-check/sk6014.md) — warning
+- [SK6015: unsupported Web Crypto operation](references/sk-check/sk6015.md) — error
+- [SK6016: P-256 is not recommended](references/sk-check/sk6016.md) — warning
+- [SK7001: two `skathi:numeric` types meet in one operator](references/sk-check/sk7001.md) — error
+- [SK7002: the Simd.kernelF32, Simd.kernelF64 or Simd.kernelI32 callback cannot be compiled](references/sk-check/sk7002.md) — error
+- [SK7003: a SIMD kernel or reduction receives the wrong arguments in run()](references/sk-check/sk7003.md) — error
+- [SK8001: sk.config.json "package" cannot be packaged as written](references/sk-check/sk8001.md) — error
+- [SK8002: sk.config.json "package" builds, but the package will lack something](references/sk-check/sk8002.md) — warning
+- [SK8201: a DMG is made on macOS only](references/sk-check/sk8201.md) — warning
+- [SK8202: "package.macos.dmg" has a value of the wrong type or range](references/sk-check/sk8202.md) — error
+- [SK8203: the DMG background image is missing or not a PNG or TIFF](references/sk-check/sk8203.md) — error
+- [SK8204: a notarisation credential is written into sk.config.json](references/sk-check/sk8204.md) — error
+- [SK8205: notarisation is asked for an app that is not signed with an identity](references/sk-check/sk8205.md) — error
+- [SK8208: a DMG layout setting has no effect](references/sk-check/sk8208.md) — warning

@@ -12,6 +12,7 @@ resolves the prefix, and the types come with `@skathi-native/runtime`.
 ```ts
 import { app } from "skathi:app";
 import { os } from "skathi:os";
+import { Database } from "skathi:sqlite";
 import { Runtime, runtime } from "skathi:runtime";
 ```
 
@@ -34,9 +35,11 @@ import { Runtime, runtime } from "skathi:runtime";
 | [`skathi:network`](#skathinetwork) | Online, internet reachability, connection type, metered and roaming; `TcpSocket` to the hosts the config allows | A worker can import it. There `network` reads the same state and fires `change`, `online` and `offline` as on the page, and `navigator.connection` is there too. Sockets connect under the same rules, and the ones a worker opened close when it ends. |
 | [`skathi:numeric`](#skathinumeric) | Fixed-width integers and floats from `i8` to `u64`, plus `f16` and `f32` | A worker can import it. |
 | [`skathi:os`](#skathios) | Platform, architecture, OS release, host name, home and temp | A worker can import it. |
+| [`skathi:power`](#skathipower) | Keep the system or display awake while a task runs | A worker can import it. |
 | [`skathi:process`](#skathiprocess) | `Process.spawn()` and `Process.exec()` for the programs the config allows, without a shell | A worker can import it. There the output, the exit and the stdin writes of a child reach the worker that started it, and its children are killed when the worker ends. |
 | [`skathi:runtime`](#skathiruntime) | The Skathi version, the host's features, AOT and single-file, `gc` and `runtime.memoryUsage()` | A worker can import it. There `gc` collects and measures the worker's own heap, and its `pressure` event fires as on the page. |
 | [`skathi:serial`](#skathiserial) | The serial ports the config allows: `serial.list()`, `connect` and `disconnect`, and `serial.open()` with reads with timeouts, writes, streams, modem lines | Not in a worker: importing it there stops the build. Use it on the page and send the worker what it needs. |
+| [`skathi:sqlite`](#skathisqlite) | SQLite databases, prepared statements, transactions, encryption and backups | A worker can import it. Each worker opens its own connections. Terminating it interrupts a running query and rolls back unfinished transactions. |
 | [`skathi:text`](#skathitext) | `StringBuilder`, `StringReader`, `StringWriter`, `TextDiff`, `TextSearch`, `FuzzyMatcher`, `Glob` | A worker can import it. |
 | [`skathi:time`](#skathitime) | `TimeSpan`, `Stopwatch`, `Deadline`, `Backoff`, `RetryPolicy`, `RateLimiter`, `TaskQueue`, `Timer`, `sleep()` | A worker can import it. |
 | [`skathi:toml`](#skathitoml) | `TOML.parse()`, `TOML.stringify()`, and `import config from "./config.toml"` | A worker can import it. |
@@ -366,6 +369,14 @@ The machine: platform, architecture, OS release, host name, and the home and tem
 | --- | --- | --- | --- | --- |
 | [`os`](std/os.md) | Supported | all | 0.7.0 |  |
 
+## skathi:power
+
+Prevent idle sleep during work that can continue with the window hidden.
+
+| Name | Status | Platforms | Since | Notes |
+| --- | --- | --- | --- | --- |
+| [`power`](std/power.md) | Supported | all | 0.14.0 |  |
+
 ## skathi:process
 
 Programs started from JS without a shell: their output and input as streams, their exit code, and a run-to-the-end form that answers with the output as text. Only the programs sk.config.json lists under `permissions.process` start, with the arguments the list allows.
@@ -406,6 +417,20 @@ Serial ports opened for this app alone: speed and framing, reads with a timeout,
 | [`Parity`](std/serial-parity.md) | Declared in SDK |  |  |  |
 | [`Rs485Options`](std/serial-rs485-options.md) | Declared in SDK |  |  |  |
 | [`SerialError`](std/serial-serial-error.md) | Declared in SDK |  |  |  |
+
+## skathi:sqlite
+
+SQLite files and memory databases with prepared statements, transactions, user-defined functions, encrypted storage and online backups.
+
+| Name | Status | Platforms | Since | Notes |
+| --- | --- | --- | --- | --- |
+| [`skathi:sqlite`](std/sqlite.md) | Supported | all | 0.14.0 |  |
+| [`Database`](std/sqlite-database.md) | Supported | all | 0.14.0 |  |
+| [`Statement`](std/sqlite-statement.md) | Supported | all | 0.14.0 |  |
+| [`Database.transaction`](std/sqlite-transaction.md) | Supported | all | 0.14.0 |  |
+| [`Database.function`](std/sqlite-functions.md) | Supported | all | 0.14.0 |  |
+| [`SQL`](std/sqlite-sql.md) | Supported | all | 0.14.0 |  |
+| [`SQLiteError`](std/sqlite-errors.md) | Supported | all | 0.14.0 |  |
 
 ## skathi:text
 

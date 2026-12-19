@@ -5,9 +5,13 @@
 Source: https://skathi.land/css/media-orientation/
 
 - Kind: Media feature (Media features)
-- Status in Skathi: Not planned
-- Platforms: Windows: not planned, macOS: not planned, Linux: not planned
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@media/orientation
+
+## Behavior
+
+- A square viewport counts as portrait.
 
 ## Examples
 
@@ -24,10 +28,6 @@ Source: https://skathi.land/css/media-orientation/
 ## Edge cases
 
 - `matchMedia("(orientation: landscape)").matches` is `false`, with an advisory.
-
-## Instead
-
-Use viewport width and height breakpoints, or test a size container with `@container (orientation: landscape)`.
 
 ## Related
 

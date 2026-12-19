@@ -1,0 +1,26 @@
+# <SkWindow> maximize()
+
+> Maximizes a resizable pop-out, or zooms it on macOS.
+
+Source: https://skathi.land/window-api/sk-window-maximize/
+
+- Kind: Exposed member (Pop-out windows)
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
+- Skathi only: not part of the web platform. A browser does not have it, and code that uses it fails there.
+
+## Syntax
+
+```ts
+maximize(): void
+```
+
+## Behavior
+
+- Call this on a Vue template ref or a Svelte `bind:this` ref. Calls before `open` or after `close` do nothing.
+- Has no effect when resizable is false.
+
+## Related
+
+- [<SkWindow @maximize>](sk-window-event-maximize.md)
+- [<SkWindow> maximized](sk-window-maximized.md)

@@ -1,16 +1,20 @@
 # border-end-start-radius
 
-> The app stylesheet does not apply this property.
+> Rounds the end-start corner in horizontal left-to-right layout.
 
 Source: https://skathi.land/css/border-end-start-radius/
 
-- Kind: Property (Additional properties)
-- Status in Skathi: Unsupported
-- Platforms: Windows: unsupported, macOS: unsupported, Linux: unsupported
+- Kind: Property (Spacing and logical properties)
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-end-start-radius
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `4px` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `4px` | Supported | 0.2.0 |  |
+
+## Related
+
+- [border-radius](border-radius.md)

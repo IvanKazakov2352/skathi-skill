@@ -5,19 +5,25 @@
 Source: https://skathi.land/css/scrollbar-gutter/
 
 - Kind: Property (Scrolling)
-- Status in Skathi: Not planned
-- Platforms: Windows: not planned, macOS: not planned, Linux: not planned
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scrollbar-gutter
+
+## Behavior
+
+- `stable` reserves the track width even before the box overflows. Add `both-edges` for equal space on both sides. `scrollbar-width: none` reserves no space.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `stable` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `auto` | Supported | 0.2.0 |  |
+| `stable` | Supported | 0.2.0 |  |
+| `stable both-edges` | Supported | 0.2.0 |  |
 
 ## Edge cases
 
-- A `scrollbar-gutter` declaration is dropped with an advisory, and `CSS.supports()` returns `false` for it. Scrollbars here are overlays and take no layout space, so there is no shift to reserve against.
+- Set `stable both-edges` to keep a centered heading aligned as the panel fills. The reserved space tracks `scrollbar-width`.
 
 ## Related
 

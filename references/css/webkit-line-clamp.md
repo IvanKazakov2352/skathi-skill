@@ -10,11 +10,13 @@ Source: https://skathi.land/css/webkit-line-clamp/
 
 ## Behavior
 
-- `none` cannot undo an earlier clamp.
+- Use none to remove an earlier clamp.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `2` | Supported |  |  |
-| `none` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `none` | Supported |  |  |
+| `unset` | Supported |  |  |
+| `0` | Unsupported |  | Not applied by the app stylesheet mapper. |

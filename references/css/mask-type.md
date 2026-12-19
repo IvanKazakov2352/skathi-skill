@@ -5,8 +5,8 @@
 Source: https://skathi.land/css/mask-type/
 
 - Kind: Property (Effects)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-type
 
 ## Behavior
@@ -18,7 +18,8 @@ Source: https://skathi.land/css/mask-type/
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `luminance` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `luminance` | Supported | 0.2.0 |  |
+| `alpha` | Supported | 0.2.0 |  |
 
 ## Edge cases
 

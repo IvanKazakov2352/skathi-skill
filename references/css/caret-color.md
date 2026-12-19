@@ -1,19 +1,21 @@
 # caret-color
 
-> Sets the color of the text insertion caret.
+> Sets the insertion caret color in inputs, textareas and editors. `auto` uses the text color.
 
 Source: https://skathi.land/css/caret-color/
 
 - Kind: Property (Interaction)
-- Status in Skathi: Not planned
-- Platforms: Windows: not planned, macOS: not planned, Linux: not planned
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-color
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `red` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `auto` | Supported | 0.2.0 |  |
+| `red` | Supported | 0.2.0 |  |
+| `currentColor` | Supported | 0.2.0 |  |
 
 ## Edge cases
 

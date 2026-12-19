@@ -11,7 +11,7 @@ Go from a fresh directory to a native window using Bun and the Skathi CLI. Write
 
 On Windows and Linux x64, the prebuilt host requires an **x86-64-v3** CPU, such as a fourth-generation Intel Core i5 or an AMD Ryzen. On Linux arm64, it requires ARMv8.0-A with NEON and no later extension. The macOS host runs on Apple silicon. [CPU requirements and support policy](guides/packaging.md#cpu-requirements)
 
-Install [Bun](https://bun.sh/) 1.4 or later to run the CLI.
+Install [Bun](https://bun.sh/) 1.5 or later to run the CLI.
 
 ```powershell title="Windows" os="windows"
 powershell -c "irm bun.sh/install.ps1 | iex"
@@ -70,7 +70,33 @@ bun add vue-router pinia   # if it imports them
 bun add -d tailwindcss@3   # if it has a tailwind.config.*
 ```
 
-A Svelte app's `tsconfig.json` now extends `@skathi-native/runtime/tsconfig.svelte.json`, which types the runtime without Vue. `sk dev`, `sk build`, `sk publish` and `sk check` stop with the command to run when a Vue app has no `vue`, or a `tailwind.config.*` has no `tailwindcss` 3 beside it.
+A Svelte app's `tsconfig.json` now extends `@skathi-native/runtime/tsconfig.svelte.json`, which types the runtime without Vue. `sk dev`, `sk build`, `sk publish` and `sk check` stop with the command to run when a Vue app has no `vue`, or a Tailwind app lacks its compiler.
+
+## Tailwind CSS 4
+
+Install Tailwind and its compiler in the app.
+
+```bash
+bun add -d tailwindcss @tailwindcss/postcss
+```
+
+For a Vite build, install `@tailwindcss/vite` in place of the PostCSS integration and add `tailwindcss()` to the Vite plugins. `sk dev` uses the compiler bundled with either integration.
+
+Add this to the stylesheet loaded by your entry module.
+
+```css
+@import "tailwindcss";
+
+@theme {
+  --color-trail: #17684d;
+}
+```
+
+Try `class="grid gap-4 bg-trail p-4 text-white sm:grid-cols-2 dark:bg-slate-900"`. Resize the window past 640 pixels to see the second column. Apps using Tailwind 3 can keep their existing config.
+
+On native elements, filters support blur and drop shadow. Float and clear, columns, tables, resize handles, blend modes, `rtl:` and 3D transforms are unavailable. Use `sk check` to find these utilities.
+
+In the Tailwind 4.3.0 fixture, 36 CSS properties have at least one value that Skathi does not apply. The audit groups utilities by property so a whole palette of shades counts once.
 
 ## What is in the app
 
@@ -247,7 +273,7 @@ bun run publish
 
 Ship the release folder or the macOS `.app` bundle as a unit. It includes any `.skpk` files the app needs. Set `"publishDevtools": true` in `sk.config.json` to include devtools. See [application payloads and asset packs](guides/packaging.md#application-payloads-and-asset-packs) for file placement and single-file builds.
 
-### Vite+ and plugins in packaged builds
+### Vite+ and plugins
 
 Starting with 0.7, `sk create` includes Vite+ and a `vite.config.ts`. Skathi uses the Vite+ version declared by the application. Existing projects can also use a regular Vite config with the Vite engine included in the CLI. Place the config beside `sk.config.json` to enable the builder. Skathi recognizes the standard JS and TS config extensions. Projects without a config keep the previous builder.
 
@@ -255,7 +281,17 @@ Starting with 0.7, `sk create` includes Vite+ and a `vite.config.ts`. Skathi use
 
 For a custom Vite integration, import `nativeVitePlugins` from `@skathi-native/cli/vite`. Pass the application root and the existing plugin list to `await nativeVitePlugins({ appRoot }, plugins)`. The returned plugins resolve the native runtime, compile components and handle `native:` imports. The `sk` commands already install them.
 
-Config functions receive `command: "build"` and `mode: "production"`. To enable a plugin only for web builds, check `process.env.SKATHI_BUILD !== "1"` in the config. Application code can use `import.meta.env.SK`. The `sk dev` command still uses Skathi's native hot-reload pipeline. Test plugins that generate application code with `sk build` or `sk run`.
+Build config functions receive `command: "build"` and `mode: "production"`. To enable a plugin only for web builds, check `process.env.SKATHI_BUILD !== "1"` in the config. Application code can use `import.meta.env.SK`.
+
+Assets emitted with `this.emitFile` in `buildStart`, `generateBundle` or `writeBundle` keep their output paths. A plugin that writes files in `closeBundle` should use the resolved `build.outDir`. Skathi gives each build a fresh directory and collects the files before removing it. For example, an asset named `meta/info.json` is available through `fetch("meta/info.json")` or `new URL("./meta/info.json", import.meta.url)`. Files in `public/` still use paths relative to that directory.
+
+`sk dev` uses native hot reload. When a plugin can emit assets, Skathi runs the Vite build at startup and refreshes the files in the background after edits settle. Hot reload can therefore show a code change before the new assets arrive. A failed refresh keeps the last successful files and prints an advisory. Build hooks can run repeatedly in dev, so keep deployment actions such as uploads separate. `sk check` builds in memory and skips `writeBundle`.
+
+For literal paths in `fetch()` and `new URL()` that have no matching output, Skathi can also save a static GET response from `configureServer` middleware. This uses the serve config in development mode. Skathi reads the saved bytes on each request. Dynamic paths, request-specific headers, live endpoints and WebSockets need a separate server. Run `sk check` to identify plugins that rely on unsupported browser hooks.
+
+### Package subpaths
+
+`sk dev`, `sk build` and `sk check` resolve package `exports` and private `#` imports for installed and linked workspace packages. A matching `tsconfig.json` path that resolves to a local file takes precedence over an installed package's subpath. An exact key such as `./config` wins over `./*`. Patterns with longer prefixes win, with longer suffixes breaking ties. Put conditions in the order they should be tried and use `null` to exclude a path.
 
 ## Keep exploring
 

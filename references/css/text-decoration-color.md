@@ -14,8 +14,8 @@ Source: https://skathi.land/css/text-decoration-color/
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
+| `currentColor` | Supported | 0.2.0 |  |
 | `red` | Supported | 0.2.0 |  |
-| `transparent` | Supported | 0.2.0 |  |
 
 ## Examples
 

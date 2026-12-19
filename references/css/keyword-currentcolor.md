@@ -5,9 +5,13 @@
 Source: https://skathi.land/css/keyword-currentcolor/
 
 - Kind: Feature (Color)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value
+
+## Behavior
+
+- Box and text shadows follow changes to the text color.
 
 ## Examples
 
@@ -46,10 +50,6 @@ Source: https://skathi.land/css/keyword-currentcolor/
 - In the `color` property itself, `currentColor` is the parent's color, so `color: currentColor` acts as `inherit`.
 - Inside `color-mix()` and relative colors it resolves per element, and the result follows when the element's `color` changes.
 - `text-decoration-color: currentColor` logs an advisory. Leave the property unset instead: the line then takes the text color.
-
-## Limitations
-
-- Not supported inside `box-shadow`.
 
 ## Related
 

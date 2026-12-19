@@ -1,19 +1,19 @@
 # border-start-start-radius
 
-> Rounds the corner where the block-start and inline-start edges meet.
+> Rounds the start-start corner in horizontal left-to-right layout.
 
 Source: https://skathi.land/css/border-start-start-radius/
 
 - Kind: Property (Spacing and logical properties)
-- Status in Skathi: Planned
-- Platforms: Windows: planned, macOS: planned, Linux: planned
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-start-start-radius
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `4px` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `4px` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -29,10 +29,6 @@ Source: https://skathi.land/css/border-start-start-radius/
 ## Edge cases
 
 - A declaration prints an advisory in `sk dev` and changes nothing, and `CSS.supports()` answers `false` for it.
-
-## Instead
-
-Use the physical sides.
 
 ## Related
 

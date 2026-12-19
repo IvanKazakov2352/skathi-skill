@@ -13,6 +13,8 @@ Source: https://skathi.land/css/outline-style/
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
+| `dotted` | Supported | 0.2.0 |  |
+| `double` | Supported | 0.2.0 |  |
 | `none` | Supported | 0.2.0 |  |
 | `solid` | Supported | 0.2.0 |  |
 
@@ -32,10 +34,6 @@ Source: https://skathi.land/css/outline-style/
 
 - `outline-style` without a width draws at `medium`, `3px`.
 - `none` and `hidden` set the width to `0`.
-
-## Limitations
-
-- `dotted` draws dashed.
 
 ## Related
 

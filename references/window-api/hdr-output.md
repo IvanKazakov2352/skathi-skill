@@ -42,3 +42,4 @@ function onVideoChange(video: { hdr: boolean } | null): void {
 ## Related
 
 - [window.hdrOutput](config-window-hdr-output.md)
+- [appWindow.setFinalColorParams()](set-final-color-params.md)

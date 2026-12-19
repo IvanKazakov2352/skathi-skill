@@ -5,22 +5,18 @@
 Source: https://skathi.land/css/background-clip/
 
 - Kind: Property (Backgrounds and borders)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-clip
-
-## Behavior
-
-- Only `text`; the background fills the padding box.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `text` | Supported | 0.2.0 |  |
-| `border-box` | Not planned | 0.2.0 | The background fills the padding box. |
-| `padding-box` | Not planned | 0.2.0 | The background fills the padding box. |
-| `content-box` | Not planned | 0.2.0 | The background fills the padding box. |
+| `border-box` | Supported | 0.2.0 |  |
+| `padding-box` | Supported | 0.2.0 |  |
+| `content-box` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -40,11 +36,7 @@ Source: https://skathi.land/css/background-clip/
 
 - With `text`, the element's own box paints no background; the color and every layer move into the glyphs.
 - A `text-shadow` still draws behind the gradient-filled glyphs.
-- Any value other than `text` prints an advisory.
-
-## Limitations
-
-- Only `text` is supported; with other values the background fills the padding box.
+- List one clip per layer. The last clip also applies to the background color.
 
 ## Related
 

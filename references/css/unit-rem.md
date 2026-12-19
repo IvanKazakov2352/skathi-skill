@@ -26,7 +26,7 @@ Source: https://skathi.land/css/unit-rem/
 
 ### Apply a text size preference
 
-Every `rem` length in your stylesheets follows the root element's font size.
+Spacing in `rem` follows the root font size.
 
 ```vue
 <script setup lang="ts">
@@ -44,7 +44,7 @@ watch(size, (px) => (document.documentElement.style.fontSize = px + "px"));
 ## Edge cases
 
 - The root element's own `rem` lengths use 16px, since `1rem` is defined by its font size.
-- Changing the root font size at runtime recompiles the stylesheet so every `rem` moves.
+- Changing the root font size recompiles the stylesheet. Media queries keep the initial size of 16px per `rem`.
 - A root font size outside 1px to 200px is refused, and `rem` keeps its previous size.
 
 ## Related

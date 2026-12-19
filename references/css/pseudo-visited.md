@@ -1,15 +1,15 @@
 # :visited
 
-> Matches links that have been visited.
+> Accepted in selectors and never matches.
 
 Source: https://skathi.land/css/pseudo-visited/
 
 - Kind: Pseudo-class (Selectors)
-- Status in Skathi: Not planned
-- Platforms: Windows: not planned, macOS: not planned, Linux: not planned
+- Status in Skathi: Partial since 0.2.0
+- Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:visited
 
 ## Edge cases
 
-- A rule that uses it is dropped with an advisory; the other selectors of its list, as in `.a, .b:invalid`, still apply.
+- A rule that uses it is dropped with an advisory; the other selectors of its list, as in `.a, .b:modal`, still apply.
 - In `querySelector()`, `querySelectorAll()` and `matches()` it matches nothing and logs an advisory; nothing is thrown.

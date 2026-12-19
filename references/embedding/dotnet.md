@@ -4,8 +4,6 @@
 
 Source: https://skathi.land/embedding/dotnet/
 
-New in 0.13
-
 The .NET host runs Vue or Svelte in the same process as your services. The SDK includes the module generator and MSBuild targets. The runtime package contains the production engine and a separate development build. Both use the JavaScriptCore already linked into Skathi.
 
 ## Run the sample

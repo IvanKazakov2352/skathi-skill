@@ -1,6 +1,6 @@
 # appDevtools.info()
 
-> Describes the devtools of this process: on or off, held on, the port, the F12 gate and the attached inspectors.
+> Describes the devtools of this process: on or off, held on, the port, the F12 gate and whether it has opened an inspector.
 
 Source: https://skathi.land/app-api/devtools-info/
 
@@ -20,7 +20,7 @@ interface DevtoolsInfo {
   port: number | null;
   pid: number;
   key: boolean; // F12 opens the inspector
-  inspectors: number;
+  inspectors: number; // 0 or 1
   slot: string; // the build folder whose devtools.json this process publishes
 }
 ```

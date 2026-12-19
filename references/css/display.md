@@ -20,6 +20,10 @@ Source: https://skathi.land/css/display/
 | `block` | Supported | 0.2.0 |  |
 | `flex` | Supported | 0.2.0 |  |
 | `grid` | Supported | 0.2.0 |  |
+| `grid-lanes` | Supported | 0.14.0 | Experimental. Each item stacks in the shortest available lane. |
+| `inline-grid-lanes` | Partial | 0.14.0 | Experimental. No line boxes: a run of inline content flows as a wrapping row, and an inline box among blocks takes its own line. |
+| `block grid-lanes` | Supported | 0.14.0 | Equivalent to grid-lanes. |
+| `inline grid-lanes` | Partial | 0.14.0 | Equivalent to inline-grid-lanes. No line boxes: a run of inline content flows as a wrapping row, and an inline box among blocks takes its own line. |
 | `none` | Supported | 0.2.0 |  |
 | `flow-root` | Partial | 0.2.0 | Lays out as `block`, so a child's margins still collapse through it; add `padding` or `overflow: hidden`. |
 | `inline` | Partial | 0.2.0 | No line boxes: a run of inline content flows as a wrapping row, and an inline box among blocks takes its own line. |

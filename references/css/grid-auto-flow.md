@@ -19,6 +19,7 @@ Source: https://skathi.land/css/grid-auto-flow/
 | --- | --- | --- | --- |
 | `row` | Supported | 0.2.0 |  |
 | `column` | Supported | 0.2.0 |  |
+| `dense` | Supported | 0.2.0 |  |
 
 ## Examples
 

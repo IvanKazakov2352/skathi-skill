@@ -1,50 +1,50 @@
-# Performance
+# Performance and memory
 
-> Watch frame times live, record an interaction and read each frame's calls, find forced layouts and wasted re-renders, and see where the process's memory goes.
+> Read live frame and memory counters, record an interaction, inspect a frame's flame chart and track native allocations.
 
 Source: https://skathi.land/devtools/performance/
 
 
-The **Performance** tab has three views: **Overview** is always running, **Frames** records an interaction, and **Allocations** tracks the host's native memory.
+Open **Performance** (Ctrl+4) to watch the app run or record a short interaction. If memory keeps growing after the interaction ends, switch to [Memory](#memory).
 
-## Overview: is it smooth right now?
+## Monitor
 
-<Shot
-  src={overviewShot}
-  alt="The Performance overview: frame work p50 1.61 ms, p95 2.13 ms and worst 48.85 ms in red, a bar chart of the last 240 frames against a 6.06 ms budget, and a memory breakdown with committed, private and working-set totals and a bar by category"
-  caption="A 165 Hz display gives a 6.06 ms budget per frame. Most frames here take under 2 ms of work."
-/>
+Choose **Monitor** and open a menu in the app. Watch **Frame time** and **Frame rate** together. If the time between frames jumps, check **Main-thread work** to see whether the app spent more time doing work. That chart tracks the median work per frame. The interval between frames also includes time spent waiting.
 
-The chart shows the last few hundred frames: the work each frame took, the time it waited for the next frame, and the display's frame budget. Work past 60% of the budget is amber, past the budget red. Above the chart are the median, 95th percentile and worst frame work. Waiting never counts against the budget: a long bar of waiting is the clock resting, not a slow frame.
+*Six live charts track frame time, frame rate, main-thread work, JS heap, resident memory and GPU memory over 30 seconds.*
 
-Leave it open while you use the app. A spike on one interaction tells you which interaction to record.
+The dashed line shows the frame budget. At 60 Hz each frame has about 16.7 ms, at 120 Hz about 8.3 ms. For a per-phase breakdown in the terminal, start the app with `SK_PERF=1`.
 
-Under the chart, a memory breakdown by category, with **Refresh memory**, **Measure RAM** and **Force GC**. Force GC changes the app's state: it runs two full garbage collections. The memory breakdown is available on Windows and macOS.
+## Timeline
 
-Start the app with `SK_PERF=1` in its environment to also print a per-phase breakdown of each frame to the terminal.
+1. Choose **Timeline** and click **Record**. The recording keeps the app awake even when its window is covered or minimised.
+2. Repeat the interaction. Use **Add marker** to label a moment you want to find again.
+3. Click **Stop**. The recording releases its hold. If **Keep the app awake** is on in Settings, the app stays awake while the inspector is connected.
 
-## Frames: why did that click stutter?
+The overview at the top shows the whole recording. Click a frame to zoom to it. Drag to select a range, use **Ctrl+wheel** to zoom and **Shift+drag** or the middle mouse button to pan. **Show the whole recording** resets the zoom.
 
-Press **Record interaction**, do the thing that feels slow, and press **Stop recording**. The timeline shows one bar per frame, its work stacked by category: JavaScript, microtasks, DOM, style, layout, paint, render and native work. The frame with the most work is selected; click another bar, or use the Left and Right keys.
+*The Open Motion marker precedes an 18.8 ms frame. Bottom-up ranks building the native element tree first by self time.*
 
-<Shot
-  src={framesShot}
-  alt="A recorded interaction in the Frames view: a timeline with three tall frames, the selected 20.36 ms frame split into microtask, render, layout, paint, native, js and style time, its ordered calls with a bounding_client_rect call inside a JavaScript callback, and two hints: a Heatmap component re-rendered 631 elements on click when 2 changed, and geometry reads forced synchronous layout"
-  caption="Clicking a cell of a 600-cell grid. The frame's hints name the component and the cause."
-/>
+Read the **Main thread** flame chart from left to right. A wider span took longer. A span below another ran inside it. The **GPU** track shows submission and presentation. Use the tabs below to narrow down the cost.
 
-A selected frame shows its calls in order, as a tree with self and total time, which you can zoom (+ and -) and pan (Shift+Left and Shift+Right). Select a call to see its source location and counters such as layout reads, style reads and DOM writes.
+- **Summary** shows the selected range, frame or span. A frame’s **Busy** time measures work, while **Until next frame** includes waiting. The timeline uses a fixed 16.7 ms budget for its comparisons.
+- **Bottom-up** groups work by activity. Sort by **Self time** to find where time went after subtracting calls to other functions.
+- **Call tree** shows which calls led to that work. Expand a row and compare **Total time** with **Self time** to follow an expensive child call.
 
-Under the calls, the frame lists its hints:
+If layout dominates a frame, check how much of the tree changed size. The [performance advisories](../guides/performance-advisories.md) in Console can help identify unnecessary renders.
 
-- **Long callback**: a JavaScript callback held the main thread for more than 8 ms.
-- **Forced synchronous layout**: a geometry read, such as `getBoundingClientRect()`, made the engine lay out in the middle of the frame. Batch DOM writes before reads.
-- **Read-write ping-pong**: DOM writes after a forced layout caused another one.
-- **DOM node churn**: more than 128 nodes were created and more than 128 removed in the same frame. Check list keys and components that remount.
-- Under `sk dev`, the [performance advisories](../guides/performance-advisories.md) for that frame, with a count when one repeated. The one above, a wasted re-render, is the most common: a selection read by every cell makes every cell re-render.
+## Memory
 
-Times are main-thread CPU time. GPU execution is not timed. On Windows the recording also includes the Direct3D 12 draw, submit and present steps.
+Open **Memory** (Ctrl+5) and click **Refresh** before and after the interaction. Compare the working set, JS heap, Rust heap and GPU memory. The figures available depend on the platform.
 
-## Allocations: what is holding native memory?
+*Memory shows the working set and heap totals, a breakdown by region, JavaScript heap usage and address space figures.*
 
-**Start tracking** records allocations made by the native host, grouped by category and site. **Snapshot** reads the live totals, and **Set baseline** shows the change from a snapshot to the next. JavaScript objects are not part of it: this view is for memory held by the native side. Take a snapshot, set it as the baseline, repeat the interaction a few times and snapshot again: a site that grows with every repetition is the one to look at.
+Under **Breakdown**, sort by size or resident bytes and expand a region for details. **JavaScript heap** compares usage with capacity and reports object counts. **Address space** shows how much memory the process has committed, mapped or reserved where those figures are available.
+
+Take a reading before clicking **Collect garbage**. It runs two full collections and shows the before and after readings, including how many bytes the collections freed.
+
+### Allocations: what is holding native memory?
+
+Where allocation tracking is available, click **Record allocations**, perform the action once and click **Take snapshot**. Repeat the action and take a second snapshot. Under **Compare with**, choose the first snapshot and sort by **Δ Live**. A site that retains more bytes each time is worth investigating.
+
+Check the sampling rate and dropped event count when interpreting the totals. Click **Stop allocations** when you finish. Starting another recording clears the saved allocation snapshots. These samples cover native allocation sites. To track the JavaScript heap, use the heap figures above.

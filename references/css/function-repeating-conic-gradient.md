@@ -12,6 +12,7 @@ Source: https://skathi.land/css/function-repeating-conic-gradient/
 ## Behavior
 
 - Color hints and two-position color stops are supported.
+- Choose `in srgb`, `srgb-linear`, `lab`, `oklab`, `lch`, `oklch`, `hsl` or `hwb`. Polar spaces take `shorter hue`, `longer hue`, `increasing hue` or `decreasing hue`.
 
 ## Examples
 
@@ -25,10 +26,6 @@ The pattern tiles because `background-size` gives both axes.
   background-size: 16px 16px;
 }
 ```
-
-## Limitations
-
-- An `in <colorspace>` interpolation is not supported.
 
 ## Related
 

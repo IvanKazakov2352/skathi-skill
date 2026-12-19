@@ -1,12 +1,12 @@
 # ::marker
 
-> Selects the marker box of a list item.
+> Styles the text of the list marker on a li element.
 
 Source: https://skathi.land/css/pseudo-marker/
 
 - Kind: Pseudo-element (Generated content and lists)
-- Status in Skathi: Not planned
-- Platforms: Windows: not planned, macOS: not planned, Linux: not planned
+- Status in Skathi: Partial since 0.2.0
+- Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::marker
 
 ## Examples
@@ -28,10 +28,6 @@ Source: https://skathi.land/css/pseudo-marker/
 ## Edge cases
 
 - A rule with a `::marker` selector is dropped, with an advisory.
-
-## Instead
-
-Use `::before { content: "…" }`.
 
 ## Related
 

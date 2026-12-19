@@ -1,6 +1,6 @@
 # Form controls
 
-> How Skathi draws checkboxes, radios, range sliders, color inputs, <select> and file inputs natively, which keys and events each has, how to style them, and how forms submit.
+> How Skathi draws checkboxes, radios, range sliders, date and time fields, color inputs, <select> and file inputs natively, which keys and events each has, how to style them, and how forms submit.
 
 Source: https://skathi.land/elements/form-controls/
 
@@ -160,9 +160,9 @@ The dialog needs a user gesture, so call `showPicker()` from a click, not from a
 
 ## Things to watch for
 
-- **No validation.** `required`, `min` and `max` are not checked, and a form's `submit` fires whatever the fields hold. Validate in the handler.
+- **Validation** runs before `submit`. See [constraint validation](#constraint-validation) for the checks and how to bypass them.
 - **An uncancelled `submit` does nothing** but print an advisory. Always handle it.
-- **`reset` does not restore values**, and `form.submit()` fires no event. Reset your state instead.
+- **Reset** restores the initial values of range, date and time inputs. Reset your bound state in the `reset` handler.
 - **`<select multiple>` still drops down.** Each pick selects one option, with an advisory; a `v-model` bound to an array works.
 - **There is no vertical slider.** The range track always runs along the width.
 
@@ -179,6 +179,33 @@ The dialog needs a user gesture, so call `showPicker()` from a click, not from a
 - `input` fires while it moves, `change` when a drag or a key press commits.
 - `stepUp()` and `stepDown()` work.
 - Style it with `::-webkit-slider-thumb` and `::-webkit-slider-runnable-track` (or the `-moz-range-` spellings), `accent-color`, and `appearance: none`.
+
+## Dates and times
+
+```vue
+<input type="date" v-model="day" min="2026-01-01" />
+<input type="time" v-model="opensAt" step="900" />
+```
+
+The field uses the language of its `lang` attribute or an ancestor, falling back to the app's preferred language. The display order and separators can change while the model keeps the same string. In Svelte, use `bind:value`.
+
+| Input type       | Example `value`    | `step` unit | Default step |
+| ---------------- | ------------------ | ----------- | ------------ |
+| `date`           | `2026-12-15`       | days        | 1            |
+| `time`           | `14:30`            | seconds     | 60           |
+| `datetime-local` | `2026-12-15T14:30` | seconds     | 60           |
+| `month`          | `2026-12`          | months      | 1            |
+| `week`           | `2026-W51`         | ISO weeks   | 1            |
+
+Type digits to fill each part. Left, Right, Tab, Shift+Tab and a separator move between parts. Up and Down step the selected part. Backspace clears it. An incomplete field has an empty `value`. In a 12-hour locale, type A or P in the day period segment. The value always uses a 24-hour clock. Times can include seconds and up to three fractional digits.
+
+Click the indicator, press Alt+Down or call `showPicker()` during a user gesture. The calendar follows the locale's first day of the week. ISO weeks always start on Monday. Use the arrows to move, Page Up and Page Down to change months, Tab to switch columns and Enter to choose. Home and End move to the first and last day of the week. Escape, Alt+Up or an outside click dismisses the picker. Cancel `showpicker` with `preventDefault()` to open your own.
+
+Each user edit that changes the value fires `input`. Closing the picker or leaving an edited field commits it with `change`. Script assignments and `stepUp()` or `stepDown()` fire neither event. The picker respects `min`, `max` and `step`. With `step="any"`, the two stepping methods throw `InvalidStateError`.
+
+`valueAsNumber` counts milliseconds from the Unix epoch, milliseconds from midnight for time, or months from January 1970 for month. A local date and time uses its clock fields without a time zone conversion. `valueAsDate` uses UTC, with the first day of a month, the Monday of an ISO week or January 1, 1970 for time. It returns `null` for `datetime-local` and empty fields.
+
+The picker follows [`color-scheme`](../css/color-scheme.md). The indicator and edit parts accept `::-webkit-calendar-picker-indicator`, `::-webkit-datetime-edit` and `::-webkit-datetime-edit-*-field` as compatibility names.
 
 ## Color
 
@@ -411,9 +438,35 @@ A `<label>` finds its control by `for`, or as its first labelable descendant. A 
 
 ## Forms
 
-A `<button type="submit">` and Enter in a text field fire the form's `submit` event; a reset button fires `reset`. `requestSubmit()` fires `submit` too. That is all a form does: there is no page to navigate to, so a `submit` you do not cancel only prints an advisory.
+A submit button, Enter in a text field and `form.requestSubmit()` validate the form before firing `submit`. Handle the event with `@submit.prevent` in Vue and send the data from your handler. A form cannot navigate to another page.
 
-No constraint validation runs, and a reset does not restore the fields' values. `form.submit()` fires no event.
+A reset button fires `reset`. Restore the field values in that handler. Calling `form.submit()` skips both validation and the event.
+
+### Constraint validation
+
+Use `required`, `type`, `pattern`, `minlength`, `maxlength`, `min`, `max` and `step` to describe the values a control accepts. A required radio group needs one selection. Disabled controls and read-only text fields are excluded. Check `field.willValidate` to see whether a field participates.
+
+```vue
+<template>
+  <form @submit.prevent="save">
+    <input name="email" type="email" required placeholder="Email" />
+    <button type="submit">Save</button>
+    <button type="submit" formnovalidate>Save draft</button>
+  </form>
+</template>
+
+<style>
+input:user-invalid {
+  border-color: #d11a36;
+}
+</style>
+```
+
+A failed submission fires a cancelable `invalid` event on each failing control and blocks `submit`. Listen in the capture phase on the form because the event does not bubble. The host focuses the first field whose event was not canceled and shows its `validationMessage`. Use `novalidate` on the form or `formnovalidate` on a submit button to skip the check.
+
+Call `checkValidity()` on a field or form to run the checks and fire the events. Use `reportValidity()` to show the message too. Read `field.validity` for live flags such as `valueMissing` or `patternMismatch` without firing events. For an application rule, call `field.setCustomValidity(message)` and pass an empty string when the error clears.
+
+`:valid` and `:invalid` update as you type. For feedback after an edit and blur or a submission attempt, use `:user-valid` and `:user-invalid`. Use `:in-range` and `:out-of-range` for range limits, and `:placeholder-shown` while the placeholder is visible.
 
 ## Not implemented
 

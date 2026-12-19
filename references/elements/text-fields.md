@@ -120,7 +120,7 @@ An empty name falls back to the last saved one. [Vue support](../guides/vue-supp
 
 ## A field that accepts only digits
 
-No constraint validation runs, and `pattern` and `type="number"` do not filter what is typed; `maxlength` only caps the length. Clean the value in the `input` handler instead. This verification-code field keeps digits only, at most six, and enables the button when it is complete:
+The `pattern` and `type="number"` constraints validate the value without filtering keystrokes. To filter input as the user types, handle `input`. This verification-code field keeps digits only, at most six, and enables the button when it is complete:
 
 ```vue title="CodeField.vue" framework="vue"
 <script setup lang="ts">
@@ -241,7 +241,7 @@ For code or notes, use a `<textarea>`. For formatted text, edit the source, Mark
 
 `text`, `search`, `url`, `tel`, `email`, `password` and `number` are all a single-line text field. `password` draws one bullet per character and refuses copy and cut; switching `type` between `password` and `text` shows and hides the value. `number` adds `valueAsNumber`, but there is no spinner and no input filtering.
 
-`date`, `time` and the other types without a native control here are plain text fields too, without a picker. `hidden`, `submit`, `button`, `reset` and `image` are also drawn as text fields: use a `<button>`, and keep hidden values in state rather than in the tree.
+For `date`, `time`, `datetime-local`, `month` and `week`, see [Dates and times](form-controls.md#dates-and-times) for segmented editing and the picker. `hidden`, `submit`, `button`, `reset` and `image` are also drawn as text fields: use a `<button>`, and keep hidden values in state rather than in the tree.
 
 A `<textarea>` is the same editor with several lines. Its initial value comes from its text content.
 
@@ -256,7 +256,7 @@ A `<textarea>` is the same editor with several lines. Its initial value comes fr
 | `maxlength`            | The most UTF-16 code units the user can type, paste or commit from an IME; what does not fit is cut off. A value set from script is kept. |
 | `tabindex`             | As on any element.                                                                                                                        |
 
-`minlength`, `pattern`, `min`, `max`, `step` and `required` are reflected as properties but not enforced, and no constraint validation runs: there is no `checkValidity()` or `validity`, and a form's `submit` fires whatever the fields hold.
+The [validation API](form-controls.md#constraint-validation) checks required fields, types, patterns, range limits and steps. Length constraints apply to user edits. A pattern must match the entire value and uses the Unicode sets flag (`v`).
 
 `autofocus` does nothing. `cols` and `wrap` are ignored: a textarea always wraps lines to its width. `spellcheck`, `autocorrect`, `autocapitalize` and `enterkeyhint` are passed to the platform's text input, which ignores them on desktop (Wayland hands the first three to the on-screen keyboard, below): there is no spell-check underline. `inputmode` and `virtualkeyboardpolicy` are for the touch keyboard, below.
 
@@ -358,8 +358,7 @@ The field is styled like any box: `font`, `color`, `padding`, `border`, `backgro
 
 - No `change` event on text fields.
 - No `selectionchange` events from text fields, and no context menu.
-- No constraint validation beyond `maxlength`.
-- No spell checking, no `autofocus`, no date or time pickers, no number spinner.
+- No spell checking, no `autofocus`, no number spinner.
 - Disabled fields stay focusable.
 - No `contenteditable`, so no rich text or code editor libraries.
 

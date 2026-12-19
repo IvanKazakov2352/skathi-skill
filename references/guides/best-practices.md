@@ -495,6 +495,27 @@ panel.animate([{ transform: "translateX(0)" }, { transform: "translateX(240px)" 
 - **Avoid** move animations (`<TransitionGroup>` with a `-move` class, Svelte's `animate:flip`) on a list that changes every frame or holds thousands of items. Each update measures every item before and after it, and the second pass forces a layout.
 - `v-show` inside `<Transition>` switches `display` without the enter and leave phases. Use `v-if` for an animated show and hide.
 
+## Pack a gallery into columns
+
+For photos with different heights, let the layout engine choose a column as each image loads. The gallery below falls back to a regular grid when the experimental `grid-lanes` mode is unavailable.
+
+```css
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+@supports (display: grid-lanes) {
+  .gallery {
+    display: grid-lanes;
+    fit-tolerance: 0;
+  }
+}
+```
+
+With [`fit-tolerance`](../css/fit-tolerance.md) set to zero, each photo goes into a shortest column. Leave it at `normal` to treat columns within `1em` of each other as tied.
+
 ## Measure layout at the right time
 
 Geometry reads behave differently from a browser's, and the difference affects correctness as well as speed.
@@ -529,14 +550,14 @@ Stylesheets are compiled by lightningcss, laid out by taffy and painted natively
 
 `sk check` reports unsupported properties, values, selectors and at-rules in your stylesheets before you run anything (codes SK4001 to SK4005), with the file and line. `sk build` and `sk publish` print the same warnings for the CSS they bundle, and `sk dev` prints them at startup and then only the new ones in a file you edit; neither fails on them, and `check.allow` in sk.config.json silences them as it does for `sk check`. Most unsupported declarations also print an advisory while the app runs, in the console and next to the rule in the devtools Styles panel. With a root Vite config, packaged Vue apps use their installed style preprocessors. The native hot-reload builder reports SK5011 for these blocks. For CSS module support and other style diagnostics, see [Vue support](vue-support.md#styles).
 
-CSS warnings use the native stylesheet checker bundled with the CLI. They cover unsupported properties (SK4001), values (SK4002), selectors (SK4003) and at-rules (SK4004). Dependency warnings are grouped under SK4005. SK4006 identifies a conditional rendering difference such as an auto-width inline-flex box among block siblings or a drop shadow on text without an opaque background. SK4007 marks a feature that needs a 0.6 host, including percentage comparisons in sizes, generated boxes selected by an interaction state, transitions with variables, SVG stop paint and relative paint order. A project distributing only 0.6 or newer hosts can allow SK4007 for its app files.
+CSS warnings use the native stylesheet checker bundled with the CLI. They cover unsupported properties (SK4001), values (SK4002), selectors (SK4003) and at-rules (SK4004). Dependency warnings are grouped under SK4005. SK4006 identifies a conditional rendering difference such as an auto-width inline-flex box among block siblings or a drop shadow on text without an opaque background.
 
 ## Use the platform's APIs
 
 Some browser behaviors have nothing to act on in a desktop app. Skathi keeps the API and prints a one-time advisory that says what to use instead. The common ones:
 
 - **Links.** A relative `<a href>` has no document to navigate, so it does nothing; use the router's link component for in-app navigation. Links and `window.open()` hand only `http`, `https` and `mailto` URLs to the system. To open another scheme the app trusts, call `appShell.openExternal(url)`. `appShell` also has `openPath()`, `showItemInFolder()` and `trashItem()`.
-- **Forms.** A submission never navigates, and constraint validation (`required`, `pattern`, `type=email`) is not run: the `submit` event fires anyway. Cancel the submission (`@submit.prevent` in Vue) and validate in the handler.
+- **Forms.** Use [constraint validation](../elements/form-controls.md#constraint-validation) for field rules. Cancel `submit` with `@submit.prevent` in Vue and send the data yourself.
 - **Context menu.** There is no built-in context menu, not even in a text field. Call `preventDefault()` in a `contextmenu` handler and show your own.
 - **Stylesheets.** A `<link rel="stylesheet">` added to `document.head` is not loaded. Import the CSS from your code.
 - **The window.** Use [`appWindow`](../window-api/app-window.md) for the window's state. Its reads such as `isMaximized()` are reactive in templates, `computed`, `$derived` and effects, so never poll them. The [Windows guide](windows.md) covers the rest.
@@ -550,6 +571,14 @@ Some browser behaviors have nothing to act on in a desktop app. Skathi keeps the
 Save settings, documents and anything the app reads back at start with `fs.write(path, data, { atomic: true })`. A plain write cuts the file and writes it again, so a crash or a full disk in between leaves it short; an atomic write leaves the old file whole until the new one is on disk. Use `fs.append()` for a log, not a read and a write of the whole file.
 
 Keep the app's files under [`dirs`](../std/fs-dirs.md) (`dirs.data`, `dirs.config`, `dirs.cache`), which need no permission, and list in `"permissions.fs"` only the folders the user's work lives in. An entry for the whole home folder lets every package in the app read the user's files; `sk check` warns about it (SK6009).
+
+## Keep SQLite queries short on the window thread
+
+[`Database`](../std/sqlite-database.md) runs synchronously. A short indexed lookup fits between frames. Bind values on a prepared statement and group related writes in a transaction.
+
+Use [`SQL`](../std/sqlite-sql.md) for scans, large writes and index creation. Each await costs a thread hop and a turn of the message loop. Results can settle between frames without waiting for the next refresh. Read large results with `cursor(size)` to bound the number of rows converted to JavaScript at once.
+
+If a query calls JavaScript functions or the app needs to process many rows in JavaScript, open a separate connection in a [worker](workers.md) and send back the result. The [slow-query advisory](performance-advisories.md#slow-sqlite-query) helps identify work to move.
 
 ## Choose how much locale data to ship
 

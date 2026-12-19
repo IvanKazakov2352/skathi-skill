@@ -7,7 +7,6 @@ Source: https://skathi.land/std/certificate-pins/
 - Kind: Object (skathi:network)
 - Status in Skathi: Supported since 0.13.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.13: Arrived in 0.13.0.
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
 - In workers: A worker can import it. There `network` reads the same state and fires `change`, `online` and `offline` as on the page, and `navigator.connection` is there too. Sockets connect under the same rules, and the ones a worker opened close when it ends. [Workers](../guides/workers.md)
 

@@ -5,20 +5,22 @@
 Source: https://skathi.land/css/mask-origin/
 
 - Kind: Property (Effects)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-origin
 
 ## Behavior
 
-- Only `border-box`.
+- On a CSS box, `fill-box`, `stroke-box` and `view-box` use the border box.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `border-box` | Supported | 0.2.0 |  |
-| `content-box` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `padding-box` | Supported | 0.2.0 |  |
+| `content-box` | Supported | 0.2.0 |  |
+| `fill-box` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -38,10 +40,6 @@ The notch's position counts from the outer edge of the border, which is the only
 ## Edge cases
 
 - A value other than `border-box` prints an advisory and the mask is laid out at the border box, except in the gradient-border ring.
-
-## Limitations
-
-- Only `border-box` is supported.
 
 ## Related
 

@@ -34,7 +34,7 @@ Each page opens with what you would build with the element and short recipes in 
 | [`<svg>`](svg.md)                            | Inline SVG is one leaf: its subtree is serialized and drawn by resvg, without per-shape hit testing.       |
 | [`<canvas>`](canvas.md)                      | A 2D context rasterized on the CPU, or a WebGPU context on D3D12, Metal or Vulkan.                         |
 | [`<iframe>`](iframe.md)                      | A web document in the system webview, composited under the app.                                            |
-| [`<input>` and `<textarea>`](text-fields.md) | Native text editing with IME, undo, the clipboard and the caret API; no constraint validation.             |
+| [`<input>` and `<textarea>`](text-fields.md) | Native text editing with IME, undo, the clipboard and the caret API and constraint validation.             |
 | [Form controls](form-controls.md)            | Checkboxes, radios, range, color, `<select>` and file inputs, each drawn or picked natively.               |
 | [`<a>`](links.md)                            | `<a href>` opens web and mail links in the system, and `<a download>` saves through a Save As dialog.      |
 

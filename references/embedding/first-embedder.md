@@ -21,7 +21,7 @@ notes/
 | Platform    | You need                                                                                                           |
 | ----------- | ------------------------------------------------------------------------------------------------------------------ |
 | Windows x64 | Rust (MSVC toolchain), the MSVC build tools and Windows SDK, `clang-cl` from LLVM on `PATH`, [bun](https://bun.sh) |
-| macOS arm64 | Rust, Xcode with its Metal toolchain, `MACOSX_DEPLOYMENT_TARGET=13.0` or later, bun                                |
+| macOS arm64 | Rust, Xcode Command Line Tools, `MACOSX_DEPLOYMENT_TARGET=13.0` or later, bun                                      |
 | Linux x64   | Rust, clang, the development packages of Wayland, xkbcommon, fontconfig, ALSA and libudev, bun                     |
 
 bun builds the app; the Rust side does not need it.
@@ -61,7 +61,7 @@ skathi = "0.4"
 embed-resource = "3"
 ```
 
-With a Cargo git dependency, a checkout without a bundled inspector builds with a warning. Set `SK_DEVTOOLS_BUNDLE` to a prebuilt `app.prod.js` to include the inspector, or enable `no-devtools` to opt out explicitly and silence the warning.
+The native [inspector](dev-loop.md#devtools) is part of the host. Enable the `no-devtools` feature to leave it out.
 
 The default features give the app everything Skathi's own host has: Web Audio, storage, the clipboard, IndexedDB, WebGPU, the Direct3D 12 renderer, `<video>`, `<lottie>` and stickers, `<iframe>` and global hotkeys. [Features](#features) below lists what to turn off or on, and [Features and size](features.md) what each one costs.
 
@@ -156,6 +156,23 @@ The first build downloads the pinned JavaScriptCore prebuilt (about 1.6 GB unpac
 
 The window that opens belongs to your process. Close it and `wait` returns; your `main` decides what happens next.
 
+## Custom renderer shaders
+
+The host includes the precompiled renderer for its platform. An embedder can replace the whole set before starting Skathi. The choice applies to every window in the process.
+
+If the app only needs to grade or dither the finished frame, it can supply [`finalColor`](../guides/final-color.md) with its payload. Only the host can replace the renderer's whole shader set.
+
+Build a set from the Skathi source revision used by your host. Edit the Slang modules under `crates/sk-render-shaders/shaders/` and run `bun run renderer-shaders --out-dir dist/renderer` in the repository root. Build `d3d12.skrs` on Windows and `macos.skrs` on a Mac with the Metal toolchain. Any of the three desktop platforms can build `wgpu.skrs` for Linux.
+
+Copy the file for your platform into your Rust project. Install it before calling `Builder::spawn`, `Builder::spawn_in_process`, `Builder::run_on_main_thread` or `Builder::run_host_exe`. On Windows, for example, put this before the call that starts the host.
+
+```rust
+skathi::set_render_shaders(include_bytes!("../d3d12.skrs").as_slice())
+    .expect("install renderer shaders");
+```
+
+While the host is running, pass a new file to `skathi::reload_render_shaders(std::fs::read(path)?)`. The loader rejects an incompatible format, platform, record layout or missing stage before replacing the active set. Windows sets must include both shader models 5.1 and 6.0. Each window tries the new set on its next frame. If its device rejects the replacement, the window keeps drawing with its previous set.
+
 ## Features
 
 | Feature           | Default | What it adds                                                                     |
@@ -175,7 +192,7 @@ The window that opens belongs to your process. Close it and `wait` returns; your
 | `icu-root`        | off     | Links only ICU's root locale, about 12 MB less                                   |
 | `battery`         | off     | The Battery Status API                                                           |
 | `no-devtools`     | off     | Compiles out the devtools protocol and the inspector                             |
-| `runtime-shaders` | off     | macOS: compiles the Metal shaders at startup instead of at build time            |
+| `runtime-shaders` | off     | Compatibility flag. Both settings use precompiled renderer shaders.              |
 
 With `icu-root`, `Intl` and `toLocale*` format in the root locale unless the full data is shipped as `icu.skpk` beside the payload. Without it the exe carries every locale.
 

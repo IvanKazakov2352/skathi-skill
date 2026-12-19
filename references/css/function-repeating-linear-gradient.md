@@ -12,6 +12,7 @@ Source: https://skathi.land/css/function-repeating-linear-gradient/
 ## Behavior
 
 - Color hints and two-position color stops are supported.
+- Choose `in srgb`, `srgb-linear`, `lab`, `oklab`, `lch`, `oklch`, `hsl` or `hwb`. Polar spaces take `shorter hue`, `longer hue`, `increasing hue` or `decreasing hue`.
 
 ## Examples
 
@@ -33,10 +34,6 @@ Source: https://skathi.land/css/function-repeating-linear-gradient/
   background: repeating-linear-gradient(90deg, #64748b 0 1px, transparent 1px 10px);
 }
 ```
-
-## Limitations
-
-- An `in <colorspace>` interpolation is not supported.
 
 ## Related
 

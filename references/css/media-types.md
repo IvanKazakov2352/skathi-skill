@@ -41,7 +41,7 @@ The `print` block parses and never applies, so a stylesheet written for a browse
 
 - `not print` always matches, because `print` never does.
 - `only screen` is the same as `screen`.
-- An unknown media type such as `tv` or `speech` drops the whole `@media` block with an advisory instead of never matching.
+- An unknown media type such as `tv` or `speech` never matches and produces an advisory.
 
 ## Related
 

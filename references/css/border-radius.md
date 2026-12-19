@@ -13,6 +13,7 @@ Source: https://skathi.land/css/border-radius/
 ## Behavior
 
 - Lengths and `%` are supported, on the shorthand and the corner longhands.
+- Overlapping radii shrink proportionally. Very large equal radii produce a circle or a pill.
 
 ## Values
 
@@ -74,7 +75,7 @@ defineProps<{ src: string; name: string }>();
 ## Limitations
 
 - An elliptical corner is drawn as a circle of the smaller radius.
-- Each corner is capped at half the box's shorter side, even when its neighboring corners are `0`.
+- Each corner is capped at half the box's shorter side.
 
 ## Related
 

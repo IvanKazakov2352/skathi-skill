@@ -35,7 +35,7 @@ Source: https://skathi.land/css/media-logical-operators/
 
 ## Edge cases
 
-- An unsupported feature in any query of a comma-separated list drops the whole block, not only that query as a browser does.
+- An invalid query in a comma-separated list never matches. Other queries still apply. Unknown features stay unknown under negation and produce an advisory.
 - `or` works inside a query: `(width > 300px) or (prefers-reduced-motion: reduce)`.
 
 ## Related

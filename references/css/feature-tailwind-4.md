@@ -5,33 +5,49 @@
 Source: https://skathi.land/css/feature-tailwind-4/
 
 - Kind: Feature (Stylesheets)
-- Status in Skathi: Planned
-- Platforms: Windows: planned, macOS: planned, Linux: planned
+- Status in Skathi: Partial since 0.2.0
+- Platforms: Windows: partial, macOS: partial, Linux: partial
+
+## Behavior
+
+- Run `bun add -d tailwindcss @tailwindcss/postcss` and add `@import "tailwindcss";` to the app stylesheet. An app using the Tailwind Vite or CLI integration already has the compiler.
+- Use `@theme` for design tokens. `sk dev` scans source edits and reloads the generated utilities. A Vite build uses the app's own plugin.
 
 ## Examples
 
-### Instead: configure Tailwind 3.4 from a config file
+### Set a theme color in the app stylesheet
 
-Saved as `tailwind.config.js`, in place of a v4 `@import "tailwindcss"` and `@theme` sheet; install it with `bun add -d tailwindcss@3`.
+Use `bg-surface` on a card or `dark:bg-surface` for its dark appearance.
 
-```ts
-export default {
-  content: ["./src/**/*.{vue,ts}"],
-  theme: {
-    extend: {
-      colors: { surface: "#1e1e22" },
-    },
-  },
-};
+```css
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #1e1e22;
+}
 ```
+
+### Use the theme in a Vue or Svelte component
+
+Put this in the component's <style> block. The reference makes theme values available without duplicating the utilities.
+
+```css
+@reference "./app.css";
+
+.card {
+  @apply rounded-lg bg-surface p-4 text-white;
+}
+```
+
+## Edge cases
+
+- Keep class names complete in source so Tailwind can find them. Choose between `p-4` and `p-6` instead of assembling the name from a number.
+- Tailwind 4 takes its configuration from CSS. A Tailwind 3 app keeps using its config file.
 
 ## Limitations
 
-- The built-in Tailwind compiler requires version 3. Cascade layers emitted by version 4 are dropped by the renderer.
-
-## Instead
-
-Use Tailwind CSS 3.4.
+- Only blur and drop shadow work on the element itself. Backdrop filters support blur and saturation.
+- Float and clear, multi-column layout, tables, resize handles, blend modes, the `rtl:` variant and 3D transforms do not work on native elements.
 
 ## Related
 

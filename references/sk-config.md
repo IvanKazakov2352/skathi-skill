@@ -644,7 +644,7 @@ The app's own --shading effects.
 
 ##### `window.effects.prewarm`
 
-Which of the app's effects are built on a background thread before the frame that first draws them: true for all, a list of names (as --shading names them) for those only. Default false: an effect is compiled in the first frame that draws it, which can drop that frame.
+Create app effect pipelines on a background thread when the window opens. Use true for all effects or a list of names as used in --shading. The default is false, which creates each pipeline on first use.
 
 - Type: `boolean | string[]`
 - Constraints: Each item: not empty
@@ -657,7 +657,7 @@ Which of the app's effects are built on a background thread before the frame tha
 
 ##### `window.effects.cache`
 
-Whether the compiled form of the app's effects is kept in the app's data folder (cache/shaders/dxbc, beside cache/http) between launches, so an unchanged effect is not compiled again. Default true; false compiles them at every launch. Used on Windows, where an effect's HLSL goes through fxc.
+Deprecated. The CLI packages compiled shaders with the app. Remove this setting.
 
 - Type: `boolean`
 
@@ -769,7 +769,7 @@ How far a mouse-wheel notch scrolls scroll containers, text areas and the editor
 The app's own --shading effects.
 
 - Type: `object`
-- Default: `{ "prewarm": false, "cache": true }`
+- Default: `{ "prewarm": false }`
 - Constraints: Unknown keys are errors
 
 ```json
@@ -780,13 +780,13 @@ The app's own --shading effects.
 
 #### `effects.prewarm`
 
-Which of the app's effects are built on a background thread before the frame that first draws them: true for all, a list of names (as --shading names them) for those only. Default false: an effect is compiled in the first frame that draws it, which can drop that frame.
+Create app effect pipelines on a background thread when the window opens. Use true for all effects or a list of names as used in --shading. The default is false, which creates each pipeline on first use.
 
 - Type: `boolean | string[]`
 - Default: `false`
 - Constraints: Each item: not empty
-- With `false` an app effect is compiled, and its pipelines created, in the first frame that draws it. That frame can take tens of milliseconds longer, a visible stutter when the effect first appears over moving content.
-- `true` builds every app effect on a background thread when the window opens and again after `sk dev` reloads the effects, so the first frame that draws one finds it ready. On macOS and Linux it also builds the backdrop pipelines and the built-in effects (`frost`, `glow`, `noise`) ahead; on Windows those are always built ahead. A frame that needs an effect still being built waits for that one.
+- `sk build` packages the compiled effects with the app. With `false`, the renderer creates an effect’s pipelines in the first frame that draws it. Pipeline creation can delay that frame.
+- `true` creates the pipelines for every app effect on a background thread when the window opens and again after `sk dev` reloads the effects, so the first frame that draws one finds it ready. On macOS and Linux it also builds the backdrop pipelines and the built-in effects (`frost`, `glow`, `noise`) ahead; on Windows those are always built ahead. A frame that needs an effect still being built waits for that one.
 - A list builds only the effects it names, as `--shading` names them: the right choice for an app with many effects of which few are on screen early, or with a start-up CPU or memory budget. An empty list is `false`. A name that is not one of the app's effects is reported by `sk build` and ignored.
 
 ```json
@@ -797,17 +797,14 @@ Which of the app's effects are built on a background thread before the frame tha
 
 #### `effects.cache`
 
-Whether the compiled form of the app's effects is kept in the app's data folder (cache/shaders/dxbc, beside cache/http) between launches, so an unchanged effect is not compiled again. Default true; false compiles them at every launch. Used on Windows, where an effect's HLSL goes through fxc.
+Deprecated. The CLI packages compiled shaders with the app. Remove this setting.
 
 - Type: `boolean`
-- Default: `true`
-- With `true` an app effect's compiled form is kept in the app's data folder, in `cache/shaders/dxbc` beside `cache/http`, and an unchanged effect is read from there at the next launch instead of compiled again. It follows `Builder::data_dir` and `SK_DATA_DIR`, and removing the app's data removes it.
-- It is used on Windows, where an effect's HLSL goes through fxc, which can take a second for a large effect. The entries are keyed by everything that decides fxc's output, so an edited effect or a new compiler gets a new entry; the folder is kept under 32 MB.
-- `false` compiles every effect at every launch and leaves the folder alone. `SK_SHADER_CACHE=0` does the same for one launch.
+- Deprecated. The CLI accepts this setting for older apps and ignores it. You can remove it. The renderer reads app shaders from the payload and no longer writes a separate bytecode cache.
 
 ```json
 {
-  "effects": { "cache": false }
+  "effects": { "cache": true }
 }
 ```
 
@@ -1100,7 +1097,7 @@ true: sk publish writes one exe and nothing beside it. The ICU data and every as
 - Default: `false`
 - Platforms: Windows and Linux. A macOS app is a bundle: `sk publish` refuses the option for macOS.
 - Read by `sk publish` only; `sk build` keeps writing the files beside the exe.
-- Without it, `sk publish` writes beside the exe `icu.skpk`, the `packs`, and with AOT `app.image.dll` (and `inspector.image.dll` when devtools are in). With it, all of them go inside the exe and nothing is written beside it.
+- Without it, `sk publish` writes beside the exe `icu.skpk`, the `packs`, and with AOT `app.image.dll`. With it, all of them go inside the exe and nothing is written beside it.
 - The native images stay uncompressed in the exe, so the exe grows by their size; nothing is expanded at start. [AOT compilation](guides/aot.md#one-file-publishsinglefile) has the measurements.
 
 ```json

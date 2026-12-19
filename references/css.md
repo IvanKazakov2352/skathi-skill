@@ -22,11 +22,11 @@ behavior.
 | [``v-bind()` in `<style>``](css/feature-v-bind-in-css.md) | Supported | all | 0.2.0 |  |
 | [`Inline styles and `element.style``](css/feature-inline-style.md) | Supported | all | 0.2.0 |  |
 | [`Cascade: `!important`, specificity, source order`](css/feature-cascade.md) | Supported | all | 0.2.0 |  |
-| [`CSS nesting`](css/feature-css-nesting.md) | Planned | all |  | Nested rules are dropped without an advisory. Write the rules flat. |
+| [`CSS nesting`](css/feature-css-nesting.md) | Supported | all | 0.2.0 |  |
 | [`CSS modules (`<style module>`)`](css/feature-css-modules.md) | Planned | all |  | `useCssModule()` returns `{}`. |
 | [`Preprocessors (`<style lang="scss">`, `less`, `stylus`)`](css/feature-preprocessors.md) | Partial | all | 0.7.0 | The native hot-reload builder and projects without a Vite config read the block as plain CSS. Import precompiled CSS when sharing styles with the hot-reload builder. |
 | [`Tailwind CSS 3.4`](css/feature-tailwind-3.md) | Supported | all | 0.2.0 |  |
-| [`Tailwind CSS 4`](css/feature-tailwind-4.md) | Planned | all |  | The built-in Tailwind compiler requires version 3. Cascade layers emitted by version 4 are dropped by the renderer. Use Tailwind CSS 3.4. |
+| [`Tailwind CSS 4`](css/feature-tailwind-4.md) | Partial | all | 0.2.0 | Only blur and drop shadow work on the element itself. Backdrop filters support blur and saturation. Float and clear, multi-column layout, tables, resize handles, blend modes, the `rtl:` variant and 3D transforms do not work on native elements. |
 
 ## Box model and sizing
 
@@ -38,7 +38,7 @@ behavior.
 | [`min-height`](css/min-height.md) | Partial | all | 0.2.0 |  |
 | [`max-width`](css/max-width.md) | Partial | all | 0.2.0 |  |
 | [`max-height`](css/max-height.md) | Partial | all | 0.2.0 |  |
-| [`box-sizing`](css/box-sizing.md) | Partial | all | 0.2.0 |  |
+| [`box-sizing`](css/box-sizing.md) | Supported | all | 0.2.0 |  |
 | [`aspect-ratio`](css/aspect-ratio.md) | Supported | all | 0.2.0 |  |
 | [`inline-size`](css/inline-size.md) | Partial | all | 0.4.0 |  |
 | [`block-size`](css/block-size.md) | Partial | all | 0.4.0 |  |
@@ -66,19 +66,21 @@ behavior.
 | [`flex-flow`](css/flex-flow.md) | Supported | all | 0.4.0 |  |
 | [`order`](css/order.md) | Supported | all | 0.2.0 |  |
 | [`align-items`](css/align-items.md) | Partial | all | 0.2.0 |  |
-| [`align-self`](css/align-self.md) | Partial | all | 0.2.0 | `align-self: auto` and `align-self: normal` cannot undo an earlier value. |
+| [`align-self`](css/align-self.md) | Supported | all | 0.2.0 |  |
 | [`align-content`](css/align-content.md) | Partial | all | 0.2.0 |  |
 | [`justify-content`](css/justify-content.md) | Partial | all | 0.2.0 |  |
 | [`justify-items`](css/justify-items.md) | Supported | all | 0.2.0 |  |
 | [`justify-self`](css/justify-self.md) | Supported | all | 0.2.0 | `auto` and `normal` compute to `stretch` instead of taking the container's `justify-items`. |
 | [`place-items`](css/place-items.md) | Supported | all | 0.2.0 |  |
-| [`place-content`](css/place-content.md) | Planned | all |  | Use the `align-*` / `justify-*` longhands. |
-| [`place-self`](css/place-self.md) | Planned | all |  | Use the `align-*` / `justify-*` longhands. |
+| [`place-content`](css/place-content.md) | Supported | all | 0.2.0 |  |
+| [`place-self`](css/place-self.md) | Supported | all | 0.2.0 |  |
 | [`gap`](css/gap.md) | Supported | all | 0.2.0 | `normal` changes nothing, so it cannot undo an earlier gap; write `0`. |
 | [`row-gap`](css/row-gap.md) | Supported | all | 0.2.0 | `normal` changes nothing, so it cannot undo an earlier gap; write `0`. |
 | [`column-gap`](css/column-gap.md) | Supported | all | 0.2.0 | `normal` changes nothing, so it cannot undo an earlier gap; write `0`. |
-| [`grid-template-columns`](css/grid-template-columns.md) | Partial | all | 0.2.0 | `none` cannot undo an earlier track list. |
-| [`grid-template-rows`](css/grid-template-rows.md) | Partial | all | 0.2.0 | `none` cannot undo an earlier track list. |
+| [`grid-template-columns`](css/grid-template-columns.md) | Partial | all | 0.2.0 |  |
+| [`grid-template-rows`](css/grid-template-rows.md) | Partial | all | 0.2.0 |  |
+| [`grid-lanes-direction`](css/grid-lanes-direction.md) | Supported | all | 0.14.0 |  |
+| [`fit-tolerance`](css/fit-tolerance.md) | Supported | all | 0.14.0 |  |
 | [`grid-column`](css/grid-column.md) | Partial | all | 0.2.0 |  |
 | [`grid-row`](css/grid-row.md) | Partial | all | 0.2.0 |  |
 | [`grid-area`](css/grid-area.md) | Partial | all | 0.2.0 |  |
@@ -123,9 +125,12 @@ behavior.
 | [`padding-block`](css/padding-block.md) | Supported | all | 0.2.0 |  |
 | [`inset-inline`](css/inset-inline.md) | Supported | all | 0.2.0 |  |
 | [`inset-block`](css/inset-block.md) | Supported | all | 0.2.0 |  |
-| [`border-inline`](css/border-inline.md) | Planned | all |  | Use the physical sides. |
-| [`border-block`](css/border-block.md) | Planned | all |  | Use the physical sides. |
-| [`border-start-start-radius`](css/border-start-start-radius.md) | Planned | all |  | Use the physical sides. |
+| [`border-inline`](css/border-inline.md) | Supported | all | 0.2.0 |  |
+| [`border-block`](css/border-block.md) | Supported | all | 0.2.0 |  |
+| [`border-start-start-radius`](css/border-start-start-radius.md) | Supported | all | 0.2.0 |  |
+| [`border-start-end-radius`](css/border-start-end-radius.md) | Supported | all | 0.2.0 |  |
+| [`border-end-start-radius`](css/border-end-start-radius.md) | Supported | all | 0.2.0 |  |
+| [`border-end-end-radius`](css/border-end-end-radius.md) | Supported | all | 0.2.0 |  |
 
 ## Typography and text
 
@@ -158,14 +163,14 @@ behavior.
 | [`letter-spacing`](css/letter-spacing.md) | Supported | all | 0.2.0 | A percentage is not supported. |
 | [`word-spacing`](css/word-spacing.md) | Supported | all | 0.2.0 | A percentage is not supported. |
 | [`color`](css/color.md) | Supported | all | 0.2.0 |  |
-| [`text-align`](css/text-align.md) | Partial | all | 0.2.0 |  |
+| [`text-align`](css/text-align.md) | Supported | all | 0.2.0 |  |
 | [`text-align-last`](css/text-align-last.md) | Not planned | all |  |  |
 | [`text-justify`](css/text-justify.md) | Not planned | all |  |  |
-| [`text-indent`](css/text-indent.md) | Partial | all | 0.2.0 | `padding-left` indents the whole block. |
+| [`text-indent`](css/text-indent.md) | Supported | all | 0.2.0 |  |
 | [`text-transform`](css/text-transform.md) | Supported | all | 0.2.0 |  |
-| [`text-decoration`](css/text-decoration.md) | Partial | all | 0.2.0 | Underline and line-through are drawn; overline is not. A style such as `wavy` or a thickness written in the shorthand is ignored without an advisory; set `text-decoration-style` and `text-decoration-thickness` as longhands. |
-| [`text-decoration-line`](css/text-decoration-line.md) | Partial | all | 0.2.0 | Underline and line-through are drawn; overline is not. |
-| [`text-decoration-style`](css/text-decoration-style.md) | Partial | all | 0.2.0 |  |
+| [`text-decoration`](css/text-decoration.md) | Supported | all | 0.2.0 |  |
+| [`text-decoration-line`](css/text-decoration-line.md) | Supported | all | 0.2.0 |  |
+| [`text-decoration-style`](css/text-decoration-style.md) | Supported | all | 0.2.0 |  |
 | [`text-decoration-color`](css/text-decoration-color.md) | Supported | all | 0.2.0 |  |
 | [`text-decoration-thickness`](css/text-decoration-thickness.md) | Supported | all | 0.2.0 |  |
 | [`text-underline-offset`](css/text-underline-offset.md) | Supported | all | 0.2.0 |  |
@@ -174,17 +179,17 @@ behavior.
 | [`text-shadow`](css/text-shadow.md) | Supported | all | 0.2.0 | A list of more than four shadows snaps instead of animating. |
 | [`text-emphasis`](css/text-emphasis.md) | Not planned | all |  |  |
 | [`white-space`](css/white-space.md) | Partial | all | 0.2.0 |  |
-| [`white-space-collapse`](css/white-space-collapse.md) | Not planned | all |  | Use `white-space: nowrap` for no wrapping. |
-| [`text-wrap`](css/text-wrap.md) | Not planned | all |  | Use `white-space: nowrap` for no wrapping. |
-| [`text-wrap-mode`](css/text-wrap-mode.md) | Not planned | all |  | Use `white-space: nowrap` for no wrapping. |
-| [`text-wrap-style`](css/text-wrap-style.md) | Not planned | all |  | Use `white-space: nowrap` for no wrapping. |
+| [`white-space-collapse`](css/white-space-collapse.md) | Not planned | all |  |  |
+| [`text-wrap`](css/text-wrap.md) | Supported | all | 0.2.0 |  |
+| [`text-wrap-mode`](css/text-wrap-mode.md) | Supported | all | 0.2.0 |  |
+| [`text-wrap-style`](css/text-wrap-style.md) | Partial | all | 0.2.0 |  |
 | [`word-break`](css/word-break.md) | Supported | all | 0.2.0 |  |
 | [`overflow-wrap`](css/overflow-wrap.md) | Supported | all | 0.2.0 |  |
 | [`line-break`](css/line-break.md) | Not planned | all |  |  |
 | [`hyphenate-character`](css/hyphenate-character.md) | Not planned | all |  |  |
 | [`hyphens`](css/hyphens.md) | Partial | all | 0.2.0 | Breaks only at soft hyphens (`&shy;`): there is no dictionary. |
 | [`text-overflow`](css/text-overflow.md) | Partial | all | 0.2.0 |  |
-| [`line-clamp`](css/line-clamp.md) | Partial | all | 0.2.0 | No ellipsis is drawn unless `text-overflow: ellipsis` is set too. `none` and `0` print an advisory and cannot undo an earlier clamp; put the clamp on a class and remove the class instead. |
+| [`line-clamp`](css/line-clamp.md) | Partial | all | 0.2.0 | No ellipsis is drawn unless `text-overflow: ellipsis` is set too. Use `none` or `unset` to remove a clamp. A zero line count is invalid. |
 | [`vertical-align`](css/vertical-align.md) | Partial | all | 0.2.0 | A line of mixed inline content is a wrapping row of boxes: text wraps inside each element, not across elements, so a shifted `<span>` that wraps moves all its lines together. A box's baseline is its first line's; an `inline-block` with several lines aligns by its first, not its last. A `bottom` box taller than its line puts the line's text at the top, not the bottom. Table cells: there is no table layout. |
 | [`tab-size`](css/tab-size.md) | Supported | all | 0.8.0 | In wrapped text, tab stops are measured from the start of the hard line, not of each wrapped row. |
 | [`-webkit-text-fill-color`](css/webkit-text-fill-color.md) | Supported | all | 0.2.0 |  |
@@ -210,7 +215,7 @@ behavior.
 | [`rgb()`](css/function-rgb.md) | Supported | all | 0.2.0 |  |
 | [`hsl()`](css/function-hsl.md) | Supported | all | 0.2.0 |  |
 | [`transparent`](css/keyword-transparent.md) | Supported | all | 0.2.0 |  |
-| [`currentColor`](css/keyword-currentcolor.md) | Partial | all | 0.2.0 | Not supported inside `box-shadow`. |
+| [`currentColor`](css/keyword-currentcolor.md) | Supported | all | 0.2.0 |  |
 | [`hwb()`](css/function-hwb.md) | Supported | all | 0.2.0 |  |
 | [`lab()`](css/function-lab.md) | Supported | all | 0.2.0 |  |
 | [`lch()`](css/function-lch.md) | Supported | all | 0.2.0 |  |
@@ -234,12 +239,12 @@ behavior.
 | [`background-color`](css/background-color.md) | Supported | all | 0.2.0 |  |
 | [`background`](css/background.md) | Supported | all | 0.2.0 |  |
 | [`background-image`](css/background-image.md) | Partial | all | 0.2.0 | An animated GIF shows only its first frame. |
-| [`linear-gradient()`](css/function-linear-gradient.md) | Supported | all | 0.2.0 | An `in <colorspace>` interpolation is not supported. |
-| [`radial-gradient()`](css/function-radial-gradient.md) | Supported | all | 0.2.0 | An `in <colorspace>` interpolation is not supported. |
-| [`conic-gradient()`](css/function-conic-gradient.md) | Supported | all | 0.2.0 | An `in <colorspace>` interpolation is not supported. |
-| [`repeating-linear-gradient()`](css/function-repeating-linear-gradient.md) | Supported | all | 0.2.0 | An `in <colorspace>` interpolation is not supported. |
-| [`repeating-radial-gradient()`](css/function-repeating-radial-gradient.md) | Supported | all | 0.2.0 | An `in <colorspace>` interpolation is not supported. |
-| [`repeating-conic-gradient()`](css/function-repeating-conic-gradient.md) | Supported | all | 0.2.0 | An `in <colorspace>` interpolation is not supported. |
+| [`linear-gradient()`](css/function-linear-gradient.md) | Supported | all | 0.2.0 |  |
+| [`radial-gradient()`](css/function-radial-gradient.md) | Supported | all | 0.2.0 |  |
+| [`conic-gradient()`](css/function-conic-gradient.md) | Supported | all | 0.2.0 |  |
+| [`repeating-linear-gradient()`](css/function-repeating-linear-gradient.md) | Supported | all | 0.2.0 |  |
+| [`repeating-radial-gradient()`](css/function-repeating-radial-gradient.md) | Supported | all | 0.2.0 |  |
+| [`repeating-conic-gradient()`](css/function-repeating-conic-gradient.md) | Supported | all | 0.2.0 |  |
 | [`image-set()`](css/function-image-set.md) | Not planned | all |  | Write one `url()` or a standard gradient. |
 | [`cross-fade()`](css/function-cross-fade.md) | Not planned | all |  | Write one `url()` or a standard gradient. |
 | [`element()`](css/function-element.md) | Not planned | all |  | Write one `url()` or a standard gradient. |
@@ -249,33 +254,33 @@ behavior.
 | [`background-position`](css/background-position.md) | Partial | all | 0.2.0 | An offset from the right or bottom edge (`right 10px`) sits flush against that edge. Use `left` / `top` offsets or a percentage. |
 | [`background-position-x`](css/background-position-x.md) | Partial | all | 0.2.0 | An offset from the right or bottom edge (`right 10px`) sits flush against that edge. Use `left` / `top` offsets or a percentage. |
 | [`background-position-y`](css/background-position-y.md) | Partial | all | 0.2.0 | An offset from the right or bottom edge (`right 10px`) sits flush against that edge. Use `left` / `top` offsets or a percentage. |
-| [`background-clip`](css/background-clip.md) | Partial | all | 0.2.0 | Only `text` is supported; with other values the background fills the padding box. |
+| [`background-clip`](css/background-clip.md) | Supported | all | 0.2.0 |  |
 | [`background-origin`](css/background-origin.md) | Not planned | all |  | The background fills the padding box. |
 | [`background-attachment`](css/background-attachment.md) | Not planned | all |  | Ignored without an advisory. |
 | [`background-blend-mode`](css/background-blend-mode.md) | Not planned | all |  |  |
 | [`border`](css/border.md) | Supported | all | 0.2.0 |  |
 | [`border-width`](css/border-width.md) | Supported | all | 0.2.0 |  |
 | [`border-color`](css/border-color.md) | Supported | all | 0.2.0 |  |
-| [`border-style`](css/border-style.md) | Partial | all | 0.2.0 | All four sides share one line style: in `border-style: dashed solid` every side draws dashed, and across the side longhands the last one declared wins. |
-| [`border-radius`](css/border-radius.md) | Partial | all | 0.2.0 | An elliptical corner is drawn as a circle of the smaller radius. Each corner is capped at half the box's shorter side, even when its neighboring corners are `0`. |
-| [`corner-shape`](css/corner-shape.md) | Partial | all | 0.4.0 | Corners stay circular: an elliptical radius is drawn as a circle of the smaller radius, capped at half the box's shorter side. The cap also keeps opposite concave corners from overlapping. A blurred `box-shadow` around a shaped corner is approximated. It is exact for straight edges and round corners. Between `scoop` and `bevel` (`superellipse()` from -1 to 0), the inner border edge and the overflow clip approximate the curve with a superellipse. Dashed borders space their dashes along an estimated length of a shaped corner. `<img>`, `<video>` and other replaced content are clipped with the same shape at the padding box's radius. A `--shading` effect that draws its element's content clips that content to round corners under a shaped `overflow` ancestor. The flow-relative longhands are mapped left-to-right, top-to-bottom. |
+| [`border-style`](css/border-style.md) | Partial | all | 0.2.0 |  |
+| [`border-radius`](css/border-radius.md) | Partial | all | 0.2.0 | An elliptical corner is drawn as a circle of the smaller radius. Each corner is capped at half the box's shorter side. |
+| [`corner-shape`](css/corner-shape.md) | Partial | all | 0.4.0 | Corners stay circular: an elliptical radius is drawn as a circle of the smaller radius. A blurred `box-shadow` around a shaped corner is approximated. It is exact for straight edges and round corners. Between `scoop` and `bevel` (`superellipse()` from -1 to 0), the inner border edge and the overflow clip approximate the curve with a superellipse. Dashed borders space their dashes along an estimated length of a shaped corner. `<img>`, `<video>` and other replaced content are clipped with the same shape at the padding box's radius. A `--shading` effect that draws its element's content clips that content to round corners under a shaped `overflow` ancestor. The flow-relative longhands are mapped left-to-right, top-to-bottom. |
 | [`border-image`](css/border-image.md) | Not planned | all |  | For a gradient border, use `background` with `mask` (see Effects), or a wrapper with padding. |
-| [`outline`](css/outline.md) | Supported | all | 0.2.0 | `dotted` draws dashed. |
-| [`outline-width`](css/outline-width.md) | Supported | all | 0.2.0 | `dotted` draws dashed. |
-| [`outline-color`](css/outline-color.md) | Supported | all | 0.2.0 | `dotted` draws dashed. |
-| [`outline-style`](css/outline-style.md) | Supported | all | 0.2.0 | `dotted` draws dashed. |
-| [`outline-offset`](css/outline-offset.md) | Supported | all | 0.2.0 | `dotted` draws dashed. |
-| [`box-decoration-break`](css/box-decoration-break.md) | Not planned | all |  |  |
+| [`outline`](css/outline.md) | Supported | all | 0.2.0 |  |
+| [`outline-width`](css/outline-width.md) | Supported | all | 0.2.0 |  |
+| [`outline-color`](css/outline-color.md) | Supported | all | 0.2.0 |  |
+| [`outline-style`](css/outline-style.md) | Supported | all | 0.2.0 |  |
+| [`outline-offset`](css/outline-offset.md) | Supported | all | 0.2.0 |  |
+| [`box-decoration-break`](css/box-decoration-break.md) | Supported | all | 0.2.0 |  |
 
 ## Effects
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
-| [`box-shadow`](css/box-shadow.md) | Partial | all | 0.2.0 | `currentColor` is not supported inside `box-shadow`. A list of more than six shadows snaps instead of animating. |
+| [`box-shadow`](css/box-shadow.md) | Partial | all | 0.2.0 | A list of more than six shadows snaps instead of animating. |
 | [`opacity`](css/opacity.md) | Supported | all | 0.2.0 |  |
 | [`filter`](css/filter.md) | Partial | all | 0.2.0 | App stylesheets support `blur()`, `drop-shadow()` and a local `url(#id)` referencing an SVG `feColorMatrix`. Color filters on SVG shapes must be set inside the SVG. |
 | [`backdrop-filter`](css/backdrop-filter.md) | Partial | all | 0.2.0 | Use `blur()` and `saturate()` alone or together in either order. Other functions are dropped. |
-| [`mix-blend-mode`](css/mix-blend-mode.md) | Partial | all | 0.2.0 |  |
+| [`mix-blend-mode`](css/mix-blend-mode.md) | Not planned | all |  |  |
 | [`isolation`](css/isolation.md) | Supported | all | 0.2.0 |  |
 | [`clip-path`](css/clip-path.md) | Partial | all | 0.2.0 | App stylesheets cannot use a `url()` clip reference, `xywh()` or `rect()`. |
 | [`clip`](css/clip.md) | Partial | all | 0.2.0 | Only the empty `rect()` of the visually-hidden idiom works. |
@@ -284,13 +289,13 @@ behavior.
 | [`mask-position`](css/mask-position.md) | Partial | all | 0.2.0 | SVG and raster `url()` images and gradients work. `url(#id)` references are not applied. A `position: fixed` descendant is not masked. |
 | [`mask-repeat`](css/mask-repeat.md) | Partial | all | 0.2.0 | SVG and raster `url()` images and gradients work. `url(#id)` references are not applied. A `position: fixed` descendant is not masked. |
 | [`mask-size`](css/mask-size.md) | Partial | all | 0.2.0 | SVG and raster `url()` images and gradients work. `url(#id)` references are not applied. A `position: fixed` descendant is not masked. |
-| [`mask-mode`](css/mask-mode.md) | Partial | all | 0.2.0 | One mode applies to all the layers. |
-| [`mask-clip`](css/mask-clip.md) | Partial | all | 0.2.0 |  |
-| [`mask-origin`](css/mask-origin.md) | Partial | all | 0.2.0 | Only `border-box` is supported. |
-| [`mask-composite`](css/mask-composite.md) | Partial | all | 0.2.0 |  |
-| [`mask-type`](css/mask-type.md) | Partial | all | 0.2.0 |  |
+| [`mask-mode`](css/mask-mode.md) | Supported | all | 0.2.0 |  |
+| [`mask-clip`](css/mask-clip.md) | Supported | all | 0.2.0 |  |
+| [`mask-origin`](css/mask-origin.md) | Supported | all | 0.2.0 |  |
+| [`mask-composite`](css/mask-composite.md) | Supported | all | 0.2.0 |  |
+| [`mask-type`](css/mask-type.md) | Supported | all | 0.2.0 |  |
 | [`mask-border`](css/mask-border.md) | Not planned | all |  |  |
-| [`-webkit-mask`](css/webkit-mask.md) | Not planned | all |  | Dropped with an advisory. Use the unprefixed property. |
+| [`-webkit-mask`](css/webkit-mask.md) | Partial | all | 0.2.0 |  |
 | [`-webkit-box-reflect`](css/webkit-box-reflect.md) | Not planned | all |  |  |
 | [`effect-quality`](css/effect-quality.md) | Supported | all | 0.7.0 |  |
 | [`--shading`](css/shading.md) | Supported | all | 0.2.0 |  |
@@ -305,15 +310,16 @@ behavior.
 | [`transform-style`](css/transform-style.md) | Planned | all |  |  |
 | [`backface-visibility`](css/backface-visibility.md) | Planned | all |  |  |
 | [`perspective-origin`](css/perspective-origin.md) | Planned | all |  |  |
-| [`translate`](css/translate.md) | Partial | all | 0.7.0 | Supports X and Y offsets. A nonzero Z offset is unsupported. |
+| [`translate`](css/translate.md) | Partial | all | 0.7.0 | X and Y apply. A nonzero Z offset produces an advisory. |
 | [`rotate`](css/rotate.md) | Partial | all | 0.7.0 | Supports rotation around the Z axis. |
-| [`scale`](css/scale.md) | Planned | all |  | Use `transform`. |
-| [`transform-box`](css/transform-box.md) | Not planned | all |  |  |
+| [`scale`](css/scale.md) | Partial | all | 0.2.0 |  |
+| [`zoom`](css/zoom.md) | Supported | all | 0.2.0 |  |
+| [`transform-box`](css/transform-box.md) | Supported | all | 0.2.0 |  |
 | [`offset-path`](css/offset-path.md) | Not planned | all |  |  |
 
 ## Transitions and animations
 
-These properties animate (transitions, `@keyframes`, `element.animate()`): `opacity`, `color`, `background-color`, `border-color`, `text-decoration-color`, `text-shadow`, `box-shadow`, `fill`, `stroke`, `width`, `height`, `min-*`, `max-*`, `padding-*`, `margin-*`, the `border-*-radius` corners, `corner-shape` and its corners, `border-*-width`, `row-gap`, `column-gap`, `font-size`, `object-position`, `aspect-ratio`, `transform` and `--shading`. `@property` custom properties with the `<percentage>` syntax animate in `@keyframes` only. `overflow` animates discretely in `@keyframes` and `element.animate()`. Any other property snaps to its end value.
+These properties animate (transitions, `@keyframes`, `element.animate()`): `opacity`, `color`, `background-color`, `border-color`, `text-decoration-color`, `text-shadow`, `box-shadow`, `fill`, `stroke`, `width`, `height`, `min-*`, `max-*`, `padding-*`, `margin-*`, the `border-*-radius` corners, `corner-shape` and its corners, `border-*-width`, `row-gap`, `column-gap`, `font-size`, `object-position`, `aspect-ratio`, `transform` and `--shading`. Transitions and `@keyframes` also interpolate compatible typed custom properties registered with `@property` or `CSS.registerProperty()`. `overflow` animates discretely in `@keyframes` and `element.animate()`. Any other property snaps to its end value.
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
@@ -352,7 +358,7 @@ These properties animate (transitions, `@keyframes`, `element.animate()`): `opac
 | --- | --- | --- | --- | --- |
 | [`scrollbar-width`](css/scrollbar-width.md) | Supported | all | 0.2.0 |  |
 | [`scrollbar-color`](css/scrollbar-color.md) | Supported | all | 0.2.0 |  |
-| [`scrollbar-gutter`](css/scrollbar-gutter.md) | Not planned | all |  |  |
+| [`scrollbar-gutter`](css/scrollbar-gutter.md) | Supported | all | 0.2.0 |  |
 | [`::-webkit-scrollbar`](css/pseudo-webkit-scrollbar.md) | Not planned | all |  | Use `scrollbar-width` and `scrollbar-color`. |
 | [`overscroll-behavior`](css/overscroll-behavior.md) | Supported | all | 0.2.0 |  |
 | [`scroll-behavior`](css/scroll-behavior.md) | Supported | all | 0.2.0 |  |
@@ -381,7 +387,7 @@ These properties animate (transitions, `@keyframes`, `element.animate()`): `opac
 | [`touch-action`](css/touch-action.md) | Partial | all | 0.2.0 | Touch input reaches the host on Windows and on Linux under Wayland; macOS has no touch input, and the trackpad and the wheel ignore `touch-action`. There is no double-tap zoom, so `manipulation` behaves as `auto`. It applies to non-replaced inline elements too, which the spec leaves out. |
 | [`appearance`](css/appearance.md) | Supported | all | 0.2.0 |  |
 | [`accent-color`](css/accent-color.md) | Partial | all | 0.2.0 | Range inputs, checkboxes and radio buttons read it; other controls keep their default color. |
-| [`caret-color`](css/caret-color.md) | Not planned | all |  |  |
+| [`caret-color`](css/caret-color.md) | Supported | all | 0.2.0 |  |
 | [`caret-shape`](css/caret-shape.md) | Not planned | all |  |  |
 | [`resize`](css/resize.md) | Partial | all | 0.2.0 | Build a drag handle with pointer events. |
 | [`field-sizing`](css/field-sizing.md) | Partial | all | 0.7.0 | Applies to text-entry inputs, textareas, and the closed select control. Other input types keep their existing sizing. |
@@ -452,7 +458,8 @@ App stylesheets use Skathi's cascade. An inline `<svg>` also has its own rendere
 | [`list-style-position`](css/list-style-position.md) | Supported | all | 0.2.0 |  |
 | [`list-style`](css/list-style.md) | Supported | all | 0.2.0 |  |
 | [`list-style-image`](css/list-style-image.md) | Partial | all | 0.2.0 | Use `::before { content: "…" }`. |
-| [`::marker`](css/pseudo-marker.md) | Not planned | all |  | Use `::before { content: "…" }`. |
+| [`::marker`](css/pseudo-marker.md) | Partial | all | 0.2.0 |  |
+| [`::details-content`](css/pseudo-details-content.md) | Supported | all | 0.2.0 |  |
 | [`object-fit`](css/object-fit.md) | Supported | all | 0.2.0 |  |
 | [`object-position`](css/object-position.md) | Supported | all | 0.2.0 |  |
 | [`image-rendering`](css/image-rendering.md) | Partial | all | 0.2.0 | App stylesheets cannot change the sampling of an `<img>`. |
@@ -471,12 +478,12 @@ App stylesheets use Skathi's cascade. An inline `<svg>` also has its own rendere
 | [`Child combinator (`>`)`](css/selector-child.md) | Supported | all | 0.2.0 |  |
 | [`Next-sibling combinator (`+`)`](css/selector-next-sibling.md) | Supported | all | 0.2.0 |  |
 | [`Subsequent-sibling combinator (`~`)`](css/selector-subsequent-sibling.md) | Supported | all | 0.2.0 |  |
-| [`:hover`](css/pseudo-hover.md) | Supported | all | 0.2.0 | Not supported inside `:not()`, `:is()`, `:where()` or `:has()`. |
-| [`:active`](css/pseudo-active.md) | Supported | all | 0.2.0 | Not supported inside `:not()`, `:is()`, `:where()` or `:has()`. |
-| [`:focus`](css/pseudo-focus.md) | Supported | all | 0.2.0 | Not supported inside `:not()`, `:is()`, `:where()` or `:has()`. |
-| [`:focus-visible`](css/pseudo-focus-visible.md) | Supported | all | 0.2.0 | Not supported inside `:not()`, `:is()`, `:where()` or `:has()`. |
-| [`:focus-within`](css/pseudo-focus-within.md) | Supported | all | 0.2.0 | Not supported inside `:not()`, `:is()`, `:where()` or `:has()`. |
-| [`State on an ancestor compound`](css/selector-ancestor-state.md) | Supported | all | 0.2.0 | Only one ancestor per state. Not supported left of `+` or `~`. |
+| [`:hover`](css/pseudo-hover.md) | Supported | all | 0.2.0 | User-action states inside `:has()` are unsupported. |
+| [`:active`](css/pseudo-active.md) | Supported | all | 0.2.0 | User-action states inside `:has()` are unsupported. |
+| [`:focus`](css/pseudo-focus.md) | Supported | all | 0.2.0 | User-action states inside `:has()` are unsupported. |
+| [`:focus-visible`](css/pseudo-focus-visible.md) | Supported | all | 0.2.0 | User-action states inside `:has()` are unsupported. |
+| [`:focus-within`](css/pseudo-focus-within.md) | Supported | all | 0.2.0 | User-action states inside `:has()` are unsupported. |
+| [`State on an ancestor compound`](css/selector-ancestor-state.md) | Supported | all | 0.2.0 | Only one ancestor per state. |
 | [`:disabled`](css/pseudo-disabled.md) | Supported | all | 0.2.0 |  |
 | [`:enabled`](css/pseudo-enabled.md) | Supported | all | 0.2.0 |  |
 | [`:checked`](css/pseudo-checked.md) | Supported | all | 0.2.0 |  |
@@ -499,24 +506,28 @@ App stylesheets use Skathi's cascade. An inline `<svg>` also has its own rendere
 | [`:where()`](css/pseudo-where.md) | Supported | all | 0.2.0 |  |
 | [`:has()`](css/pseudo-has.md) | Partial | all | 0.2.0 | `:has()` cannot be nested. A user-action state inside `:has()` is not supported. It does not work in `querySelector()`, `querySelectorAll()`, `matches()` or `closest()`: the query matches nothing and prints an advisory. Filter the results in script instead. |
 | [`:scope`](css/pseudo-scope.md) | Supported | all | 0.2.0 |  |
-| [`:placeholder-shown`](css/pseudo-placeholder-shown.md) | Not planned | all |  | Key the style on an attribute or a class. |
-| [`:read-only`](css/pseudo-read-only.md) | Not planned | all |  | Key the style on an attribute or a class. |
-| [`:required`](css/pseudo-required.md) | Not planned | all |  | Key the style on an attribute or a class. |
-| [`:default`](css/pseudo-default.md) | Not planned | all |  | Key the style on an attribute or a class. |
-| [`:autofill`](css/pseudo-autofill.md) | Not planned | all |  | Key the style on an attribute or a class. |
-| [`:valid`](css/pseudo-valid.md) | Not planned | all |  | Key the style on an attribute or a class. |
-| [`:invalid`](css/pseudo-invalid.md) | Not planned | all |  | Key the style on an attribute or a class. |
-| [`:user-valid`](css/pseudo-user-valid.md) | Not planned | all |  | Key the style on an attribute or a class. |
-| [`:user-invalid`](css/pseudo-user-invalid.md) | Not planned | all |  | Key the style on an attribute or a class. |
+| [`:required`](css/pseudo-required.md) | Supported | all | 0.2.0 |  |
+| [`:optional`](css/pseudo-optional.md) | Supported | all | 0.2.0 |  |
+| [`:read-only`](css/pseudo-read-only.md) | Supported | all | 0.2.0 |  |
+| [`:read-write`](css/pseudo-read-write.md) | Supported | all | 0.2.0 |  |
+| [`:default`](css/pseudo-default.md) | Supported | all | 0.2.0 |  |
+| [`:open`](css/pseudo-open.md) | Partial | all | 0.2.0 |  |
+| [`:dir()`](css/pseudo-dir.md) | Partial | all | 0.2.0 |  |
+| [`:visited`](css/pseudo-visited.md) | Partial | all | 0.2.0 |  |
+| [`:target`](css/pseudo-target.md) | Partial | all | 0.2.0 |  |
+| [`:autofill`](css/pseudo-autofill.md) | Partial | all | 0.2.0 |  |
+| [`:popover-open`](css/pseudo-popover-open.md) | Partial | all | 0.2.0 |  |
+| [`:placeholder-shown`](css/pseudo-placeholder-shown.md) | Supported | all | 0.2.0 |  |
+| [`:valid`](css/pseudo-valid.md) | Supported | all | 0.2.0 |  |
+| [`:invalid`](css/pseudo-invalid.md) | Supported | all | 0.2.0 |  |
+| [`:in-range`](css/pseudo-in-range.md) | Supported | all | 0.2.0 |  |
+| [`:out-of-range`](css/pseudo-out-of-range.md) | Supported | all | 0.2.0 |  |
+| [`:user-valid`](css/pseudo-user-valid.md) | Supported | all | 0.2.0 |  |
+| [`:user-invalid`](css/pseudo-user-invalid.md) | Supported | all | 0.2.0 |  |
 | [`:link`](css/pseudo-link.md) | Not planned | all |  |  |
-| [`:visited`](css/pseudo-visited.md) | Not planned | all |  |  |
 | [`:any-link`](css/pseudo-any-link.md) | Not planned | all |  |  |
-| [`:target`](css/pseudo-target.md) | Not planned | all |  |  |
 | [`:lang()`](css/pseudo-lang.md) | Not planned | all |  |  |
-| [`:dir()`](css/pseudo-dir.md) | Not planned | all |  |  |
 | [`:modal`](css/pseudo-modal.md) | Not planned | all |  |  |
-| [`:popover-open`](css/pseudo-popover-open.md) | Not planned | all |  |  |
-| [`:open`](css/pseudo-open.md) | Not planned | all |  |  |
 | [`:defined`](css/pseudo-defined.md) | Not planned | all |  |  |
 | [`::placeholder`](css/pseudo-placeholder.md) | Supported | all | 0.2.0 |  |
 | [`::selection`](css/pseudo-selection.md) | Supported | all | 0.2.0 |  |
@@ -545,18 +556,18 @@ App stylesheets use Skathi's cascade. An inline `<svg>` also has its own rendere
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
-| [`@media`](css/at-media.md) | Supported | all | 0.2.0 | A query that uses an unsupported feature drops its whole `@media` block, with an advisory. |
+| [`@media`](css/at-media.md) | Supported | all | 0.2.0 |  |
 | [`@supports`](css/at-supports.md) | Supported | all | 0.2.0 |  |
-| [`@container`](css/at-container.md) | Supported | all | 0.4.0 | A query that uses an unsupported feature (scroll-state queries, style queries on standard properties, `%`, viewport units or `calc()` lengths) drops its whole block, with an advisory. A query container in a pop-out window settles a frame late after that window's own layout moves it. Rules are not ordered by `@layer`, which is not supported. |
-| [`@layer`](css/at-layer.md) | Planned | all |  | The rules inside are dropped for now. |
+| [`@container`](css/at-container.md) | Supported | all | 0.4.0 | A query that uses an unsupported feature (scroll-state queries, style queries on standard properties, `%` or viewport units) drops its whole block, with an advisory. A query container in a pop-out window settles a frame late after that window's own layout moves it. |
+| [`@layer`](css/at-layer.md) | Supported | all | 0.2.0 |  |
 | [`@haptic-pattern`](css/at-haptic-pattern.md) | Supported | Windows, macOS | 0.6.0 |  |
 | [`@keyframes`](css/at-keyframes.md) | Supported | all | 0.2.0 |  |
 | [`@font-face`](css/at-font-face.md) | Supported | all | 0.2.0 |  |
 | [`@import`](css/at-import.md) | Partial | all | 0.2.0 | Remote URLs are not imported. |
-| [`@property`](css/at-property.md) | Partial | all | 0.2.0 | Other syntaxes are ignored and the property stays unregistered. Transitions and `element.animate()` do not interpolate a registered property; it snaps to its end value. |
-| [`@function`](css/at-function.md) | Supported | all | 0.4.0 | Arguments and results are substituted as written once their type is checked, not as computed values: an `em` in an argument resolves where the result is used. A definition inside a top-level `@container` block applies regardless of the container. Definitions are not ordered by `@layer`, which is not supported. |
+| [`@property`](css/at-property.md) | Partial | all | 0.2.0 | `element.animate()` does not interpolate registered custom properties. |
+| [`@function`](css/at-function.md) | Supported | all | 0.4.0 | Arguments and results are substituted as written once their type is checked, not as computed values: an `em` in an argument resolves where the result is used. A definition inside a top-level `@container` block applies regardless of the container. |
 | [`@scope`](css/at-scope.md) | Not planned | all |  | Use `<style scoped>`. |
-| [`@starting-style`](css/at-starting-style.md) | Partial | all | 0.7.0 | Cascade layers and nested relative selectors follow the engine’s existing CSS nesting limitations. |
+| [`@starting-style`](css/at-starting-style.md) | Partial | all | 0.7.0 | Nested relative selectors have limited support. |
 | [`@page`](css/at-page.md) | Not planned | all |  |  |
 | [`@namespace`](css/at-namespace.md) | Not planned | all |  |  |
 | [`@counter-style`](css/at-counter-style.md) | Not planned | all |  | Use `::before { content: "…" }`. |
@@ -564,14 +575,14 @@ App stylesheets use Skathi's cascade. An inline `<svg>` also has its own rendere
 
 ## Media features
 
-A query that uses an unsupported feature drops its whole `@media` block, with an advisory.
+An unknown feature produces an advisory. It stays unknown under `not`. A true alternative joined with `or` can still match.
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
 | [`Media types`](css/media-types.md) | Supported | all | 0.2.0 |  |
-| [`@media (width)`](css/media-width.md) | Partial | all | 0.2.0 | Only absolute lengths (`px`, `in`, `cm`, `mm`, `Q`, `pt`, `pc`) work; an `em` length drops the whole `@media` block. |
-| [`@media (height)`](css/media-height.md) | Partial | all | 0.2.0 | Only absolute lengths (`px`, `in`, `cm`, `mm`, `Q`, `pt`, `pc`) work; an `em` length drops the whole `@media` block. |
-| [`Range syntax`](css/media-range-syntax.md) | Partial | all | 0.2.0 | Only absolute lengths (`px`, `in`, `cm`, `mm`, `Q`, `pt`, `pc`) work; an `em` length drops the whole `@media` block. |
+| [`@media (width)`](css/media-width.md) | Partial | all | 0.2.0 | Use absolute lengths, `em` or `rem`. Media queries use the initial 16px font size. |
+| [`@media (height)`](css/media-height.md) | Partial | all | 0.2.0 | Use absolute lengths, `em` or `rem`. Media queries use the initial 16px font size. |
+| [`Range syntax`](css/media-range-syntax.md) | Partial | all | 0.2.0 | Use absolute lengths, `em` or `rem`. Media queries use the initial 16px font size. |
 | [`@media (currently-power-scheme)`](css/media-currently-power-scheme.md) | Supported | all | 0.7.0 |  |
 | [`@media (currently-compute-pressure)`](css/media-currently-compute-pressure.md) | Supported | all | 0.7.0 |  |
 | [`@media (prefers-color-scheme)`](css/media-prefers-color-scheme.md) | Supported | all | 0.2.0 |  |
@@ -583,21 +594,21 @@ A query that uses an unsupported feature drops its whole `@media` block, with an
 | [`@media (any-pointer)`](css/media-any-pointer.md) | Partial | Windows, macOS, Linux | 0.2.0 | `coarse` never matches on macOS, whose touch input the host does not deliver. |
 | [`@media (any-hover)`](css/media-any-hover.md) | Supported | all | 0.2.0 |  |
 | [`Logical operators in media queries`](css/media-logical-operators.md) | Supported | all | 0.2.0 |  |
-| [`@media (orientation)`](css/media-orientation.md) | Not planned | all |  | Use viewport width and height breakpoints, or test a size container with `@container (orientation: landscape)`. |
+| [`@media (orientation)`](css/media-orientation.md) | Supported | all | 0.2.0 |  |
 | [`@media (aspect-ratio)`](css/media-aspect-ratio.md) | Not planned | all |  | For an exact window ratio, compare `innerWidth` and `innerHeight` on resize. |
-| [`@media (prefers-contrast)`](css/media-prefers-contrast.md) | Not planned | all |  |  |
+| [`@media (prefers-contrast)`](css/media-prefers-contrast.md) | Supported | all | 0.2.0 |  |
 | [`@media (prefers-reduced-transparency)`](css/media-prefers-reduced-transparency.md) | Partial | Windows, macOS, Linux | 0.4.0 | macOS and Linux always answer `no-preference`. |
-| [`@media (forced-colors)`](css/media-forced-colors.md) | Not planned | all |  |  |
-| [`@media (inverted-colors)`](css/media-inverted-colors.md) | Not planned | all |  |  |
+| [`@media (forced-colors)`](css/media-forced-colors.md) | Supported | all | 0.2.0 |  |
+| [`@media (inverted-colors)`](css/media-inverted-colors.md) | Partial | Windows, macOS, Linux | 0.2.0 | Only macOS follows the system setting. Windows and Linux report `none` unless overridden in devtools. |
 | [`@media (color)`](css/media-color.md) | Not planned | all |  |  |
 | [`@media (color-gamut)`](css/media-color-gamut.md) | Not planned | all |  |  |
 | [`@media (dynamic-range)`](css/media-dynamic-range.md) | Partial | Windows, macOS, Linux | 0.4.0 | Linux always answers `standard`. |
 | [`@media (video-dynamic-range)`](css/media-video-dynamic-range.md) | Partial | Windows, macOS, Linux | 0.4.0 | Linux always answers `standard`. |
-| [`@media (scripting)`](css/media-scripting.md) | Not planned | all |  |  |
+| [`@media (scripting)`](css/media-scripting.md) | Supported | all | 0.2.0 |  |
 | [`@media (update)`](css/media-update.md) | Not planned | all |  |  |
 | [`@media (-webkit-device-pixel-ratio)`](css/media-webkit-device-pixel-ratio.md) | Not planned | all |  | Use `resolution` and `width`. |
-| [`@media (device-width)`](css/media-device-width.md) | Supported | all | 0.4.0 | Only absolute lengths (`px`, `in`, `cm`, `mm`, `Q`, `pt`, `pc`) work; an `em` length drops the whole `@media` block. |
-| [`@media (device-height)`](css/media-device-height.md) | Supported | all | 0.4.0 | Only absolute lengths (`px`, `in`, `cm`, `mm`, `Q`, `pt`, `pc`) work; an `em` length drops the whole `@media` block. |
+| [`@media (device-width)`](css/media-device-width.md) | Supported | all | 0.4.0 | Use absolute lengths, `em` or `rem`. Media queries use the initial 16px font size. |
+| [`@media (device-height)`](css/media-device-height.md) | Supported | all | 0.4.0 | Use absolute lengths, `em` or `rem`. Media queries use the initial 16px font size. |
 | [`Custom media queries`](css/media-custom-media.md) | Not planned | all |  |  |
 
 ## Values and units
@@ -624,8 +635,8 @@ A query that uses an unsupported feature drops its whole `@media` block, with an
 | [`pt`](css/unit-pt.md) | Partial | all | 0.2.0 | A bare physical length in a declaration such as `width: 1in` leaves the previous width in effect. Use CSS pixels for a size declaration. One CSS inch equals 96 CSS pixels. |
 | [`pc`](css/unit-pc.md) | Partial | all | 0.2.0 | A bare physical length in a declaration such as `width: 1in` leaves the previous width in effect. Use CSS pixels for a size declaration. One CSS inch equals 96 CSS pixels. |
 | [`Q`](css/unit-q.md) | Partial | all | 0.2.0 | A bare physical length in a declaration such as `width: 1in` leaves the previous width in effect. Use CSS pixels for a size declaration. One CSS inch equals 96 CSS pixels. |
-| [`lh`](css/unit-lh.md) | Not planned | all |  | Ignored without an advisory. |
-| [`rlh`](css/unit-rlh.md) | Not planned | all |  | Ignored without an advisory. |
+| [`lh`](css/unit-lh.md) | Supported | all | 0.2.0 |  |
+| [`rlh`](css/unit-rlh.md) | Supported | all | 0.2.0 |  |
 | [`Container query units`](css/unit-container.md) | Supported | all | 0.4.0 | Inside `@keyframes` they resolve against the window. |
 | [`calc()`](css/function-calc.md) | Partial | all | 0.2.0 | Mixing `%` and a length works in sizes, `flex-basis`, insets, margins, padding, gaps and `border-radius`. In `translate()`, `translateX()` and `translateY()`, a `calc()` that mixes `%` or font-relative units with `px`, such as `calc(-100% - 8px)`, is skipped with an advisory while the other transform functions apply. Chain functions instead: `translateX(-100%) translateX(-8px)`. |
 | [`min()`](css/function-min.md) | Partial | all | 0.2.0 |  |
@@ -654,7 +665,7 @@ A query that uses an unsupported feature drops its whole `@media` block, with an
 | [`<dashed-function>`](css/dashed-function.md) | Supported | all | 0.4.0 |  |
 | [`env()`](css/function-env.md) | Supported | all | 0.2.0 |  |
 | [`attr()`](css/function-attr.md) | Not planned | all |  |  |
-| [`inherit`](css/keyword-inherit.md) | Partial | all | 0.2.0 | It does not undo a value that an earlier rule sets on the same element, and on other properties that do not inherit, such as `background-color`, it changes nothing. Neither case prints an advisory. |
+| [`inherit`](css/keyword-inherit.md) | Partial | all | 0.2.0 | For other non-inherited properties, write the parent's value directly. |
 | [`initial`](css/keyword-initial.md) | Partial | all | 0.2.0 | On other properties it is not applied, with an advisory. Write the initial value itself, such as `none` or `auto`. |
 | [`unset`](css/keyword-unset.md) | Partial | all | 0.2.0 | On other properties it is not applied, with an advisory. Write the initial value itself, such as `none` or `auto`. |
 | [`revert`](css/keyword-revert.md) | Partial | all | 0.2.0 | On other properties it is not applied, with an advisory. |
@@ -668,7 +679,7 @@ Write unprefixed properties. Skathi reads a set of `-webkit-` spellings as the u
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
-| [`Vendor-prefixed properties`](css/feature-vendor-prefixes.md) | Partial | all | 0.2.0 | Every other vendor-prefixed property (`-moz-`, `-ms-`, `-o-`, and the remaining `-webkit-` ones such as `-webkit-touch-callout` or `-webkit-tap-highlight-color`) is dropped without an advisory, as Chromium drops what it does not know. `-webkit-mask-*` is the exception: it is dropped with an advisory to use the unprefixed `mask-*`. The legacy flexbox does not lay out: `display: -webkit-box` lays out as `block`, `-webkit-box-orient`, `-webkit-box-align` and `-webkit-box-pack` are accepted and change nothing, and the other `-webkit-box-*` properties are not applied. Use `display: flex`. Write unprefixed properties. |
+| [`Vendor-prefixed properties`](css/feature-vendor-prefixes.md) | Partial | all | 0.2.0 | Every other vendor-prefixed property (`-moz-`, `-ms-`, `-o-`, and the remaining `-webkit-` ones such as `-webkit-touch-callout` or `-webkit-tap-highlight-color`) is dropped without an advisory, as Chromium drops what it does not know. `-webkit-mask-*` applies when the same block has no unprefixed twin at the same importance. The legacy flexbox does not lay out: `display: -webkit-box` lays out as `block`, `-webkit-box-orient`, `-webkit-box-align` and `-webkit-box-pack` are accepted and change nothing, and the other `-webkit-box-*` properties are not applied. Use `display: flex`. Write unprefixed properties. |
 
 ## Additional properties
 
@@ -676,41 +687,39 @@ Write unprefixed properties. Skathi reads a set of `-webkit-` spellings as the u
 | --- | --- | --- | --- | --- |
 | [`animation-range-end`](css/animation-range-end.md) | Unsupported | all |  |  |
 | [`animation-range-start`](css/animation-range-start.md) | Unsupported | all |  |  |
-| [`border-block-color`](css/border-block-color.md) | Unsupported | all |  |  |
-| [`border-block-end`](css/border-block-end.md) | Unsupported | all |  |  |
-| [`border-block-end-color`](css/border-block-end-color.md) | Unsupported | all |  |  |
-| [`border-block-end-style`](css/border-block-end-style.md) | Unsupported | all |  |  |
-| [`border-block-end-width`](css/border-block-end-width.md) | Unsupported | all |  |  |
-| [`border-block-start`](css/border-block-start.md) | Unsupported | all |  |  |
-| [`border-block-start-color`](css/border-block-start-color.md) | Unsupported | all |  |  |
-| [`border-block-start-style`](css/border-block-start-style.md) | Unsupported | all |  |  |
-| [`border-block-start-width`](css/border-block-start-width.md) | Unsupported | all |  |  |
-| [`border-block-style`](css/border-block-style.md) | Unsupported | all |  |  |
-| [`border-block-width`](css/border-block-width.md) | Unsupported | all |  |  |
+| [`border-block-color`](css/border-block-color.md) | Supported | all |  |  |
+| [`border-block-end`](css/border-block-end.md) | Supported | all |  |  |
+| [`border-block-end-color`](css/border-block-end-color.md) | Supported | all |  |  |
+| [`border-block-end-style`](css/border-block-end-style.md) | Supported | all |  |  |
+| [`border-block-end-width`](css/border-block-end-width.md) | Supported | all |  |  |
+| [`border-block-start`](css/border-block-start.md) | Supported | all |  |  |
+| [`border-block-start-color`](css/border-block-start-color.md) | Supported | all |  |  |
+| [`border-block-start-style`](css/border-block-start-style.md) | Supported | all |  |  |
+| [`border-block-start-width`](css/border-block-start-width.md) | Supported | all |  |  |
+| [`border-block-style`](css/border-block-style.md) | Supported | all |  |  |
+| [`border-block-width`](css/border-block-width.md) | Supported | all |  |  |
 | [`border-bottom`](css/border-bottom.md) | Supported | all |  |  |
 | [`border-bottom-color`](css/border-bottom-color.md) | Supported | all |  |  |
 | [`border-bottom-left-radius`](css/border-bottom-left-radius.md) | Supported | all |  |  |
 | [`border-bottom-right-radius`](css/border-bottom-right-radius.md) | Supported | all |  |  |
 | [`border-bottom-style`](css/border-bottom-style.md) | Supported | all |  |  |
 | [`border-bottom-width`](css/border-bottom-width.md) | Supported | all |  |  |
-| [`border-end-end-radius`](css/border-end-end-radius.md) | Unsupported | all |  |  |
-| [`border-end-start-radius`](css/border-end-start-radius.md) | Unsupported | all |  |  |
 | [`border-image-outset`](css/border-image-outset.md) | Unsupported | all |  |  |
 | [`border-image-repeat`](css/border-image-repeat.md) | Unsupported | all |  |  |
 | [`border-image-slice`](css/border-image-slice.md) | Unsupported | all |  |  |
 | [`border-image-source`](css/border-image-source.md) | Unsupported | all |  |  |
 | [`border-image-width`](css/border-image-width.md) | Unsupported | all |  |  |
-| [`border-inline-color`](css/border-inline-color.md) | Unsupported | all |  |  |
-| [`border-inline-end`](css/border-inline-end.md) | Unsupported | all |  |  |
-| [`border-inline-end-color`](css/border-inline-end-color.md) | Unsupported | all |  |  |
-| [`border-inline-end-style`](css/border-inline-end-style.md) | Unsupported | all |  |  |
-| [`border-inline-end-width`](css/border-inline-end-width.md) | Unsupported | all |  |  |
-| [`border-inline-start`](css/border-inline-start.md) | Unsupported | all |  |  |
-| [`border-inline-start-color`](css/border-inline-start-color.md) | Unsupported | all |  |  |
-| [`border-inline-start-style`](css/border-inline-start-style.md) | Unsupported | all |  |  |
-| [`border-inline-start-width`](css/border-inline-start-width.md) | Unsupported | all |  |  |
-| [`border-inline-style`](css/border-inline-style.md) | Unsupported | all |  |  |
-| [`border-inline-width`](css/border-inline-width.md) | Unsupported | all |  |  |
+| [`border-inline-color`](css/border-inline-color.md) | Supported | all |  |  |
+| [`border-inline-end`](css/border-inline-end.md) | Supported | all |  |  |
+| [`border-inline-end-color`](css/border-inline-end-color.md) | Supported | all |  |  |
+| [`border-inline-end-style`](css/border-inline-end-style.md) | Supported | all |  |  |
+| [`border-inline-end-width`](css/border-inline-end-width.md) | Supported | all |  |  |
+| [`border-inline-start`](css/border-inline-start.md) | Supported | all |  |  |
+| [`border-inline-start-color`](css/border-inline-start-color.md) | Supported | all |  |  |
+| [`border-inline-start-style`](css/border-inline-start-style.md) | Supported | all |  |  |
+| [`border-inline-start-width`](css/border-inline-start-width.md) | Supported | all |  |  |
+| [`border-inline-style`](css/border-inline-style.md) | Supported | all |  |  |
+| [`border-inline-width`](css/border-inline-width.md) | Supported | all |  |  |
 | [`border-left`](css/border-left.md) | Supported | all |  |  |
 | [`border-left-color`](css/border-left-color.md) | Supported | all |  |  |
 | [`border-left-style`](css/border-left-style.md) | Supported | all |  |  |
@@ -719,7 +728,6 @@ Write unprefixed properties. Skathi reads a set of `-webkit-` spellings as the u
 | [`border-right-color`](css/border-right-color.md) | Supported | all |  |  |
 | [`border-right-style`](css/border-right-style.md) | Supported | all |  |  |
 | [`border-right-width`](css/border-right-width.md) | Supported | all |  |  |
-| [`border-start-end-radius`](css/border-start-end-radius.md) | Unsupported | all |  |  |
 | [`border-top`](css/border-top.md) | Supported | all |  |  |
 | [`border-top-color`](css/border-top-color.md) | Supported | all |  |  |
 | [`border-top-left-radius`](css/border-top-left-radius.md) | Supported | all |  |  |
@@ -846,11 +854,10 @@ Write unprefixed properties. Skathi reads a set of `-webkit-` spellings as the u
 | [`view-transition-group`](css/view-transition-group.md) | Unsupported | all |  |  |
 | [`-webkit-app-region`](css/webkit-app-region.md) | Supported | all |  |  |
 | [`-webkit-line-clamp`](css/webkit-line-clamp.md) | Partial | all |  |  |
-| [`-webkit-mask-composite`](css/webkit-mask-composite.md) | Supported | all |  |  |
+| [`-webkit-mask-composite`](css/webkit-mask-composite.md) | Partial | all |  |  |
 | [`-webkit-tap-highlight-color`](css/webkit-tap-highlight-color.md) | Unsupported | all |  |  |
 | [`-webkit-text-stroke-color`](css/webkit-text-stroke-color.md) | Unsupported | all |  |  |
 | [`-webkit-text-stroke-width`](css/webkit-text-stroke-width.md) | Unsupported | all |  |  |
 | [`-webkit-touch-callout`](css/webkit-touch-callout.md) | Unsupported | all |  |  |
 | [`window-drag`](css/window-drag.md) | Supported | all |  |  |
 | [`word-wrap`](css/word-wrap.md) | Supported | all |  |  |
-| [`zoom`](css/zoom.md) | Unsupported | all |  |  |

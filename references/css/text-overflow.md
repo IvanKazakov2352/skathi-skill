@@ -9,16 +9,12 @@ Source: https://skathi.land/css/text-overflow/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-overflow
 
-## Behavior
-
-- `clip` cannot undo an earlier ellipsis.
-
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `ellipsis` | Supported | 0.2.0 |  |
-| `clip` | Partial | 0.2.0 | Cannot undo an earlier ellipsis. |
+| `clip` | Supported | 0.2.0 | Removes an earlier ellipsis. |
 | `a custom string` | Not planned | 0.2.0 |  |
 
 ## Examples

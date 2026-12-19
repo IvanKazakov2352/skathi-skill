@@ -14,7 +14,7 @@ Source: https://skathi.land/window-api/sk-window-creation-time-props/
 ```ts
 import { SK_WINDOW_CREATION_TIME_PROPS } from "@skathi-native/runtime";
 
-const SK_WINDOW_CREATION_TIME_PROPS: readonly string[]; // chrome, resizable, cover, taskbar, focusable, lowLatencySurface
+const SK_WINDOW_CREATION_TIME_PROPS: readonly string[]; // chrome, resizable, maximized, cover, taskbar, focusable, lowLatencySurface
 ```
 
 ## Behavior

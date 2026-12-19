@@ -1,23 +1,28 @@
 # scale
 
-> Scales an element, independently of `transform`.
+> Scales both axes together or separately using numbers or percentages.
 
 Source: https://skathi.land/css/scale/
 
 - Kind: Property (Transforms)
-- Status in Skathi: Planned
-- Platforms: Windows: planned, macOS: planned, Linux: planned
+- Status in Skathi: Partial since 0.2.0
+- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Animates: interpolated.
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scale
 
 ## Behavior
 
-- Use `transform`.
+- Applied after translation and rotation and before the transform list. A Z factor other than one produces an advisory.
+- X and Y axes.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `2` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `2` | Supported | 0.2.0 |  |
+| `50% 2` | Supported | 0.2.0 |  |
+| `none` | Supported | 0.2.0 |  |
+| `1 2 3` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 
@@ -37,10 +42,6 @@ The `transition` stays on the base rule; one declared on a state rule is ignored
 ## Edge cases
 
 - A declaration prints an advisory and changes nothing, and `getComputedStyle(el).scale` reads `none`.
-
-## Instead
-
-Use `transform`.
 
 ## Related
 

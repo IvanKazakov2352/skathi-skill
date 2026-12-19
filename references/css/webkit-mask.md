@@ -5,8 +5,13 @@
 Source: https://skathi.land/css/webkit-mask/
 
 - Kind: Property (Effects)
-- Status in Skathi: Not planned
-- Platforms: Windows: not planned, macOS: not planned, Linux: not planned
+- Status in Skathi: Partial since 0.2.0
+- Platforms: Windows: partial, macOS: partial, Linux: partial
+
+## Behavior
+
+- The unprefixed declaration wins when both occur in one block at the same importance.
+- `-webkit-mask-composite` maps `source-over`, `source-out`, `source-in` and `xor` to `add`, `subtract`, `intersect` and `exclude`. Only a two-layer border ring accepts `destination-out`.
 
 ## Examples
 
@@ -24,14 +29,6 @@ Source: https://skathi.land/css/webkit-mask/
 ## Edge cases
 
 - In the gradient-border ring idiom (two opaque gradient layers, the top one at `content-box`), `-webkit-mask` is accepted without an advisory, so the usual prefixed and unprefixed pair stays quiet.
-
-## Limitations
-
-- Dropped with an advisory.
-
-## Instead
-
-Use the unprefixed property.
 
 ## Related
 

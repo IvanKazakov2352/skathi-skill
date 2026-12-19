@@ -5,8 +5,8 @@
 Source: https://skathi.land/css/text-decoration-style/
 
 - Kind: Property (Typography and text)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-style
 
 ## Values
@@ -15,9 +15,9 @@ Source: https://skathi.land/css/text-decoration-style/
 | --- | --- | --- | --- |
 | `solid` | Supported | 0.2.0 |  |
 | `wavy` | Supported | 0.2.0 |  |
-| `dotted` | Partial | 0.2.0 | Drawn solid. |
-| `dashed` | Partial | 0.2.0 | Drawn solid. |
-| `double` | Partial | 0.2.0 | Drawn solid. |
+| `dotted` | Supported | 0.2.0 |  |
+| `dashed` | Supported | 0.2.0 |  |
+| `double` | Supported | 0.2.0 |  |
 
 ## Examples
 

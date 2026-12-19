@@ -4,8 +4,6 @@
 
 Source: https://skathi.land/embedding/dotnet-javascript/
 
-New in 0.13
-
 Use a [typed native module](dotnet.md) for service calls, data records and events.
 The generator gives the UI TypeScript declarations and the host can use ordinary .NET types.
 Use `SkathiHostContext.Js` when you need the identity of a particular page object, a callback
@@ -185,7 +183,7 @@ for package and platform prerequisites. The packages restore from NuGet at the r
 
 ```sh
 bun packages/cli/cli/sk.ts build dotnet/tests/JavaScript/app --payload-only
-dotnet run --project dotnet/tests/JavaScript -p:SkathiVersion=0.13.0 -- dotnet/tests/JavaScript/app/dist/debug/.sk/app.skpk
+dotnet run --project dotnet/tests/JavaScript -p:SkathiVersion=0.14.0 -- dotnet/tests/JavaScript/app/dist/debug/.sk/app.skpk
 ```
 
 The Windows x64 package test runs both framework-dependent .NET and NativeAOT through two page

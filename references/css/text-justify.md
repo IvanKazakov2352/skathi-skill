@@ -9,6 +9,10 @@ Source: https://skathi.land/css/text-justify/
 - Platforms: Windows: not planned, macOS: not planned, Linux: not planned
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-justify
 
+## Behavior
+
+- The renderer always chooses gaps automatically. Explicit justification modes are unsupported.
+
 ## Values
 
 | Value | Status | Since | Notes |

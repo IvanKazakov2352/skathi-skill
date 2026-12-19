@@ -22,7 +22,7 @@ const appWindow: SkAppWindow; // extends EventTarget
 - It is imported from `skathi:app`. Importing it from `@skathi-native/runtime` still works but is deprecated.
 - Its getters and its `is*()` and `get*()` methods are reactive: read inside a template, `computed` or `watch`, they update when the window changes. In Svelte, they are reactive in markup, `$derived` and `$effect`.
 - Every verb is synchronous and returns `undefined`. Inside an input handler it applies in the same frame; elsewhere, at the top of the next frame.
-- It always addresses the main window, also when the code runs from a pop-out's handler. Use the pop-out's component ref for `focus()` and `getBounds()`.
+- It addresses the main window even in a pop-out's handler. Use the pop-out's component ref for `focus()` and `getBounds()`. To change a pop-out's shader parameters, pass its id to [`setFinalColorParams()`](set-final-color-params.md).
 - It is an `EventTarget` for the host events: `close-requested`, `resize`, `focus`, `blur`, `maximize`, `unmaximize`, `minimize`, `restore`, `move`, `movestart`, `moveend`, `resizestart`, `resizeend`, `fullscreenchange` and `backdropchange`. `resize`, `focus` and `blur` also fire on the global `window`.
 - Like Tauri's `getCurrentWindow()` or Electron's `BrowserWindow`, with the verbs named the same way.
 

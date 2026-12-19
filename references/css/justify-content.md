@@ -11,7 +11,7 @@ Source: https://skathi.land/css/justify-content/
 
 ## Behavior
 
-- `normal`, `left` and `right` are not mapped.
+- Physical left and right alignment are not supported.
 
 ## Values
 
@@ -19,7 +19,7 @@ Source: https://skathi.land/css/justify-content/
 | --- | --- | --- | --- |
 | `left` | Not planned | 0.2.0 |  |
 | `right` | Not planned | 0.2.0 |  |
-| `normal` | Not planned | 0.2.0 |  |
+| `normal` | Supported | 0.2.0 |  |
 | `center` | Supported | 0.2.0 |  |
 | `space-between` | Supported | 0.2.0 |  |
 

@@ -8,6 +8,10 @@ Source: https://skathi.land/css/selector-ancestor-state/
 - Status in Skathi: Supported since 0.2.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 
+## Behavior
+
+- Sibling selectors track interaction states on a preceding element, including negated states.
+
 ## Values
 
 | Value | Status | Since | Notes |
@@ -49,7 +53,6 @@ Source: https://skathi.land/css/selector-ancestor-state/
 ## Limitations
 
 - Only one ancestor per state.
-- Not supported left of `+` or `~`.
 
 ## Related
 

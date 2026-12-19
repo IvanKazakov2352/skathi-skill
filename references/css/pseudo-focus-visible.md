@@ -27,7 +27,7 @@ Source: https://skathi.land/css/pseudo-focus-visible/
 
 ## Limitations
 
-- Not supported inside `:not()`, `:is()`, `:where()` or `:has()`.
+- User-action states inside `:has()` are unsupported.
 
 ## Related
 

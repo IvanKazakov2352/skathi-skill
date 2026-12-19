@@ -6,8 +6,6 @@ Source: https://skathi.land/guides/isolates/
 
 Status: Experimental
 
-New in 0.13
-
 
 An isolate is a second JavaScript world inside your app. It has its own globals, its own built-in prototypes and its own module registry, and it starts with the language and little else: no `fetch`, no files, no `skathi:` modules, no way to reach the app's objects. The app hands over exactly what the code needs, sets limits, and can stop it at any moment.
 
@@ -131,7 +129,11 @@ List full specifiers in `modules`. These are pure and accepted at every level:
 
 `skathi:binary`, `skathi:collections`, `skathi:encoding`, `skathi:numeric`, `skathi:text`, `skathi:time`, `skathi:toml`, `skathi:units`
 
+To let a plugin keep the machine awake, include `"skathi:power"` in `modules`. No other grant is needed. The isolate owns its [awake holds](../std/power.md) and releases them on disposal or reload. At the process level, the helper makes the request itself, so even a crash ends the hold.
+
 [`skathi:image`](#images), [`skathi:fs`](#files) and [`skathi:network`](#network) come with grants of their own, described below. A module that may not be granted rejects with `denied`.
+
+Grant [`skathi:sqlite`](../std/sqlite.md) at any level for private memory databases. To open files, grant the corresponding `fs.read` or `fs.write` paths and use absolute names. The same grants cover `ATTACH`, `VACUUM INTO` and backups. SQLite makes no temporary files for an isolate. Under a VM or process memory limit, one value or row is at most a quarter of the limit, a memory database stops growing at half, and a statement whose page caches, schema and statements pass half is interrupted. The isolate's SQL cannot change `cache_size`, `max_page_count` or `mmap_size`. A backup that adds or removes encryption fails when twice the database's size exceeds the limit.
 
 ### Native modules
 

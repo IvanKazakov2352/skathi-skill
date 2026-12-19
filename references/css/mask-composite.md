@@ -1,22 +1,26 @@
 # mask-composite
 
-> Sets how mask layers combine with each other.
+> Combines each mask image with the layers below it.
 
 Source: https://skathi.land/css/mask-composite/
 
 - Kind: Property (Effects)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-composite
+
+## Behavior
+
+- `subtract` keeps the part of the upper mask outside the lower masks. `exclude` keeps both non-overlapping parts.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `add` | Supported | 0.2.0 |  |
-| `exclude` | Partial | 0.2.0 | Only in the gradient-border ring: two layers, the top one clipped. |
-| `subtract` | Not planned | 0.2.0 | Prints an advisory; the layers are added. |
-| `intersect` | Not planned | 0.2.0 | Prints an advisory; the layers are added. |
+| `subtract` | Supported | 0.2.0 |  |
+| `intersect` | Supported | 0.2.0 |  |
+| `exclude` | Supported | 0.2.0 |  |
 
 ## Examples
 

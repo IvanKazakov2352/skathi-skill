@@ -9,6 +9,10 @@ Source: https://skathi.land/css/border-style/
 - Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-style
 
+## Behavior
+
+- Each side has its own style. A double border thinner than three CSS pixels draws solid.
+
 ## Values
 
 | Value | Status | Since | Notes |
@@ -17,8 +21,8 @@ Source: https://skathi.land/css/border-style/
 | `dashed` | Supported | 0.2.0 |  |
 | `none` | Supported | 0.2.0 |  |
 | `hidden` | Supported | 0.2.0 |  |
-| `dotted` | Partial | 0.2.0 | Drawn solid. |
-| `double` | Partial | 0.2.0 | Drawn solid. |
+| `dotted` | Supported | 0.2.0 |  |
+| `double` | Supported | 0.2.0 |  |
 | `groove` | Partial | 0.2.0 | Drawn solid. |
 | `ridge` | Partial | 0.2.0 | Drawn solid. |
 | `inset` | Partial | 0.2.0 | Drawn solid. |
@@ -42,10 +46,6 @@ Source: https://skathi.land/css/border-style/
 
 - `none` and `hidden` set that side's width to `0` and leave the other sides as they are.
 - A drawn-solid value (`dotted`, `double`, `groove` and the rest) prints an advisory.
-
-## Limitations
-
-- All four sides share one line style: in `border-style: dashed solid` every side draws dashed, and across the side longhands the last one declared wins.
 
 ## Related
 

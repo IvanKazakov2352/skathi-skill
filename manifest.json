@@ -107,7 +107,7 @@
   {
     "path": "references/app-api/devtools-info.md",
     "source": "https://skathi.land/app-api/devtools-info/",
-    "sha256": "10751813423549b14ff51924fe4e67cb19aa18cdaa8daab2a47b973cf6753312"
+    "sha256": "040338cb1549b16eca78b0a8d1fd41cf9bf6e598bf227c1aff6a0ca87a55536c"
   },
   {
     "path": "references/app-api/devtools-on-change.md",
@@ -117,7 +117,7 @@
   {
     "path": "references/app-api/devtools-open.md",
     "source": "https://skathi.land/app-api/devtools-open/",
-    "sha256": "a286ddd44f6d52f7bc3b7e6d78474fdc6a819c844805f64b41e5cebc27b745b4"
+    "sha256": "095d88adecc75f8b1d507cdd036d31de9c64d4a76e60fdbe8faa240e6aafe73a"
   },
   {
     "path": "references/app-api/host-available.md",
@@ -352,7 +352,7 @@
   {
     "path": "references/css.md",
     "source": "https://skathi.land/css/",
-    "sha256": "e29b749332649eebb8646f1fe6dbd8d6a5f7a1e3001acba2ce622d1becb0afd9"
+    "sha256": "f736b3a808d8e64cde9288266f0efd8916edec9f925f9ef88d36b78191b71b4b"
   },
   {
     "path": "references/css/accent-color.md",
@@ -362,7 +362,7 @@
   {
     "path": "references/css/align-content.md",
     "source": "https://skathi.land/css/align-content/",
-    "sha256": "2a561eedfe54983aaff12f1952ffa75ca2fb70957057511001c91e5c23968644"
+    "sha256": "29f1aa9e292ca81c91656e39cb1ff7a6883eb52a560b17e767bd901f189aaec7"
   },
   {
     "path": "references/css/align-items.md",
@@ -372,7 +372,7 @@
   {
     "path": "references/css/align-self.md",
     "source": "https://skathi.land/css/align-self/",
-    "sha256": "06924b1b87c53fad691bde088fb145ee325d4223a06627e6ff89d2818aacccab"
+    "sha256": "6ecc9ce31ee37f90e28f4e638ea8b3e7a31525ecb728c25644e625888b02814c"
   },
   {
     "path": "references/css/all.md",
@@ -472,7 +472,7 @@
   {
     "path": "references/css/at-container.md",
     "source": "https://skathi.land/css/at-container/",
-    "sha256": "e6def5a93167a0759157d091ee2d852ce2c1f87998f9c353bc2ef1f250c0e440"
+    "sha256": "0efb54aa050653dcb6fc9257058f18fca9cfdde1c74f998ac5c636725daac91b"
   },
   {
     "path": "references/css/at-counter-style.md",
@@ -492,7 +492,7 @@
   {
     "path": "references/css/at-function.md",
     "source": "https://skathi.land/css/at-function/",
-    "sha256": "3a79f5c701051052d485013aa5e0f1e86efcd26e5c13940a037514bb4032b1d5"
+    "sha256": "26f5ee2f3652c88814373095a42ac77c8fc5ec5a8fe850b86027bf46cf82cb72"
   },
   {
     "path": "references/css/at-haptic-pattern.md",
@@ -502,7 +502,7 @@
   {
     "path": "references/css/at-import.md",
     "source": "https://skathi.land/css/at-import/",
-    "sha256": "6da6f1e8ecdbf748833ae71d71afd907f494afb1e70ad90dce571b46236d9eaf"
+    "sha256": "247165496ecf273bc1b478078aa6dfc1127463b2678b48c7d355aa67497698e6"
   },
   {
     "path": "references/css/at-keyframes.md",
@@ -512,12 +512,12 @@
   {
     "path": "references/css/at-layer.md",
     "source": "https://skathi.land/css/at-layer/",
-    "sha256": "47b19f1ac3c3f158e532dce7f3cf789a2b484e52d9604414073e294f851a2180"
+    "sha256": "973f9418b960b94e38a969b79b472c960d36520c05b8ba99deebf32cfc3e082e"
   },
   {
     "path": "references/css/at-media.md",
     "source": "https://skathi.land/css/at-media/",
-    "sha256": "b805a60f7c649a1351eaddfe8c37aeee8972396d83e0a278c45b80c85b1ca0aa"
+    "sha256": "9cf2ef36aaff90c57658cf3a76f025d8e9748a70223a02a49add70f7d2c0f2fd"
   },
   {
     "path": "references/css/at-namespace.md",
@@ -532,7 +532,7 @@
   {
     "path": "references/css/at-property.md",
     "source": "https://skathi.land/css/at-property/",
-    "sha256": "ab07d5c94e05a6fa6e78e35dfdd3e268e9db10ffd057bd07a83f2da80bf13238"
+    "sha256": "fdfbe8578168740ec9de10d0f995951d2dd0cc447b4fb1adf384eaa2fbc5c13e"
   },
   {
     "path": "references/css/at-scope.md",
@@ -542,7 +542,7 @@
   {
     "path": "references/css/at-starting-style.md",
     "source": "https://skathi.land/css/at-starting-style/",
-    "sha256": "058a8a778612fcc146b8e63c67abe2ea37bd11c7fc9807d88c9162efde00bd6c"
+    "sha256": "8ee3772bf883f08802acfa20091f49d365b7e5eac29ca11902de46dafccef3fb"
   },
   {
     "path": "references/css/at-supports.md",
@@ -582,7 +582,7 @@
   {
     "path": "references/css/background-clip.md",
     "source": "https://skathi.land/css/background-clip/",
-    "sha256": "f812903731e89e0ef72cf036437c328e03cae29d79ecb045497736ef23c49258"
+    "sha256": "668db9c69d993cf3927393f5e64d5010da24b8ca6e82313a63848be07ff00849"
   },
   {
     "path": "references/css/background-color.md",
@@ -627,7 +627,7 @@
   {
     "path": "references/css/block-size.md",
     "source": "https://skathi.land/css/block-size/",
-    "sha256": "f2a5b02dbaa716ef85b8676909b38968d6e81b7ec652ba46c158113a4db43328"
+    "sha256": "a1fb9f68ce44d091759c51e379df16dce5a2bbfc39394e6a3637d0efb7463530"
   },
   {
     "path": "references/css/border.md",
@@ -637,62 +637,62 @@
   {
     "path": "references/css/border-block.md",
     "source": "https://skathi.land/css/border-block/",
-    "sha256": "6f8d103cc39c3adfd3f09deea73c68be7b7cd00eee25dffde58694f3241f38ea"
+    "sha256": "311991fdb0273be1239a43a8b07fb46d17586ea7eba94cbbede961dc7492c6d9"
   },
   {
     "path": "references/css/border-block-color.md",
     "source": "https://skathi.land/css/border-block-color/",
-    "sha256": "1b10acd45a906e8bd937ea390b5dd91e21295db8d4f301bd109c5bcc67427ef2"
+    "sha256": "f37ba7679dfa4f4e43bbe110bbbc9ac96f8778317e1b68b1a9fbad3dcbf3678f"
   },
   {
     "path": "references/css/border-block-end.md",
     "source": "https://skathi.land/css/border-block-end/",
-    "sha256": "38d128fe3826b0e5215ea05901f79a7d614875dd0ea8d1a80888fc02ab9a20e3"
+    "sha256": "e73186b995d24ad6fcc1b7557983cf22217ef8afcbb52644ee4fb794aa1f88c2"
   },
   {
     "path": "references/css/border-block-end-color.md",
     "source": "https://skathi.land/css/border-block-end-color/",
-    "sha256": "5a25bfc9a5529460f648b84e851c0e1370a53fab40ea8c648dd10b64da250df4"
+    "sha256": "7a7206b0c10660bba50a64169b2094bfc98bef7781121f2bfb4a73d9901a36a6"
   },
   {
     "path": "references/css/border-block-end-style.md",
     "source": "https://skathi.land/css/border-block-end-style/",
-    "sha256": "c55c3e7df59123a78b1b7aef7ef46c4b69d048294984a324af6fbbafbd50d205"
+    "sha256": "22116224fac84a5e954c4f74aaaa6be2c7e947d505fb467f8e04d3fac092ab5b"
   },
   {
     "path": "references/css/border-block-end-width.md",
     "source": "https://skathi.land/css/border-block-end-width/",
-    "sha256": "f262bf5efc23e9297016ac8b273051e4c9a22273eb7d770371a3502452b4f3c3"
+    "sha256": "0ad3a5139baab8fd693d1aa4cb38e668df4cc5f1295cb38d7b5ea5e7af23a15e"
   },
   {
     "path": "references/css/border-block-start.md",
     "source": "https://skathi.land/css/border-block-start/",
-    "sha256": "a0a5125cd52da612f194273edb49d48f3aab373fdd48c585f9129d5ec0053903"
+    "sha256": "fb35e546ff42d632be0d01b51c2c767b19d7691f12cf86be53c3789d35df4d54"
   },
   {
     "path": "references/css/border-block-start-color.md",
     "source": "https://skathi.land/css/border-block-start-color/",
-    "sha256": "5b11d44745c6117138c1d86caceef9195faeefa2eda40bccfa55c673d5c05b37"
+    "sha256": "07468c9c3c48502bcd1e6c674944d4d27b615b3892e3466f95ef937646705eac"
   },
   {
     "path": "references/css/border-block-start-style.md",
     "source": "https://skathi.land/css/border-block-start-style/",
-    "sha256": "bb86ae83018814691ba283caf87388df11d8b939290f93bffda28843fc1f2737"
+    "sha256": "15d9b7a189d16f9feff0586d22ec80cb5dc395d791bd8aa7bbef5c308e0e774b"
   },
   {
     "path": "references/css/border-block-start-width.md",
     "source": "https://skathi.land/css/border-block-start-width/",
-    "sha256": "5861cb680fd5e56980eef5099e5f1879d1246712a112cc4c229e1e90c92ad82e"
+    "sha256": "2e53103921292594a95ddb9408eecd4fe7c985c24813de1f868f58f6c65e1832"
   },
   {
     "path": "references/css/border-block-style.md",
     "source": "https://skathi.land/css/border-block-style/",
-    "sha256": "8cd0e42d4c6fa02e616111c70fff73802e41cadb97067c4bff9bce3deef52e14"
+    "sha256": "39cdf261b5c8e9a06f725cdf294e84ee157148f1aaef7bc37a7d8864a4eeaa5e"
   },
   {
     "path": "references/css/border-block-width.md",
     "source": "https://skathi.land/css/border-block-width/",
-    "sha256": "6cc699fb915db427c907729b9ad8f749f7557d04f1db72f751d759018f18b206"
+    "sha256": "f61f9f5e6a3a28b8a45211b4093e81cafc44e9a7f0691303a3dfee17c243311a"
   },
   {
     "path": "references/css/border-bottom.md",
@@ -737,12 +737,12 @@
   {
     "path": "references/css/border-end-end-radius.md",
     "source": "https://skathi.land/css/border-end-end-radius/",
-    "sha256": "7e0ae75fcbc9f014b0223ad737a204004051b1ec3799a4e041bb414cfa456802"
+    "sha256": "af8a611a4fed560d4553c69107998a09f91a3bbc45027e4010006b8924d3b63a"
   },
   {
     "path": "references/css/border-end-start-radius.md",
     "source": "https://skathi.land/css/border-end-start-radius/",
-    "sha256": "3e9a507b62d5996d2071a104726637d07060337332596203a2326cea5d040b8b"
+    "sha256": "b498aa6e43dd6ca67cbf12c0ed2f7b2ecf882495fef22eb51715b1a690806ab0"
   },
   {
     "path": "references/css/border-image.md",
@@ -777,62 +777,62 @@
   {
     "path": "references/css/border-inline.md",
     "source": "https://skathi.land/css/border-inline/",
-    "sha256": "e487c2ce77630b1f3777a7713205b4cd8e6fdb40ee9f17ca34dd7358f6cc6e37"
+    "sha256": "7e278c2ef5c594ea841e982636fd8ca92e56354ff6342a0ad438244a4b05fc29"
   },
   {
     "path": "references/css/border-inline-color.md",
     "source": "https://skathi.land/css/border-inline-color/",
-    "sha256": "974a53636cbc932ed2442d56085133745400f76319a5f9db079548934a7260ca"
+    "sha256": "06a44b5fa9f1e6ab783faa4cd4f27fffa07cbcfba65bbf31510a520058ea1c44"
   },
   {
     "path": "references/css/border-inline-end.md",
     "source": "https://skathi.land/css/border-inline-end/",
-    "sha256": "d45a50e1aa85956d378537b05e94ab68258f1dc834845f2d4bf4cfd15e9baa97"
+    "sha256": "47d2ff22fd2d3ff6e9ae70f880bfa1a07bf19c5117c44b2ea5949f56cc94d9f5"
   },
   {
     "path": "references/css/border-inline-end-color.md",
     "source": "https://skathi.land/css/border-inline-end-color/",
-    "sha256": "5f920fc8628986baa8905c67b20760ad2141bb9fbb9621fd9cdf9942458db34e"
+    "sha256": "0344300245b4281fcc0dbdcc922e63f1f1301eea7340eeb5c449379a04e594f2"
   },
   {
     "path": "references/css/border-inline-end-style.md",
     "source": "https://skathi.land/css/border-inline-end-style/",
-    "sha256": "5aff8410eda2595ff38fb667c45cc90056bbcb39ec2ecadd2a6f48727b936ab0"
+    "sha256": "70bf71574f102b8970b618f48139b1ec50f5289337c659799b8fb71c4591b46c"
   },
   {
     "path": "references/css/border-inline-end-width.md",
     "source": "https://skathi.land/css/border-inline-end-width/",
-    "sha256": "b326bf0a94123741b24c74591551783b392fbf3db9583161cc7fa340848c0027"
+    "sha256": "f0f6b0986e80d40af03dc211bce9fc15362f25c4ff4e292a52ffc917bfda6b33"
   },
   {
     "path": "references/css/border-inline-start.md",
     "source": "https://skathi.land/css/border-inline-start/",
-    "sha256": "18cc446afa60e7bc28897ffacb6663f9e6c19cc012a1c12f23dd4cfbc7b8878c"
+    "sha256": "f1e019b49cbb888e8d5a3c46d9a406e65a70b59a55f24df68a1267e2385910e3"
   },
   {
     "path": "references/css/border-inline-start-color.md",
     "source": "https://skathi.land/css/border-inline-start-color/",
-    "sha256": "8274de4c64e76bba089a4587f21236807c82970c988ff32657e6fdf9d6d869fe"
+    "sha256": "b348739a9c15bb81b0636a4b7dab6c7a39d0cd6407590b1ba9818600a5256762"
   },
   {
     "path": "references/css/border-inline-start-style.md",
     "source": "https://skathi.land/css/border-inline-start-style/",
-    "sha256": "3758527b1b313fc20140a76e6ef5e22b82f5e45057efdadfe58d01faf7e4c3f5"
+    "sha256": "39ac941f4f1fab9b7542d91326ccabb4e6082a5fb770090ab777f446390a35d4"
   },
   {
     "path": "references/css/border-inline-start-width.md",
     "source": "https://skathi.land/css/border-inline-start-width/",
-    "sha256": "519f80512786b13e2439daff8a4da3bf106e65895962d0b2226f44d925827d7a"
+    "sha256": "abf9760111080328c6ecb9fc70a5b5d7d0281e519cf9559d9b46154d80de7436"
   },
   {
     "path": "references/css/border-inline-style.md",
     "source": "https://skathi.land/css/border-inline-style/",
-    "sha256": "e16a84558ff1dbad3917dd5c40d337a5768554fd12c805cafb3f49a25631a56e"
+    "sha256": "d9e06b6bf342affee807bfdcc6b2f06d348b746bb208c2a21a46c4c5becb0766"
   },
   {
     "path": "references/css/border-inline-width.md",
     "source": "https://skathi.land/css/border-inline-width/",
-    "sha256": "08670a7f73ab6d58da5b37fe22a2818eba33b6a342439b8181a92061757ca535"
+    "sha256": "7176673f2ca0bf9c9cb76ea001277c9382c27cd6f2300363e56eb93c580ad7b1"
   },
   {
     "path": "references/css/border-left.md",
@@ -857,7 +857,7 @@
   {
     "path": "references/css/border-radius.md",
     "source": "https://skathi.land/css/border-radius/",
-    "sha256": "7442afc655d9d49e6cbcbf66490e9a4ad870aed03d15068fd7b46563669b5019"
+    "sha256": "19754d3c1a960b39a45d69d6e293f979b0392abe06382dfdbc67f3b65b961bc6"
   },
   {
     "path": "references/css/border-right.md",
@@ -887,17 +887,17 @@
   {
     "path": "references/css/border-start-end-radius.md",
     "source": "https://skathi.land/css/border-start-end-radius/",
-    "sha256": "71027ae20f5d9997b398211404b264ad579a67eebc86576be835e3792b1b747e"
+    "sha256": "7168797f1a82ffad36628852b6df642a4115ffa60ad0aeeb57b765fe2c11b03c"
   },
   {
     "path": "references/css/border-start-start-radius.md",
     "source": "https://skathi.land/css/border-start-start-radius/",
-    "sha256": "26bedd2ae54e90fe51ea2a2a9836d8fa7c6a391cd735c0b1911301c93925fc55"
+    "sha256": "036e65d03223efbc46f618a61811863513541a88a94681bba9d6c84d39427dc5"
   },
   {
     "path": "references/css/border-style.md",
     "source": "https://skathi.land/css/border-style/",
-    "sha256": "627a703a66e891706b00883667174920c2a5f5ffd31ddb34c861dc027dab93e7"
+    "sha256": "727fccc5b6c35f6318dd9ac9ad4ddab9a40c05256ecc5b361c710edcd6a87b28"
   },
   {
     "path": "references/css/border-top.md",
@@ -947,7 +947,7 @@
   {
     "path": "references/css/box-decoration-break.md",
     "source": "https://skathi.land/css/box-decoration-break/",
-    "sha256": "6dafd1f30287fbbfd9e6a46b3dba90548ed7a7587ab27f188e84cd06fc334104"
+    "sha256": "dd59ecb97a5cf7be5f769beff64ce1259a015acf7052899e3bbda5b3b14abfbb"
   },
   {
     "path": "references/css/box-direction.md",
@@ -987,12 +987,12 @@
   {
     "path": "references/css/box-shadow.md",
     "source": "https://skathi.land/css/box-shadow/",
-    "sha256": "3f84396d182c5b2c932c3ddb769b77fdadded9c8a721c3e94ecf857a4b2e4e61"
+    "sha256": "a0cde528da25ae5c171100a62660fc13d09ea8505eb37e1fe977d4e13b7a85bf"
   },
   {
     "path": "references/css/box-sizing.md",
     "source": "https://skathi.land/css/box-sizing/",
-    "sha256": "08c578be6d43ec047003300fac424a18b3802364f239ae26eaa15f4294b8c01b"
+    "sha256": "30ca690b95e8e9edbcd36ffce1e46eb38b4296c9b727b7cd877a8d60f859391f"
   },
   {
     "path": "references/css/break-after.md",
@@ -1022,7 +1022,7 @@
   {
     "path": "references/css/caret-color.md",
     "source": "https://skathi.land/css/caret-color/",
-    "sha256": "e8186f725b5a8f513656984259f9b425ce6877f474712af8a66a840b5c3d8b61"
+    "sha256": "c16e92305e74659e957ed168eb82cb230972d7574a54846683990d18d9c03bd8"
   },
   {
     "path": "references/css/caret-shape.md",
@@ -1212,7 +1212,7 @@
   {
     "path": "references/css/corner-shape.md",
     "source": "https://skathi.land/css/corner-shape/",
-    "sha256": "81f8f2d6465269ae0973fdf4f52eefcbf222fb2c00d022072d43a5157c8351ce"
+    "sha256": "9b5cbbc2a3e607204a925c24af6825f053b71a1bbbfccf65496b049cb6a5ba47"
   },
   {
     "path": "references/css/corner-start-end-shape.md",
@@ -1302,7 +1302,7 @@
   {
     "path": "references/css/display.md",
     "source": "https://skathi.land/css/display/",
-    "sha256": "69b2f55c41e3bf3205c0a2b4e3f5c422e442b1a24ab8bbba50d351a22be9777f"
+    "sha256": "dac8360f44ec29d8539183c1dbb351a0f6689820046596e837fcdf1344edb409"
   },
   {
     "path": "references/css/dominant-baseline.md",
@@ -1342,7 +1342,7 @@
   {
     "path": "references/css/feature-css-nesting.md",
     "source": "https://skathi.land/css/feature-css-nesting/",
-    "sha256": "8134b6997766367a98e8d3bad0c40b046ece6e78fd7e96a19c80b390c6ae6c57"
+    "sha256": "d8ff015e3843e044d53df7b120aa8aac77c688ef5bbfb6a52b8823edee65914b"
   },
   {
     "path": "references/css/feature-inline-style.md",
@@ -1372,12 +1372,12 @@
   {
     "path": "references/css/feature-tailwind-3.md",
     "source": "https://skathi.land/css/feature-tailwind-3/",
-    "sha256": "ad6b3f0f75ad5d7b64a2376f087f1bb7f6dc0c18d77d03e023e7cafb1e7ddcb7"
+    "sha256": "fa4da549abd96eab67042da493cff950bf11bc4368f15111ad4fe01508ec559a"
   },
   {
     "path": "references/css/feature-tailwind-4.md",
     "source": "https://skathi.land/css/feature-tailwind-4/",
-    "sha256": "503f72f843523e0aab7d764911a92f5bbb675d7c74080ca964162ebca55dfd0e"
+    "sha256": "553696686ac1027752de16f643e4c9225b42646ddd0f6e64ac35d021f7721070"
   },
   {
     "path": "references/css/feature-v-bind-in-css.md",
@@ -1387,7 +1387,7 @@
   {
     "path": "references/css/feature-vendor-prefixes.md",
     "source": "https://skathi.land/css/feature-vendor-prefixes/",
-    "sha256": "3288e794f7ba4861c51e27c85f9fc3c8ef5cea3ec49d502b74faa026cf76e830"
+    "sha256": "67049dacc45f08bc9349cafc2f16e5eb74ea4200c9848cd969341002f18e552e"
   },
   {
     "path": "references/css/feature-view-transitions.md",
@@ -1423,6 +1423,11 @@
     "path": "references/css/filter.md",
     "source": "https://skathi.land/css/filter/",
     "sha256": "131099403dcb8f6766e563d12af97d84a68b123182e2c49108e8781757d60876"
+  },
+  {
+    "path": "references/css/fit-tolerance.md",
+    "source": "https://skathi.land/css/fit-tolerance/",
+    "sha256": "d6432a69561670b592d15b83c1022a4e449fc71d3f3bcff1d9fddf21b2072f05"
   },
   {
     "path": "references/css/flex.md",
@@ -1597,7 +1602,7 @@
   {
     "path": "references/css/font-variant-numeric.md",
     "source": "https://skathi.land/css/font-variant-numeric/",
-    "sha256": "bdd4db8f8ec82a4f69c9ffe1f4c46ed4c8f99e23c4b97e771742a077bee1d135"
+    "sha256": "0567263e1a1a0f06c8bb70b9424ac634be4f3331848ba1633b7ab13688134741"
   },
   {
     "path": "references/css/font-variation-settings.md",
@@ -1687,7 +1692,7 @@
   {
     "path": "references/css/function-conic-gradient.md",
     "source": "https://skathi.land/css/function-conic-gradient/",
-    "sha256": "b8d2031d3aa439ac4e3b7b9aaa36c3c0a43035702c7ea145c68bebb3aa2e66ab"
+    "sha256": "b0f1491ace285e2827d7f971c17f382b5241f88bfbd8ef5747adffe8ac5f57e8"
   },
   {
     "path": "references/css/function-cos.md",
@@ -1757,7 +1762,7 @@
   {
     "path": "references/css/function-linear-gradient.md",
     "source": "https://skathi.land/css/function-linear-gradient/",
-    "sha256": "210a78b7998d0d9c98cbabb105505e693f178a9c5248c96b1c59b997811bdfec"
+    "sha256": "d48587f30ae72f9016d6d4bac8d2feb2b6a44ef57bbf049e27a34126f8dcb483"
   },
   {
     "path": "references/css/function-log.md",
@@ -1797,22 +1802,22 @@
   {
     "path": "references/css/function-radial-gradient.md",
     "source": "https://skathi.land/css/function-radial-gradient/",
-    "sha256": "5dc8ec4f0f0b7ebf2ba706962a65555424e28956ccfb5ff591f7c9f12b0d3a47"
+    "sha256": "2c9f304dd4b48e79a5878c075d518901d3b431a742f4b1f4b113e65b47565ae6"
   },
   {
     "path": "references/css/function-repeating-conic-gradient.md",
     "source": "https://skathi.land/css/function-repeating-conic-gradient/",
-    "sha256": "f5a9fcd4340a30c91fb28817a86749381278a99330c80c2917d23910f677c305"
+    "sha256": "86a0d429dda2aa0324cc94857b68d439b552c45d032083bda2f14ebeb13effdb"
   },
   {
     "path": "references/css/function-repeating-linear-gradient.md",
     "source": "https://skathi.land/css/function-repeating-linear-gradient/",
-    "sha256": "2734dcbb6928f134ed5494489a903998d892c5436fc6688aca5b31f3fdf9428b"
+    "sha256": "fce9a0a0a63426fd9ff2bce8c512d677eb20a25ed41260fa4c4f01a5cbb8e735"
   },
   {
     "path": "references/css/function-repeating-radial-gradient.md",
     "source": "https://skathi.land/css/function-repeating-radial-gradient/",
-    "sha256": "6540afa8ef62f7a2fab13b5c181f01c30c55c012096d24ca0795a62131d93fb3"
+    "sha256": "a4556c6318af9f9af81417a0d1ef471210dffc08e6ad2d3bb02b736b23c469f3"
   },
   {
     "path": "references/css/function-rgb.md",
@@ -1887,7 +1892,7 @@
   {
     "path": "references/css/grid-auto-flow.md",
     "source": "https://skathi.land/css/grid-auto-flow/",
-    "sha256": "4bdccea8a014e0505970b67d52a503c6def3fd08742104d1442a4a87f61d460a"
+    "sha256": "b13337f0d0514f85d32ad0f727d937e5cec155e11ab1ffc4d316f1caea1ce5c0"
   },
   {
     "path": "references/css/grid-auto-rows.md",
@@ -1908,6 +1913,11 @@
     "path": "references/css/grid-column-start.md",
     "source": "https://skathi.land/css/grid-column-start/",
     "sha256": "ec7502c44dfa1238ce5de345016685566bb96ca6388a110555e3e491bc43b658"
+  },
+  {
+    "path": "references/css/grid-lanes-direction.md",
+    "source": "https://skathi.land/css/grid-lanes-direction/",
+    "sha256": "1b11f45154c684c6b7d6192bf5230f9cb5028e6abd2fac9a1df5ea36f1202164"
   },
   {
     "path": "references/css/grid-row.md",
@@ -1937,12 +1947,12 @@
   {
     "path": "references/css/grid-template-columns.md",
     "source": "https://skathi.land/css/grid-template-columns/",
-    "sha256": "88356262aa15e21e9ea2236d0d92b50b916eb9ce0b127450768da2ff592ede8e"
+    "sha256": "741bb98b69c247c133d958100b49c95237126b788eff0a44d073086c3633641e"
   },
   {
     "path": "references/css/grid-template-rows.md",
     "source": "https://skathi.land/css/grid-template-rows/",
-    "sha256": "7a399011bebe05490190d2f87e86d84f90e13414231ff7a1745ab89cf3daaeb8"
+    "sha256": "c0af73df64648ee0794ae32d4f09bc06a2c2b0cdcda14331e583f562ded60955"
   },
   {
     "path": "references/css/haptic.md",
@@ -1992,7 +2002,7 @@
   {
     "path": "references/css/height.md",
     "source": "https://skathi.land/css/height/",
-    "sha256": "29dca6667ef4c44f621dc221d3a71983dc6cba6711fca9a844ae15085c6749a7"
+    "sha256": "e056299bbe86f1e56e3c5f80cc1a24fc783840619216a3417b1c4a086e92f6b5"
   },
   {
     "path": "references/css/hex-colors.md",
@@ -2027,7 +2037,7 @@
   {
     "path": "references/css/inline-size.md",
     "source": "https://skathi.land/css/inline-size/",
-    "sha256": "a1a31f92d8c839edb25a07abe2b0e0677eb2c60119e3a1810caf5d133c40dfc5"
+    "sha256": "b04c17d245005c117d8f35baff2456e5fe7d7b87e5118a6c9ef1b28c8de94dfb"
   },
   {
     "path": "references/css/inset.md",
@@ -2082,7 +2092,7 @@
   {
     "path": "references/css/justify-content.md",
     "source": "https://skathi.land/css/justify-content/",
-    "sha256": "cb6a18690cafed7c89a5709fe8ba1fbdd9bb7669fda6ce998d41c951cefe92f2"
+    "sha256": "c042b39a1a37b890067cd20e63aab7f549c2127e9842f6e5b6b822dd0d31f98a"
   },
   {
     "path": "references/css/justify-items.md",
@@ -2097,12 +2107,12 @@
   {
     "path": "references/css/keyword-currentcolor.md",
     "source": "https://skathi.land/css/keyword-currentcolor/",
-    "sha256": "0fbe626a69d889ffc34f5e3cb7bdb54148fc233aa747b5667498b20f72370d1e"
+    "sha256": "4604a8ae4e5da8b73b2629912edbb5628d1f5242f5fb09c3c7a3c75de0f5b65c"
   },
   {
     "path": "references/css/keyword-inherit.md",
     "source": "https://skathi.land/css/keyword-inherit/",
-    "sha256": "869397a029661f66efea1d99e850d1aa34402b0d44583144a0ed69c7043420b2"
+    "sha256": "724f1929eaab8a6bfe6b15b7e2719700120925d8d254f24fb8e8a707f16b55cd"
   },
   {
     "path": "references/css/keyword-initial.md",
@@ -2147,7 +2157,7 @@
   {
     "path": "references/css/line-clamp.md",
     "source": "https://skathi.land/css/line-clamp/",
-    "sha256": "b66b30860a17ed6167068456b2bb8de4f4afab5647f416589bab8d240144ca01"
+    "sha256": "b891a4e3766765a59e8c52ff17ad775069bcfd77b72b5ddf702b23a3266ef6c1"
   },
   {
     "path": "references/css/line-height.md",
@@ -2337,12 +2347,12 @@
   {
     "path": "references/css/mask-clip.md",
     "source": "https://skathi.land/css/mask-clip/",
-    "sha256": "2b0da3870bf5ffbb80e59f2a0ef3e0c501a804c287dfd7b35439dade2d240c62"
+    "sha256": "a9d6f5097498dee35906d1b308c831c4381a8febd88cf2bab33ce20452c8e052"
   },
   {
     "path": "references/css/mask-composite.md",
     "source": "https://skathi.land/css/mask-composite/",
-    "sha256": "c1a15748c476a1f1299d1c0d2e76e08efdde9a13ea3e53793ca64420767d7815"
+    "sha256": "4261a3f297a53fcd83902fcd18bb985f60faadc6ecc2901e0a7f9c614181c119"
   },
   {
     "path": "references/css/mask-image.md",
@@ -2352,12 +2362,12 @@
   {
     "path": "references/css/mask-mode.md",
     "source": "https://skathi.land/css/mask-mode/",
-    "sha256": "3ac2b3e016058fd3ddf536081f4524806c2fa689ee90b3b53011641ea41fd024"
+    "sha256": "351991b263461edf1da3bdfb46c5c24014f4977f2281fd71727a161a9d5b81d4"
   },
   {
     "path": "references/css/mask-origin.md",
     "source": "https://skathi.land/css/mask-origin/",
-    "sha256": "a86c61e20e10e549b8a9300d0fc82c91f112fb8d0840a2d2fae65a2b0f83bfa9"
+    "sha256": "5875d07e60b3d310d0dc076b080ba98841c4722e87393cfe40fa1264e21a3554"
   },
   {
     "path": "references/css/mask-position.md",
@@ -2392,27 +2402,27 @@
   {
     "path": "references/css/mask-type.md",
     "source": "https://skathi.land/css/mask-type/",
-    "sha256": "4fa8895bbc7968fa4ab8e5f850623497e96463ee83eb1ded0273f3fde3722be3"
+    "sha256": "5b757da42e0220746e7f44dabc28ebf61f7dca1a74d58a5df475581a4e54509b"
   },
   {
     "path": "references/css/max-block-size.md",
     "source": "https://skathi.land/css/max-block-size/",
-    "sha256": "bd33e209d12350cdb71b6998920bb6cfb3400a1562aa06b0f2c172bcd507448f"
+    "sha256": "b7927edd3c2048f7fa8577867636fe4c677b293f40be1fdbac25a20c01198a23"
   },
   {
     "path": "references/css/max-height.md",
     "source": "https://skathi.land/css/max-height/",
-    "sha256": "3cbbced09229f9b3eb662234e1910dccdc3a3b787c4ab9b8b810d7e2fef3d260"
+    "sha256": "7781ce89f8b8fadc044e0afdeec9382ff2e46766d70a9b5361f3328423344ee6"
   },
   {
     "path": "references/css/max-inline-size.md",
     "source": "https://skathi.land/css/max-inline-size/",
-    "sha256": "a87644680b413db2d4201c295c82490b23404bc88b870da8a9b0422e51181667"
+    "sha256": "55bbbf0b44e1bcdb39910d22b78ce19dc97ac940e20586b26b4ca1b9ca292dd6"
   },
   {
     "path": "references/css/max-width.md",
     "source": "https://skathi.land/css/max-width/",
-    "sha256": "09c43409f2d7dda852681d2a01377838755a0bf919e0b1480d233fd3af887d83"
+    "sha256": "4c492be4a5021d0862a2af00d7898c54ecbe74b7662756c85a777bdf1e879102"
   },
   {
     "path": "references/css/media-any-hover.md",
@@ -2427,7 +2437,7 @@
   {
     "path": "references/css/media-aspect-ratio.md",
     "source": "https://skathi.land/css/media-aspect-ratio/",
-    "sha256": "d9aa75afd91a0e02ab098aefc9c37376966001cd33c3f163e5907eb23133db66"
+    "sha256": "3abab69ab8333e634ed3f3d2dc3d1785c499b6d919d35fa3cab3788ad9c6df85"
   },
   {
     "path": "references/css/media-color.md",
@@ -2447,27 +2457,27 @@
   {
     "path": "references/css/media-currently-power-scheme.md",
     "source": "https://skathi.land/css/media-currently-power-scheme/",
-    "sha256": "f60bc4c6886db9c82ddb7c9a77c7fe87f48fe20f09b6cb6141b3f3daf7e0412c"
+    "sha256": "b0821267850b5b6f921262e3f902e19e80c642f0d5bdec436c07ccdca6d51dd3"
   },
   {
     "path": "references/css/media-custom-media.md",
     "source": "https://skathi.land/css/media-custom-media/",
-    "sha256": "64681908c75fd52347623bbe82546a9754ef52dd7c68fa8d38e491f22dcfe777"
+    "sha256": "9b0d34eaf705464ed8bf8fd6de9c2ab17127e7c0c335fed404ec7b67faf7cc4f"
   },
   {
     "path": "references/css/media-device-height.md",
     "source": "https://skathi.land/css/media-device-height/",
-    "sha256": "cfb0e55c9c2a974293bd4b9e9df669bf45e34cb82dc4b04e58cf75a32f62a133"
+    "sha256": "1801dfe5717e92e67be3241ebd4dd1c847ab92c1d55869a8b34cd5ea1f899833"
   },
   {
     "path": "references/css/media-device-width.md",
     "source": "https://skathi.land/css/media-device-width/",
-    "sha256": "92bbd6f3473d043da55af8730823d212c9e234c2a399c969e250153f9998f2c5"
+    "sha256": "c84a4a1ffd538e97477809b0503a2150c5506c8ff5d85f00faa213b9b3212c21"
   },
   {
     "path": "references/css/media-display-mode.md",
     "source": "https://skathi.land/css/media-display-mode/",
-    "sha256": "febafb527d9bd72e8eea52dc8863c49c0fee759a1aae538114808a45967e5e65"
+    "sha256": "aef21381ba10708e4dbf54b3f6890f09ea8ae7c8650c680eccec503321a8375f"
   },
   {
     "path": "references/css/media-dynamic-range.md",
@@ -2477,47 +2487,47 @@
   {
     "path": "references/css/media-forced-colors.md",
     "source": "https://skathi.land/css/media-forced-colors/",
-    "sha256": "b4697d5117f8d0a5c5efadc5c3e94b8b9c4376301e95950b71a7c6d3dfdf6280"
+    "sha256": "c28e66773498c358805189e53af7515f5048a1188b71ab9ebd23451518f9d71d"
   },
   {
     "path": "references/css/media-height.md",
     "source": "https://skathi.land/css/media-height/",
-    "sha256": "0cdc876ef9cfccd274581a9089c2dff3daf484c9d9a46c19f8b4303a9ce906d1"
+    "sha256": "60b3be83b8a4990b3fbacf3b46a836c8ecee257f1583fe6d15e211c73edd3931"
   },
   {
     "path": "references/css/media-hover.md",
     "source": "https://skathi.land/css/media-hover/",
-    "sha256": "0a0d108aca6c34871e75cb957bcdd7bb08a1527d9e3d4e0279fb3789a125be85"
+    "sha256": "b131138955214a44ed7f7218ae6dcabcca1bc637d661706ddb4d59cf906802f1"
   },
   {
     "path": "references/css/media-inverted-colors.md",
     "source": "https://skathi.land/css/media-inverted-colors/",
-    "sha256": "36397930ae1cef5bce2df8c1ecd49b73182aae60155b915d8de36b8b7f884b06"
+    "sha256": "0ad95633f610e21e948cbb100fc12c411e048463e3736fa4b39d71586ceac9bd"
   },
   {
     "path": "references/css/media-logical-operators.md",
     "source": "https://skathi.land/css/media-logical-operators/",
-    "sha256": "c53d1d9202149c3f4ba6c7f8ad38194b1eb6045f15e726da336532a371af8793"
+    "sha256": "ebb210c157077d3aea433b9e96a5c6adfd9fe9caf5b22023e2ea0866fa762164"
   },
   {
     "path": "references/css/media-orientation.md",
     "source": "https://skathi.land/css/media-orientation/",
-    "sha256": "5bfce130a5cf2183bc40a4e5346ef3bb25d881d03573f0f6909ad6118ba721d8"
+    "sha256": "8c8a086b86d5b72b50235a57fdb73989cef443b7e3a8b3bbe440f616caa8624b"
   },
   {
     "path": "references/css/media-pointer.md",
     "source": "https://skathi.land/css/media-pointer/",
-    "sha256": "fc67b7ff97fef91c3b8e40932f8e5281753653a93c7ca5f73a2384128f710086"
+    "sha256": "5a9a737527e37f8e02b22cb36a1f6b5e56cc673b5f7b0f3a10e2e1f5bd98fc70"
   },
   {
     "path": "references/css/media-prefers-color-scheme.md",
     "source": "https://skathi.land/css/media-prefers-color-scheme/",
-    "sha256": "286513cf53a74d9effcb85c2d8ce2fb38ba129f029fe1fa437aa04f677a0b519"
+    "sha256": "c8eb140cee2ee0c193927dac0dcc5ee22f5ac9f303adb6d82a12fd28945a4a79"
   },
   {
     "path": "references/css/media-prefers-contrast.md",
     "source": "https://skathi.land/css/media-prefers-contrast/",
-    "sha256": "44525a6e06d16a9896170d6a3b7a76889d9da6ece7b37a36ff91882c20aad241"
+    "sha256": "3dec0afdd6fd7fbc98960827640cf680660f8e8b9d196b241d42fcc582d8e939"
   },
   {
     "path": "references/css/media-prefers-reduced-motion.md",
@@ -2532,7 +2542,7 @@
   {
     "path": "references/css/media-range-syntax.md",
     "source": "https://skathi.land/css/media-range-syntax/",
-    "sha256": "f577b59e2d482c9512aa1bd237c3e4f77c949903c67c3c8788de41fe37d35758"
+    "sha256": "1c263a8efd9baa9803dcb7614ba6c7ad500c142b9a0d43fc71d93ccb3918ebf2"
   },
   {
     "path": "references/css/media-resolution.md",
@@ -2542,12 +2552,12 @@
   {
     "path": "references/css/media-scripting.md",
     "source": "https://skathi.land/css/media-scripting/",
-    "sha256": "81b1b52dac3fe98258c13542f099568a60eac3362437a9f930ff7ed4de1a9219"
+    "sha256": "1dd550c2c41f495f95939d3cd8e631a10b02881cd78795e7b613ac4431228bda"
   },
   {
     "path": "references/css/media-types.md",
     "source": "https://skathi.land/css/media-types/",
-    "sha256": "3dbd0b7f70a65560f0c55a63c47c6ef3bdb22193486ddfe403f732ff06b46bd1"
+    "sha256": "0dae211e08f3ceff3039149a6cb74f9d674463a203a239e6d3bef4b43b1ee598"
   },
   {
     "path": "references/css/media-update.md",
@@ -2567,32 +2577,32 @@
   {
     "path": "references/css/media-width.md",
     "source": "https://skathi.land/css/media-width/",
-    "sha256": "ee4ba0d8b509fa9da5037dc6a4ae1795b712cd709263f3d3b766f62849038821"
+    "sha256": "7c1844abf1f039d17840050e962228569982d726305524df01d6c9c3f6b2aa97"
   },
   {
     "path": "references/css/min-block-size.md",
     "source": "https://skathi.land/css/min-block-size/",
-    "sha256": "04b9637366520b0d728300e6f5728f47158a982f643a32e3133337d52d9b9304"
+    "sha256": "abc66c74e45f83d6ee22f76a886128bead51ed8788ac056b20c7907145d29a4b"
   },
   {
     "path": "references/css/min-height.md",
     "source": "https://skathi.land/css/min-height/",
-    "sha256": "944784347679a2aeae3fc75287d044151b6579e0b02bbd431257d999a7084b4b"
+    "sha256": "26fbd445b05cad9f07f3d4a37365e5b4cd8bc4a9456f3ebd40e25045c6b5fd17"
   },
   {
     "path": "references/css/min-inline-size.md",
     "source": "https://skathi.land/css/min-inline-size/",
-    "sha256": "f35a45f4f63f3750386f636b47943f23aa20834f75441b164558834d39170227"
+    "sha256": "7039687b9386860a00b0755f8b401ac7717dfe5c28653b5a1de27b30c786b0a4"
   },
   {
     "path": "references/css/min-width.md",
     "source": "https://skathi.land/css/min-width/",
-    "sha256": "74641de79eaba3f17454423167bdb3832642693552363a410ff51ffa5c1d7062"
+    "sha256": "d5f563ae42dc292bd33fed7da3e590d66d2570c8ee98f916153d8f96146a9e4f"
   },
   {
     "path": "references/css/mix-blend-mode.md",
     "source": "https://skathi.land/css/mix-blend-mode/",
-    "sha256": "a1ef4d3f9b7a806b5fee3518fb90a1a8e8d2ea8b75aba0d1e81eecce321c0fd3"
+    "sha256": "53c51b3c22e797fbe28f3789e5c8b4e29488c29dd9b420c5d6a350e993c659b7"
   },
   {
     "path": "references/css/moz-osx-font-smoothing.md",
@@ -2632,27 +2642,27 @@
   {
     "path": "references/css/outline.md",
     "source": "https://skathi.land/css/outline/",
-    "sha256": "41e5da6791faafce68940d78761144717674f6c32d937f7441f6fbdc3ed2438f"
+    "sha256": "c382fe039095662098c189bbd8f0e92627bba0b6aa323cbe979cfa231d67be5e"
   },
   {
     "path": "references/css/outline-color.md",
     "source": "https://skathi.land/css/outline-color/",
-    "sha256": "7fe6112e37189bc0be1bc65e97b18732941e5cdce98d3631675431063ed6e0db"
+    "sha256": "0a670660d2e0351c4ed31934e9a989d8f3462b9cb70517b0dfbc7d2cc1b1b7c5"
   },
   {
     "path": "references/css/outline-offset.md",
     "source": "https://skathi.land/css/outline-offset/",
-    "sha256": "1f37d60ee577b9de42c57a74a3af7b0e9f861d3a69d5614fdd2e76e110a23511"
+    "sha256": "8df4cd09c2662a2bb3e4221cf0e32c3e863e227a68c2f3f94c7b86e8a0f41b22"
   },
   {
     "path": "references/css/outline-style.md",
     "source": "https://skathi.land/css/outline-style/",
-    "sha256": "26359d05600f7dd5b93da58ec25a3acb3a380d3c9262cebef5b7b9b20d793fe0"
+    "sha256": "8f23cfd72a8ad3899d62fa1a9420ff79d80b2be45825a9b39a56af3d1fdedd72"
   },
   {
     "path": "references/css/outline-width.md",
     "source": "https://skathi.land/css/outline-width/",
-    "sha256": "9a3ca7a7d6f4acef4a3a8dd0f32e4035a53f84e9b56b89033c530ce3e3c671e6"
+    "sha256": "ae0ce6dc0b6d29c0364a038cdab4ed0b70cae3f16511ddb6617808da0331f0d8"
   },
   {
     "path": "references/css/overflow.md",
@@ -2777,7 +2787,7 @@
   {
     "path": "references/css/place-content.md",
     "source": "https://skathi.land/css/place-content/",
-    "sha256": "9af1ffe108e247c1f7a23d5eed9d3c9c826badc54e74f4af593c9f58ccc7e760"
+    "sha256": "6826b6bf0269236b3a3d63cc0f2544b18c7a090289805ff3520edf28044609ef"
   },
   {
     "path": "references/css/place-items.md",
@@ -2787,7 +2797,7 @@
   {
     "path": "references/css/place-self.md",
     "source": "https://skathi.land/css/place-self/",
-    "sha256": "0c39001ed8312db31518395ed0a0b899f001772379496f5a5317dc6be4ae506e"
+    "sha256": "f63c1b299aa943c94438a36a02df0fead6b26af600e44b982da62a5b585b99b3"
   },
   {
     "path": "references/css/pointer-events.md",
@@ -2812,7 +2822,7 @@
   {
     "path": "references/css/pseudo-active.md",
     "source": "https://skathi.land/css/pseudo-active/",
-    "sha256": "ccd652ce77d6c1ae460db756bdad5274f43c054665527739c435b0e6ea45db72"
+    "sha256": "bddbfd43b37f3b843f84fc0b9b59eb584ac24df14853430971d4f311b312bab9"
   },
   {
     "path": "references/css/pseudo-active-view-transition.md",
@@ -2832,12 +2842,12 @@
   {
     "path": "references/css/pseudo-any-link.md",
     "source": "https://skathi.land/css/pseudo-any-link/",
-    "sha256": "fd917b9a6dce068e033031601324902b135c62b4b2f5216fed7ec821be64105f"
+    "sha256": "c32372afd45e7f0c0922ba601a5a80a3bd4493f52b1d22fdba4e6191731350ff"
   },
   {
     "path": "references/css/pseudo-autofill.md",
     "source": "https://skathi.land/css/pseudo-autofill/",
-    "sha256": "449bb9c7ed93b90c9c31be461a609cbda9f0763cd99e35261186bb54ceebf234"
+    "sha256": "a01f24735db62202ef2b14edb05fd9d5e700f356bd01ae0a042b6277127ee73c"
   },
   {
     "path": "references/css/pseudo-backdrop.md",
@@ -2862,17 +2872,22 @@
   {
     "path": "references/css/pseudo-default.md",
     "source": "https://skathi.land/css/pseudo-default/",
-    "sha256": "2417a41d6af41ad35953bbc9b2d80e9f7d4e18d9aa7fea5f65381ae7ed3b7a8d"
+    "sha256": "3675d97e12f35fe49a287cb95a4949f4190e9e3c1bb578d6ce1bddc9af7b534e"
   },
   {
     "path": "references/css/pseudo-defined.md",
     "source": "https://skathi.land/css/pseudo-defined/",
-    "sha256": "a34c271c9d3ef3dd69c361c6acd510e377df33d729e9881f5c7ef8f7d79d33cd"
+    "sha256": "4e2c0da2354090ceaa80bde01ef3c4367cd5124309ae31e6b89fa7a686f4ae94"
+  },
+  {
+    "path": "references/css/pseudo-details-content.md",
+    "source": "https://skathi.land/css/pseudo-details-content/",
+    "sha256": "bb3929531c8a14553d8b5b15bfdcc2375da2aea5089c1fa6e7730b61232da825"
   },
   {
     "path": "references/css/pseudo-dir.md",
     "source": "https://skathi.land/css/pseudo-dir/",
-    "sha256": "b7b682a21e32fb84ec6a3ee0562717cf4c75e350dde3f9ef96e742f62f19820e"
+    "sha256": "d9262543d5e0f02eb5d4777d9f631897c5ae6fb309f7bf43ad6a13d76917e54a"
   },
   {
     "path": "references/css/pseudo-disabled.md",
@@ -2917,17 +2932,17 @@
   {
     "path": "references/css/pseudo-focus.md",
     "source": "https://skathi.land/css/pseudo-focus/",
-    "sha256": "0d2c2bc0f1ab01ee92679f13fefe930163892006be8acb290a4f5ef4f5cee210"
+    "sha256": "d2efe468c6086169f31872a50ac4ea788134d52608b40c36d55d900d8b9db3b8"
   },
   {
     "path": "references/css/pseudo-focus-visible.md",
     "source": "https://skathi.land/css/pseudo-focus-visible/",
-    "sha256": "7cfeb18d720ae42e082c4ec27706a398405058d06d7db6e0b5c084b42462d118"
+    "sha256": "2d3dc92fb03ab4b8cbdabce860d472fbd9f1faca2cf0d7ea71d087d02292195d"
   },
   {
     "path": "references/css/pseudo-focus-within.md",
     "source": "https://skathi.land/css/pseudo-focus-within/",
-    "sha256": "d803de7ec92e0b89e38e61e79a2f7888900c6fa3321292dc1484cddaacd30a48"
+    "sha256": "9d4ac3740efa33e5523d905ddf72753e65557970940c6e1768bc1f2d15cf55a0"
   },
   {
     "path": "references/css/pseudo-fullscreen.md",
@@ -2957,7 +2972,12 @@
   {
     "path": "references/css/pseudo-hover.md",
     "source": "https://skathi.land/css/pseudo-hover/",
-    "sha256": "8519894fa75d74856045d0810db4d110f41f55c6269e06a7929a7f8f92223e1f"
+    "sha256": "995ef2e9c1c8128134681820ddbceddbde98ec94cb31df54a1f97bc41d1b5481"
+  },
+  {
+    "path": "references/css/pseudo-in-range.md",
+    "source": "https://skathi.land/css/pseudo-in-range/",
+    "sha256": "9a94854ea57ae79097d28b00dd6a942560a978aa5e4445220d76241ad6572474"
   },
   {
     "path": "references/css/pseudo-indeterminate.md",
@@ -2967,17 +2987,17 @@
   {
     "path": "references/css/pseudo-invalid.md",
     "source": "https://skathi.land/css/pseudo-invalid/",
-    "sha256": "9995afdb9553c5a6ba175b7846b4a1341fec7a030062700bc8120d2ef0a44091"
+    "sha256": "d475fe4395ffe345786ad44dff5ad6ee3839684f53362fc59543976cbe41c282"
   },
   {
     "path": "references/css/pseudo-is.md",
     "source": "https://skathi.land/css/pseudo-is/",
-    "sha256": "60a82d63258effa25f959907a896bb80981c5e43565bdc06daf92e3e16b8a720"
+    "sha256": "c63e497a5eb6f7d51490a6a9ddad08bf8f6d2d15a09bbbf0ab1f8088538d7e44"
   },
   {
     "path": "references/css/pseudo-lang.md",
     "source": "https://skathi.land/css/pseudo-lang/",
-    "sha256": "ea20c825d68bb473576205fa505aaef95d2fd388acb8b2a7982b8bc053c0e41d"
+    "sha256": "7903a9d20213dd9cfab0b99dae5a938e6d5f35d9342de469d96215f80f5d3a52"
   },
   {
     "path": "references/css/pseudo-last-child.md",
@@ -3002,7 +3022,7 @@
   {
     "path": "references/css/pseudo-link.md",
     "source": "https://skathi.land/css/pseudo-link/",
-    "sha256": "88c946b812533040675be7acda243eaad4dad70e58c92b792d3b9a9971e8f488"
+    "sha256": "b2e477f205a1d4c4b4cdfec46a569112633db2f2496792cc570c431ea330ea32"
   },
   {
     "path": "references/css/pseudo-mark.md",
@@ -3012,12 +3032,12 @@
   {
     "path": "references/css/pseudo-marker.md",
     "source": "https://skathi.land/css/pseudo-marker/",
-    "sha256": "3003c87d3cc44303205ffd1735b33acd0c072d939583668888f6534cbf85c36c"
+    "sha256": "2ac0f0c3927ae94c7e7e1822c65ab9f3477006977bf228bfafc8a7b55348c794"
   },
   {
     "path": "references/css/pseudo-modal.md",
     "source": "https://skathi.land/css/pseudo-modal/",
-    "sha256": "8106c112236ff3dc1a8026d275008be4e5e179940d56f9b91e8a0e38fd4d34a1"
+    "sha256": "e23e09f39623656d087c84b0d18410e40976ff008c13ad04ddf2eb65b47a7830"
   },
   {
     "path": "references/css/pseudo-moz-range-progress.md",
@@ -3072,7 +3092,17 @@
   {
     "path": "references/css/pseudo-open.md",
     "source": "https://skathi.land/css/pseudo-open/",
-    "sha256": "72874fecb2b955ac72fde1af95221da15f66ed0881398d6a8b68f6b23ad2e7b8"
+    "sha256": "9cd44426d98df4fd26a4cbf65b718b2ab79d4d25dbd48758d45fccfe2b962fdc"
+  },
+  {
+    "path": "references/css/pseudo-optional.md",
+    "source": "https://skathi.land/css/pseudo-optional/",
+    "sha256": "295d42bfbdf80da3e14125cf58a1f8cd24c35813692610c9e8dd637c5c772b18"
+  },
+  {
+    "path": "references/css/pseudo-out-of-range.md",
+    "source": "https://skathi.land/css/pseudo-out-of-range/",
+    "sha256": "8c6e44c3e6b79413123bd5a1781f536c7caeb0453a1db96297ecd7b8e5e605cc"
   },
   {
     "path": "references/css/pseudo-part.md",
@@ -3087,22 +3117,27 @@
   {
     "path": "references/css/pseudo-placeholder-shown.md",
     "source": "https://skathi.land/css/pseudo-placeholder-shown/",
-    "sha256": "e48ca1e56f1ec4594e8e5f23cc0a55217af32553934bed0ffbe84063455bd9d9"
+    "sha256": "5b3b3956028aee73cf41cb998087617e7e343d47f5204e60e0f116289b25337b"
   },
   {
     "path": "references/css/pseudo-popover-open.md",
     "source": "https://skathi.land/css/pseudo-popover-open/",
-    "sha256": "76487a2c1721702fef021faefe81766d3daaf8db44c0d9193e7d90e05f4ad0f5"
+    "sha256": "7f9defb9988b98a1cef3685c42990816576a6d8099a77f0342a5bbb05651e8cc"
   },
   {
     "path": "references/css/pseudo-read-only.md",
     "source": "https://skathi.land/css/pseudo-read-only/",
-    "sha256": "bf80b8032aba45c285eca8e0999fb2629e34463a656d1d808038ef30c67b40f4"
+    "sha256": "f2b6fabe180128375e8734e7b587232493512862d2c39e77689c4a5ee305fd94"
+  },
+  {
+    "path": "references/css/pseudo-read-write.md",
+    "source": "https://skathi.land/css/pseudo-read-write/",
+    "sha256": "17654ecdaeea1c55965a5bade47a120c86d64fa3e0d7dd678e7c6d9f1dc8c8ea"
   },
   {
     "path": "references/css/pseudo-required.md",
     "source": "https://skathi.land/css/pseudo-required/",
-    "sha256": "2b5f841a7f882e2693b4651d6d567e9dc499fc691ae636e4ce500ef83cb956e2"
+    "sha256": "29334fa8a0adfcb4640ec71c0830724db340888d233006e2582b3bc5af15f162"
   },
   {
     "path": "references/css/pseudo-root.md",
@@ -3127,22 +3162,22 @@
   {
     "path": "references/css/pseudo-target.md",
     "source": "https://skathi.land/css/pseudo-target/",
-    "sha256": "d7cc11ab1a532a6de918e3339c5a3b9cd969a275d8999b89eef997ea49abf431"
+    "sha256": "d6a618e2c0741d6ac7cd06e6423e1bb7bcdb8da752c2086baecad6b57647e2a6"
   },
   {
     "path": "references/css/pseudo-user-invalid.md",
     "source": "https://skathi.land/css/pseudo-user-invalid/",
-    "sha256": "51ce00b4afd371c83dcf33a0cb68a6ee85ad7b932dc5e31568d1240f7c8fab76"
+    "sha256": "cb386977f9c73a1d778ef3c414d2e1908ca52be3e231a3977a0debbc2e0c07b6"
   },
   {
     "path": "references/css/pseudo-user-valid.md",
     "source": "https://skathi.land/css/pseudo-user-valid/",
-    "sha256": "73b5cb58ed3b5769be58ca31d6e0b421fc905da5c91914c343e4a7eebd4873b1"
+    "sha256": "906c07254e2371e3ca97d076747b028675881f2788ddee04e95a61365ba74338"
   },
   {
     "path": "references/css/pseudo-valid.md",
     "source": "https://skathi.land/css/pseudo-valid/",
-    "sha256": "e9470695015567ec09032942522dfb95e50c35e5d4d1420040c40be384171e1c"
+    "sha256": "478b5482c7b566ce9a2c655c2e49e392ff29ac73cfa5fa50388be9a6bee2a15b"
   },
   {
     "path": "references/css/pseudo-view-transition.md",
@@ -3152,7 +3187,7 @@
   {
     "path": "references/css/pseudo-visited.md",
     "source": "https://skathi.land/css/pseudo-visited/",
-    "sha256": "e6989ddb6ae2392836b9f80e97f8e4766ad4c5b3d5bf77999bd87fabe8fddc40"
+    "sha256": "f9bf66426f83eec2b736cfab7b5479d069f2be31e1e6f8c43216e42ec4a75391"
   },
   {
     "path": "references/css/pseudo-webkit-color-swatch.md",
@@ -3177,7 +3212,7 @@
   {
     "path": "references/css/pseudo-where.md",
     "source": "https://skathi.land/css/pseudo-where/",
-    "sha256": "bbd350c2a63ec8e418727052f9085eb1c4c2118e4320e5c8c325689e45310d59"
+    "sha256": "98661fbe4717670e87540d11867c8e4c5464da3237e672849ab4718d459d9c24"
   },
   {
     "path": "references/css/quotes.md",
@@ -3232,7 +3267,7 @@
   {
     "path": "references/css/scale.md",
     "source": "https://skathi.land/css/scale/",
-    "sha256": "6835038990bad066fe01b2f8d7ff609430cc4ab44915e858fac9af9c9f15efe7"
+    "sha256": "aeedbcd3f4fb857af87f08ac19553f6fcb9574bfa501cc669c5e9e4ba0f9ee56"
   },
   {
     "path": "references/css/scroll-behavior.md",
@@ -3372,7 +3407,7 @@
   {
     "path": "references/css/scrollbar-gutter.md",
     "source": "https://skathi.land/css/scrollbar-gutter/",
-    "sha256": "65f995ddf9ae644088cbcd25415f7b11e85c155fc5df7c2399cbcc221acd6f5d"
+    "sha256": "2d470b94e7d180026b4c7331c2a7bff9f1ca5d62cbd80acbbbe6bed2547fe56a"
   },
   {
     "path": "references/css/scrollbar-width.md",
@@ -3382,7 +3417,7 @@
   {
     "path": "references/css/selector-ancestor-state.md",
     "source": "https://skathi.land/css/selector-ancestor-state/",
-    "sha256": "528a792109d78fc1f1fbdc1f063be125533f2480dc3e48bab95d989aa0fc69a8"
+    "sha256": "8bfbd39d3e5f6aa90b317c990663939b71dca33fca9d34fc73c36393423d88a8"
   },
   {
     "path": "references/css/selector-attribute.md",
@@ -3437,7 +3472,7 @@
   {
     "path": "references/css/shading.md",
     "source": "https://skathi.land/css/shading/",
-    "sha256": "7f0ffba5a174fa007ba446cdcd15d2e6423dc2b70c90314bcec68726fb3ff99e"
+    "sha256": "a1bb8ab5aeac5666c483b470ef8a7fe202f2488eb83a8f0fb16c859cdc287b00"
   },
   {
     "path": "references/css/shape-rendering.md",
@@ -3512,7 +3547,7 @@
   {
     "path": "references/css/text-align.md",
     "source": "https://skathi.land/css/text-align/",
-    "sha256": "6b2147c06b45371f98d8614b0b2df2754d93bdc9097514070728023b4fad4e31"
+    "sha256": "9c64b00bad772163e178778744298a5e4581d98a3cb6840887764626464d649b"
   },
   {
     "path": "references/css/text-align-last.md",
@@ -3542,17 +3577,17 @@
   {
     "path": "references/css/text-decoration.md",
     "source": "https://skathi.land/css/text-decoration/",
-    "sha256": "ba77657c28a27cd56f853ebde2ccc361324d0a1fedb581fc03dbe9f31627bd20"
+    "sha256": "fd725c74f6561eb50fb9ed685f88266fcbbd10bcea401e84f23f1c9dee63eea8"
   },
   {
     "path": "references/css/text-decoration-color.md",
     "source": "https://skathi.land/css/text-decoration-color/",
-    "sha256": "776f204890985a3c8158281ce36dc6ffeb4ef27b7096c7d656fa9ab8bcb495ee"
+    "sha256": "a8799e183b0ee940098be969ec3a244beb40579e1eb59269976ec4c18f0b0539"
   },
   {
     "path": "references/css/text-decoration-line.md",
     "source": "https://skathi.land/css/text-decoration-line/",
-    "sha256": "74626ca0de1f5c06d542d76769837daec0775c592e8a458bc86998d902008f3c"
+    "sha256": "3a25ad448157df8d7f14ea558d326ba65812b4404df6fa7ebecb9638b7e58980"
   },
   {
     "path": "references/css/text-decoration-skip-ink.md",
@@ -3562,12 +3597,12 @@
   {
     "path": "references/css/text-decoration-style.md",
     "source": "https://skathi.land/css/text-decoration-style/",
-    "sha256": "c3d0b82ebcd994fdb5f4c4fa2fb839a94a572109ddda235f73b91b1ca6ce273a"
+    "sha256": "79f28b31430b9a1939cdd68812997a973d61a491a1d1455cc8a07188b36751e2"
   },
   {
     "path": "references/css/text-decoration-thickness.md",
     "source": "https://skathi.land/css/text-decoration-thickness/",
-    "sha256": "4e6b779fbd687fb23ebc8326dd7c4117a9b56f3f06313706e67b9bb92bc2f37c"
+    "sha256": "ffd085786dd719c49da6ba01e0fbcd12926a61802741f88209cdea53288c833a"
   },
   {
     "path": "references/css/text-emphasis.md",
@@ -3592,12 +3627,12 @@
   {
     "path": "references/css/text-indent.md",
     "source": "https://skathi.land/css/text-indent/",
-    "sha256": "9be2248ff52afcb1b0f00d1604f3d63ef2ea805862adaa1ed37822b19f461c43"
+    "sha256": "4f41ad57f317e253080e3b51ebb3e51830f9200e8efbccb6eecacdcd18c122f2"
   },
   {
     "path": "references/css/text-justify.md",
     "source": "https://skathi.land/css/text-justify/",
-    "sha256": "d9316bf0abaffd771d27dd377a12db6a1c13adee578868ba4d8405c137a655d0"
+    "sha256": "01118118376ca35f1177ee709c4f100e5f99260ccf49c7aabb8660dbb21b844b"
   },
   {
     "path": "references/css/text-orientation.md",
@@ -3607,7 +3642,7 @@
   {
     "path": "references/css/text-overflow.md",
     "source": "https://skathi.land/css/text-overflow/",
-    "sha256": "283a2f2dc39c43becca1f71ca12a218058594da6cca821bd1d94e8bafb43d876"
+    "sha256": "d1e8163f4b75e9ef756699c39bbf35cd2b3f64bb72e9104447e8ec20bf48ca15"
   },
   {
     "path": "references/css/text-rendering.md",
@@ -3632,7 +3667,7 @@
   {
     "path": "references/css/text-underline-offset.md",
     "source": "https://skathi.land/css/text-underline-offset/",
-    "sha256": "481d3d79b241c8054b1feb13a96242a2e2548bc762a40c02fc1ecfe610cbdbfc"
+    "sha256": "f26b53341d92a60398ccda932c0254f1ec2bad48103437b02685359ff19edf8e"
   },
   {
     "path": "references/css/text-underline-position.md",
@@ -3642,17 +3677,17 @@
   {
     "path": "references/css/text-wrap.md",
     "source": "https://skathi.land/css/text-wrap/",
-    "sha256": "227118b5bdeec078d4c451a68c5a691c01b6773319f2a0b309454531f0e7e70f"
+    "sha256": "47a50fdb41b54319d45813315dd0c66eb1d9a3cc16a6d92832099e10e578ac91"
   },
   {
     "path": "references/css/text-wrap-mode.md",
     "source": "https://skathi.land/css/text-wrap-mode/",
-    "sha256": "6f5f25643e491ab54ccaa7933f23e886e5857d4bab7151fc2fb05451ed4ff993"
+    "sha256": "fd52e6cad3a999150046b76bd1a0af52df4b964dd8bd089bb5d31a61e514a4ac"
   },
   {
     "path": "references/css/text-wrap-style.md",
     "source": "https://skathi.land/css/text-wrap-style/",
-    "sha256": "e35660d572fc3c88ac9bb008afb9227f0227ce5751bcde198282735ef8b8a163"
+    "sha256": "fc5343335201728dd9adb3972c316c6cfb269384e568fe6091bee25a725593c6"
   },
   {
     "path": "references/css/top.md",
@@ -3672,7 +3707,7 @@
   {
     "path": "references/css/transform-box.md",
     "source": "https://skathi.land/css/transform-box/",
-    "sha256": "c7aae6f100af177a9bf8d01c600860233454d0bdd0efaee8c51009e861a2c443"
+    "sha256": "9da774ad3ff04a54d1bb0709aefb86a2bd2486240e1bf378f85988ea2ec7a3be"
   },
   {
     "path": "references/css/transform-origin.md",
@@ -3707,7 +3742,7 @@
   {
     "path": "references/css/transition-property.md",
     "source": "https://skathi.land/css/transition-property/",
-    "sha256": "9b68ddc87754bb862f7fd537c1038446d2e36b8565339ee8130888b0a595d736"
+    "sha256": "983739f7398c47271ccd0764e8330605d019f8e10a78962cb5b503d72f914ac0"
   },
   {
     "path": "references/css/transition-timing-function.md",
@@ -3717,7 +3752,7 @@
   {
     "path": "references/css/translate.md",
     "source": "https://skathi.land/css/translate/",
-    "sha256": "d81b324279d2593d4e2cdd5dd1e8e71769cfa843933cd3aa91b4928e4fc51fb6"
+    "sha256": "70ec18c81f4db40b8ea64130ab4de9bb32fa03c888ea0a6a35c59cdc1d81b38a"
   },
   {
     "path": "references/css/unicode-bidi.md",
@@ -3742,7 +3777,7 @@
   {
     "path": "references/css/unit-em.md",
     "source": "https://skathi.land/css/unit-em/",
-    "sha256": "14981d97a6ce08224ae40d9fc8215336269e20a9c985ae2626b88b7da46a7af6"
+    "sha256": "e43a001c9345f9637aa79f6230ae4cadc869d9881a73900719fc4b8f3bec5b3f"
   },
   {
     "path": "references/css/unit-ex.md",
@@ -3757,7 +3792,7 @@
   {
     "path": "references/css/unit-lh.md",
     "source": "https://skathi.land/css/unit-lh/",
-    "sha256": "39837bae32d2e89b0cebf77612bee4e8c1b551cf6bcce1ee1514f9a9448bf8ae"
+    "sha256": "baa72e33b10b135abba4887a5c6c0b72641d29c076c16b7b76e593dc54aea198"
   },
   {
     "path": "references/css/unit-mm.md",
@@ -3797,7 +3832,7 @@
   {
     "path": "references/css/unit-rem.md",
     "source": "https://skathi.land/css/unit-rem/",
-    "sha256": "98f9f57d64c8f51528c41bb75bd3c5e2049bc98df66277b98fb2ca119376ea0f"
+    "sha256": "60721549dece626a887e4471662f89b9b4dbb9f3f90b8d4e034334343937df5b"
   },
   {
     "path": "references/css/unit-rex.md",
@@ -3807,7 +3842,7 @@
   {
     "path": "references/css/unit-rlh.md",
     "source": "https://skathi.land/css/unit-rlh/",
-    "sha256": "ab14c05a9047ae8b8c82fa86f93255ea7e911fdd0f5a47b11a8a7c64ed4b8ec0"
+    "sha256": "4e56e99b70dac89f41071e83cfc301bebe86789e58add5a2eae69b07f09073ca"
   },
   {
     "path": "references/css/unit-vb.md",
@@ -3887,17 +3922,17 @@
   {
     "path": "references/css/webkit-line-clamp.md",
     "source": "https://skathi.land/css/webkit-line-clamp/",
-    "sha256": "919a102487c3f08cf3a4a497aa66c6d281b3489886a5878ac996e7ea1baf5a1c"
+    "sha256": "f62559df521fc72d865c6f31c723e05fbeae5b177d773e9e209ba3c08249c7ca"
   },
   {
     "path": "references/css/webkit-mask.md",
     "source": "https://skathi.land/css/webkit-mask/",
-    "sha256": "c3bbc60aa1ac3a3eee8e52a0b086b988065828b1460670f8424d8ceecc05de67"
+    "sha256": "75e484abb0189281d4c97c7c0dae8fbc60611170fd3fce28e2605acce334c9b0"
   },
   {
     "path": "references/css/webkit-mask-composite.md",
     "source": "https://skathi.land/css/webkit-mask-composite/",
-    "sha256": "01e301993c87c700c2d25436608ed10e7bd7c4297ddb7213c1fd538197566534"
+    "sha256": "ba1de41a066087abbbcf7068d4ae54ffd07c74db0447db29dc3019d1fc61916f"
   },
   {
     "path": "references/css/webkit-tap-highlight-color.md",
@@ -3937,12 +3972,12 @@
   {
     "path": "references/css/white-space-collapse.md",
     "source": "https://skathi.land/css/white-space-collapse/",
-    "sha256": "631589fc1fd9bda2561c1c3e832557fe7f1acaa9c0943e158f782cd6b8567e90"
+    "sha256": "6cbbd79a1230b8a695d4cf1851ccfec8bfe474ec138c57e1e318b14fb739cbff"
   },
   {
     "path": "references/css/width.md",
     "source": "https://skathi.land/css/width/",
-    "sha256": "94cc149ad02b2b9750f490fabd1ff3cd8405bc4f92e4b86f13da8969c9ab13ba"
+    "sha256": "a26db84913a71541e60648bc5303d1eb40eb97cb6dcafdf13d59e28c34e2beb6"
   },
   {
     "path": "references/css/will-change.md",
@@ -3997,47 +4032,57 @@
   {
     "path": "references/css/zoom.md",
     "source": "https://skathi.land/css/zoom/",
-    "sha256": "fe296297fae1205f6fe3ad9ddda6e0dba702cd54014a1ebd948102c25ad3a70d"
+    "sha256": "d87cad96c01171406f10e93ce28f3cb6316689dfe800a5cf0313586ea8ab0f28"
+  },
+  {
+    "path": "references/devtools/components.md",
+    "source": "https://skathi.land/devtools/components/",
+    "sha256": "422a3ad60d4c480ead083b34aa6c0cc8436576750f931c26e9fdb8fb05cd4eb5"
   },
   {
     "path": "references/devtools/console.md",
     "source": "https://skathi.land/devtools/console/",
-    "sha256": "5fa3ea3ca8317518e4ac50aab03957bc72c8f5b32750f6065de5db44a7880375"
+    "sha256": "9eb023c3827c45c8d3d84371297c4e2b9fffeb1f8170840c2686311f00059677"
   },
   {
     "path": "references/devtools/effects.md",
     "source": "https://skathi.land/devtools/effects/",
-    "sha256": "33aceba732513ec71c5db383e13ac6e90b18fd7819ce43489e47351114202ea1"
+    "sha256": "7fa866b2b616adeeeb886aa34503bf540acb5314995539614adc3de6055caf47"
   },
   {
     "path": "references/devtools/elements.md",
     "source": "https://skathi.land/devtools/elements/",
-    "sha256": "a42aa710e67dafa36640f8e249b1faada8aae3d3e43cc4a5eb262ff2a5459556"
+    "sha256": "448965c38cdad8524b8d117c8719b099855b8e70a27956d8ad673cd89b44ebe4"
+  },
+  {
+    "path": "references/devtools/issues.md",
+    "source": "https://skathi.land/devtools/issues/",
+    "sha256": "2ecd7247247068bf129fda273d5746137738ce733051c6dcedeb9e063b6e229c"
   },
   {
     "path": "references/devtools/network-and-storage.md",
     "source": "https://skathi.land/devtools/network-and-storage/",
-    "sha256": "9c27790106ae242fa29a5666ee88bab426d9549a7771b89733bd86357bbb4fef"
+    "sha256": "3138969e06848f8f114e173f83021297172d26eabaa4fc62c57b5766f9ccd474"
   },
   {
     "path": "references/devtools/overview.md",
     "source": "https://skathi.land/devtools/overview/",
-    "sha256": "9719fe13dfd081ae3cae2d99037fa81263e268195c3d9bc7e4b88b39798ba2f1"
+    "sha256": "f41830832e6815f320fefde66cf9bf54dc07ff6a22a76749a0545a092f1b3b92"
   },
   {
     "path": "references/devtools/performance.md",
     "source": "https://skathi.land/devtools/performance/",
-    "sha256": "78cbdc59d708ef4faa667bb4c1d54bbb953291d33c7eec39139ddee4ce54bc8b"
+    "sha256": "b4d834c710a02d1cd6d61c882fa959b595c89567760fe860ae1f37c3daa4eaf1"
   },
   {
     "path": "references/devtools/release-builds.md",
     "source": "https://skathi.land/devtools/release-builds/",
-    "sha256": "08fc777a297a1f57b9a515a3be2964b8b78958f93c4407a7ab8f5e9eb22bfaa1"
+    "sha256": "63e4625fe2f56541a3d4eac5176873023b103db33d1f4f641cb11a1111ba7777"
   },
   {
     "path": "references/devtools/scripting.md",
     "source": "https://skathi.land/devtools/scripting/",
-    "sha256": "8b596a6cab5ed4b62c7b4f893e189110bf34348a83edae7b37dc5c9350058a25"
+    "sha256": "caf06308fba5b0285b812b406fe04bdd59b3367fca9602a2c4f52dfc6cdeb9f5"
   },
   {
     "path": "references/elements/canvas.md",
@@ -4047,7 +4092,7 @@
   {
     "path": "references/elements/form-controls.md",
     "source": "https://skathi.land/elements/form-controls/",
-    "sha256": "ed375c4c38f34709a2d27e9511d184c0d32c52284410333e3e8270b287a533a3"
+    "sha256": "0c524d63d6847043bd56e10ecb9b08bc97d3bd3942d716ffdb91c7670eb0bf5f"
   },
   {
     "path": "references/elements/iframe.md",
@@ -4067,12 +4112,12 @@
   {
     "path": "references/elements/lottie.md",
     "source": "https://skathi.land/elements/lottie/",
-    "sha256": "2843ad1baf1eac173fc2d91e063c3fc27cc2cd13d0a98a17a2e7dbfa3d65f439"
+    "sha256": "88ac268969134084ac11b0fa1b35099f7b293418cf5596914d35e0b354cb52da"
   },
   {
     "path": "references/elements/overview.md",
     "source": "https://skathi.land/elements/overview/",
-    "sha256": "9a82798f9780b8abfd1e863acfabcb3f8b9bd1fb39c038305ee643cfb012106d"
+    "sha256": "8fc1b83dd2dad1d19f8e66ba05fdd549ce08a172e863b0d97866577aed7215c6"
   },
   {
     "path": "references/elements/sk-context-menu.md",
@@ -4117,7 +4162,7 @@
   {
     "path": "references/elements/text-fields.md",
     "source": "https://skathi.land/elements/text-fields/",
-    "sha256": "1b3638f582687895fd516eb6c2d047d17a9c20a18f83c9be2705468ce2b329e0"
+    "sha256": "a9bc159fed3196ed7ee5ad31bd732f929367193cffc4ad08ef0bb1ea9c0efccd"
   },
   {
     "path": "references/elements/video.md",
@@ -4132,27 +4177,27 @@
   {
     "path": "references/embedding/dev-loop.md",
     "source": "https://skathi.land/embedding/dev-loop/",
-    "sha256": "d6239648ddcbfcf0aef3abe6374145035b7e23062c330335b78727ac4c4468b0"
+    "sha256": "bdad22d188f55888540ed5ac61029971e25a262f1ccb753da617561b550210fd"
   },
   {
     "path": "references/embedding/dotnet.md",
     "source": "https://skathi.land/embedding/dotnet/",
-    "sha256": "f171747a9dad7e3721f330d4d2a792c7bd0a7bd781cff4539ed7ae7d1cb69a78"
+    "sha256": "9aeb0131fd20923a16f9f04ffe2ae274ba9b5ab948a10a710ecc41841174460d"
   },
   {
     "path": "references/embedding/dotnet-javascript.md",
     "source": "https://skathi.land/embedding/dotnet-javascript/",
-    "sha256": "9a371e82d05ea4c0a4dc933a154b8de60280672a434e98a5954330250b3c882a"
+    "sha256": "7a023fb645704438cbd8c36e3a7e5db4f2cf414c2cf5b7889a5e2be5023c4968"
   },
   {
     "path": "references/embedding/features.md",
     "source": "https://skathi.land/embedding/features/",
-    "sha256": "c5599fe79e9d1628a9cffa953eb781be4852bb27cff171d989fc2eed8538feeb"
+    "sha256": "5e6071d9a92f25e8dce3f26b3cbdca9233e9d36a47fc5e675e6a973ae9d5f34f"
   },
   {
     "path": "references/embedding/first-embedder.md",
     "source": "https://skathi.land/embedding/first-embedder/",
-    "sha256": "6466ecfd4d1a1906058f72b028a74c28151d2d4f1d272df5d63c280484354344"
+    "sha256": "01dc15c696c1fcb3888acf4c888c81eb9ba6a800bb97f8102ab598829c1f92a5"
   },
   {
     "path": "references/embedding/gpu-frames.md",
@@ -4172,7 +4217,7 @@
   {
     "path": "references/embedding/native-frames.md",
     "source": "https://skathi.land/embedding/native-frames/",
-    "sha256": "1e8339a48dea85ceaf3537816edbed8d8837ff39109080ed1cf07cf3cdbbcb27"
+    "sha256": "14fb51d6485a02d3a151d2a2bd825d32e1dc2af30a13ed3941ad15218223978b"
   },
   {
     "path": "references/embedding/native-layer.md",
@@ -4217,7 +4262,7 @@
   {
     "path": "references/embedding/shipping.md",
     "source": "https://skathi.land/embedding/shipping/",
-    "sha256": "04c112481002cf5fa1280ccee51c7f03adc8ae563140eadfd4d217373c25f449"
+    "sha256": "1426bd31e4d7b119c7023e208ca8da7f689c6111a54403dbf93146c01d33a072"
   },
   {
     "path": "references/embedding/troubleshooting.md",
@@ -4232,7 +4277,7 @@
   {
     "path": "references/guides/aot.md",
     "source": "https://skathi.land/guides/aot/",
-    "sha256": "c88a4de366c92562248a360b938f540b38669dd668317e3cca02a36f2fa80bd9"
+    "sha256": "d2cc747fb9fd4f2131e1c4a9d7ce998ac1ff2c6a8785d9d42ae4fd248e50aa28"
   },
   {
     "path": "references/guides/audio-worklets.md",
@@ -4242,7 +4287,7 @@
   {
     "path": "references/guides/best-practices.md",
     "source": "https://skathi.land/guides/best-practices/",
-    "sha256": "b7e3b92060633f3b33d8704f34e09108b6134605f30b50737cae14f38896c696"
+    "sha256": "bc7d4a35f189115173ab3e3d4ce53d6195a9ea136d10d53bd941cf1f89cf79eb"
   },
   {
     "path": "references/guides/closing-and-background.md",
@@ -4257,12 +4302,17 @@
   {
     "path": "references/guides/editions.md",
     "source": "https://skathi.land/guides/editions/",
-    "sha256": "bbf990bd2e4895fdb2ae2d984c85e7bafd9f77c53e085b4e83ceda64aadf7dd6"
+    "sha256": "dea8bc3902d91858de54966dd1000054a205651149e5a367af09f4ed1c085c03"
   },
   {
     "path": "references/guides/file-drop.md",
     "source": "https://skathi.land/guides/file-drop/",
     "sha256": "0a28c092ac4c647be97637b7910927fddd4bb4e74faa92e9d6673e5cc6aaaeae"
+  },
+  {
+    "path": "references/guides/final-color.md",
+    "source": "https://skathi.land/guides/final-color/",
+    "sha256": "901845ce5c6306d81da5e9925c2dc48e9808b963629c9ccdc95122626196ec89"
   },
   {
     "path": "references/guides/gpu-shaders.md",
@@ -4272,17 +4322,17 @@
   {
     "path": "references/guides/isolates.md",
     "source": "https://skathi.land/guides/isolates/",
-    "sha256": "64195f666bdb8a190804fddc5900f8f09e19d6f2d108d5c7833addddf09df311"
+    "sha256": "877b44bb68555d52c4cbfdd79072d3e66d99141bcc0a47ebfdfe2d28156d4a70"
   },
   {
     "path": "references/guides/memory.md",
     "source": "https://skathi.land/guides/memory/",
-    "sha256": "1ca1f66c50796c9236403970380eff29bad4086d0dbf4fd675d01a77fd793333"
+    "sha256": "deb7e2467f82ae5847d3ea493cde8ba71e16a352930fa259b059199f8c0dc906"
   },
   {
     "path": "references/guides/packaging.md",
     "source": "https://skathi.land/guides/packaging/",
-    "sha256": "579c202ad17da4d7b44d0867bd46f473dc51f9513ce288425d06f45e657b4a40"
+    "sha256": "16dbaa99f44af8ec2b4f91e2d3ae2ffb743ff2e2c7e691e3044c89b66b88d2de"
   },
   {
     "path": "references/guides/pen-input.md",
@@ -4292,12 +4342,12 @@
   {
     "path": "references/guides/performance-advisories.md",
     "source": "https://skathi.land/guides/performance-advisories/",
-    "sha256": "0038ee7027fffacfb002419893cc8eda8c040c354e9969396940ad96ed30199d"
+    "sha256": "17d3d8f95794cfaf7bd1395f4a79885cb4d2093a3ebd39cb268def5a93f5a080"
   },
   {
     "path": "references/guides/pop-out-windows.md",
     "source": "https://skathi.land/guides/pop-out-windows/",
-    "sha256": "bfa1c6e05c39b85f08640a99aa0f1d9186ede129b386311177c5a8bfe1dc494b"
+    "sha256": "7c8f25cdee96a1b13f969c58398b129f031a4e7b7e9633f5b5a7961c9e5910a1"
   },
   {
     "path": "references/guides/porting.md",
@@ -4332,22 +4382,22 @@
   {
     "path": "references/guides/shader-library.md",
     "source": "https://skathi.land/guides/shader-library/",
-    "sha256": "dd02f520fa2f067c4781d9a5c69a4321d633f239c7a5c7169d0034991251de91"
+    "sha256": "3f4361a077cf3c08806acda3058ef3d9c7bdde91c87c7e33a5737f3598c10881"
   },
   {
     "path": "references/guides/simd.md",
     "source": "https://skathi.land/guides/simd/",
-    "sha256": "743b2aa890ee2cb1a1bae63d4187c1cf0882d1ce845cc8bb259b95959773ee2e"
+    "sha256": "9e59efc18951f45719431f604154ee2292bb81f1b21513aceba460a4f997cd0a"
   },
   {
     "path": "references/guides/svelte-support.md",
     "source": "https://skathi.land/guides/svelte-support/",
-    "sha256": "ac2fe93fb419a616e0d4e96f344c4dcbb9f44c95eb26858f2a8055811dece749"
+    "sha256": "4145e145b781203bb657e8b3e0b9109f221b44f0562b467b18b0a0e09f3a6d83"
   },
   {
     "path": "references/guides/testing.md",
     "source": "https://skathi.land/guides/testing/",
-    "sha256": "80066c5fc275323c9522047d2c27f2fc5cebd4940b0786065f819a2fd1e03e8b"
+    "sha256": "fa5a5be3c352d97cae37753baa7f984ba4398797faa5098b036d325683b927ae"
   },
   {
     "path": "references/guides/text-rendering.md",
@@ -4362,12 +4412,12 @@
   {
     "path": "references/guides/windows.md",
     "source": "https://skathi.land/guides/windows/",
-    "sha256": "3fbda58952d553dc8523f41751d858d5c902ad0be1ec5bc88165d6dd63f2c49e"
+    "sha256": "a90dcffd1cb7187a5d9251343ff2319b6bda14a80a2d7f0f58af24dfa131e4cf"
   },
   {
     "path": "references/guides/workers.md",
     "source": "https://skathi.land/guides/workers/",
-    "sha256": "3de5e86f49bc9b172b9010f9cb2b87fb64840a00169f489dbbb994b16e5951d3"
+    "sha256": "cf34a8709e02ad7c80eecd7c1d21ad798e46283c33f11cf7cbc03cb6360e685e"
   },
   {
     "path": "references/introduction.md",
@@ -4377,12 +4427,12 @@
   {
     "path": "references/quick-start.md",
     "source": "https://skathi.land/quick-start/",
-    "sha256": "379bbfed59f7e95e296df347968f413489a7f42909890b48efeab46942a1196a"
+    "sha256": "bb4a234ded0fc9656896473a8b6f85915f1be7f79e2ee180d59844addee0d402"
   },
   {
     "path": "references/shaders.md",
     "source": "https://skathi.land/shaders/",
-    "sha256": "5103e57bc32274b130dc6e99f4e2a3f1dcb2596a70b5aaa7c818aa7000baf98a"
+    "sha256": "51d95063f3c75c28f256fa0bf982aadbd2fd7e7e0a0dcde7ffaf391fb7e273b2"
   },
   {
     "path": "references/shaders/aces-fitted.md",
@@ -4617,7 +4667,7 @@
   {
     "path": "references/shaders/color-ramp.md",
     "source": "https://skathi.land/shaders/color-ramp/",
-    "sha256": "0683ce4d000fc58feeff23b2d4fb969d69daa6218d69ee2251b3f6377cb6102d"
+    "sha256": "71bcb37f58e3d9b987259e992f7f028949a1556c02649bf66232fcb3d63147f3"
   },
   {
     "path": "references/shaders/color-rotate.md",
@@ -5092,7 +5142,7 @@
   {
     "path": "references/shaders/pressed.md",
     "source": "https://skathi.land/shaders/pressed/",
-    "sha256": "c5f9bd2a0452b2e13bb2efcfa3a9ad3a608b2cb45bd3a42d189ffd5db263a656"
+    "sha256": "d3834744fe5cf3e3ff07ca772f1a4fa93ad40a4584ade140d8251ae5d9345366"
   },
   {
     "path": "references/shaders/progress.md",
@@ -5357,12 +5407,12 @@
   {
     "path": "references/shaders/since-press.md",
     "source": "https://skathi.land/shaders/since-press/",
-    "sha256": "d24d5e21293edd88e4ce1bd5a21a2b50d0aa168b811eb81aad97fa588307256f"
+    "sha256": "d4d4475fcc9c645bbc512c973b778b8503b7c71b27575ad586ef08e2ea061c75"
   },
   {
     "path": "references/shaders/since-release.md",
     "source": "https://skathi.land/shaders/since-release/",
-    "sha256": "f237118b97c0b5f83df59b23acece755f55e18f96264627a1f63d8f9d91673c8"
+    "sha256": "1480520dc2b292d570288a680668262625fa51ff78d9a60ceba0c5b844237920"
   },
   {
     "path": "references/shaders/sk-animated.md",
@@ -5442,7 +5492,7 @@
   {
     "path": "references/shaders/sk-colors.md",
     "source": "https://skathi.land/shaders/sk-colors/",
-    "sha256": "e59c3266fe8a2dfb5d31f041854445fa2f6d44f0ebf4881fafe8faa1f8daceb1"
+    "sha256": "b9e4f9947dc52770776d7bf9b5818c28bf17429ea0469507a332fb6a8bb64f77"
   },
   {
     "path": "references/shaders/sk-content.md",
@@ -5747,7 +5797,7 @@
   {
     "path": "references/shaders/sk-press.md",
     "source": "https://skathi.land/shaders/sk-press/",
-    "sha256": "cfcd19b7887361fa242bd907ba2cb98c91fe5ec6404745ee176a3708725621bc"
+    "sha256": "c568a3a2b5e1f3cb82d5644183e01d983323c1adde66842832f102e0acb6c4ba"
   },
   {
     "path": "references/shaders/sk-quad-sdf.md",
@@ -5767,7 +5817,7 @@
   {
     "path": "references/shaders/sk-release.md",
     "source": "https://skathi.land/shaders/sk-release/",
-    "sha256": "6fcce3338e7192a000fc2c9b46640c897c535023e85d5b0df1aae42c704e6fbc"
+    "sha256": "5116c7ea0d9cbe36142baedfa7821de443739dd969f8dd80b231fb3730549ec9"
   },
   {
     "path": "references/shaders/sk-rotate.md",
@@ -5922,7 +5972,7 @@
   {
     "path": "references/sk-check.md",
     "source": "https://skathi.land/sk-check/",
-    "sha256": "d866b90689d10688dd42bb01ca0eeb497abf8f25f817d3c27fca5fb65fed8596"
+    "sha256": "4b1c39d1f9f8c06610b9348ac5c54a75075369c8473d6d5db20c0ea2cce3610a"
   },
   {
     "path": "references/sk-check/sk0001.md",
@@ -5958,6 +6008,11 @@
     "path": "references/sk-check/sk0007.md",
     "source": "https://skathi.land/sk-check/sk0007/",
     "sha256": "a6be31c719c687e38c13c2ecd72824179ab28f0c1b755bc0cb10b3bb28c59631"
+  },
+  {
+    "path": "references/sk-check/sk0008.md",
+    "source": "https://skathi.land/sk-check/sk0008/",
+    "sha256": "d686d7a8e50cc3d8c3ce242031715b35d880c4a2f4ad7463451080b472119b18"
   },
   {
     "path": "references/sk-check/sk1001.md",
@@ -6087,12 +6142,12 @@
   {
     "path": "references/sk-check/sk4003.md",
     "source": "https://skathi.land/sk-check/sk4003/",
-    "sha256": "252ddaff420048a2615a68af0e73105c475c153e31e8cf48b6d6253b836462e2"
+    "sha256": "92e4f4c078ce1ee10d77d1793a9348b1fd69a67621507315863a8485c903f551"
   },
   {
     "path": "references/sk-check/sk4004.md",
     "source": "https://skathi.land/sk-check/sk4004/",
-    "sha256": "500bac637e56a94058dd058f027f449d2e80aa24e8fd726ec27efb18a358020e"
+    "sha256": "cb950af7efa8f88ca217f990b3150011f26d565982c74c6c3b0272e3e62340f2"
   },
   {
     "path": "references/sk-check/sk4005.md",
@@ -6103,11 +6158,6 @@
     "path": "references/sk-check/sk4006.md",
     "source": "https://skathi.land/sk-check/sk4006/",
     "sha256": "e6045a33feeb09b56342decc7d92428bd0419b97b4c176dbae91340bc9b4673b"
-  },
-  {
-    "path": "references/sk-check/sk4007.md",
-    "source": "https://skathi.land/sk-check/sk4007/",
-    "sha256": "63831df354675094eb91acbc5a61f06ffd515a9f348586d66a54f51f515acef0"
   },
   {
     "path": "references/sk-check/sk4008.md",
@@ -6202,7 +6252,7 @@
   {
     "path": "references/sk-check/sk6005.md",
     "source": "https://skathi.land/sk-check/sk6005/",
-    "sha256": "a217444cb471992a123622b4b5ef112eb31e43839c2a4301c3e4a4ee4e4cb1fc"
+    "sha256": "fc912cff0246a0e40cb7cd14d5a79ce2ed93be09c1997e2f661870ba887bc843"
   },
   {
     "path": "references/sk-check/sk6008.md",
@@ -6212,7 +6262,7 @@
   {
     "path": "references/sk-check/sk6009.md",
     "source": "https://skathi.land/sk-check/sk6009/",
-    "sha256": "45e5ca707872ff8cdd7ab57b1a281fe815cd85ae712feaeac5b4b204a589107a"
+    "sha256": "ef08f29ee982f1c60ee03336db3029f1d3c382893dcc5df91d4d7de54a2ae479"
   },
   {
     "path": "references/sk-check/sk6010.md",
@@ -6238,6 +6288,16 @@
     "path": "references/sk-check/sk6014.md",
     "source": "https://skathi.land/sk-check/sk6014/",
     "sha256": "c95a2bdade636a446b5feb161a1b58c4d0475d168df81f6e7535690e1fc6267a"
+  },
+  {
+    "path": "references/sk-check/sk6015.md",
+    "source": "https://skathi.land/sk-check/sk6015/",
+    "sha256": "5454fa75a027dfb237587c426e2950eb1e87d61f18e5bbb9d30bf7bce9ea9d97"
+  },
+  {
+    "path": "references/sk-check/sk6016.md",
+    "source": "https://skathi.land/sk-check/sk6016/",
+    "sha256": "751f9e0a60fc0bfdd7919fa2f737cf3eb15af1d96f16b4847ec1431ad01c03b5"
   },
   {
     "path": "references/sk-check/sk7001.md",
@@ -6297,12 +6357,12 @@
   {
     "path": "references/sk-config.md",
     "source": "https://skathi.land/sk-config/",
-    "sha256": "64fbea7c7aa05f94ca4bd389b99a26789c02a8f03573e50c5043b08a7f999f25"
+    "sha256": "5e44939d65377aeea6dd1eaa618d9ed4991a09ba2c30c61c178f2c7216f302d4"
   },
   {
     "path": "references/std.md",
     "source": "https://skathi.land/std/",
-    "sha256": "70fd5f15fe1f6b41c1e04389eedb09b733cb32331df294908801acc1db235825"
+    "sha256": "f2c90116d14ff4af22ae74f6dfd8718ae0a34a0a910b7aefc001cedb4ed414ac"
   },
   {
     "path": "references/std/angle.md",
@@ -6562,7 +6622,7 @@
   {
     "path": "references/std/certificate-pins.md",
     "source": "https://skathi.land/std/certificate-pins/",
-    "sha256": "2a0390ed07197adbb2ce0ddc5550f2a382cdccbe29079cde666967a70f6e3b34"
+    "sha256": "caf47c0e20865ee2b6efaced55eab14246d95b32bd5acf53655149ac3248ae87"
   },
   {
     "path": "references/std/connection-type.md",
@@ -6572,7 +6632,7 @@
   {
     "path": "references/std/cpu.md",
     "source": "https://skathi.land/std/cpu/",
-    "sha256": "b45aa5f9d25dbe7eeeb7d90577096d7fcb8a2853eb9b310e9ef4659394c404c8"
+    "sha256": "7b52da7d13239938bff013170d84c28474a1a7300167b99901f7b68cdafa4b07"
   },
   {
     "path": "references/std/crc32.md",
@@ -6872,7 +6932,7 @@
   {
     "path": "references/std/image.md",
     "source": "https://skathi.land/std/image/",
-    "sha256": "473a11c7853f4a3d69f54bf27c3b8dca76618483eda8f694c810a81ef86968d8"
+    "sha256": "79bad5cf8a3295b3d9ccafefbb51c2ac268381159da516b8c6fed9e5b09f6f73"
   },
   {
     "path": "references/std/image-decoder.md",
@@ -6892,7 +6952,7 @@
   {
     "path": "references/std/instruction-sets.md",
     "source": "https://skathi.land/std/instruction-sets/",
-    "sha256": "f421025df65f679418d559c4afc971de1d830cdc95d4131faf925b6be8ac6dff"
+    "sha256": "46ae83b05476f9d014e9cf718b2b71ee08f90604d85a6ee21d0f8f5fd870ca3c"
   },
   {
     "path": "references/std/integer-types.md",
@@ -7060,6 +7120,11 @@
     "sha256": "726165e1f27229e199d31419afcac3291c61f40f5b801edff05cf43918cc6d97"
   },
   {
+    "path": "references/std/power.md",
+    "source": "https://skathi.land/std/power/",
+    "sha256": "5603f42a714abad1f148e2049729d278acbed580c5b9ba627f087f78a8b8d97f"
+  },
+  {
     "path": "references/std/process.md",
     "source": "https://skathi.land/std/process/",
     "sha256": "15bf1a0989539f969388cca0441fa246f4999b0e7eb7312f3fe8f257aad9eb52"
@@ -7102,7 +7167,7 @@
   {
     "path": "references/std/runtime.md",
     "source": "https://skathi.land/std/runtime/",
-    "sha256": "2a727eef8469e807cede62be8b862e0417114a24373495415f5dced80b15f70e"
+    "sha256": "010374103f9feece43eedbb5e4cedfcd05201072b033dfc349caead9513022f4"
   },
   {
     "path": "references/std/runtime-is-aot.md",
@@ -7172,32 +7237,32 @@
   {
     "path": "references/std/simd.md",
     "source": "https://skathi.land/std/simd/",
-    "sha256": "040850b34ff0797be1fea2e59a1fa436dfd59042b4429497a86dc7abc133ca6b"
+    "sha256": "6ade45a9c38867010b425382c2b7b2f72f294291aeae18b345af030f84788f8e"
   },
   {
     "path": "references/std/simd-buffers.md",
     "source": "https://skathi.land/std/simd-buffers/",
-    "sha256": "651d0016c338077cff905ea5d566e64983c329be4231ef6ee12ebdb74f53e11a"
+    "sha256": "162fbd44f300775dfa8a0e42fbbef783dc8a02dc597e1a4b47ef0f78c9221ec1"
   },
   {
     "path": "references/std/simd-kernel-f32.md",
     "source": "https://skathi.land/std/simd-kernel-f32/",
-    "sha256": "f61c8370c0e6d76ee31f8ebd6dbb468cb15b54035fa79b2a1d9fc29c267433b9"
+    "sha256": "8e17e4a505e0cd9098bb8d3320187643f4b02a3430c07d12a2a893a997830333"
   },
   {
     "path": "references/std/simd-kernel-f64.md",
     "source": "https://skathi.land/std/simd-kernel-f64/",
-    "sha256": "07eb8b97d653fc1d0ef7aa870f847b5de46f8a3f2838c9c3f353f877a2f00ee5"
+    "sha256": "883da5cb4c2cc8b01630bab9349f2de194ea25380f18c5e7976e7b769f86fe8a"
   },
   {
     "path": "references/std/simd-kernel-i32.md",
     "source": "https://skathi.land/std/simd-kernel-i32/",
-    "sha256": "81e4f01f4366f9d8864bcc4185b9d87c82f5ea7f274e66f90c4bcf6e33f2fdbb"
+    "sha256": "a567c5861a5c19b7634314cfe5f1a063bf5193842412c343e9b6523809b32e8d"
   },
   {
     "path": "references/std/simd-reductions.md",
     "source": "https://skathi.land/std/simd-reductions/",
-    "sha256": "95f08c2a3f851cb3228810390e84f021f2912c69dcc627a8b5852daa07a95a0f"
+    "sha256": "ce6e4c10ea8c7a9575437995f6a4ae67c670d99bcaf69c677f6bbb95459e0976"
   },
   {
     "path": "references/std/sleep.md",
@@ -7213,6 +7278,41 @@
     "path": "references/std/socket-error.md",
     "source": "https://skathi.land/std/socket-error/",
     "sha256": "99d716577c50e8337737655a8cf5f8bc4cf6725f5501290c5b07c89d77ddf079"
+  },
+  {
+    "path": "references/std/sqlite.md",
+    "source": "https://skathi.land/std/sqlite/",
+    "sha256": "de633ca1e966809c31570fc53ebbb003aee63e3d5c773e0f03487bfbc9eba3bf"
+  },
+  {
+    "path": "references/std/sqlite-database.md",
+    "source": "https://skathi.land/std/sqlite-database/",
+    "sha256": "eaee558adb60b02c08ffc37535107f869dace17dc745be26fb21449295bf0c94"
+  },
+  {
+    "path": "references/std/sqlite-errors.md",
+    "source": "https://skathi.land/std/sqlite-errors/",
+    "sha256": "808d6842c5b98f80f0540253be295772e4fbe16e6c45561b443f8153a1c1ea4e"
+  },
+  {
+    "path": "references/std/sqlite-functions.md",
+    "source": "https://skathi.land/std/sqlite-functions/",
+    "sha256": "c7b6b655bd7881556cb79266fcd2e27947cc879e9080ab192eea13465b394d4c"
+  },
+  {
+    "path": "references/std/sqlite-sql.md",
+    "source": "https://skathi.land/std/sqlite-sql/",
+    "sha256": "91b522ebc1972d17d9a664d06635f10b7a5942eae69364d9640cbdf11016959d"
+  },
+  {
+    "path": "references/std/sqlite-statement.md",
+    "source": "https://skathi.land/std/sqlite-statement/",
+    "sha256": "4ef1e020fabdb123168686de12ffb805cec00d0c016dbb5c76917f03b94b3c02"
+  },
+  {
+    "path": "references/std/sqlite-transaction.md",
+    "source": "https://skathi.land/std/sqlite-transaction/",
+    "sha256": "e255750eb8927e8569803ec30c542de2845e4928eaf66d418b523434ccd5afcb"
   },
   {
     "path": "references/std/stopwatch.md",
@@ -7362,7 +7462,7 @@
   {
     "path": "references/web-platform.md",
     "source": "https://skathi.land/web-platform/",
-    "sha256": "f27843843396110c4a15b5295d75ed2a5090abdfa2ff8d669cf216bee787a03c"
+    "sha256": "597079d02d34d240dc7e8c353bfd48a25d86af80df8787b4b66f93070f92773b"
   },
   {
     "path": "references/web-platform/a-download.md",
@@ -7463,6 +7563,11 @@
     "path": "references/web-platform/crypto-get-random-values.md",
     "source": "https://skathi.land/web-platform/crypto-get-random-values/",
     "sha256": "82dd2d60f85420154ec9f673386d784acf95f6ca7e370cc100272171abc3da5b"
+  },
+  {
+    "path": "references/web-platform/crypto-key.md",
+    "source": "https://skathi.land/web-platform/crypto-key/",
+    "sha256": "5a31246c0ea03cd484d5fa5c1e71bf38043e0041e523f84c08c43e0ab80ad551"
   },
   {
     "path": "references/web-platform/crypto-random-uuid.md",
@@ -7882,7 +7987,7 @@
   {
     "path": "references/web-platform/navigator-wake-lock.md",
     "source": "https://skathi.land/web-platform/navigator-wake-lock/",
-    "sha256": "85816a561c93e17a2349722cbdbc494f99d7efbb55be67ba34a60ce0c78eb1b6"
+    "sha256": "f9fa520525c3817c0f2b18463811df2680d7dfb83e48d6e4fc57ec5ae3bffe5f"
   },
   {
     "path": "references/web-platform/navigator-window-controls-overlay.md",
@@ -8122,7 +8227,7 @@
   {
     "path": "references/web-platform/subtle-crypto.md",
     "source": "https://skathi.land/web-platform/subtle-crypto/",
-    "sha256": "43e4c49e324cdf42759faa337a2e9f72782807b64ab810eecbc4b7c94f2c96d7"
+    "sha256": "c11bd1f60e059b7a48a7222af82f03758263eef260123cf473ab2706e05f1c21"
   },
   {
     "path": "references/web-platform/text-decoder.md",
@@ -8287,7 +8392,7 @@
   {
     "path": "references/window-api.md",
     "source": "https://skathi.land/window-api/",
-    "sha256": "28a0e07083494c27542243ac254bd156396785af447455d896fb61bc739dd3bc"
+    "sha256": "9cff06e9ffc0db824bd91f1f4a887d5e60a7b0f11e728db07c010d8a3f855dcc"
   },
   {
     "path": "references/window-api/always-on-top.md",
@@ -8307,7 +8412,7 @@
   {
     "path": "references/window-api/app-window.md",
     "source": "https://skathi.land/window-api/app-window/",
-    "sha256": "cb4b497f5912ad4996c068cb543c351d8f1aed6046454c3f4e5fb4e2d9005f53"
+    "sha256": "b4df7fa6e249b395aec60b26353c2a5e82dc893f997045706f9b6cbb878e372e"
   },
   {
     "path": "references/window-api/backdrop.md",
@@ -8637,7 +8742,7 @@
   {
     "path": "references/window-api/event-movestart.md",
     "source": "https://skathi.land/window-api/event-movestart/",
-    "sha256": "ae194dc69f2644a699f72a584cd57a5b37d717c30bafd5c45066209b4cbde5d7"
+    "sha256": "b6e9218a170d5d0e4db5679140bb18c59def17bcffd32965ef4afb47e9f5a6e1"
   },
   {
     "path": "references/window-api/event-pagehide.md",
@@ -8717,7 +8822,7 @@
   {
     "path": "references/window-api/hdr-output.md",
     "source": "https://skathi.land/window-api/hdr-output/",
-    "sha256": "53853aa526b6523010988e8148dffe36c6aaf5b7dce58b2e27a0b8b0ba3e272d"
+    "sha256": "ef5e60e5b73e744598431ee907eb67a4ee652765f7d255c253f34e5c28783d8b"
   },
   {
     "path": "references/window-api/hide.md",
@@ -8802,7 +8907,7 @@
   {
     "path": "references/window-api/pinch-resize.md",
     "source": "https://skathi.land/window-api/pinch-resize/",
-    "sha256": "7ccd30882d5b1038e9aeb71d39ac531337c35101b87da9197693e86f463564b7"
+    "sha256": "da57af5a7bd6986bf8a3bcb686a4e318e3d3cc6f766fc0e3ddfe36cb477c73ed"
   },
   {
     "path": "references/window-api/request-fullscreen.md",
@@ -8863,6 +8968,11 @@
     "path": "references/window-api/set-content-bounds.md",
     "source": "https://skathi.land/window-api/set-content-bounds/",
     "sha256": "6282c631c85f387a4615969f574d5f228fa8f301d7be4536fbd1a9847392edc9"
+  },
+  {
+    "path": "references/window-api/set-final-color-params.md",
+    "source": "https://skathi.land/window-api/set-final-color-params/",
+    "sha256": "611eaee2a46c692e11b3fac855467ee1bbd62c9b63286c641f3e0e68c7007f14"
   },
   {
     "path": "references/window-api/set-fullscreen.md",
@@ -8957,7 +9067,7 @@
   {
     "path": "references/window-api/sk-window-creation-time-props.md",
     "source": "https://skathi.land/window-api/sk-window-creation-time-props/",
-    "sha256": "4920a4199315679c7e39885c34846907a29515ef2810ba8b576f443d02e87000"
+    "sha256": "bf8d1410e70c54c4ceaab0f20dbc2285b99c1c61e32b5fc371f13eb6a733f394"
   },
   {
     "path": "references/window-api/sk-window-el.md",
@@ -8985,6 +9095,16 @@
     "sha256": "cc97006bfa20546145bd83cb111fe37122b76cdbdb7b07ecb72a748ebeab39b4"
   },
   {
+    "path": "references/window-api/sk-window-event-maximize.md",
+    "source": "https://skathi.land/window-api/sk-window-event-maximize/",
+    "sha256": "bccb0615da170aabfb7d45f54eadb859c95e19c0899eff88f5d80148ec6505ed"
+  },
+  {
+    "path": "references/window-api/sk-window-event-minimize.md",
+    "source": "https://skathi.land/window-api/sk-window-event-minimize/",
+    "sha256": "2f806e9be2a753b3b140fbae0f07a185162299c81cb52b016ef5fc52b27e4d97"
+  },
+  {
     "path": "references/window-api/sk-window-event-move.md",
     "source": "https://skathi.land/window-api/sk-window-event-move/",
     "sha256": "60aa87518d8851169d65599330baa5463c2878018e18663cd765bcc50e2c9fbb"
@@ -9000,9 +9120,19 @@
     "sha256": "f92a514f7a0154f97ac6abb38fe51728ed8c5d9a95275c081a2ce23eb2c6a1e1"
   },
   {
+    "path": "references/window-api/sk-window-event-restore.md",
+    "source": "https://skathi.land/window-api/sk-window-event-restore/",
+    "sha256": "a7ed148fed6bd9e533151da12a8bfb8bfe0a27f36e234223e4586f9bd66a0b54"
+  },
+  {
     "path": "references/window-api/sk-window-event-show.md",
     "source": "https://skathi.land/window-api/sk-window-event-show/",
     "sha256": "871b0c91cb02549530c7d9e9a6efe11eee36b7fd6b84993da78df6d5d879978e"
+  },
+  {
+    "path": "references/window-api/sk-window-event-unmaximize.md",
+    "source": "https://skathi.land/window-api/sk-window-event-unmaximize/",
+    "sha256": "de472f7779d94f94dcf870e771fe945f2358bcb0773f0a010fe013e8ba7deeed"
   },
   {
     "path": "references/window-api/sk-window-focus.md",
@@ -9055,6 +9185,16 @@
     "sha256": "7e9b6df48c5c179bfd0d0523ba898e1db65ba39f6741bbdfc0871d51c7117b35"
   },
   {
+    "path": "references/window-api/sk-window-maximize.md",
+    "source": "https://skathi.land/window-api/sk-window-maximize/",
+    "sha256": "76d63661e5585e892c322345c52d94fbd42b6370dd482f39fc6420d25e0f49d6"
+  },
+  {
+    "path": "references/window-api/sk-window-maximized.md",
+    "source": "https://skathi.land/window-api/sk-window-maximized/",
+    "sha256": "cb183d536f99323ce2c1244c3686c201c328117d9af52b1624454b8f00764850"
+  },
+  {
     "path": "references/window-api/sk-window-min-height.md",
     "source": "https://skathi.land/window-api/sk-window-min-height/",
     "sha256": "e0124f7bbd9faf4dae911dc4c2a92b6acfcc743705177c275247344756302f60"
@@ -9063,6 +9203,16 @@
     "path": "references/window-api/sk-window-min-width.md",
     "source": "https://skathi.land/window-api/sk-window-min-width/",
     "sha256": "ad9336d098d162b5f3e43f1c540f45e8855f2dc3e5a10674a2c3973565ea1b88"
+  },
+  {
+    "path": "references/window-api/sk-window-minimize.md",
+    "source": "https://skathi.land/window-api/sk-window-minimize/",
+    "sha256": "57d72e2d5720be00a787f57b762fdf79a5343218feda1f054fa10c03b2176bd4"
+  },
+  {
+    "path": "references/window-api/sk-window-minimized.md",
+    "source": "https://skathi.land/window-api/sk-window-minimized/",
+    "sha256": "0d4cbe6a62a055976fe15282db9e8b583767e6c9c0e63e5ae48601f55429d588"
   },
   {
     "path": "references/window-api/sk-window-monitor.md",
@@ -9078,6 +9228,11 @@
     "path": "references/window-api/sk-window-resizable.md",
     "source": "https://skathi.land/window-api/sk-window-resizable/",
     "sha256": "8db83c43dfab8d32c1b6d98babc2ef7d4412e5c6fb51f59ab9e4b47cfed7449c"
+  },
+  {
+    "path": "references/window-api/sk-window-restore.md",
+    "source": "https://skathi.land/window-api/sk-window-restore/",
+    "sha256": "9e362b9b1abfad34a6f4510a57b7e6607c681dc16007603b2d7f7a47419911e1"
   },
   {
     "path": "references/window-api/sk-window-scale.md",
@@ -9105,9 +9260,19 @@
     "sha256": "88e80b4a18fd033b9efcd56fde9f4d8f1ddc44bfea125edb6b9819c730ea18fc"
   },
   {
+    "path": "references/window-api/sk-window-toggle-maximize.md",
+    "source": "https://skathi.land/window-api/sk-window-toggle-maximize/",
+    "sha256": "0e2d2142a64b2b32c8588b76ceab9c29327e1350013e059b1e2647a44b05d23e"
+  },
+  {
     "path": "references/window-api/sk-window-traffic-light-position.md",
     "source": "https://skathi.land/window-api/sk-window-traffic-light-position/",
     "sha256": "15c3753c47709ec65693b873ce201a2440249bc29f75f2f3ae0d1d08380c991d"
+  },
+  {
+    "path": "references/window-api/sk-window-unmaximize.md",
+    "source": "https://skathi.land/window-api/sk-window-unmaximize/",
+    "sha256": "bc73ad5ffce9112b649268541964202f5d38e837b11c59c58a78d627832aae9d"
   },
   {
     "path": "references/window-api/sk-window-visible.md",

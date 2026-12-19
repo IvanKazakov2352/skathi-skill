@@ -32,7 +32,7 @@ Source: https://skathi.land/css/media-pointer/
 - On macOS the pointer is always fine and hovers: `pointer`, `any-pointer`, `hover` and `any-hover` match `fine` and `hover`, never `coarse` or `none`. Macs have no touch screens, and a touch display's driver gives macOS mouse input.
 - A pen digitizer counts as neither: a pen tablet alone does not make `coarse` match.
 - The answer follows devices plugged in or removed and, on Windows, docking and slate-mode changes; `matchMedia` listeners hear about it.
-- An unknown value drops the whole `@media` block with an advisory.
+- An unknown value makes that query fail with an advisory.
 
 ## Related
 

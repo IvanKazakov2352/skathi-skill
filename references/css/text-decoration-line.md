@@ -5,8 +5,8 @@
 Source: https://skathi.land/css/text-decoration-line/
 
 - Kind: Property (Typography and text)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-line
 
 ## Values
@@ -16,7 +16,8 @@ Source: https://skathi.land/css/text-decoration-line/
 | `underline` | Supported | 0.2.0 |  |
 | `line-through` | Supported | 0.2.0 |  |
 | `none` | Supported | 0.2.0 | Undoes an earlier decoration. |
-| `overline` | Not planned | 0.2.0 |  |
+| `overline` | Supported | 0.2.0 |  |
+| `underline overline` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -37,10 +38,6 @@ Source: https://skathi.land/css/text-decoration-line/
 
 - `underline line-through` draws both lines.
 - `none` cancels both lines, and a color, style or thickness declared later does not bring them back.
-
-## Limitations
-
-- Underline and line-through are drawn; overline is not.
 
 ## Related
 

@@ -12,19 +12,22 @@ Source: https://skathi.land/css/grid-template-rows/
 ## Behavior
 
 - Lengths, `%`, `fr`, `auto`, `min-content`, `max-content`, `minmax()` and `repeat()` including `auto-fill` / `auto-fit` are supported.
-- `none` cannot undo an earlier track list.
+- For grid lanes, `auto-fill` and `auto-fit` can repeat intrinsic tracks. Give each track outside the repetition a fixed minimum or maximum.
+- Track fit-content() is not supported.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
+| `none` | Supported | 0.2.0 | Clears the explicit tracks. |
+| `repeat(auto-fill, max-content)` | Supported | 0.14.0 | An intrinsic size can set the number of repeated lanes. |
 | `fit-content()` | Not planned | 0.2.0 |  |
 | `named lines` | Partial | 0.2.0 | Track sizes are applied. The line names are ignored, so place items by line number. |
 | `subgrid` | Not planned | 0.2.0 |  |
 | `masonry` | Not planned | 0.2.0 |  |
 | `1fr 1fr` | Supported | 0.2.0 |  |
 | `repeat(3, 10px)` | Supported | 0.2.0 |  |
-| `none` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `fit-content(2em)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 
@@ -41,10 +44,6 @@ Source: https://skathi.land/css/grid-template-rows/
   overflow-y: auto;
 }
 ```
-
-## Limitations
-
-- `none` cannot undo an earlier track list.
 
 ## Related
 

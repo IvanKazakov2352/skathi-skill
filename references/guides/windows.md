@@ -11,7 +11,7 @@ Every Skathi app has one main window, and `appWindow` is how your code talks to 
 
 A Skathi app has one JavaScript realm, one Vue or Svelte app and one element tree. The main window paints that tree. Pop-out windows (`<SkWindow>`) paint parts of the same tree, so they share state with the main window without messaging.
 
-[`appWindow`](../window-api/app-window.md) always addresses the main window, even when the code runs from an event handler inside a pop-out. The same is true of the web globals: `innerWidth`, `screenX`, `devicePixelRatio`, `screen`, `matchMedia()` and `document.title` all describe the main window.
+[`appWindow`](../window-api/app-window.md) addresses the main window even in a pop-out's event handler, unless you pass a pop-out id to [`setFinalColorParams()`](../window-api/set-final-color-params.md). The web globals `innerWidth`, `screenX`, `devicePixelRatio`, `screen`, `matchMedia()` and `document.title` all describe the main window.
 
 ```ts
 import { getCurrentWindow } from "@skathi-native/runtime";
@@ -469,6 +469,8 @@ While the window draws HDR, the page's own colors can go above SDR white:
 - [`dynamic-range-limit`](../css/dynamic-range-limit.md) bounds an element and what is in it: `standard` holds it at SDR white, `constrained` at twice that, and `no-limit`, the initial value, lets it reach what the display has.
 - The display's current headroom bounds the whole window, so nothing is brighter than the system allows at that moment.
 - A bright color does not switch the window by itself. Without `hdrOutput` or a half-float surface it paints as SDR white.
+
+To adjust the finished frame in SDR or HDR, use [`finalColor`](final-color.md). Its `ctx.hdr` reports the mode the window is drawing in.
 
 > **Note:** On Linux a window draws SDR, and `hdrOutput` changes nothing there.
 

@@ -54,7 +54,7 @@ The dropdown is laid out below `.menu`, outside its box, but as a DOM child it k
 
 ## Limitations
 
-- Not supported inside `:not()`, `:is()`, `:where()` or `:has()`.
+- User-action states inside `:has()` are unsupported.
 
 ## Related
 

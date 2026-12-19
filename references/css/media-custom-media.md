@@ -12,4 +12,4 @@ Source: https://skathi.land/css/media-custom-media/
 
 ## Edge cases
 
-- A query that uses a custom media name, such as `@media (--narrow)`, drops its whole block with an advisory.
+- A query that uses a custom media name, such as `@media (--narrow)`, is unknown and produces an advisory.

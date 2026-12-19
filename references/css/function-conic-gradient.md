@@ -12,6 +12,7 @@ Source: https://skathi.land/css/function-conic-gradient/
 ## Behavior
 
 - Color hints and two-position color stops are supported.
+- Choose `in srgb`, `srgb-linear`, `lab`, `oklab`, `lch`, `oklch`, `hsl` or `hwb`. Polar spaces take `shorter hue`, `longer hue`, `increasing hue` or `decreasing hue`.
 
 ## Examples
 
@@ -46,10 +47,6 @@ defineProps<{ percent: number }>();
   background: conic-gradient(from 90deg, red, yellow, lime, cyan, blue, magenta, red);
 }
 ```
-
-## Limitations
-
-- An `in <colorspace>` interpolation is not supported.
 
 ## Related
 

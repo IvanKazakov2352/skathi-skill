@@ -1,16 +1,16 @@
 # border-inline-end-style
 
-> The app stylesheet does not apply this property.
+> The app stylesheet applies this property.
 
 Source: https://skathi.land/css/border-inline-end-style/
 
 - Kind: Property (Additional properties)
-- Status in Skathi: Unsupported
-- Platforms: Windows: unsupported, macOS: unsupported, Linux: unsupported
+- Status in Skathi: Supported
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-end-style
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `solid` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `solid` | Supported |  |  |

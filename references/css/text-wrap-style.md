@@ -5,15 +5,17 @@
 Source: https://skathi.land/css/text-wrap-style/
 
 - Kind: Property (Typography and text)
-- Status in Skathi: Not planned
-- Platforms: Windows: not planned, macOS: not planned, Linux: not planned
+- Status in Skathi: Partial since 0.2.0
+- Platforms: Windows: partial, macOS: partial, Linux: partial
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap-style
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `balance` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `balance` | Supported | 0.2.0 | Balances up to six lines. Longer blocks wrap normally. |
+| `pretty` | Partial | 0.2.0 | Uses normal wrapping. |
+| `auto` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -30,10 +32,6 @@ Source: https://skathi.land/css/text-wrap-style/
 ## Edge cases
 
 - `text-wrap-style: balance` logs an advisory and is not applied; `CSS.supports("text-wrap-style", "balance")` returns `false`.
-
-## Instead
-
-Use `white-space: nowrap` for no wrapping.
 
 ## Related
 

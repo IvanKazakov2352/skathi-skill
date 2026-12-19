@@ -7,42 +7,53 @@ Source: https://skathi.land/devtools/network-and-storage/
 
 ## Network
 
-The **Network** tab lists every `fetch`, `XMLHttpRequest` and `WebSocket` the app made since it started, with method, URL, protocol, connection, status and time. The header sums it up: how many requests were recorded, their average time, and how many HTTP/2 connections carried them and how often one was reused.
+A list never loads. Open **Network** (Ctrl+3) and choose **Fetch/XHR**. If the request is missing, check which source you selected in [Console](console.md). **All sources** includes requests from the app, its workers and its isolates.
+
+Use **Ctrl+F** to find part of a URL. The filters also let you narrow the list to **Images**, **WS** for WebSockets, or **Errors**. Sort by status to group failed requests, or by time to find the slowest. The waterfall shows which requests overlapped.
 
 ### Did the request go out, and what came back?
 
-A list that "never loads" is usually one of three things, and the list tells them apart at a glance: no row at all (the code never called `fetch`), a 4xx or 5xx status (the server said no), or a 200 whose body is not what the code expects. Click the row to open it:
+Select a request to see its details. A 404 may be as simple as a spelling mistake in the request URL. For a 200 that still leaves the list empty, compare the body in **Request** with what came back in **Response**.
 
-<Shot
-  src={networkShot}
-  alt="The Network tab with five fetch rows, one of them a 404, and two WebSocket rows; the selected request to api.github.com/repos/vuejs/core is open on its Response tab, showing 5.8 KB of pretty-printed JSON"
-  caption="A JSON response, pretty-printed. The 404 above it is the request with the wrong path."
-/>
+- **Headers** shows the request and response headers.
+- **Timing** shows when the request started and how long it took.
+- **Request** and **Response** offer **Preview**, **Text** and **Hex** for captured bodies. Expand a JSON object in Preview to check the shape of the data.
 
-- **Headers**: the general facts (URL, method, status, remote address, protocol, whether the connection was reused, whether the HTTP cache stored the response, the request options and the initiator), then the response headers and the request headers. Cookie and authorization values are masked until you press **show**.
-- **Payload**: query string parameters, form data and the request body. The bytes of uploaded files are not kept.
-- **Response**: the body, pretty-printed or raw for JSON, as hex for binary.
-- **Timing**: when the request started, when the response arrived and when the body was read. There is no DNS, connect or TLS breakdown.
+*Network shows overlapping requests in the waterfall and a JSON response with three items in Preview.*
 
-A `(disk cache)` protocol means the response came from the HTTP cache.
-
-A WebSocket row has **Socket** and **Timing** instead: the URL, subprotocol, state, close code and reason, and the number of messages and bytes sent and received. The messages themselves are not logged.
+The footer shows transfer and cache totals. Use **Refresh cache figures** to update the totals or **Clear the HTTP cache** to empty the cache. Press Esc to close the request details.
 
 ### Take a request elsewhere
 
-Filter by URL with the box at the top. Right-click a row, or use the buttons in the detail header, to copy its URL, a cURL command, a `fetch()` call, the response body or the response headers. The cURL command is the quickest way to ask "is it my app or the server?": run it in a terminal and compare.
+Use **Copy as cURL** to repeat an HTTP request from a terminal. Check the URL, headers and body before sharing the command.
 
-Bodies are kept for recent requests only, 256 KB each. There is no request throttling or blocking.
+## Application
 
-## Storage
+Open **Application** (Ctrl+6) and choose a section in the sidebar. Use **Refresh** after changing data in the app. A section can be empty because the app hasn’t used that feature yet. If the host can’t provide it, the panel explains why.
 
-The **Storage** tab shows `localStorage`, `sessionStorage` and IndexedDB, as the app sees them. Use it to answer "did the setting save?" and to put the app into a state without clicking through it.
+### Storage
 
-<Shot
-  src={storageShot}
-  alt="The Storage tab on localStorage with five keys: visits, note, theme, sidebar.width and recent, each with its value, size in bytes, an edit button and a delete button"
-  caption="localStorage of the Showcase template. Each key can be edited or deleted in place."
-/>
+Choose **Local storage** or **Session storage** to inspect `localStorage` or `sessionStorage`. If the table is empty, save a value in the app and refresh, or choose **Add entry** and enter a key and value. Double-click a row to edit its value. Right-click to copy a key or value, or delete the entry.
 
-- In `localStorage` and `sessionStorage` you can edit a value in place, delete a key, add one with the fields at the bottom, or **clear** the area. To see what a new user sees, clear the area and reload; to test a migration from an old settings format, edit the value into the old shape.
-- IndexedDB is read-only: pick a database, an object store and optionally an index, then page or search through the records, 50 at a time. The panel shows the store's key path and indexes.
+*Application lists the keys and values in Local storage, including the note read in Console.*
+
+In **IndexedDB**, open a database to see its object stores, key paths and indexes. Choose a store to inspect its records and **Load more** to fetch another page. Right-click a record to delete it or choose **Edit JSON** when the inspector can write the value back as JSON.
+
+**No databases** means the app hasn’t opened one yet. **IndexedDB is off in this build** means the host needs the `indexeddb` feature.
+
+### Runtime
+
+- **Windows** lists each window’s kind and viewport size. Use the camera button to capture a window and see the preview and saved path.
+- **Isolates & workers** lists running contexts. Start a worker or isolate if the list is empty. Choose **Open in console** beside a source to run expressions there.
+- **Permissions** shows permission states and saved decisions. Use **Reset** on a permission that can prompt to try the prompt again.
+- **Power holds** shows the power scheme, pressure and battery status. Active holds include the reason, level, owner and duration. An empty list means the app has no active holds.
+
+### Emulation and rendering
+
+In **Media**, set `prefers-reduced-motion` to **reduce** and try an animation. Choose **system** to restore the system preference. The same overrides appear in [Settings](overview.md#emulate-a-device-or-a-preference).
+
+*Application’s Media section with reduced motion enabled and the other media features following the system.*
+
+**Dialogs** distinguishes **Scripted dialogs are off** from **No pending dialogs**. In the first case, the app uses system dialogs. Start it with `SK_DIALOGS=scripted` to answer file pickers, message boxes and permission prompts here. In the second case, trigger a dialog in the app to see it appear.
+
+**Effects** lists shaded nodes and loaded effects. You can also pick an element in Elements to inspect it directly. If **GPU shaders** says **No shader sets loaded**, run a `window.gpu` pass and refresh. See [Effects](effects.md) for both workflows.

@@ -31,10 +31,6 @@ Source: https://skathi.land/css/white-space-collapse/
 
 - `white-space-collapse: preserve` logs an advisory and is not applied; `CSS.supports("white-space-collapse", "preserve")` returns `false`.
 
-## Instead
-
-Use `white-space: nowrap` for no wrapping.
-
 ## Related
 
 - [white-space](white-space.md)

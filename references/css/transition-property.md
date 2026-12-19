@@ -9,6 +9,11 @@ Source: https://skathi.land/css/transition-property/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-property
 
+## Behavior
+
+- Name a registered property such as `--progress` or include it with `all`. Transition events report the property name and `getComputedStyle()` returns the current value.
+- With `allow-discrete`, an unregistered custom property switches halfway through eased progress.
+
 ## Values
 
 | Value | Status | Since | Notes |
@@ -47,3 +52,5 @@ The padding change snaps because `padding` is not in the list.
 ## Related
 
 - [transition](transition.md)
+- [@property](at-property.md)
+- [transition-behavior](transition-behavior.md)

@@ -1,30 +1,27 @@
 # Effects
 
-> Tune a shader effect on a live element, then copy the --shading declaration into your stylesheet.
+> Inspect an effect, try a different --shading value on a live element and inspect GPU shader bindings.
 
 Source: https://skathi.land/devtools/effects/
 
 
-Shader effects are hard to tune by editing numbers in a stylesheet: is the glass too thick at `22px` or at `28px`, is a dispersion of `.2` enough? The **Effects** tab answers that with sliders, on the element itself, while the app runs.
-
-<Shot
-  src={effectsShot}
-  alt="The Effects tab: on the left, the elements that use an effect, such as div.lens with an edited badge, div.nebula and button.orbit-pill marked animated, and the available effects below; on the right, the lens effect with sliders for depth, bevel and dispersion, a tint colour with an alpha slider, and the resulting --shading declaration with Apply, Copy and Reset"
-  caption="The liquid glass of the Showcase template's Shaders page, with its dispersion raised from 0.2 to 0.45."
-/>
+The Showcase app uses a lens effect on its Shaders page. To see how much the dispersion changes the glass, try a different `--shading` value while the app runs.
 
 ## Tune an effect
 
-1. **Pick the element.** The left column lists **In use**: every element that paints an effect through `--shading`, with the declaration it has now. Effects that animate are marked. Select one.
-2. **Adjust the parameters.** The editor shows sliders for numbers and lengths, a colour picker with an alpha slider for colours, and a switch for optional parameters. For an enum, choose a name from the list in declaration order. The editor writes the CSS name, such as `soft-dots`, even if the original value was numeric. Changes apply immediately and the element is marked **edited**.
-3. **Copy the result.** The **CSS** box shows the resulting declaration, such as `--shading: lens(22px, 32px, 0.45, #ffffff0d);`, and under it what it **was** and the rule it came from. **Copy** puts it on the clipboard for your stylesheet; **Reset** drops the change.
+1. Pick the element in [Elements](elements.md). Open **Application** (Ctrl+6), choose **Effects** and click **Inspect node** beside the selected node’s id. You can also select a row under **Shaded nodes**.
+2. Under **Properties**, compare **Authored**, the value from the app, with **Value**, the value in use. **Declarations** shows the CSS rules that set the effect.
+3. Choose **Set shading** and enter just the value, for example `lens(22px, 32px, 0.45, #ffffff0d)`. Press Enter to try it in the app.
+4. Use **Reset** to drop the override. To keep the result, put `--shading: lens(22px, 32px, 0.45, #ffffff0d);` in your stylesheet.
 
-A value out of an effect's range is clamped, and the editor says so under the CSS box.
+*The selected lens has an override of 0.45 for dispersion. The authored declaration still shows 0.2.*
 
-The **Available** list below shows every effect the app can use, built-in or its own, with flags for what each one does, such as **reads backdrop**, **reads content**, **animated** or **bleeds** past the element's box. Select one there to see its controls, and press **Apply** to put it on the selected element.
+Edits affect only the running app. You can inspect the loaded effects and their manifests in the same section.
 
-The change lives only in the running app; it does not touch your files.
+## GPU shaders
+
+For a pass run through `window.gpu`, open **GPU shaders** in **Application** and refresh after the pass runs. Inspect its bindings and try new values for fields written through a uniform writer. Use the sliders or enter a number or vector, then choose **Reset** to return to the default. Directly supplied buffers are read-only here.
 
 ## See also
 
-- [Shader effects](../css/shading.md): writing an effect and applying it with `--shading`.
+- [Writing and applying shader effects](../css/shading.md)

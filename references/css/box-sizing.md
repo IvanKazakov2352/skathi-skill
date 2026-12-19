@@ -5,20 +5,20 @@
 Source: https://skathi.land/css/box-sizing/
 
 - Kind: Property (Box model and sizing)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-sizing
 
 ## Behavior
 
-- Every box is `border-box`.
+- With `content-box`, padding and borders add to the declared dimensions.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `border-box` | Supported | 0.2.0 |  |
-| `content-box` | Not planned | 0.2.0 | Padding and border stay inside the declared size. |
+| `content-box` | Supported | 0.2.0 |  |
 
 ## Examples
 

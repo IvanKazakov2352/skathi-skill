@@ -1,6 +1,6 @@
 # text-underline-offset
 
-> Sets how far an underline sits from its text.
+> Offsets an underline from the text. Negative lengths raise it.
 
 Source: https://skathi.land/css/text-underline-offset/
 
@@ -15,6 +15,7 @@ Source: https://skathi.land/css/text-underline-offset/
 | --- | --- | --- | --- |
 | `auto` | Supported | 0.2.0 |  |
 | `2px` | Supported | 0.2.0 |  |
+| `-3px` | Supported | 0.2.0 |  |
 
 ## Examples
 

@@ -1,25 +1,21 @@
 # text-indent
 
-> Accepts a zero indent. The first line starts at the block's edge.
+> Offsets the first line of a block by a length or a percentage. Negative values move it outside the starting edge.
 
 Source: https://skathi.land/css/text-indent/
 
 - Kind: Property (Typography and text)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-indent
-
-## Behavior
-
-- There is no first line to indent; use `padding-left`.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `0` | Supported | 0.2.0 | Text starts at the edge of the block. |
-| `nonzero indent` | Not planned | 0.2.0 |  |
-| `10px` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `0` | Supported | 0.2.0 |  |
+| `-2px` | Supported | 0.2.0 |  |
+| `10%` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -36,7 +32,3 @@ Source: https://skathi.land/css/text-indent/
 ## Edge cases
 
 - `text-indent: 0` is accepted without an advisory; any other value logs one.
-
-## Instead
-
-`padding-left` indents the whole block.

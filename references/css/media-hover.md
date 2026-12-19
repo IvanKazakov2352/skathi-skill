@@ -29,7 +29,7 @@ Source: https://skathi.land/css/media-hover/
 ## Edge cases
 
 - `(hover: hover)` matches while a mouse is present, and on Windows not while the device is used as a tablet (see `pointer`). A finger never hovers, so otherwise `(hover: none)` matches, even on digitizers that sense a finger above the glass.
-- An unknown value such as `(hover: sometimes)` drops the whole `@media` block with an advisory.
+- An unknown value such as `(hover: sometimes)` makes that query fail with an advisory.
 
 ## Related
 

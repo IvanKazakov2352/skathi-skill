@@ -5,13 +5,13 @@
 Source: https://skathi.land/css/unit-rlh/
 
 - Kind: Unit (Values and units)
-- Status in Skathi: Not planned
-- Platforms: Windows: not planned, macOS: not planned, Linux: not planned
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Values/length
 
-## Limitations
+## Behavior
 
-- Ignored without an advisory.
+- On the root’s own `font-size` and `line-height`, `rlh` uses the initial line height.
 
 ## Related
 

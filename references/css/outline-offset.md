@@ -1,6 +1,6 @@
 # outline-offset
 
-> Sets the space between an element's outline and its border.
+> Sets the gap from the border to the outline. Negative values move the outline inside the box.
 
 Source: https://skathi.land/css/outline-offset/
 
@@ -35,10 +35,6 @@ Source: https://skathi.land/css/outline-offset/
 - Negative lengths are accepted and draw the ring inside the border box.
 - A value that is not a single length, such as a percentage, prints an advisory and is ignored.
 - A `:focus` rule that sets only `outline-offset` keeps the base ring's width, style and color.
-
-## Limitations
-
-- `dotted` draws dashed.
 
 ## Related
 

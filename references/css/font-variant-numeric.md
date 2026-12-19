@@ -34,7 +34,7 @@ Source: https://skathi.land/css/font-variant-numeric/
 ## Edge cases
 
 - Each keyword turns on one OpenType feature: `tabular-nums` is `tnum`, `proportional-nums` `pnum`, `oldstyle-nums` `onum`, `lining-nums` `lnum`, `slashed-zero` `zero`, `diagonal-fractions` `frac`, `stacked-fractions` `afrc`, `ordinal` `ordn`.
-- `normal` sets nothing, so it does not undo `tabular-nums` from an earlier rule; write `font-feature-settings: "tnum" 0` instead.
+- `normal` clears numeric features and keeps unrelated tags such as `kern`.
 - An unknown keyword drops the declaration with an advisory.
 - It shares one feature list with `font-feature-settings`, `font-variant-ligatures` and `font-kerning`: a later rule or a child that sets any of them replaces the whole list.
 

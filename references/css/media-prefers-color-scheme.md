@@ -62,7 +62,7 @@ watch(theme, (value) => (appWindow.theme = value));
 
 - Changing `appWindow.theme` fires `change` on a `matchMedia("(prefers-color-scheme: dark)")` list.
 - The bare `(prefers-color-scheme)` always matches.
-- An unknown value, such as `no-preference`, drops the whole `@media` block with an advisory.
+- An unknown value, such as `no-preference`, makes that query fail with an advisory.
 
 ## Related
 

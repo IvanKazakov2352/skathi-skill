@@ -11,7 +11,7 @@ Source: https://skathi.land/css/at-container/
 
 ## Behavior
 
-- Size queries accept `width`, `height`, `inline-size`, `block-size`, `aspect-ratio` and `orientation`. Combine conditions with `and`, `or` and `not`. Lengths and ratios also support range comparisons. Lengths can use CSS pixels, physical units, `rem` or the container's `em`. Use `container-type: size` to query an ancestor's ratio or orientation.
+- Size queries accept `width`, `height`, `inline-size`, `block-size`, `aspect-ratio` and `orientation`. Combine conditions with `and`, `or` and `not`. Lengths and ratios also support range comparisons. Lengths can use CSS pixels, physical units, `rem` or the container's `em`. The `lh` unit uses the query container’s computed line height and `rlh` uses the root’s. Use `container-type: size` to query an ancestor's ratio or orientation.
 - An optional name picks the nearest ancestor with that `container-name`; otherwise the nearest container that can answer every feature in the query.
 - Style queries on custom properties: `style(--theme: dark)` and `style(--dense)`.
 - Nests inside `@media`, `@supports` and another `@container`, and holds `@media` blocks.
@@ -80,9 +80,8 @@ Each rule asks its own container: the toolbar's spacing follows the page, its la
 
 ## Limitations
 
-- A query that uses an unsupported feature (scroll-state queries, style queries on standard properties, `%`, viewport units or `calc()` lengths) drops its whole block, with an advisory.
+- A query that uses an unsupported feature (scroll-state queries, style queries on standard properties, `%` or viewport units) drops its whole block, with an advisory.
 - A query container in a pop-out window settles a frame late after that window's own layout moves it.
-- Rules are not ordered by `@layer`, which is not supported.
 
 ## Related
 

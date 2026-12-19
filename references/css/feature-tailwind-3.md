@@ -66,7 +66,7 @@ export default {
 
 ## Edge cases
 
-- New in 0.4.0: the app installs `tailwindcss` 3 itself (`bun add -d tailwindcss@3`). With a `tailwind.config.*` and no `tailwindcss`, or a Tailwind 4, `sk dev`, `sk build` and `sk check` stop and name that command.
+- For a config-based app, install Tailwind CSS 3 with `bun add -d tailwindcss@3`.
 - The config is the nearest `tailwind.config.*` at or above the app's source folder, and its relative `content` globs resolve against the config's own folder.
 - The utilities sheet loads before component `<style>` blocks, so a component rule of equal specificity wins over a utility class.
 

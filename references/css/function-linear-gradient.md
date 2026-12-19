@@ -12,6 +12,7 @@ Source: https://skathi.land/css/function-linear-gradient/
 ## Behavior
 
 - Color hints and two-position color stops are supported.
+- Choose `in srgb`, `srgb-linear`, `lab`, `oklab`, `lch`, `oklch`, `hsl` or `hwb`. Polar spaces take `shorter hue`, `longer hue`, `increasing hue` or `decreasing hue`.
 
 ## Examples
 
@@ -50,10 +51,6 @@ defineProps<{ percent: number }>();
 
 - A stop list longer than one GPU draw takes is split into bands, so there is no cap on the number of stops.
 - A stop whose color does not resolve, such as a system color, leaves the whole gradient layer unpainted.
-
-## Limitations
-
-- An `in <colorspace>` interpolation is not supported.
 
 ## Related
 

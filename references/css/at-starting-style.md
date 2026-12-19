@@ -39,7 +39,7 @@ Source: https://skathi.land/css/at-starting-style/
 
 ## Limitations
 
-- Cascade layers and nested relative selectors follow the engine’s existing CSS nesting limitations.
+- Nested relative selectors have limited support.
 
 ## Related
 

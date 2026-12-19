@@ -5,13 +5,13 @@
 Source: https://skathi.land/css/mask-mode/
 
 - Kind: Property (Effects)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-mode
 
 ## Behavior
 
-- `match-source` is treated as `alpha`; one mode for all layers.
+- A short list of modes repeats across the mask images.
 
 ## Values
 
@@ -19,7 +19,7 @@ Source: https://skathi.land/css/mask-mode/
 | --- | --- | --- | --- |
 | `alpha` | Supported | 0.2.0 |  |
 | `luminance` | Supported | 0.2.0 |  |
-| `match-source` | Partial | 0.2.0 | Treated as `alpha`. |
+| `match-source` | Supported | 0.2.0 | Uses alpha for CSS image sources. |
 
 ## Examples
 
@@ -37,10 +37,6 @@ With `luminance`, white keeps the element and black hides it.
 ## Edge cases
 
 - When layers declare different modes, the first layer's mode applies to all of them, with an advisory.
-
-## Limitations
-
-- One mode applies to all the layers.
 
 ## Related
 

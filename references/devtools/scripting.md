@@ -4,7 +4,7 @@
 
 Source: https://skathi.land/devtools/scripting/
 
-Everything the inspector shows, it gets over a small local protocol, and the CLI speaks it too. `sk ctl` sends one command to a running app and prints the reply as JSON. That makes the inspector's whole view of your app available to a shell script, a CI job, or a coding agent that cannot see the screen.
+`sk ctl` sends one command to a running app and prints the reply as JSON. It uses the same local protocol as the native inspector. You can run commands from a terminal, test or coding agent without opening the inspector window.
 
 ## One command, one answer
 
@@ -24,11 +24,13 @@ bunx sk ctl text "button.primary"
 
 Run from the app's folder, it finds the app `sk dev` is running there by itself (`dist/.sk-dev`). Elsewhere, pass `--dist <app>/dist/.sk-dev`. For an app built with `sk build`, pass `--app <name>` with the `name` from `sk.config.json`; it attaches to the newest running copy. `--window <id>` addresses a pop-out window: the `windows` command lists them, and `<SkWindow>`'s `open` event gives the id.
 
-The exit code is 0 when the app answered `ok`, 1 otherwise, so a script can stop at the first failure. A reply that does not come in 10 seconds is a failure too (`--timeout <ms>` changes it), so a frozen app cannot hang the script.
+By default the CLI prints the reply’s `data`. Pass `--json` to include the full response. The exit code is 0 on success and 1 on failure, including when an `eval` expression throws. The default timeout is 10 seconds. Change it with `--timeout <ms>`.
 
 ## A loop an agent can run
 
-The input commands go through the app's real hit test, so a click lands on what is on top at that point, `pointer-events` and all, and the app's own handlers run. Act, then check:
+With a selector, `click` and `mouse` scroll each enclosing scroller just far enough to reveal the element, then target the centre of its visible box. Hidden, zero-size or covered targets return an error. Pass `--x` and `--y` to `mouse` instead to act at a window coordinate without scrolling.
+
+`click` sends `mousedown`, `mouseup` and `click` to the selected element. It uses pointer focus, so a button loses its `:focus-visible` ring and a text field keeps it. The `focus` and `key` commands use keyboard focus. To exercise hover and the full pointer dispatch, use `mouse` with `--kind move` or `--kind click`.
 
 ```bash
 bunx sk ctl click "button.primary"
@@ -50,19 +52,34 @@ bunx sk ctl net                            # the requests, as in the Network tab
 
 ## What it can do
 
-| Area        | Commands                                                                                         |
-| ----------- | ------------------------------------------------------------------------------------------------ |
-| Elements    | `tree`, `query`, `text`, `styles`, `rules`, `highlight`, `pick`                                  |
-| Input       | `click`, `focus`, `type`, `ime`, `key`, `mouse`, `pen`, `touch`, `scroll`, `wheel`               |
-| JavaScript  | `eval`, `logs`                                                                                   |
-| Network     | `net`, `net_detail`, `net_cache`                                                                 |
-| Storage     | `storage`, `indexeddb`                                                                           |
-| Performance | `perf`, `trace` (record frames as in the Frames view), `mem`, `allocations`                      |
-| Windows     | `windows`, `screenshot`, `raise`                                                                 |
-| Effects     | `effects` (list, read, set and reset an element's effect)                                        |
-| Other       | `ping`, `dialog` (answer file dialogs and prompts in tests), `permissions` (read and reset them) |
+| Area                    | Commands                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------- |
+| Elements                | `tree`, `query`, `text`, `styles`, `rules`, `highlight`, `pick`                             |
+| Editing                 | `style-set`, `style-toggle`, `dom-edit`, `force-state`                                      |
+| Components and issues   | `components`, `issues`                                                                      |
+| Input                   | `click`, `focus`, `type`, `ime`, `key`, `mouse`, `pen`, `touch`, `pinch`, `scroll`, `wheel` |
+| Drag and drop           | `drag-files`, `drag-document`                                                               |
+| JavaScript              | `eval`, `complete`, `logs`, `isolates`                                                      |
+| Network                 | `net`, `net_detail`, `net_cache`                                                            |
+| Storage                 | `storage`, `indexeddb`                                                                      |
+| Performance and memory  | `perf`, `trace`, `mem`, `allocations`                                                       |
+| Windows                 | `windows`, `screenshot`, `raise`                                                            |
+| Rendering and emulation | `effects`, `emulate`, `media`                                                               |
+| Runtime                 | `ping`, `dialog`, `permissions`, `power`, `awake`                                           |
 
-Run the script with `--help` for every command and its options.
+Run `bunx sk ctl --help` for the arguments and options. The `power` command lists system power holds. The `awake` command reports what keeps the app drawing. An `awake` hold belongs to the connection that requested it, so use a persistent connection to keep it active.
+
+## Follow updates over TCP
+
+For a live feed, read `port` and `token` from the app's `devtools.json` in its slot. Connect to `127.0.0.1` on that port. The native inspector and `sk ctl` use newline-delimited JSON. Send one object per line, including the token on each request.
+
+```json
+{ "id": 1, "token": "<token>", "sub": ["logs", "perf"], "since": 0 }
+```
+
+The reply echoes `id` and reports the protocol version and features. Lines with `"event":"logs"` or `"event":"perf"` arrive on the same connection. Keep the log batch's `next` cursor to resume with `since`. Sending another `sub` replaces the list of streams. Send an empty list to stop them all.
+
+Protocol 2 also supports `tree`, `windows`, `net`, `status`, `pick`, `components` and `issues`. The tree starts with a snapshot followed by changes. The `components` and `issues` events tell you when to request fresh data with the corresponding command. If you receive `"event":"resync"`, subscribe again to get a fresh snapshot.
 
 ## Running beside someone at work
 

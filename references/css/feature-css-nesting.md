@@ -1,12 +1,12 @@
 # CSS nesting
 
-> Writes a rule inside another rule (`.a { .b { } }`, `&`) so the inner selector is relative to the outer one.
+> Nest selectors with & or an implicit descendant. Nested @media, @supports, @container and @layer blocks keep the parent selector. Declarations after a nested rule retain their source order.
 
 Source: https://skathi.land/css/feature-css-nesting/
 
 - Kind: Feature (Stylesheets)
-- Status in Skathi: Planned
-- Platforms: Windows: planned, macOS: planned, Linux: planned
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/Nesting_selector
 
 ## Examples
@@ -25,11 +25,3 @@ Source: https://skathi.land/css/feature-css-nesting/
   background: #ffffff14;
 }
 ```
-
-## Limitations
-
-- Nested rules are dropped without an advisory.
-
-## Instead
-
-Write the rules flat.

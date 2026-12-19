@@ -11,7 +11,7 @@ Source: https://skathi.land/css/keyword-inherit/
 
 ## Behavior
 
-- Works on `border-radius` and its corners, on custom properties, and on properties that inherit anyway, such as `color` and `font-size`.
+- Works on `background-color`, `outline-color`, `border-color` and its sides, `border-radius` and its corners, on custom properties, and on properties that inherit anyway, such as `color` and `font-size`.
 
 ## Examples
 
@@ -47,7 +47,7 @@ Source: https://skathi.land/css/keyword-inherit/
 
 ## Limitations
 
-- It does not undo a value that an earlier rule sets on the same element, and on other properties that do not inherit, such as `background-color`, it changes nothing. Neither case prints an advisory.
+- For other non-inherited properties, write the parent's value directly.
 
 ## Related
 

@@ -5,14 +5,13 @@
 Source: https://skathi.land/css/text-decoration/
 
 - Kind: Shorthand (Typography and text)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration
 
 ## Behavior
 
 - Use `text-decoration-line: none` to undo a decoration.
-- `none` cannot undo an earlier line; use `text-decoration-line: none`.
 
 ## Values
 
@@ -20,7 +19,8 @@ Source: https://skathi.land/css/text-decoration/
 | --- | --- | --- | --- |
 | `underline` | Supported | 0.2.0 |  |
 | `line-through red` | Supported | 0.2.0 |  |
-| `none` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `overline dashed` | Supported | 0.2.0 |  |
+| `none` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -44,11 +44,6 @@ Source: https://skathi.land/css/text-decoration/
 
 - The shorthand resets the color to `currentColor`, which ends a `text-decoration-color` from an earlier rule.
 - `CSS.supports("text-decoration", "none")` returns `false`.
-
-## Limitations
-
-- Underline and line-through are drawn; overline is not.
-- A style such as `wavy` or a thickness written in the shorthand is ignored without an advisory; set `text-decoration-style` and `text-decoration-thickness` as longhands.
 
 ## Related
 

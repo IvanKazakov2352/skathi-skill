@@ -27,6 +27,8 @@ That has one consequence to keep in mind. Global JavaScript APIs describe the **
 
 Pop-outs follow [`appWindow.theme`](../window-api/theme.md). They do not follow later changes to `appWindow.backdrop`: each pop-out's material defaults to the `backdrop` in `sk.config.json`, or to its own [`backdrop`](../window-api/sk-window-backdrop.md) prop.
 
+An app's [`finalColor`](final-color.md) shader runs on every window. Pass the id from `@open` as the second argument to [`appWindow.setFinalColorParams()`](../window-api/set-final-color-params.md) to change the shader's parameters for just that pop-out.
+
 `window.open()` is not a way to get a second window. It always returns `null`: an `http:`, `https:` or `mailto:` URL opens in the system browser or mail client, and any other call does nothing. Use `<SkWindow>` instead.
 
 ## Open and close a pop-out
@@ -140,6 +142,31 @@ The props keep their camelCase names (`alwaysOnTop`, `taskbar={false}`). Events 
 
 Svelte has no `<Teleport>`. Put the pop-out's content in its children, or mount a component into the root with `mount(Panel, { target: el })` once `bind:el` has set `el`, and `unmount` it in `onclose`. That `mount` also unmounts it when the app reloads. A `class` you pass to `<SkWindow>` is not scoped to your component, so style it with `:global()` or wrap the content in an element of your own, as the samples do.
 
+### Save and restore window state
+
+Pass [`maximized`](../window-api/sk-window-maximized.md) when mounting to reopen a saved layout. Save the normal bounds separately, so restoring the window gives it the right size. Set `resizable` to `false` to disable maximizing.
+
+```vue
+<SkWindow
+  ref="panel"
+  chrome="hidden"
+  :maximized="startMaximized"
+  @maximize="saveMaximized(true)"
+  @unmaximize="saveMaximized(false)"
+>
+  <button @click="panel?.toggleMaximize()">
+    {{ panel?.maximized ? "Restore size" : "Maximize" }}
+  </button>
+  <button @click="panel?.minimize()">Minimize</button>
+</SkWindow>
+```
+
+The ref exposes reactive `maximized` and [`minimized`](../window-api/sk-window-minimized.md) values. They update before `maximize`, `unmaximize`, `minimize` and `restore` handlers run, including when a native control or an OS shortcut changes the state. In Svelte read both values on `bind:this`. The `maximized` prop only sets the initial state. The callbacks are `onmaximize`, `onunmaximize`, `onminimize` and `onrestore`.
+
+Call [`maximize()`](../window-api/sk-window-maximize.md), [`unmaximize()`](../window-api/sk-window-unmaximize.md), [`toggleMaximize()`](../window-api/sk-window-toggle-maximize.md), [`minimize()`](../window-api/sk-window-minimize.md) or [`restore()`](../window-api/sk-window-restore.md) on either framework’s ref. Calls before `open` or after `close` do nothing.
+
+On Windows an owned pop-out minimizes with its owner. On macOS maximize uses AppKit zoom. Wayland lets a window request minimization but does not report minimized state or allow programmatic restoration.
+
 ### The @close contract
 
 [`@close`](../window-api/sk-window-event-close.md) fires whenever the window closes: the user clicked its close button, the app is shutting down, or your code unmounted the component. For a close from outside your code, handle it by unmounting, which is what `notesOpen = false` does. In Svelte the handler is the `onclose` callback prop.
@@ -231,6 +258,7 @@ Some props are read once, when the window is created. Others are applied to the 
 | [`cover`](../window-api/sk-window-cover.md)                                                          | none              | Creation; advises    | Windows; display-sized elsewhere         |
 | [`taskbar`](../window-api/sk-window-taskbar.md)                                                      | `true`            | Creation; advises    | Windows, macOS                           |
 | [`focusable`](../window-api/sk-window-focusable.md)                                                  | `true`            | Creation; advises    | Windows, macOS                           |
+| [`maximized`](../window-api/sk-window-maximized.md)                                                  | `false`           | Creation             | Resizable windows                        |
 | [`resizable`](../window-api/sk-window-resizable.md)                                                  | `true`            | Creation; advises    | All                                      |
 | [`minWidth`](../window-api/sk-window-min-width.md), [`minHeight`](../window-api/sk-window-min-height.md) | none              | Live                 | All                                      |
 | [`maxWidth`](../window-api/sk-window-max-width.md), [`maxHeight`](../window-api/sk-window-max-height.md) | none              | Live                 | All                                      |

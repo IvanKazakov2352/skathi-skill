@@ -1,6 +1,6 @@
 # appDevtools.open()
 
-> Opens the inspector on the main window, as F12 does.
+> Opens the native inspector on the active app window, falling back to the main window.
 
 Source: https://skathi.land/app-api/devtools-open/
 
@@ -19,7 +19,7 @@ Returns: `true` when an inspector was opened or brought to the front.
 
 ## Behavior
 
-- It goes through the same path as F12: a second call brings the open inspector to the front instead of opening another.
+- One inspector serves the app. A second call selects the active window in the open inspector and brings it forward.
 - It works when the F12 key is turned off with `SK_DEVTOOLS_KEY=off`.
 
 ## Examples

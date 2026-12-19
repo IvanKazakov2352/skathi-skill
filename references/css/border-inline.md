@@ -5,15 +5,19 @@
 Source: https://skathi.land/css/border-inline/
 
 - Kind: Shorthand (Spacing and logical properties)
-- Status in Skathi: Planned
-- Platforms: Windows: planned, macOS: planned, Linux: planned
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline
+
+## Behavior
+
+- Logical sides follow horizontal left-to-right layout. The border style applies to the whole box.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `1px solid red` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `1px solid red` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -29,10 +33,6 @@ Source: https://skathi.land/css/border-inline/
 ## Edge cases
 
 - A declaration prints an advisory in `sk dev` and changes nothing, and `CSS.supports()` answers `false` for it.
-
-## Instead
-
-Use the physical sides.
 
 ## Related
 

@@ -34,10 +34,6 @@ Source: https://skathi.land/css/outline-width/
 
 - `thin`, `medium` and `thick` are `1px`, `3px` and `5px`.
 
-## Limitations
-
-- `dotted` draws dashed.
-
 ## Related
 
 - [outline](outline.md)

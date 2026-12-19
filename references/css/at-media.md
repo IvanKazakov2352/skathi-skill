@@ -11,7 +11,7 @@ Source: https://skathi.land/css/at-media/
 
 ## Behavior
 
-- See the media features for what a query can test.
+- Media lengths use 16px for both `em` and `rem`, and the initial font’s normal line height for `lh` and `rlh`. Unknown features stay unknown under `not`. A true branch of `or` can still match.
 
 ## Examples
 
@@ -71,10 +71,6 @@ Source: https://skathi.land/css/at-media/
 - A matching `@media` block adds no specificity: an unconditional rule later in the sheet with the same specificity still wins.
 - Nested `@media` blocks apply only when every level matches.
 - `@media print` blocks parse and never apply, without an advisory; an unknown media type drops its block with one.
-
-## Limitations
-
-- A query that uses an unsupported feature drops its whole `@media` block, with an advisory.
 
 ## Related
 

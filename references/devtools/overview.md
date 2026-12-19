@@ -5,27 +5,21 @@
 Source: https://skathi.land/devtools/overview/
 
 
-Press **F12** in a running Skathi app and a second window opens beside it: the inspector. It shows the live element tree with the CSS rules that matched each element, a console wired into the app's JavaScript, every request the app made, its storage, its shader effects and a frame profiler. You will recognise most of it from a browser's devtools; what differs is that it is a native window of its own, built for a native app.
+Press **F12** in a running Skathi app to open its native inspector. You can pick a button to see which rules gave it its size, run JavaScript in the app, or record the frames between a click and the next paint.
 
-<Shot
-  src={appAndInspector}
-  alt="The Showcase sample app on the left with its Count up button outlined and labelled button.btn.primary 103×32; on the right the inspector's Elements tab with the same button selected in the tree and its five matched rules listed"
-  caption="The inspector beside the Showcase template. The selected button is outlined in the app, with its selector and size."
-/>
-
-The inspector runs in a process of its own and reads the app over a local connection. An app that hangs in a loop or crashes does not take the inspector down with it.
+*Showcase highlights the Count up button. Elements shows its hover rule and the console drawer reads the button’s label.*
 
 ## Open it
 
-Run the app with `bun run dev` (`sk dev`) and press **F12** in its window. The inspector opens without taking focus from the app, so a focused input keeps its caret. Press F12 again and the inspector already open comes to the front instead of a second one. Pressed in a [pop-out window](../guides/pop-out-windows.md), F12 opens an inspector on that window.
+Run the app with `bun run dev` (`sk dev`) and press **F12**. The inspector opens without taking focus from the app, so a focused input keeps its caret. Press F12 again to bring the inspector forward.
 
 F12 is caught before your app's key handlers, so an app cannot swallow it by accident. Your app still receives the `keydown`, as in a browser. F12 with Ctrl, Alt, Shift or Cmd held does not open the inspector.
 
-The inspector closes when the app quits.
+The app starts a second copy of its own executable with `--devtools --target <slot>`. That process runs the native inspector and connects to the running app through its local devtools port. If the app stops answering, you can still read the messages the inspector received. The inspector closes when the app quits.
 
 ### From your own code
 
-`appDevtools.open()` does what F12 does, for example from a Help menu:
+`appDevtools.open()` opens the same inspector from a Help menu.
 
 ```ts
 import { appDevtools } from "skathi:app";
@@ -37,43 +31,72 @@ export function openDevtools(): void {
 
 ## Find your way around
 
-The inspector attaches on its own to the app that opened it. Its title bar says what it is looking at: the app's slot (the directory that identifies a running app, `.sk-dev` under `sk dev`), its process id and the window it inspects. On the right, **live** means the app pushes updates as they happen; **polling** means the inspector fell back to asking once a second.
+The title bar shows the window you’re inspecting. Click its name to switch windows. The gear opens **Settings** and the command button beside it opens the **Command palette**. Below them, the element picker sits to the left of the panel tabs and the console drawer button sits at the right.
 
-Under it, the toolbar holds **⌖ inspect**, the tabs **Elements**, **Network**, **Performance**, **Storage**, **Targets** and **Effects**, and a **console** button. When the app has pop-out windows, a row of chips selects which window's tree the inspector shows.
+Press **Ctrl+Shift+P**, type part of a panel or command name, then use the arrow keys and Enter. Try `theme` to see the three appearance options.
 
-| Key              | Does                                          |
-| ---------------- | --------------------------------------------- |
-| Ctrl+Shift+C     | pick an element in the app                    |
-| Ctrl+F           | search the element tree                       |
-| Ctrl+1 to Ctrl+6 | switch tabs, in toolbar order                 |
-| Esc              | open or close the console drawer              |
-| Ctrl+`           | open the console and focus its prompt         |
-| Ctrl+C           | copy the selected console line or network URL |
+*The command palette lists Light theme, Dark theme and System theme for the search term theme.*
+
+| Key              | Action                                                                                                      |
+| ---------------- | ----------------------------------------------------------------------------------------------------------- |
+| Ctrl+Shift+C     | Pick an element in the app                                                                                  |
+| Ctrl+&#96;       | Toggle the console drawer                                                                                   |
+| Ctrl+Shift+P     | Open the command palette                                                                                    |
+| Ctrl+1 to Ctrl+8 | Switch to Elements, Console, Network, Performance, Memory, Application, Components or Issues, in that order |
+| Ctrl+Z           | Undo the last change to the tree in Elements                                                                |
+| Ctrl+L           | Clear the console                                                                                           |
+| Ctrl+F           | Find in Elements, Console or Network                                                                        |
+| Esc              | Close the innermost open menu, completion list, search or detail view, or cancel a pick                     |
 
 On macOS, Cmd works wherever Ctrl is listed.
 
-## Where to go next
+## Choose a panel
 
-Each tab answers a different question about your app:
+| Panel                                                     | What you can do                                                                       |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [Elements](elements.md)                           | Pick an element, inspect styles and listeners, force a state or edit the tree.        |
+| [Console](console.md)                             | Read logs and run JavaScript in the app, a worker or an isolate.                      |
+| [Network](network-and-storage.md#network)         | Compare request timings and inspect a response.                                       |
+| [Performance](performance.md)                     | Watch live charts or record an interaction on the timeline.                           |
+| [Memory](performance.md#memory)                   | Inspect heaps and compare native allocation snapshots.                                |
+| [Application](network-and-storage.md#application) | Edit storage, inspect runtime resources and try [shader effects](effects.md). |
+| [Components](components.md)                       | Inspect Vue or Svelte components and edit Vue state and Pinia stores.                 |
+| [Issues](issues.md)                               | Trace a warning to the affected elements and their CSS.                               |
 
-- **"Why does this look wrong?"** [Elements and styles](elements.md): pick an element, read the rules that matched it and the values it ended up with.
-- **"What just happened?"** [Console](console.md): errors, warnings and advisories as they arrive, and a prompt that runs JavaScript in the app.
-- **"What did it send, what did it keep?"** [Network and storage](network-and-storage.md): every `fetch`, `XMLHttpRequest` and WebSocket with headers and bodies, and `localStorage`, `sessionStorage` and IndexedDB.
-- **"Why does it stutter?"** [Performance](performance.md): a live frame chart, recorded frames with their calls, and the advisories that name the component at fault.
-- **"How should this effect look?"** [Effects](effects.md) lets you adjust `--shading` parameters live and copy the CSS.
-- **"Can a script do this?"** [Scripting the app](scripting.md): every panel's data and real input from the command line, for tests and coding agents.
-- **"What ships to users?"** [Release builds](release-builds.md): turning devtools off, and what `sk publish` leaves out.
+You can also [drive the app from a script](scripting.md).
+
+## Settings
+
+Choose **System** to follow the operating system’s theme, or pin the inspector to **Light** or **Dark**. To change the theme the app sees, use **Emulation** below.
+
+**Show internal nodes** reveals whitespace-only text and Vue’s comment anchors for conditional content, fragments and teleports. They appear dimmed in Elements.
+
+**Keep the app awake** keeps the app drawing at full speed while the inspector is connected, even if the window is covered or minimised. Leave it off to observe normal idle behaviour. A timeline recording keeps the app awake until you stop recording.
+
+*Settings with Dark selected, internal nodes hidden and Keep the app awake enabled.*
+
+## Emulate a device or a preference
+
+Scroll to **Emulation** in Settings to try a different environment while the app runs.
+
+- `prefers-color-scheme`, `prefers-reduced-motion`, `prefers-contrast` and the other media features reach the app's stylesheets and `matchMedia`, with its `change` events.
+- **Window size** resizes the app's content to a phone, tablet or desktop size, or one you type.
+- **CPU throttling** makes the app's script and frame work take 2, 4 or 6 times as long, to find what drops frames on a slower machine.
+
+*Emulation overrides the app’s colour scheme to dark and slows script and frame work by a factor of four.*
+
+Use **system** to clear a media override, **Original** to restore the window size and **Off** to remove CPU throttling. The device pixel ratio follows the display the window is on. All emulation ends when the inspector disconnects.
 
 ## More than one app or window
 
-The **Targets** tab lists the running Skathi apps the inspector can find, with their process ids and ports, and the windows of the one attached. Apps built with `sk build` are found wherever they run; development hosts are found beside the one the inspector was opened from. Click a row to attach to another app, or to inspect another window. **capture** takes a screenshot of the selected window without raising it.
+Each running app has one inspector. The window switcher groups pop-outs under their owners. Press F12 in a [pop-out window](../guides/pop-out-windows.md) and the same inspector switches to that window. You can also choose **Switch window** in the command palette. **Application** lists the app's **Windows** and lets you take a screenshot.
 
 ## Which builds have devtools
 
 | Command                          | Devtools                                                |
 | -------------------------------- | ------------------------------------------------------- |
 | `bun run dev` (`sk dev`)         | yes                                                     |
-| `bun run build` (`sk build`)     | yes: a debug build in `dist/debug`                      |
+| `bun run build` (`sk build`)     | yes, a debug build in `dist/debug`                      |
 | `bunx sk run`                    | yes: `sk build`, then starts the app                    |
 | `bun run publish` (`sk publish`) | only with `"publishDevtools": true` in `sk.config.json` |
 

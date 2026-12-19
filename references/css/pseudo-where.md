@@ -1,6 +1,6 @@
 # :where()
 
-> Matches elements that match any of the selectors given, with zero specificity.
+> Matches any supported argument with zero specificity and ignores invalid alternatives.
 
 Source: https://skathi.land/css/pseudo-where/
 

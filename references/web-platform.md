@@ -137,7 +137,8 @@ differs from a browser, and a link to MDN for the standard behavior.
 | [`AbortSignal`](web-platform/abort-signal.md) | Supported | all | 0.2.0 |  |
 | [`crypto.getRandomValues`](web-platform/crypto-get-random-values.md) | Supported | all | 0.2.0 |  |
 | [`crypto.randomUUID`](web-platform/crypto-random-uuid.md) | Supported | all | 0.2.0 |  |
-| [`SubtleCrypto`](web-platform/subtle-crypto.md) | Partial | all | 0.2.0 | `sign`, `encrypt`, `importKey`, `generateKey` and the other methods are not defined. |
+| [`SubtleCrypto`](web-platform/subtle-crypto.md) | Partial | all | 0.2.0 | Asymmetric algorithms and the `spki` and `pkcs8` formats are unavailable. `encapsulateKey`, `encapsulateBits`, `decapsulateKey` and `decapsulateBits` reject with `NotSupportedError`: no algorithm supports them. |
+| [`CryptoKey`](web-platform/crypto-key.md) | Partial | all | 0.2.0 | Only secret keys are supported. Keys cannot be stored in IndexedDB or history state, passed across isolate boundaries, or placed in a transfer list. |
 
 ## Storage and files
 
@@ -200,7 +201,7 @@ differs from a browser, and a link to MDN for the standard behavior.
 | [`getScreenDetails`](web-platform/get-screen-details.md) | Supported | Windows, macOS, Linux | 0.11.0 | Linux: `label` is empty, `isInternal` is `false`, and `devicePixelRatio` is the main window's for every display. |
 | [`navigator.setAppBadge`](web-platform/navigator-set-app-badge.md) | Supported | Windows, macOS | 0.2.0 |  |
 | [`navigator.clearAppBadge`](web-platform/navigator-clear-app-badge.md) | Supported | Windows, macOS | 0.2.0 |  |
-| [`navigator.wakeLock`](web-platform/navigator-wake-lock.md) | Supported | Windows, macOS | 0.2.0 |  |
+| [`navigator.wakeLock`](web-platform/navigator-wake-lock.md) | Supported | all | 0.2.0 |  |
 | [`navigator.share`](web-platform/navigator-share.md) | Supported | Windows, macOS | 0.2.0 |  |
 | [`navigator.canShare`](web-platform/navigator-can-share.md) | Supported | Windows, macOS | 0.2.0 |  |
 | [`Passkeys`](web-platform/passkeys.md) | Supported | Windows, macOS | 0.2.0 | No conditional mediation (autofill). A web page's relying party ID defaults to its own domain. An app has no web origin, so it names the relying party itself: `rp.id` in `create()`, `rpId` in `get()`. On macOS the system serves a relying party only to an app associated with its domain: the app must be signed with a provisioning profile that grants the Associated Domains entitlement `webcredentials:<rpId>`, and `https://<rpId>/.well-known/apple-app-site-association` must list the app under `webcredentials`. On macOS, without that association, `create()` and `get()` reject with `NotAllowedError` and `isUserVerifyingPlatformAuthenticatorAvailable()` resolves `false`. On macOS the client data is the system's own, with the origin `https://<rpId>`. |

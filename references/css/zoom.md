@@ -1,16 +1,30 @@
 # zoom
 
-> The app stylesheet does not apply this property.
+> Scales an element and its descendants during layout.
 
 Source: https://skathi.land/css/zoom/
 
-- Kind: Property (Additional properties)
-- Status in Skathi: Unsupported
-- Platforms: Windows: unsupported, macOS: unsupported, Linux: unsupported
+- Kind: Property (Transforms)
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/zoom
+
+## Behavior
+
+- Use a number or a percentage. Nested values multiply. The default is 1.
+- A zoomed box takes up its scaled size. Use `transform: scale()` to leave the surrounding layout in place.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `1.5` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `1.5` | Supported | 0.2.0 |  |
+| `125%` | Supported | 0.2.0 |  |
+
+## Edge cases
+
+- `getBoundingClientRect()` includes zoom. Computed lengths and `offsetWidth` stay in local CSS pixels.
+
+## Related
+
+- [transform](transform.md)

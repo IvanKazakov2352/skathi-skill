@@ -33,10 +33,6 @@ button.danger:focus-visible {
 
 - A state rule that sets only `outline-color` keeps the width and style of the ring on the base rule.
 
-## Limitations
-
-- `dotted` draws dashed.
-
 ## Related
 
 - [outline](outline.md)

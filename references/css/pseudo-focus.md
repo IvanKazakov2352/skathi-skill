@@ -31,7 +31,7 @@ Source: https://skathi.land/css/pseudo-focus/
 
 ## Limitations
 
-- Not supported inside `:not()`, `:is()`, `:where()` or `:has()`.
+- User-action states inside `:has()` are unsupported.
 
 ## Related
 

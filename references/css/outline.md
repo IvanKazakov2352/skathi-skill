@@ -45,10 +45,6 @@ A negative offset pulls the ring inside the border box, where the scroller's cli
 - Without a color, the ring takes the element's `color`.
 - An outline does not transition; it snaps to the new value.
 
-## Limitations
-
-- `dotted` draws dashed.
-
 ## Related
 
 - [outline-width](outline-width.md)

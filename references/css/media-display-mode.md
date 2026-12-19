@@ -56,4 +56,4 @@ With `titleBarStyle: "default"` in the `window` section of `sk.config.json`, the
 - A window with the default `titleBarStyle: "hidden"` matches `window-controls-overlay`; one with `titleBarStyle: "default"` matches `standalone`.
 - `fullscreen` replaces either mode while the window is fullscreen.
 - A popout with OS chrome matches `standalone`; one without matches `window-controls-overlay`.
-- `minimal-ui` and `picture-in-picture` never match, like `browser`. An unknown value drops the whole block with an advisory.
+- `minimal-ui` and `picture-in-picture` never match, like `browser`. An unknown value makes that query fail with an advisory.

@@ -43,7 +43,7 @@ Source: https://skathi.land/css/translate/
 
 ## Limitations
 
-- Supports X and Y offsets. A nonzero Z offset is unsupported.
+- X and Y apply. A nonzero Z offset produces an advisory.
 
 ## Related
 

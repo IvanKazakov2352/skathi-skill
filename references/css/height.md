@@ -12,20 +12,20 @@ Source: https://skathi.land/css/height/
 
 ## Behavior
 
-- Lengths, percentages, `auto`, `none` and `calc()` are supported. Bare intrinsic sizing keywords are skipped without an advisory.
-- Intrinsic sizing keywords are ignored; use flex or grid sizing.
+- Lengths, percentages, `auto`, `none` and `calc()` are supported. Use `min-content`, `max-content` or `fit-content` to size the box from its contents.
+- The stretch sizing keyword is not supported. Use 100% and account for margins separately.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
+| `min-content` | Supported | 0.2.0 |  |
+| `max-content` | Supported | 0.2.0 |  |
+| `fit-content` | Supported | 0.2.0 |  |
 | `calc-size()` | Supported | 0.4.0 | Sizes the box from its `auto`, `min-content`, `max-content`, `fit-content` or `content` size; see `calc-size()`. |
 | `auto` | Supported | 0.2.0 |  |
 | `10px` | Supported | 0.2.0 |  |
 | `calc-size(auto, size + 10px)` | Supported | 0.4.0 |  |
-| `min-content` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
-| `max-content` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
-| `fit-content` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 | `stretch` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples

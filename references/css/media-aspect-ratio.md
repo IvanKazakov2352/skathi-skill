@@ -11,7 +11,7 @@ Source: https://skathi.land/css/media-aspect-ratio/
 
 ## Behavior
 
-- The viewport query drops the `@media` block. The `aspect-ratio` property sizes an element, and `@container (aspect-ratio > 1/1)` tests an ancestor with `container-type: size`.
+- The viewport query evaluates to unknown. The `aspect-ratio` property sizes an element, and `@container (aspect-ratio > 1/1)` tests an ancestor with `container-type: size`.
 
 ## Examples
 

@@ -4,8 +4,6 @@
 
 Source: https://skathi.land/guides/simd/
 
-New in 0.13
-
 
 A processor can do the same arithmetic on several numbers with one instruction: eight floats in an AVX register, four in SSE or NEON. That is SIMD. JavaScript has no way to ask for it, so a loop over a `Float32Array` handles one element a turn.
 

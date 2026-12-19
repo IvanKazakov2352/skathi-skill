@@ -12,9 +12,9 @@ Source: https://skathi.land/css/box-shadow/
 
 ## Behavior
 
-- Several shadows, `inset`, spread and `none` are supported.
+- Several shadows, `inset`, spread and `none` are supported. The color defaults to `currentColor`.
 - Shadow lists interpolate shadow by shadow, the shorter list padded with transparent shadows; a pair where only one is `inset` snaps.
-- A shadow coloured `currentColor` or a system colour is dropped.
+- Use a color or currentColor instead of a system color.
 
 ## Values
 
@@ -22,7 +22,9 @@ Source: https://skathi.land/css/box-shadow/
 | --- | --- | --- | --- |
 | `none` | Supported | 0.2.0 |  |
 | `0 2px 4px red` | Supported | 0.2.0 |  |
-| `1px 2px` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `1px 2px` | Supported | 0.2.0 |  |
+| `inset 0 0 0 2px currentColor` | Supported | 0.2.0 |  |
+| `0 1px CanvasText` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 
@@ -71,7 +73,6 @@ A zero-blur shadow with spread draws a ring that follows `border-radius` and tak
 
 ## Limitations
 
-- `currentColor` is not supported inside `box-shadow`.
 - A list of more than six shadows snaps instead of animating.
 
 ## Related

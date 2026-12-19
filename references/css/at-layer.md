@@ -5,21 +5,17 @@
 Source: https://skathi.land/css/at-layer/
 
 - Kind: At-rule (At-rules)
-- Status in Skathi: Planned
-- Platforms: Windows: planned, macOS: planned, Linux: planned
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@layer
 
 ## Behavior
 
-- Tailwind's `@layer` is resolved by its build pass.
+- First appearance sets the order, including nested and anonymous layers. Unlayered styles win normal conflicts. Important declarations reverse layer order.
 
 ## Edge cases
 
-- `@import "base.css" layer(base)` is inlined by `sk dev` and `sk build` without the layer, so those rules do apply, in source order.
-
-## Limitations
-
-- The rules inside are dropped for now.
+- `@import "base.css" layer(base)` places the imported rules in the base layer. Importing the same file in another layer gives it that layer’s priority.
 
 ## Related
 

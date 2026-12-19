@@ -1,58 +1,63 @@
 # Elements and styles
 
-> Pick an element in the app, see where it sits in the tree, which CSS rules matched it and which of their declarations won, and what each state resolves to.
+> Pick an element, inspect its matched rules and computed styles, force a hover or focus state, and try a CSS or markup change in the running app.
 
 Source: https://skathi.land/devtools/elements/
 
 
-The **Elements** tab is where you go when something looks wrong: a button sits 2px lower than its neighbour, a hover colour never shows, a panel is wider than you asked. The tree on the left is your app's live element tree; the styles on the right say why the selected element looks the way it does.
+A button sits 2px lower than its neighbour. Open **Elements** (Ctrl+1) to see how the two buttons fit into the tree and which rules gave each one its size.
 
 ## Why is this button 2px off?
 
-Start from the thing you can see. Press **⌖ inspect** (Ctrl+Shift+C) and click the button in the app. The click selects it instead of reaching your app, the tree opens down to it, and the app outlines it with its selector and size, such as `button.btn.primary · 103×32`. Esc cancels the pick.
+Press **Ctrl+Shift+C** and click the button in the app. The inspector picks it and expands its parents in the tree. The click goes to the picker, so you can inspect a **Save** button without saving anything. Esc cancels the pick.
 
-<Shot
-  src={rulesShot}
-  alt="The Elements tab with button.btn.primary selected in the tree. The styles pane lists five rules: .btn.primary:hover with a hover badge, .btn.primary, .btn:active, .btn:hover and .btn, each with its specificity and source order; overridden declarations such as the .btn background are dimmed"
-  caption="The Count up button of the Showcase template, picked in the app. .btn.primary overrides the background and colour that .btn sets."
-/>
+In **Styles**, compare the rules that matched the two buttons. Look for a difference in `height`, `padding`, `border` or `margin`. A declaration crossed out in the cascade can help explain why changing a rule had no effect.
 
-The **rules** view lists every CSS rule that matched the element, the one that wins first, with:
+In the Showcase app, pick **Count up**. The `.btn` rule sets the button’s height and padding, while `.btn.primary` gives it a different background and shadow. To narrow a long list, type a property name, value or selector into **Filter**.
 
-- its selector, and the `@media` condition it sits in;
-- its specificity and source order, the two numbers on the right (`2048·18`), which decide which rule wins;
-- the state it applies in, such as `hover` or `active`; a rule that matched through an ancestor's state is shown as `group-hover`;
-- its declarations, with the ones another rule overrides dimmed and struck through.
+*Elements shows the Count up button and its primary, hover, active and base rules. The base rule sets a 32 px height and 14 px horizontal padding.*
 
-For the 2px: look for the `height`, `padding`, `border` or `margin` the two buttons do not share. A declaration the engine does not support carries its advisory under the rule, so a property Skathi ignores does not go unnoticed.
-
-Each rule has a copy button that copies it as CSS.
+Hover a declaration to reveal its checkbox and clear it to see what happens without that declaration. To try a different value, click the declaration or **+** beside `element.style`. Enter a declaration such as `padding: 0 14px` and press Enter. This gives the selected element an inline override. Once you have the spacing right, put the change in your stylesheet.
 
 ## What did it end up with?
 
-Rules say what was asked for; **computed** says what the element got. It lists the resolved values, grouped by state:
+**Computed** lists the element's computed properties in name order, including CSS variables. If `background` uses `var(--accent)`, look up `--accent` here. **Box model** shows the dimensions and spacing of the selected element.
 
-- **live** is what is in effect this frame;
-- **base**, **hover**, **active**, **focus**, **focus-visible** and **focus-within** are what each state resolves to.
+*Computed lists the button’s CSS variables, including --accent and --accent-strong, above its other properties.*
 
-<Shot
-  src={computedShot}
-  alt="The computed view for the same button: the live group, marked in effect this frame, lists display, size, padding, border widths, alignment, gap, background, border colour, corner radii, box shadow, text style and mouse cursor; collapsed groups for base, hover, active, extras and transitions follow"
-  caption="Computed values for the same button. Each state group opens on its own."
-/>
+To check the element from JavaScript, open the [console drawer](console.md) and enter `$0.textContent`. On the main thread, `$0` refers to the current selection.
 
-The values are the engine's own: sizes, edges and corners as the layout and paint code receive them. That makes this the place to check a value you computed with `calc()` or a variable, or to compare **live** with **hover** when a hover style does not show.
+## Style a hover without hovering
+
+With **Count up** selected, open **:hov** and choose **:hover**. The shadow changes in the app. In Styles, the hover rule wins and the normal shadow is crossed out. A dot beside the element marks the forced state. Click **:hover** again to release it.
+
+*The forced :hover state overrides the button’s normal box-shadow.*
+
+You can also hold **:active**, **:focus**, **:focus-visible** and **:focus-within**. **:checked** appears for checkboxes, radio buttons and options, and **:disabled** for controls that support it. Skathi keeps no visited link history, so **:visited** is unavailable.
+
+Open **.cls** to see the element’s classes. Click **.primary** to remove it and watch what happens to the shadow. Click the class again to restore it, or use **+** to add a class.
+
+*The .cls bar shows the button’s btn and primary classes and a plus button to add classes.*
+
+## Find event listeners
+
+**Listeners** groups event names by the element that registered them, starting with the selection and working up through its ancestors. If a click does more than you expected, check the parent elements for another click listener.
+
+*Count up has a click listener and the root has a mousedown listener.*
+
+## Change the tree while the app runs
+
+Double-click an attribute name or value in the tree to edit it, or the text of a text node. Right-click an element for more:
+
+- **Add attribute** takes `name="value"`.
+- **Edit as HTML** replaces the element with the markup you type.
+- **Duplicate element** and **Delete element**.
+- **Copy selector** copies a selector that matches only this element, and **Copy outerHTML** its markup.
+
+Press **Ctrl+Z** outside a text field to undo the last tree edit. Edits affect only the running app. A component may restore its own values the next time it renders.
 
 ## Find an element without clicking it
 
-Some elements are hard to click: hidden ones, zero-sized ones, ones under an overlay.
+Press **Ctrl+F** to search by text, CSS selector or node id. Try `Count up` or `.btn.primary` in the Showcase app. Press Enter to step through matches.
 
-- **Search.** **find** (Ctrl+F) searches the whole tree. A row matches when its tag, class names, id or text contains what you typed: `primary` finds `button.btn.primary`, `reset` finds the button labelled Reset. A query is also tried as a CSS selector, so `.btn.primary`, `#save` and `.toolbar > button` find what they select. Enter and Shift+Enter, or the arrows, step through the hits; each step selects the hit and expands its parents.
-- **Breadcrumbs.** The bar under the tree lists the selected element's ancestors; click one to select it. It is the fastest way from a label to the flex container that positions it.
-- **Vue fragment anchors.** The `<!---->` toggle shows the empty comment nodes Vue leaves for `v-if` and `v-for`. They paint nothing, so they are hidden by default; turn them on when you count children or debug a list that renders nothing.
-
-Click a row to select it. The selected element is outlined in the app.
-
-## What it does not do
-
-The tree and the styles are read-only: the inspector does not edit attributes, text or CSS. To try a change, edit the file; `sk dev` applies a CSS or template edit in place, without a restart. To try a value without editing a file, set it from the [console](console.md): `document.querySelector(".btn").style.height = "34px"`.
+Expand a branch to load its children. The breadcrumbs let you go straight from a button to the container that positions it.

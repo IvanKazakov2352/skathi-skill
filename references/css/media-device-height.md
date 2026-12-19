@@ -28,7 +28,7 @@ Source: https://skathi.land/css/media-device-height/
 
 ## Limitations
 
-- Only absolute lengths (`px`, `in`, `cm`, `mm`, `Q`, `pt`, `pc`) work; an `em` length drops the whole `@media` block.
+- Use absolute lengths, `em` or `rem`. Media queries use the initial 16px font size.
 
 ## Related
 

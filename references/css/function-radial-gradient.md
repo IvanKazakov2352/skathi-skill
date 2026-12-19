@@ -12,6 +12,7 @@ Source: https://skathi.land/css/function-radial-gradient/
 ## Behavior
 
 - Color hints and two-position color stops are supported.
+- Choose `in srgb`, `srgb-linear`, `lab`, `oklab`, `lch`, `oklch`, `hsl` or `hwb`. Polar spaces take `shorter hue`, `longer hue`, `increasing hue` or `decreasing hue`.
 
 ## Examples
 
@@ -40,10 +41,6 @@ Source: https://skathi.land/css/function-radial-gradient/
 
 - An ellipse size that mixes a percentage and a length (`radial-gradient(40% 60px, …)`) draws as `farthest-corner`.
 - A center written as a far-edge offset with a length (`at right 10px center`) sits flush against that edge; a percentage offset is exact.
-
-## Limitations
-
-- An `in <colorspace>` interpolation is not supported.
 
 ## Related
 

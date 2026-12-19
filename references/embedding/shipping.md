@@ -140,15 +140,15 @@ Add `no-wasm` to your `skathi` features for that archive. It implies `no-jit` an
 
 ### Include the inspector
 
-Use `native-inspector` in place of `no-devtools`. In the Skathi checkout, run `bun scripts/aot/prepare-inspector.ts --out target/inspector --cache target/aot-cache --table tools/sk-aot/.cache/table --container <template>`, using `skimage.dll` on Windows or `libskimage.dylib` on macOS. Set `SK_DEVTOOLS_BUNDLE` and `SK_DEVTOOLS_NATIVE_MANIFEST` to the `bundle` and `manifest` paths in `target/inspector/build.json`. Set `SK_DEVTOOLS_NATIVE_IMAGE_CONTAINER` to `inspector.image.dll` or `inspector.image.dylib` before rebuilding.
+Leave `no-devtools` out of the Cargo features and set `"publishDevtools": true` in the app configuration. The inspector runs from your own executable, including in an AOT build without the JIT. Only the app and its compiled scripts need image containers.
 
-Keep the inspector library beside the build executable for `sk publish --payload-only` and set `"publishDevtools": true` in the app configuration. When you package a `.app`, put the inspector library in `Contents/Frameworks` and sign it with the application image. A bare executable loads the inspector library from beside itself. To open devtools with F12, point `Builder::inspector_exe` to the executable and delegate its leading `--devtools` flag to `skathi::run_exe()`.
+For F12, set `Builder::inspector_exe` to the current executable and pass a leading `--devtools` to `skathi::run_exe()`, as in [Dev loop and devtools](dev-loop.md#devtools). The .NET host forwards the flag for you.
 
 ## Startup graphics memory on macOS
 
 On an Apple M4 with macOS 26.4, a headless Metal probe loaded the same renderer shaders from source and from a precompiled library, then created the seven render pipelines. Footprint at that point was about 5–6 MiB in either case. The first clear and present of a 3456 × 2234 BGRA8 drawable raised both builds to about 97–98 MiB. `vmmap -summary` reported about 49 MiB resident as `owned unmapped (graphics)`. About 48 MiB of the footprint dropped after the frame settled.
 
-In a separate windowed test on macOS 26.7.2, two release hosts ran the same minimal payload in a 600 × 400 window on a virtual 60 Hz SDR display. Across three launches each, the median peak process footprint was 38.2 MiB with precompiled shaders and 38.1 MiB with runtime shaders. These runs did not reproduce the 229 MiB whole-app peak reported on the M3 Max. Leaving `runtime-shaders` off moves library compilation to the build. The first frame still allocates GPU resources.
+In a separate windowed test on macOS 26.7.2, two release hosts ran the same minimal payload in a 600 × 400 window on a virtual 60 Hz SDR display. Across three launches each, the median peak process footprint was 38.2 MiB with precompiled shaders and 38.1 MiB with runtime shaders. These runs did not reproduce the 229 MiB whole-app peak reported on the M3 Max. The host now loads precompiled renderer shaders with either setting of `runtime-shaders`. The first frame still allocates GPU resources.
 
 On some Macs the first present to a `CAMetalLayer` costs about 190 MiB of graphics memory for about a second, in any process: an M3 Max with its built-in XDR display showed it in a 40-line AppKit program with no Skathi in it. The system allocates it, `MTLDevice.currentAllocatedSize` does not count it, and the footprint settles afterwards, so a `footprintPeakMB` that includes it is not the app's cost.
 

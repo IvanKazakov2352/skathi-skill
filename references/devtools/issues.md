@@ -1,0 +1,29 @@
+# Issues
+
+> See every CSS declaration the renderer ignores, every host advisory and deprecation in one list, and jump to the element or rule each one is about.
+
+Source: https://skathi.land/devtools/issues/
+
+
+The console has scrolled past the warning about `float: left`. Open **Issues** (Ctrl+8) to find it again. The badge on the tab counts findings. **No issues** means the inspector has no findings for the app so far.
+
+## What it lists
+
+| Kind               | What it is                                                                             |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| Unsupported CSS    | A property, value or selector the renderer does not apply                              |
+| Framework features | A Vue or Svelte feature the compiler found that works differently here                 |
+| Host advisories    | What the host warned about while the app ran, such as a web API it handles its own way |
+| Deprecations       | An API that still works and will go away                                               |
+
+The inspector groups repeated occurrences of a finding. For example, adding `float: left` to the Showcase button rule produces one finding with **2 elements**. The row shows the property, file and line when available.
+
+*An expanded unsupported float declaration in styles.css shows the affected primary and reset buttons and a Read about it link.*
+
+Under **Group by**, choose **Kind** to compare similar findings or **File** to work through one stylesheet. Findings without a file appear under **Seen while running** in the file view.
+
+## Go to the cause
+
+Expand a finding to read the explanation and suggested fix. If it lists affected elements, click one to select it in **Elements**. When the property is known, the inspector fills in the **Styles** filter for you.
+
+For a finding with a diagnostic code, **Read about it** opens the corresponding [sk check code](../sk-check.md). The compiler reports the same findings through `bunx sk check`. The host adds observations from the running app.

@@ -5,19 +5,16 @@
 Source: https://skathi.land/css/place-self/
 
 - Kind: Shorthand (Layout)
-- Status in Skathi: Planned
-- Platforms: Windows: planned, macOS: planned, Linux: planned
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/place-self
-
-## Behavior
-
-- Use the `align-*` / `justify-*` longhands.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `center` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `center` | Supported | 0.2.0 |  |
+| `auto end` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -33,10 +30,6 @@ Source: https://skathi.land/css/place-self/
 ## Edge cases
 
 - A declaration prints an advisory in `sk dev` and changes nothing, and `CSS.supports()` answers `false` for it.
-
-## Instead
-
-Use the `align-*` / `justify-*` longhands.
 
 ## Related
 

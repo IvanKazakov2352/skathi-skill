@@ -80,6 +80,7 @@ the check itself.
 - [SK0005](sk-check/sk0005.md) (error): an effect shader does not compile
 - [SK0006](sk-check/sk0006.md) (warning): the shaders could not be checked
 - [SK0007](sk-check/sk0007.md) (error): a window.gpu shader does not compile
+- [SK0008](sk-check/sk0008.md) (warning): a Vite plugin hook has limited native support
 
 ## SK1xxx: Breaks under AOT
 
@@ -129,7 +130,6 @@ CSS support and rendering compatibility.
 - [SK4004](sk-check/sk4004.md) (warning): a CSS at-rule Skathi does not support
 - [SK4005](sk-check/sk4005.md) (warning): CSS compatibility warnings in a dependency
 - [SK4006](sk-check/sk4006.md) (warning): CSS rendering depends on the surrounding layout or paint
-- [SK4007](sk-check/sk4007.md) (warning): this CSS needs a Skathi 0.6 host
 - [SK4008](sk-check/sk4008.md) (warning): prefixed font-smoothing
 - [SK4009](sk-check/sk4009.md) (warning): color above SDR white that is clipped
 
@@ -158,7 +158,7 @@ permissions and modules that reach outside the app.
 - [SK6002](sk-check/sk6002.md) (error): `dlopen()` or `Process.spawn()` names something the app does not allow
 - [SK6003](sk-check/sk6003.md) (warning): the name given to `dlopen()` or `Process.spawn()` is not a literal
 - [SK6004](sk-check/sk6004.md) (warning): a "permissions.process" entry finds its program on PATH or takes any arguments
-- [SK6005](sk-check/sk6005.md) (warning): a dependency imports `skathi:ffi`, `skathi:process`, `skathi:fs`, `skathi:serial`, `skathi:hid`, `skathi:usb` or a socket class of `skathi:network`
+- [SK6005](sk-check/sk6005.md) (warning): a dependency imports `skathi:ffi`, `skathi:process`, `skathi:fs`, `skathi:sqlite`, `skathi:serial`, `skathi:hid`, `skathi:usb` or a socket class of `skathi:network`
 - [SK6008](sk-check/sk6008.md) (warning): an absolute path given to `fs.*` is not covered by "permissions.fs"
 - [SK6009](sk-check/sk6009.md) (warning): a "permissions.fs" entry opens the whole home folder or a whole disk
 - [SK6010](sk-check/sk6010.md) (warning): "permissions.serial" allows any serial port
@@ -166,6 +166,8 @@ permissions and modules that reach outside the app.
 - [SK6012](sk-check/sk6012.md) (warning): a "permissions.usb" rule opens protected interfaces
 - [SK6013](sk-check/sk6013.md) (warning): a literal address given to `TcpSocket.connect()` is not covered by "permissions.network"
 - [SK6014](sk-check/sk6014.md) (warning): a "permissions.network" rule lets the app connect to any host
+- [SK6015](sk-check/sk6015.md) (error): unsupported Web Crypto operation
+- [SK6016](sk-check/sk6016.md) (warning): P-256 is not recommended
 
 ## SK7xxx: numeric types and SIMD kernels
 
@@ -190,6 +192,7 @@ installable packages: sk.config.json "package".
 
 ## Retired codes
 
+- SK4007: every supported host renders what it warned about
 - SK5005: checkbox and radio inputs work, with v-model, bind:checked and bind:group
 - SK5006: Svelte `bind:value` on a `<select>` works
 - SK5007: `<TransitionGroup>` moves and Svelte's `animate:` play

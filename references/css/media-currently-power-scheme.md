@@ -12,6 +12,7 @@ Source: https://skathi.land/css/media-currently-power-scheme/
 ## Behavior
 
 - The bare feature always matches. Systems without an explicit profile report `balanced`. A power source change alone does not select a profile.
+- An awake hold leaves the selected profile alone. Use [`power.keepAwake()`](../std/power.md) to prevent idle sleep while a task runs.
 
 ## Values
 

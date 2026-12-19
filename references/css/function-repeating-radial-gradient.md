@@ -12,6 +12,7 @@ Source: https://skathi.land/css/function-repeating-radial-gradient/
 ## Behavior
 
 - Color hints and two-position color stops are supported.
+- Choose `in srgb`, `srgb-linear`, `lab`, `oklab`, `lch`, `oklch`, `hsl` or `hwb`. Polar spaces take `shorter hue`, `longer hue`, `increasing hue` or `decreasing hue`.
 
 ## Examples
 
@@ -25,10 +26,6 @@ Source: https://skathi.land/css/function-repeating-radial-gradient/
   background: repeating-radial-gradient(circle, rgb(34 197 94 / 0.25) 0 6px, transparent 6px 18px);
 }
 ```
-
-## Limitations
-
-- An `in <colorspace>` interpolation is not supported.
 
 ## Related
 

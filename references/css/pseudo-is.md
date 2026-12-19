@@ -1,6 +1,6 @@
 # :is()
 
-> Matches elements that match any of the selectors given.
+> Matches any supported argument and ignores invalid alternatives.
 
 Source: https://skathi.land/css/pseudo-is/
 

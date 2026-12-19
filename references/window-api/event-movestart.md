@@ -7,7 +7,6 @@ Source: https://skathi.land/window-api/event-movestart/
 - Kind: Event (Window events)
 - Status in Skathi: Partial since 0.13.0
 - Platforms: Windows: partial, macOS: partial, Linux: partial
-- New in 0.13: Arrived in 0.13.0.
 - Skathi only: not part of the web platform. A browser does not have it, and code that uses it fails there.
 
 ## Syntax

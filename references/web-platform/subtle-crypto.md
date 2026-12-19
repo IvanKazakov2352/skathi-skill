@@ -1,6 +1,6 @@
 # SubtleCrypto
 
-> Low-level cryptography under `crypto.subtle`, such as hashing data.
+> Hashes data, derives keys, signs messages and encrypts bytes through `crypto.subtle`.
 
 Source: https://skathi.land/web-platform/subtle-crypto/
 
@@ -10,15 +10,20 @@ Source: https://skathi.land/web-platform/subtle-crypto/
 - MDN: https://developer.mozilla.org/docs/Web/API/SubtleCrypto
 - [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/crypto.rs)
 
-## Instance members
-
-| Kind | Members |
-| --- | --- |
-| Methods | `digest` |
-
 ## Behavior
 
-- `digest` with `SHA-1`, `SHA-256`, `SHA-384` and `SHA-512`.
+- Use `generateKey` for HMAC and AES keys. `importKey` and `exportKey` support raw bytes (`raw` or `raw-secret`) and JSON Web Keys for both.
+- Available on pages, in workers and in isolates. Small operations can return an already settled promise. PBKDF2 runs off the JavaScript thread.
+
+## Values
+
+| Value | Status | Since | Notes |
+| --- | --- | --- | --- |
+| `SHA-1, SHA-256, SHA-384, SHA-512` | Supported | 0.2.0 | `digest` returns the hash in an ArrayBuffer. |
+| `HMAC` | Supported | 0.2.0 | `sign` and `verify` with any of the four hashes. |
+| `PBKDF2, HKDF` | Supported | 0.2.0 | `deriveBits` and `deriveKey` with a non-extractable raw input key. |
+| `AES-GCM, AES-CBC, AES-CTR` | Supported | 0.2.0 | `encrypt`, `decrypt`, `wrapKey` and `unwrapKey` with 128, 192 or 256 bits. GCM authenticates the ciphertext. |
+| `AES-KW` | Supported | 0.2.0 | `wrapKey` and `unwrapKey` with 128, 192 or 256 bits. The exported bytes must be at least 16 bytes long and a multiple of eight, including for JWK. |
 
 ## Examples
 
@@ -50,9 +55,11 @@ async function cacheKey(query: object): Promise<string> {
 
 ## Limitations
 
-- `sign`, `encrypt`, `importKey`, `generateKey` and the other methods are not defined.
+- Asymmetric algorithms and the `spki` and `pkcs8` formats are unavailable.
+- `encapsulateKey`, `encapsulateBits`, `decapsulateKey` and `decapsulateBits` reject with `NotSupportedError`: no algorithm supports them.
 
 ## Related
 
+- [CryptoKey](crypto-key.md)
 - [crypto.getRandomValues](crypto-get-random-values.md)
 - [crypto.randomUUID](crypto-random-uuid.md)

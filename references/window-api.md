@@ -13,7 +13,7 @@ arrived in, examples and the edge cases worth knowing.
 
 ## Main window
 
-`appWindow` and the window globals (`innerWidth`, `screen`, `document.title`, the Fullscreen API) always address the primary window, also when the code runs from a pop-out's event handler. Every number is in CSS px. Verbs return at once: inside an input handler they apply in the same frame, otherwise at the top of the next one. On Linux under Wayland, the compositor does not let an app place, hide or pin its window; each entry lists what it does there instead. See [Windows](guides/windows.md).
+`appWindow` and the window globals (`innerWidth`, `screen`, `document.title`, the Fullscreen API) address the primary window even in a pop-out's event handler, unless a method takes an explicit window id. Window dimensions are in CSS px. Verbs return at once. Inside an input handler they apply in the same frame, otherwise at the top of the next one. On Linux under Wayland, the compositor does not let an app place, hide or pin its window. Each entry lists what it does there instead. See [Windows](guides/windows.md).
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
@@ -53,6 +53,7 @@ arrived in, examples and the edge cases worth knowing.
 | [`appWindow.theme`](window-api/theme.md) | Partial | Windows, macOS, Linux | 0.2.0 | On Linux, only `prefers-color-scheme` follows; nothing the OS draws changes. |
 | [`appWindow.alwaysOnTop`](window-api/always-on-top.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under Wayland, setting `true` prints an advisory, and the getter stays `false`. |
 | [`appWindow.hdrOutput`](window-api/hdr-output.md) | Partial | Windows, macOS | 0.12.0 | On Linux the window stays 8-bit. |
+| [`appWindow.setFinalColorParams()`](window-api/set-final-color-params.md) | Supported | all | 0.14.0 |  |
 | [`appWindow.scaleFactor`](window-api/scale-factor.md) | Supported | all | 0.2.0 |  |
 | [`document.title`](window-api/document-title.md) | Supported | all | 0.2.0 |  |
 | [`window.innerWidth / innerHeight`](window-api/inner-width.md) | Supported | all | 0.2.0 |  |
@@ -175,6 +176,17 @@ With the default `titleBarStyle: "hidden"`, the app draws its own title bar unde
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
+| [`<SkWindow> maximized`](window-api/sk-window-maximized.md) | Supported | all | 0.2.0 |  |
+| [`<SkWindow> minimized`](window-api/sk-window-minimized.md) | Partial | Windows, macOS | 0.2.0 |  |
+| [`<SkWindow> minimize()`](window-api/sk-window-minimize.md) | Partial | Windows, macOS, Linux | 0.2.0 |  |
+| [`<SkWindow> maximize()`](window-api/sk-window-maximize.md) | Supported | all | 0.2.0 |  |
+| [`<SkWindow> unmaximize()`](window-api/sk-window-unmaximize.md) | Partial | Windows, macOS, Linux | 0.2.0 |  |
+| [`<SkWindow> toggleMaximize()`](window-api/sk-window-toggle-maximize.md) | Supported | all | 0.2.0 |  |
+| [`<SkWindow> restore()`](window-api/sk-window-restore.md) | Partial | Windows, macOS, Linux | 0.2.0 |  |
+| [`<SkWindow @maximize>`](window-api/sk-window-event-maximize.md) | Supported | all | 0.2.0 |  |
+| [`<SkWindow @unmaximize>`](window-api/sk-window-event-unmaximize.md) | Supported | all | 0.2.0 |  |
+| [`<SkWindow @minimize>`](window-api/sk-window-event-minimize.md) | Partial | Windows, macOS | 0.2.0 |  |
+| [`<SkWindow @restore>`](window-api/sk-window-event-restore.md) | Partial | Windows, macOS | 0.2.0 |  |
 | [`<SkWindow> getBounds()`](window-api/sk-window-get-bounds.md) | Partial | Windows, macOS, Linux | 0.11.0 |  |
 | [`<SkWindow> focus()`](window-api/sk-window-focus.md) | Partial | Windows, macOS, Linux | 0.11.0 |  |
 | [`<SkWindow @move>`](window-api/sk-window-event-move.md) | Partial | Windows, macOS, Linux | 0.11.0 |  |

@@ -5,22 +5,18 @@
 Source: https://skathi.land/css/align-self/
 
 - Kind: Property (Layout)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-self
-
-## Behavior
-
-- `auto` and `normal` cannot undo an earlier value.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
+| `auto` | Supported | 0.2.0 | Uses the alignment set by the parent. |
+| `normal` | Supported | 0.2.0 |  |
 | `center` | Supported | 0.2.0 |  |
 | `stretch` | Supported | 0.2.0 |  |
-| `auto` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
-| `normal` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 
@@ -36,10 +32,6 @@ Source: https://skathi.land/css/align-self/
   align-self: flex-end;
 }
 ```
-
-## Limitations
-
-- `align-self: auto` and `align-self: normal` cannot undo an earlier value.
 
 ## Related
 

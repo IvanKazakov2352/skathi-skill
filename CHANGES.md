@@ -1,146 +1,279 @@
-# From Skathi 0.12.0 to 0.13.0
+# Offline snapshot delta · 0.13.0 → 0.14.0
 
-The release was announced on 15 December 2026. This English snapshot was assembled on 18 December 2026. See [migration and checks](WORKFLOWS.md) and the [official release announcement](https://skathi.land/blog/skathi-0-13/) (optional, online).
+1840 → 1873 pages. 34 new, 236 modified, 1 retired. File hashes include wording and local links; a changed file does not imply a changed API. SK4007 was retired, not suppressed. [Behavioral changes](MIGRATION.md).
 
-Compared with the December 14 archive, 42 paths are new, 93 existing reference files have different SHA-256 hashes, 1705 are byte-identical and 0 were removed. A change to links or formatting also changes a hash; this is not a breaking-change count.
+## New paths
 
-## New pages
+- [fit-tolerance](references/css/fit-tolerance.md)
+- [grid-lanes-direction](references/css/grid-lanes-direction.md)
+- [::details-content](references/css/pseudo-details-content.md)
+- [:in-range](references/css/pseudo-in-range.md)
+- [:optional](references/css/pseudo-optional.md)
+- [:out-of-range](references/css/pseudo-out-of-range.md)
+- [:read-write](references/css/pseudo-read-write.md)
+- [Components](references/devtools/components.md)
+- [Issues](references/devtools/issues.md)
+- [Tinting a window with finalColor](references/guides/final-color.md)
+- [SK0008: a Vite plugin hook has limited native support](references/sk-check/sk0008.md)
+- [SK6015: unsupported Web Crypto operation](references/sk-check/sk6015.md)
+- [SK6016: P-256 is not recommended](references/sk-check/sk6016.md)
+- [power](references/std/power.md)
+- [skathi:sqlite](references/std/sqlite.md)
+- [Database](references/std/sqlite-database.md)
+- [SQLiteError](references/std/sqlite-errors.md)
+- [Database.function](references/std/sqlite-functions.md)
+- [SQL](references/std/sqlite-sql.md)
+- [Statement](references/std/sqlite-statement.md)
+- [Database.transaction](references/std/sqlite-transaction.md)
+- [CryptoKey](references/web-platform/crypto-key.md)
+- [appWindow.setFinalColorParams()](references/window-api/set-final-color-params.md)
+- [&lt;SkWindow @maximize&gt;](references/window-api/sk-window-event-maximize.md)
+- [&lt;SkWindow @minimize&gt;](references/window-api/sk-window-event-minimize.md)
+- [&lt;SkWindow @restore&gt;](references/window-api/sk-window-event-restore.md)
+- [&lt;SkWindow @unmaximize&gt;](references/window-api/sk-window-event-unmaximize.md)
+- [&lt;SkWindow&gt; maximize()](references/window-api/sk-window-maximize.md)
+- [&lt;SkWindow&gt; maximized](references/window-api/sk-window-maximized.md)
+- [&lt;SkWindow&gt; minimize()](references/window-api/sk-window-minimize.md)
+- [&lt;SkWindow&gt; minimized](references/window-api/sk-window-minimized.md)
+- [&lt;SkWindow&gt; restore()](references/window-api/sk-window-restore.md)
+- [&lt;SkWindow&gt; toggleMaximize()](references/window-api/sk-window-toggle-maximize.md)
+- [&lt;SkWindow&gt; unmaximize()](references/window-api/sk-window-unmaximize.md)
 
-- [Run a Skathi app from .NET](references/embedding/dotnet.md) — `embedding/dotnet`
-- [Use the live JavaScript page from C#](references/embedding/dotnet-javascript.md) — `embedding/dotnet-javascript`
-- [Isolates](references/guides/isolates.md) — `guides/isolates`
-- [SIMD](references/guides/simd.md) — `guides/simd`
-- [ColorRamp](references/shaders/color-ramp.md) — `shaders/color-ramp`
-- [pressed](references/shaders/pressed.md) — `shaders/pressed`
-- [sincePress](references/shaders/since-press.md) — `shaders/since-press`
-- [sinceRelease](references/shaders/since-release.md) — `shaders/since-release`
-- [SkColors](references/shaders/sk-colors.md) — `shaders/sk-colors`
-- [SkPress](references/shaders/sk-press.md) — `shaders/sk-press`
-- [SkRelease](references/shaders/sk-release.md) — `shaders/sk-release`
-- [SK7002: the Simd.kernelF32, Simd.kernelF64 or Simd.kernelI32 callback cannot be compiled](references/sk-check/sk7002.md) — `sk-check/sk7002`
-- [SK7003: a SIMD kernel or reduction receives the wrong arguments in run()](references/sk-check/sk7003.md) — `sk-check/sk7003`
-- [certificatePins](references/std/certificate-pins.md) — `std/certificate-pins`
-- [Cpu](references/std/cpu.md) — `std/cpu`
-- [Instruction sets](references/std/instruction-sets.md) — `std/instruction-sets`
-- [FsGrant](references/std/isolator-fs-grant.md) — `std/isolator-fs-grant`
-- [GrantedPool](references/std/isolator-granted-pool.md) — `std/isolator-granted-pool`
-- [HostFunction](references/std/isolator-host-function.md) — `std/isolator-host-function`
-- [IsolateCookie](references/std/isolator-isolate-cookie.md) — `std/isolator-isolate-cookie`
-- [IsolateCookieInit](references/std/isolator-isolate-cookie-init.md) — `std/isolator-isolate-cookie-init`
-- [IsolateCookies](references/std/isolator-isolate-cookies.md) — `std/isolator-isolate-cookies`
-- [IsolateExit](references/std/isolator-isolate-exit.md) — `std/isolator-isolate-exit`
-- [IsolateLimits](references/std/isolator-isolate-limits.md) — `std/isolator-isolate-limits`
-- [IsolateMemory](references/std/isolator-isolate-memory.md) — `std/isolator-isolate-memory`
-- [IsolateNetworkEvent](references/std/isolator-isolate-network-event.md) — `std/isolator-isolate-network-event`
-- [IsolateOptions](references/std/isolator-isolate-options.md) — `std/isolator-isolate-options`
-- [IsolateSupport](references/std/isolator-isolate-support.md) — `std/isolator-isolate-support`
-- [ModuleSource](references/std/isolator-module-source.md) — `std/isolator-module-source`
-- [PartitionKind](references/std/isolator-partition-kind.md) — `std/isolator-partition-kind`
-- [PartitionUsage](references/std/isolator-partition-usage.md) — `std/isolator-partition-usage`
-- [QuotaGrant](references/std/isolator-quota-grant.md) — `std/isolator-quota-grant`
-- [SharedPoolOptions](references/std/isolator-shared-pool-options.md) — `std/isolator-shared-pool-options`
-- [SlotWaitOptions](references/std/isolator-slot-wait-options.md) — `std/isolator-slot-wait-options`
-- [Simd](references/std/simd.md) — `std/simd`
-- [F32Buffer, F64Buffer, I32Buffer, I64Buffer, U8Buffer](references/std/simd-buffers.md) — `std/simd-buffers`
-- [Simd.kernelF32()](references/std/simd-kernel-f32.md) — `std/simd-kernel-f32`
-- [Simd.kernelF64()](references/std/simd-kernel-f64.md) — `std/simd-kernel-f64`
-- [Simd.kernelI32()](references/std/simd-kernel-i32.md) — `std/simd-kernel-i32`
-- [Simd reductions for F32 and F64](references/std/simd-reductions.md) — `std/simd-reductions`
-- [movestart / resizestart](references/window-api/event-movestart.md) — `window-api/event-movestart`
-- [appWindow.pinchResize](references/window-api/pinch-resize.md) — `window-api/pinch-resize`
+## Modified paths
 
-## Updated pages
-
-- [CSS coverage](references/css.md) — `css`
-- [backdrop-filter](references/css/backdrop-filter.md) — `css/backdrop-filter`
-- [--shading](references/css/shading.md) — `css/shading`
-- [Effects](references/devtools/effects.md) — `devtools/effects`
-- [Devtools](references/devtools/overview.md) — `devtools/overview`
-- [Form controls](references/elements/form-controls.md) — `elements/form-controls`
-- [&lt;lottie&gt;](references/elements/lottie.md) — `elements/lottie`
-- [SkContextMenu](references/elements/sk-context-menu.md) — `elements/sk-context-menu`
-- [&lt;sk-surface&gt;](references/elements/sk-surface.md) — `elements/sk-surface`
-- [&lt;input&gt; and &lt;textarea&gt;](references/elements/text-fields.md) — `elements/text-fields`
-- [&lt;video&gt;](references/elements/video.md) — `elements/video`
-- [Window, tray and hotkeys](references/embedding/desktop.md) — `embedding/desktop`
-- [Dev loop and devtools](references/embedding/dev-loop.md) — `embedding/dev-loop`
-- [Features and size](references/embedding/features.md) — `embedding/features`
-- [Your first embedder](references/embedding/first-embedder.md) — `embedding/first-embedder`
-- [GPU frames on Windows](references/embedding/gpu-frames.md) — `embedding/gpu-frames`
-- [Native APIs in the setup hook](references/embedding/native-api.md) — `embedding/native-api`
-- [Native frames: &lt;sk-surface&gt;](references/embedding/native-frames.md) — `embedding/native-frames`
-- [Shipping an embedded app](references/embedding/shipping.md) — `embedding/shipping`
-- [Troubleshooting embedding](references/embedding/troubleshooting.md) — `embedding/troubleshooting`
-- [Ahead-of-time compilation](references/guides/aot.md) — `guides/aot`
-- [Custom title bars](references/guides/custom-title-bar.md) — `guides/custom-title-bar`
-- [Editions](references/guides/editions.md) — `guides/editions`
-- [Pop-out windows](references/guides/pop-out-windows.md) — `guides/pop-out-windows`
-- [Porting from Electron or Tauri](references/guides/porting.md) — `guides/porting`
-- [Reporting errors to Sentry](references/guides/sentry.md) — `guides/sentry`
-- [Writing effects with the shader library](references/guides/shader-library.md) — `guides/shader-library`
-- [Windows](references/guides/windows.md) — `guides/windows`
-- [Workers](references/guides/workers.md) — `guides/workers`
-- [Your first native app](references/quick-start.md) — `quick-start`
-- [Shader library](references/shaders.md) — `shaders`
-- [Color.mix](references/shaders/color-mix.md) — `shaders/color-mix`
-- [CubicBezier](references/shaders/cubic-bezier.md) — `shaders/cubic-bezier`
-- [IEffect](references/shaders/i-effect.md) — `shaders/i-effect`
-- [progress](references/shaders/progress.md) — `shaders/progress`
-- [[SkAnimatedFor]](references/shaders/sk-animated-for.md) — `shaders/sk-animated-for`
-- [[SkColor]](references/shaders/sk-color.md) — `shaders/sk-color`
-- [[SkDefault]](references/shaders/sk-default.md) — `shaders/sk-default`
-- [[SkShader]](references/shaders/sk-gpu-skshader.md) — `shaders/sk-gpu-skshader`
-- [[SkWorkgroup]](references/shaders/sk-gpu-skworkgroup.md) — `shaders/sk-gpu-skworkgroup`
-- [sk check](references/sk-check.md) — `sk-check`
-- [SK7001: two `skathi:numeric` types meet in one operator](references/sk-check/sk7001.md) — `sk-check/sk7001`
-- [sk.config.json](references/sk-config.md) — `sk-config`
-- [Skathi modules](references/std.md) — `std`
-- [diagnostics](references/std/diagnostics.md) — `std/diagnostics`
-- [diagnostics.context()](references/std/diagnostics-context.md) — `std/diagnostics-context`
-- [diagnostics.debugIds()](references/std/diagnostics-debug-ids.md) — `std/diagnostics-debug-ids`
-- [diagnostics.onHostEvent()](references/std/diagnostics-on-host-event.md) — `std/diagnostics-on-host-event`
-- [diagnostics.outbox.enqueue()](references/std/diagnostics-outbox-enqueue.md) — `std/diagnostics-outbox-enqueue`
-- [diagnostics.outbox.flush()](references/std/diagnostics-outbox-flush.md) — `std/diagnostics-outbox-flush`
-- [diagnostics.outbox.hold()](references/std/diagnostics-outbox-hold.md) — `std/diagnostics-outbox-hold`
-- [diagnostics.session()](references/std/diagnostics-session.md) — `std/diagnostics-session`
-- [diagnostics.setConsent()](references/std/diagnostics-set-consent.md) — `std/diagnostics-set-consent`
-- [diagnostics.sourceSections()](references/std/diagnostics-source-sections.md) — `std/diagnostics-source-sections`
-- [diagnostics.updateSession()](references/std/diagnostics-update-session.md) — `std/diagnostics-update-session`
-- [NativeBuffer](references/std/native-buffer.md) — `std/native-buffer`
-- [runtime](references/std/runtime.md) — `std/runtime`
-- [Runtime.isAot()](references/std/runtime-is-aot.md) — `std/runtime-is-aot`
-- [Web platform coverage](references/web-platform.md) — `web-platform`
-- [BroadcastChannel](references/web-platform/broadcast-channel.md) — `web-platform/broadcast-channel`
-- [CustomEvent](references/web-platform/custom-event.md) — `web-platform/custom-event`
-- [fetch](references/web-platform/fetch.md) — `web-platform/fetch`
-- [inputmode](references/web-platform/inputmode.md) — `web-platform/inputmode`
-- [MessageChannel](references/web-platform/message-channel.md) — `web-platform/message-channel`
-- [navigator.maxTouchPoints](references/web-platform/navigator-max-touch-points.md) — `web-platform/navigator-max-touch-points`
-- [PointerEvent.altitudeAngle](references/web-platform/pointer-event-altitude-angle.md) — `web-platform/pointer-event-altitude-angle`
-- [PointerEvent.pointerType](references/web-platform/pointer-event-pointer-type.md) — `web-platform/pointer-event-pointer-type`
-- [PointerEvent.pressure](references/web-platform/pointer-event-pressure.md) — `web-platform/pointer-event-pressure`
-- [PointerEvent.tangentialPressure](references/web-platform/pointer-event-tangential-pressure.md) — `web-platform/pointer-event-tangential-pressure`
-- [PointerEvent.tiltX](references/web-platform/pointer-event-tilt-x.md) — `web-platform/pointer-event-tilt-x`
-- [PointerEvent.twist](references/web-platform/pointer-event-twist.md) — `web-platform/pointer-event-twist`
-- [Pointer Lock](references/web-platform/pointer-lock.md) — `web-platform/pointer-lock`
-- [&lt;sk-surface&gt;](references/web-platform/sk-surface.md) — `web-platform/sk-surface`
-- [TouchEvent](references/web-platform/touch-event.md) — `web-platform/touch-event`
-- [VirtualKeyboard API](references/web-platform/virtual-keyboard.md) — `web-platform/virtual-keyboard`
-- [WebSocket](references/web-platform/web-socket.md) — `web-platform/web-socket`
-- [Web Workers](references/web-platform/web-workers.md) — `web-platform/web-workers`
-- [Window API](references/window-api.md) — `window-api`
-- [appWindow](references/window-api/app-window.md) — `window-api/app-window`
-- [id](references/window-api/config-id.md) — `window-api/config-id`
-- [window.hdrOutput](references/window-api/config-window-hdr-output.md) — `window-api/config-window-hdr-output`
-- [moveend / resizeend](references/window-api/event-moveend.md) — `window-api/event-moveend`
-- [window.getScreenDetails()](references/window-api/get-screen-details.md) — `window-api/get-screen-details`
-- [appWindow.hdrOutput](references/window-api/hdr-output.md) — `window-api/hdr-output`
-- [appWindow.opacity](references/window-api/opacity.md) — `window-api/opacity`
-- [performCrash()](references/window-api/perform-crash.md) — `window-api/perform-crash`
-- [appWindow.setAspectRatio()](references/window-api/set-aspect-ratio.md) — `window-api/set-aspect-ratio`
-- [&lt;SkWindow&gt; focus()](references/window-api/sk-window-focus.md) — `window-api/sk-window-focus`
-- [&lt;SkWindow ignoreMouseEvents&gt;](references/window-api/sk-window-ignore-mouse-events.md) — `window-api/sk-window-ignore-mouse-events`
-- [&lt;SkWindow visibleOnAllWorkspaces&gt;](references/window-api/sk-window-visible-on-all-workspaces.md) — `window-api/sk-window-visible-on-all-workspaces`
-- [appWindow.startResizeDragging()](references/window-api/start-resize-dragging.md) — `window-api/start-resize-dragging`
-- [appWindow.visibleOnAllWorkspaces](references/window-api/visible-on-all-workspaces.md) — `window-api/visible-on-all-workspaces`
-- [window.focus()](references/window-api/window-focus.md) — `window-api/window-focus`
+- [appDevtools.info()](references/app-api/devtools-info.md)
+- [appDevtools.open()](references/app-api/devtools-open.md)
+- [CSS coverage](references/css.md)
+- [align-content](references/css/align-content.md)
+- [align-self](references/css/align-self.md)
+- [@container](references/css/at-container.md)
+- [@function](references/css/at-function.md)
+- [@import](references/css/at-import.md)
+- [@layer](references/css/at-layer.md)
+- [@media](references/css/at-media.md)
+- [@property](references/css/at-property.md)
+- [@starting-style](references/css/at-starting-style.md)
+- [background-clip](references/css/background-clip.md)
+- [block-size](references/css/block-size.md)
+- [border-block](references/css/border-block.md)
+- [border-block-color](references/css/border-block-color.md)
+- [border-block-end](references/css/border-block-end.md)
+- [border-block-end-color](references/css/border-block-end-color.md)
+- [border-block-end-style](references/css/border-block-end-style.md)
+- [border-block-end-width](references/css/border-block-end-width.md)
+- [border-block-start](references/css/border-block-start.md)
+- [border-block-start-color](references/css/border-block-start-color.md)
+- [border-block-start-style](references/css/border-block-start-style.md)
+- [border-block-start-width](references/css/border-block-start-width.md)
+- [border-block-style](references/css/border-block-style.md)
+- [border-block-width](references/css/border-block-width.md)
+- [border-end-end-radius](references/css/border-end-end-radius.md)
+- [border-end-start-radius](references/css/border-end-start-radius.md)
+- [border-inline](references/css/border-inline.md)
+- [border-inline-color](references/css/border-inline-color.md)
+- [border-inline-end](references/css/border-inline-end.md)
+- [border-inline-end-color](references/css/border-inline-end-color.md)
+- [border-inline-end-style](references/css/border-inline-end-style.md)
+- [border-inline-end-width](references/css/border-inline-end-width.md)
+- [border-inline-start](references/css/border-inline-start.md)
+- [border-inline-start-color](references/css/border-inline-start-color.md)
+- [border-inline-start-style](references/css/border-inline-start-style.md)
+- [border-inline-start-width](references/css/border-inline-start-width.md)
+- [border-inline-style](references/css/border-inline-style.md)
+- [border-inline-width](references/css/border-inline-width.md)
+- [border-radius](references/css/border-radius.md)
+- [border-start-end-radius](references/css/border-start-end-radius.md)
+- [border-start-start-radius](references/css/border-start-start-radius.md)
+- [border-style](references/css/border-style.md)
+- [box-decoration-break](references/css/box-decoration-break.md)
+- [box-shadow](references/css/box-shadow.md)
+- [box-sizing](references/css/box-sizing.md)
+- [caret-color](references/css/caret-color.md)
+- [corner-shape](references/css/corner-shape.md)
+- [display](references/css/display.md)
+- [CSS nesting](references/css/feature-css-nesting.md)
+- [Tailwind CSS 3.4](references/css/feature-tailwind-3.md)
+- [Tailwind CSS 4](references/css/feature-tailwind-4.md)
+- [Vendor-prefixed properties](references/css/feature-vendor-prefixes.md)
+- [font-variant-numeric](references/css/font-variant-numeric.md)
+- [conic-gradient()](references/css/function-conic-gradient.md)
+- [linear-gradient()](references/css/function-linear-gradient.md)
+- [radial-gradient()](references/css/function-radial-gradient.md)
+- [repeating-conic-gradient()](references/css/function-repeating-conic-gradient.md)
+- [repeating-linear-gradient()](references/css/function-repeating-linear-gradient.md)
+- [repeating-radial-gradient()](references/css/function-repeating-radial-gradient.md)
+- [grid-auto-flow](references/css/grid-auto-flow.md)
+- [grid-template-columns](references/css/grid-template-columns.md)
+- [grid-template-rows](references/css/grid-template-rows.md)
+- [height](references/css/height.md)
+- [inline-size](references/css/inline-size.md)
+- [justify-content](references/css/justify-content.md)
+- [currentColor](references/css/keyword-currentcolor.md)
+- [inherit](references/css/keyword-inherit.md)
+- [line-clamp](references/css/line-clamp.md)
+- [mask-clip](references/css/mask-clip.md)
+- [mask-composite](references/css/mask-composite.md)
+- [mask-mode](references/css/mask-mode.md)
+- [mask-origin](references/css/mask-origin.md)
+- [mask-type](references/css/mask-type.md)
+- [max-block-size](references/css/max-block-size.md)
+- [max-height](references/css/max-height.md)
+- [max-inline-size](references/css/max-inline-size.md)
+- [max-width](references/css/max-width.md)
+- [@media (aspect-ratio)](references/css/media-aspect-ratio.md)
+- [@media (currently-power-scheme)](references/css/media-currently-power-scheme.md)
+- [Custom media queries](references/css/media-custom-media.md)
+- [@media (device-height)](references/css/media-device-height.md)
+- [@media (device-width)](references/css/media-device-width.md)
+- [@media (display-mode)](references/css/media-display-mode.md)
+- [@media (forced-colors)](references/css/media-forced-colors.md)
+- [@media (height)](references/css/media-height.md)
+- [@media (hover)](references/css/media-hover.md)
+- [@media (inverted-colors)](references/css/media-inverted-colors.md)
+- [Logical operators in media queries](references/css/media-logical-operators.md)
+- [@media (orientation)](references/css/media-orientation.md)
+- [@media (pointer)](references/css/media-pointer.md)
+- [@media (prefers-color-scheme)](references/css/media-prefers-color-scheme.md)
+- [@media (prefers-contrast)](references/css/media-prefers-contrast.md)
+- [Range syntax](references/css/media-range-syntax.md)
+- [@media (scripting)](references/css/media-scripting.md)
+- [Media types](references/css/media-types.md)
+- [@media (width)](references/css/media-width.md)
+- [min-block-size](references/css/min-block-size.md)
+- [min-height](references/css/min-height.md)
+- [min-inline-size](references/css/min-inline-size.md)
+- [min-width](references/css/min-width.md)
+- [mix-blend-mode](references/css/mix-blend-mode.md)
+- [outline](references/css/outline.md)
+- [outline-color](references/css/outline-color.md)
+- [outline-offset](references/css/outline-offset.md)
+- [outline-style](references/css/outline-style.md)
+- [outline-width](references/css/outline-width.md)
+- [place-content](references/css/place-content.md)
+- [place-self](references/css/place-self.md)
+- [:active](references/css/pseudo-active.md)
+- [:any-link](references/css/pseudo-any-link.md)
+- [:autofill](references/css/pseudo-autofill.md)
+- [:default](references/css/pseudo-default.md)
+- [:defined](references/css/pseudo-defined.md)
+- [:dir()](references/css/pseudo-dir.md)
+- [:focus](references/css/pseudo-focus.md)
+- [:focus-visible](references/css/pseudo-focus-visible.md)
+- [:focus-within](references/css/pseudo-focus-within.md)
+- [:hover](references/css/pseudo-hover.md)
+- [:invalid](references/css/pseudo-invalid.md)
+- [:is()](references/css/pseudo-is.md)
+- [:lang()](references/css/pseudo-lang.md)
+- [:link](references/css/pseudo-link.md)
+- [::marker](references/css/pseudo-marker.md)
+- [:modal](references/css/pseudo-modal.md)
+- [:open](references/css/pseudo-open.md)
+- [:placeholder-shown](references/css/pseudo-placeholder-shown.md)
+- [:popover-open](references/css/pseudo-popover-open.md)
+- [:read-only](references/css/pseudo-read-only.md)
+- [:required](references/css/pseudo-required.md)
+- [:target](references/css/pseudo-target.md)
+- [:user-invalid](references/css/pseudo-user-invalid.md)
+- [:user-valid](references/css/pseudo-user-valid.md)
+- [:valid](references/css/pseudo-valid.md)
+- [:visited](references/css/pseudo-visited.md)
+- [:where()](references/css/pseudo-where.md)
+- [scale](references/css/scale.md)
+- [scrollbar-gutter](references/css/scrollbar-gutter.md)
+- [State on an ancestor compound](references/css/selector-ancestor-state.md)
+- [--shading](references/css/shading.md)
+- [text-align](references/css/text-align.md)
+- [text-decoration](references/css/text-decoration.md)
+- [text-decoration-color](references/css/text-decoration-color.md)
+- [text-decoration-line](references/css/text-decoration-line.md)
+- [text-decoration-style](references/css/text-decoration-style.md)
+- [text-decoration-thickness](references/css/text-decoration-thickness.md)
+- [text-indent](references/css/text-indent.md)
+- [text-justify](references/css/text-justify.md)
+- [text-overflow](references/css/text-overflow.md)
+- [text-underline-offset](references/css/text-underline-offset.md)
+- [text-wrap](references/css/text-wrap.md)
+- [text-wrap-mode](references/css/text-wrap-mode.md)
+- [text-wrap-style](references/css/text-wrap-style.md)
+- [transform-box](references/css/transform-box.md)
+- [transition-property](references/css/transition-property.md)
+- [translate](references/css/translate.md)
+- [em](references/css/unit-em.md)
+- [lh](references/css/unit-lh.md)
+- [rem](references/css/unit-rem.md)
+- [rlh](references/css/unit-rlh.md)
+- [-webkit-line-clamp](references/css/webkit-line-clamp.md)
+- [-webkit-mask](references/css/webkit-mask.md)
+- [-webkit-mask-composite](references/css/webkit-mask-composite.md)
+- [white-space-collapse](references/css/white-space-collapse.md)
+- [width](references/css/width.md)
+- [zoom](references/css/zoom.md)
+- [Console](references/devtools/console.md)
+- [Effects](references/devtools/effects.md)
+- [Elements and styles](references/devtools/elements.md)
+- [Network and storage](references/devtools/network-and-storage.md)
+- [Devtools](references/devtools/overview.md)
+- [Performance and memory](references/devtools/performance.md)
+- [Turning devtools off and release builds](references/devtools/release-builds.md)
+- [Scripting the app from outside](references/devtools/scripting.md)
+- [Form controls](references/elements/form-controls.md)
+- [&lt;lottie&gt;](references/elements/lottie.md)
+- [Elements](references/elements/overview.md)
+- [&lt;input&gt; and &lt;textarea&gt;](references/elements/text-fields.md)
+- [Dev loop and devtools](references/embedding/dev-loop.md)
+- [Run a Skathi app from .NET](references/embedding/dotnet.md)
+- [Use the live JavaScript page from C#](references/embedding/dotnet-javascript.md)
+- [Features and size](references/embedding/features.md)
+- [Your first embedder](references/embedding/first-embedder.md)
+- [Native frames: &lt;sk-surface&gt;](references/embedding/native-frames.md)
+- [Shipping an embedded app](references/embedding/shipping.md)
+- [Ahead-of-time compilation](references/guides/aot.md)
+- [Best practices](references/guides/best-practices.md)
+- [Editions](references/guides/editions.md)
+- [Isolates](references/guides/isolates.md)
+- [Memory use](references/guides/memory.md)
+- [Packaging an app for installation](references/guides/packaging.md)
+- [Performance advisories](references/guides/performance-advisories.md)
+- [Pop-out windows](references/guides/pop-out-windows.md)
+- [Writing effects with the shader library](references/guides/shader-library.md)
+- [SIMD](references/guides/simd.md)
+- [Svelte support](references/guides/svelte-support.md)
+- [Testing your app](references/guides/testing.md)
+- [Windows](references/guides/windows.md)
+- [Workers](references/guides/workers.md)
+- [Your first native app](references/quick-start.md)
+- [Shader library](references/shaders.md)
+- [ColorRamp](references/shaders/color-ramp.md)
+- [pressed](references/shaders/pressed.md)
+- [sincePress](references/shaders/since-press.md)
+- [sinceRelease](references/shaders/since-release.md)
+- [SkColors](references/shaders/sk-colors.md)
+- [\[SkPress\]](references/shaders/sk-press.md)
+- [\[SkRelease\]](references/shaders/sk-release.md)
+- [sk check](references/sk-check.md)
+- [SK4003: a CSS selector that never matches in Skathi](references/sk-check/sk4003.md)
+- [SK4004: a CSS at-rule Skathi does not support](references/sk-check/sk4004.md)
+- [SK6005: a dependency imports `skathi:ffi`, `skathi:process`, `skathi:fs`, `skathi:sqlite`, `skathi:serial`, `skathi:hid`, `skathi:usb` or a socket class of `skathi:network`](references/sk-check/sk6005.md)
+- [SK6009: a "permissions.fs" entry opens the whole home folder or a whole disk](references/sk-check/sk6009.md)
+- [sk.config.json](references/sk-config.md)
+- [Skathi modules](references/std.md)
+- [certificatePins](references/std/certificate-pins.md)
+- [Cpu](references/std/cpu.md)
+- [Image](references/std/image.md)
+- [Instruction sets](references/std/instruction-sets.md)
+- [runtime](references/std/runtime.md)
+- [Simd](references/std/simd.md)
+- [F32Buffer, F64Buffer, I32Buffer, I64Buffer, U8Buffer](references/std/simd-buffers.md)
+- [Simd.kernelF32()](references/std/simd-kernel-f32.md)
+- [Simd.kernelF64()](references/std/simd-kernel-f64.md)
+- [Simd.kernelI32()](references/std/simd-kernel-i32.md)
+- [Simd reductions for F32 and F64](references/std/simd-reductions.md)
+- [Web platform coverage](references/web-platform.md)
+- [navigator.wakeLock](references/web-platform/navigator-wake-lock.md)
+- [SubtleCrypto](references/web-platform/subtle-crypto.md)
+- [Window API](references/window-api.md)
+- [appWindow](references/window-api/app-window.md)
+- [movestart / resizestart](references/window-api/event-movestart.md)
+- [appWindow.hdrOutput](references/window-api/hdr-output.md)
+- [appWindow.pinchResize](references/window-api/pinch-resize.md)
+- [SK_WINDOW_CREATION_TIME_PROPS](references/window-api/sk-window-creation-time-props.md)

@@ -9,12 +9,19 @@ Source: https://skathi.land/css/text-decoration-thickness/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-thickness
 
+## Behavior
+
+- `auto` and `from-font` use the selected font's underline thickness. Percentages are relative to 1em.
+
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `1px` | Supported | 0.2.0 |  |
 | `2px` | Supported | 0.2.0 |  |
+| `auto` | Supported | 0.2.0 |  |
+| `from-font` | Supported | 0.2.0 |  |
+| `10%` | Supported | 0.2.0 |  |
 
 ## Examples
 

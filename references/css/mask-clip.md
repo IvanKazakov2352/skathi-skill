@@ -5,20 +5,18 @@
 Source: https://skathi.land/css/mask-clip/
 
 - Kind: Property (Effects)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-clip
-
-## Behavior
-
-- Only `border-box`.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `border-box` | Supported | 0.2.0 |  |
-| `content-box` | Partial | 0.2.0 | Only in the gradient-border ring. |
+| `padding-box` | Supported | 0.2.0 |  |
+| `content-box` | Supported | 0.2.0 |  |
+| `no-clip` | Supported | 0.2.0 |  |
 
 ## Examples
 

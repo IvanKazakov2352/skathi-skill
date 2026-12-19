@@ -11,20 +11,22 @@ Source: https://skathi.land/css/line-clamp/
 
 ## Behavior
 
-- `none` cannot undo an earlier clamp.
+- Use none to remove an earlier clamp.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `2` | Supported | 0.2.0 |  |
-| `none` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `none` | Supported | 0.2.0 |  |
+| `unset` | Supported | 0.2.0 |  |
+| `0` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 
 ### Expand a clamped message preview on click
 
-The clamp lives on its own class because `line-clamp: none` cannot undo it.
+You can also override the clamp with `line-clamp: none`.
 
 ```vue
 <script setup lang="ts">
@@ -57,7 +59,7 @@ const expanded = ref(false);
 ## Limitations
 
 - No ellipsis is drawn unless `text-overflow: ellipsis` is set too.
-- `none` and `0` print an advisory and cannot undo an earlier clamp; put the clamp on a class and remove the class instead.
+- Use `none` or `unset` to remove a clamp. A zero line count is invalid.
 
 ## Related
 
