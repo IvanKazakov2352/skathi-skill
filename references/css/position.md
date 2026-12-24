@@ -5,12 +5,13 @@
 Source: https://skathi.land/css/position/
 
 - Kind: Property (Layout)
-- Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: partial, macOS: partial, Linux: partial
+- Status in Skathi: Supported since 0.2.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position
 
 ## Behavior
 
+- A `fixed` box is not clipped by the `overflow` of its ancestors. As in browsers, an ancestor with a `transform`, `filter`, `backdrop-filter`, `will-change: transform` or `contain: layout` or `paint` contains the box instead of the window: the box is placed in that ancestor, scrolls with it and is clipped by it.
 - A `sticky` box's offset is applied when the frame is painted, from that frame's scroll position: no scroll listener or re-render is involved.
 - `getBoundingClientRect()`, `offsetTop`, `elementFromPoint()` and `IntersectionObserver` see a stuck box where it is painted.
 - As in browsers, an ancestor with `overflow: hidden` is a scroll container, so a `sticky` box inside it sticks to that ancestor. Use `overflow: clip` to clip without becoming the reference.
@@ -22,7 +23,7 @@ Source: https://skathi.land/css/position/
 | `static` | Supported | 0.2.0 | `top`, `right`, `bottom` and `left` do not move the box. |
 | `relative` | Supported | 0.2.0 | With `z-index: auto` or `0`, the box paints above in-flow siblings. |
 | `absolute` | Supported | 0.2.0 |  |
-| `fixed` | Partial | 0.2.0 | Placed against the parent: exact at the app root or in a `<Teleport to="body">`. |
+| `fixed` | Supported | 0.2.0 | Placed against the window, and stays there whatever scrolls around it. |
 | `sticky` | Supported | 0.3.0 | Held at `top`, `right`, `bottom` and `left` from the nearest scroll container's edges, without leaving its parent. |
 
 ## Examples
@@ -44,7 +45,7 @@ Source: https://skathi.land/css/position/
 
 ### Show a toast over the whole window
 
-Teleported to the app root, the `fixed` box is placed against the window's edges.
+A `fixed` box is placed against the window from anywhere in the page. The `<Teleport>` keeps it there even when an ancestor has a `transform` or a `filter`, which would contain it.
 
 ```vue
 <script setup lang="ts">
@@ -134,6 +135,7 @@ The corner cell is sticky on both axes. The `z-index` values keep the header ove
 
 ## Limitations
 
+- The app's root element stands for the window: a `transform` or `filter` on it does not contain `fixed` boxes. Nor does a `transform` that only a running animation or transition sets.
 - Under an ancestor with a `transform` that sits between a `sticky` box and its scroll container, the box is held against the untransformed edges.
 
 ## Related

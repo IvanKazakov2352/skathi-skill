@@ -1,4 +1,66 @@
-# Task recipes · Skathi 0.14
+# Task recipes · Skathi 0.15
+
+## Rows jump or counters flicker
+
+Use [motion](references/guides/motion.md). First verify that a reordered key identifies the same mounted item, not its index. Animate a move with layout-transition, an insertion with an entrance animation, a changing value with text-transition, and an interruptible transform with spring().
+
+```css
+.row { layout-transition: 400ms spring(0.2); }
+.total { font-variant-numeric: tabular-nums; text-transition: numeric 300ms ease-out; }
+```
+
+Test reorder during an active transition, insertion, deletion and 99 → 100 → 99. With reduced motion CSS reaches final state immediately. Scripted element.animate() needs its own preference guard. For a scroll effect test forward and backward movement, the correct scroll container, and visibility with motion disabled.
+
+## A menu drifts or renders off-screen
+
+Read [anchor positioning](references/guides/anchor-positioning.md). Scope repeated trigger names to one row, anchor the menu to the matching button, and set fallback flips. Test first and last row, narrow window, scroll and resizing. Check whether a transform creates a containing block. If an OS popup must extend outside the window, consider [SkContextMenu](references/elements/sk-context-menu.md) instead. Verify Escape, focus return and keyboard navigation independently of placement.
+
+## Streaming response fails after a successful request
+
+Read [fetch](references/web-platform/fetch.md) and [Response](references/web-platform/response.md). Make one owner responsible for consuming the body. For JSON, keep both awaits inside the same error boundary; returning the pending promise from inside try without awaiting it misses later failures in that catch.
+
+```ts
+async function readJson(url: string, signal: AbortSignal) {
+  try {
+    const response = await fetch(url, { signal });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return await response.json();
+  } catch (error) {
+    if (signal.aborted) return undefined;
+    throw error;
+  }
+}
+```
+
+For incremental text, handle a null body, pipe through TextDecoderStream and read to done. Cancel early on disposal, release the reader lock in finally and discard late updates from a superseded request. Test split UTF-8 characters, a truncated body and cancellation. A chunk is not a complete event or JSON record; buffer incomplete frames.
+
+## Trace a wrong value in the running app
+
+Check [debugger limits](references/devtools/debugger.md) first. Use a standard Windows or macOS development host, or a supported packaged build with devtools. No JS breakpoints on Linux or inside a custom executable, including sk dev --exe. A native image needs SK_APP_ENGINE=jit and a JIT-capable build. Plain sk dev does not supply custom host modules.
+
+Example for a disposable local checkout fixture only. Replace the line and selector, set a bounded process timeout around wait, and avoid any real purchase or other external action.
+
+```sh
+bunx sk ctl debug break src/cart.ts:18
+bunx sk ctl click .checkout
+bunx sk ctl debug wait
+bunx sk ctl debug stack
+bunx sk ctl debug scopes
+bunx sk ctl debug resume
+```
+
+Inspect only necessary values, resume the paused context even on failure, and clear test breakpoints in Sources. Do not paste raw scopes, logs or HAR data into the answer. Where stepping is unavailable, use a small fixture, explicit assertions and the available logs. A native crash is not a JS breakpoint problem.
+
+## A published binary is smaller or crashes
+
+[Configuration](references/sk-config.md): trim is experimental, publish-only, Windows x64 without publishDevtools. Compare --no-trim and --trim builds on the same target. Record what was removed and exercise dynamic and lazy uses of WebGPU, Web Audio and Lottie. If a feature disappears, keep it or disable trimming before shipping.
+
+[Crash reports](references/guides/crash-reports.md): retain symbols per release, obtain consent for a report and keep it local. For the matching artifact use `bunx sk symbolicate crash-1.txt --symbols dist/release/.sk/symbols`. If symbols do not match, stop and request the correct build. The command is experimental. Do not upload reports automatically.
+
+## Native viewport input or GPU recovery
+
+Consult [GPU setup](references/embedding/gpu-setup.md), [surface input](references/embedding/surface-input.md) and [native frames](references/embedding/native-frames.md). Record the selected GPU and the presented frame associated with input. Test focus loss during a press, frame selection while moving, and swapping monitors. On device loss discard obsolete resources and rebuild only when DeviceReady arrives. If no target GPU is available, mark recovery untested.
+
 
 ## A utility compiles but has no effect
 

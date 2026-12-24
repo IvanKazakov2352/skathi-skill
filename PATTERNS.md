@@ -1,4 +1,4 @@
-# Implementation, runtime and debugging patterns · Skathi 0.14
+# Implementation, runtime and debugging patterns · Skathi 0.15
 
 ## Choose an implementation
 

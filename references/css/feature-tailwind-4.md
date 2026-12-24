@@ -46,7 +46,7 @@ Put this in the component's <style> block. The reference makes theme values avai
 
 ## Limitations
 
-- Only blur and drop shadow work on the element itself. Backdrop filters support blur and saturation.
+- On the element itself, `blur-*`, `drop-shadow-*`, `brightness-*` and `grayscale` work. Backdrop filters support blur, brightness, grayscale and saturation.
 - Float and clear, multi-column layout, tables, resize handles, blend modes, the `rtl:` variant and 3D transforms do not work on native elements.
 
 ## Related

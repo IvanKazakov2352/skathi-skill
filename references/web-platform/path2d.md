@@ -10,11 +10,15 @@ Source: https://skathi.land/web-platform/path2d/
 - MDN: https://developer.mozilla.org/docs/Web/API/Path2D
 - [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/path2d.rs)
 
-## Instance members
+## Syntax
 
-| Kind | Members |
-| --- | --- |
-| Methods | `moveTo`, `lineTo`, `closePath`, `bezierCurveTo`, `quadraticCurveTo`, `arc`, `arcTo`, `ellipse`, `rect`, `roundRect`, `addPath`, `toSegments` |
+```ts
+interface Path2D extends CanvasPath {
+    addPath(path: Path2D, transform?: DOMMatrix2DInit): void;
+    toSegments(): Float64Array;
+}
+new Path2D(path?: Path2D | string): Path2D
+```
 
 ## Examples
 
@@ -51,6 +55,45 @@ ctx.stroke(check);
 
 - SVG path data stops at the first error and keeps everything before it, as SVG does.
 - A negative radius in `arc`, `ellipse` or `roundRect` throws `IndexSizeError`.
+
+## Types
+
+### CanvasPath
+
+```ts
+interface CanvasPath {
+    closePath(): void;
+    moveTo(x: number, y: number): void;
+    lineTo(x: number, y: number): void;
+    quadraticCurveTo(cpx: number, cpy: number, x: number, y: number): void;
+    bezierCurveTo(cp1x: number, cp1y: number, cp2x: number, cp2y: number, x: number, y: number): void;
+    arcTo(x1: number, y1: number, x2: number, y2: number, radius: number): void;
+    arc(x: number, y: number, radius: number, startAngle: number, endAngle: number, counterclockwise?: boolean): void;
+    ellipse(x: number, y: number, radiusX: number, radiusY: number, rotation: number, startAngle: number, endAngle: number, counterclockwise?: boolean): void;
+    rect(x: number, y: number, w: number, h: number): void;
+    roundRect(x: number, y: number, w: number, h: number, radii?: CanvasRadius | CanvasRadius[]): void;
+}
+```
+
+### DOMMatrix2DInit
+
+```ts
+type DOMMatrix2DInit = {
+    a: number;
+    b?: number;
+    c?: number;
+    d?: number;
+    e?: number;
+    f?: number;
+} | {
+    m11: number;
+    m12?: number;
+    m21?: number;
+    m22?: number;
+    m41?: number;
+    m42?: number;
+};
+```
 
 ## Related
 

@@ -21,6 +21,7 @@ Source: https://skathi.land/css/background-image/
 | `-webkit-gradient()` | Not planned | 0.2.0 | Write one `url()` or a standard gradient. |
 | `none` | Supported | 0.2.0 |  |
 | `url(a.png)` | Supported | 0.2.0 |  |
+| `mesh-gradient(2 2, red, blue, lime 0% 90%, white)` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -67,3 +68,4 @@ Source: https://skathi.land/css/background-image/
 - [repeating-linear-gradient()](function-repeating-linear-gradient.md)
 - [repeating-radial-gradient()](function-repeating-radial-gradient.md)
 - [repeating-conic-gradient()](function-repeating-conic-gradient.md)
+- [mesh-gradient()](function-mesh-gradient.md)

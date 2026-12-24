@@ -1,0 +1,30 @@
+# Release field guide · Skathi 0.14 and 0.15
+
+These are behavioral highlights, not a count of pages. Links are local 0.15 references except for the two upstream announcements. For exact snapshot differences see [0.14 files](CHANGES-0.14.md) and [0.15 files](CHANGES.md). For application changes follow [migration](MIGRATION.md).
+
+## 0.14.0 · 19 December 2026
+
+- **CSS and Tailwind 4.** Cascade layers, nesting, registered custom properties that animate, more selectors, media queries, borders, text decoration, `lh` / `rlh`, masks and layout utilities. Grid lanes are experimental. A class can compile but still use an unsupported value. Inspect the emitted CSS against [Tailwind](references/css/feature-tailwind-4.md) and [CSS coverage](references/css.md).
+- **Native inspector.** F12 opens a native window. Inspect the tree, force state, inspect framework data and Pinia, emulate preferences, or locate ignored declarations in [Issues](references/devtools/issues.md). A [scripted click](references/devtools/scripting.md) may now fail on an obscured control. The source debugger belongs to 0.15.
+- **Persistence.** [skathi:sqlite](references/std/sqlite.md) provides synchronous Database operations for bounded work and asynchronous SQL templates. Bind values, use transactions/savepoints for atomic edits and test backups. Relative paths refer to application data, not the working directory.
+- **Forms.** [Date and time controls](references/elements/form-controls.md) have localized segments and ISO values. Constraint validation can prevent the submit handler running. Distinguish invalid from user-invalid and clear a custom validity error after correction.
+- **Power and keys.** [Power holds](references/std/power.md) cover a task; [screen wake locks](references/web-platform/navigator-wake-lock.md) cover visibility. Check ownership and release on cancellation. [Web Crypto](references/web-platform/subtle-crypto.md) expands key operations, HMAC, PBKDF2, HKDF and AES; verify the exact operation, not just the presence of the object.
+- **Renderer.** [finalColor](references/guides/final-color.md) processes the whole finished window. Effects are built into the payload. Lists, theme changes and frame scheduling improve; grouped opacity, SVG sizing and overlapping effects change. Lottie expressions get a shared 8 ms load budget and 8 ms each frame per animation. Observe its error event.
+- **Desktop and host.** [Windows](references/guides/windows.md) gain state methods and events. Image operations include typed pixels, blit, crop and resize. Emitted Vite assets ship; event and timer errors reach window.onerror. [Rust](references/embedding/first-embedder.md) can swap renderer shaders. Check permanent Metal device loss separately from transient stalls. Linux requires Vulkan.
+- **Checks.** [SK0008](references/sk-check/sk0008.md), [SK6015](references/sk-check/sk6015.md) and [SK6016](references/sk-check/sk6016.md) are new in this snapshot; SK4007 retired.
+
+[Official 0.14 announcement](https://skathi.land/blog/skathi-0-14/)
+
+## 0.15.0 · 23 December 2026
+
+- **CSS motion.** [Springs, layout transitions, numeric transitions and scroll effects](references/guides/motion.md) handle interruptible panels, sorting, live totals and viewport progress without a per-frame script. Named timelines and the ScrollTimeline / ViewTimeline APIs are available. Test reduced motion.
+- **Anchors and painting.** [Anchors](references/guides/anchor-positioning.md) place a popover against its trigger with fallback placement. [Mesh gradients](references/css/function-mesh-gradient.md) animate points and colors. [Filter](references/css/filter.md) and [backdrop-filter](references/css/backdrop-filter.md) gain grayscale and brightness. Order matters. Do not generalize this to arbitrary filters or subgrid.
+- **Text and positioning.** Inline content wraps as a paragraph; generic fonts depend on script and language. Fixed boxes normally follow the window. Gradient pixel stops use CSS pixels. Test at non-integer display scales and with a transformed ancestor.
+- **Debugging.** [Sources](references/devtools/sources.md) and [sk ctl debug](references/devtools/debugger.md) support breakpoints, conditions, logpoints, scopes, stepping and workers/isolates. Compare heap snapshots, save [recordings](references/devtools/performance.md), inspect WebSocket messages, slow or block requests and export HAR. Review exports for sensitive data before sharing.
+- **Network.** [fetch](references/web-platform/fetch.md) resolves at headers. [Response](references/web-platform/response.md) exposes the streaming body and formData(). Both body reads and request setup can fail. The same API name hides an important compatibility change.
+- **Build and failures.** [trim](references/sk-config.md) can remove unused WebGPU, Web Audio and Lottie on Windows x64 only, without publishDevtools. Experimental, off by default. Published native crashes leave [local reports](references/guides/crash-reports.md); symbolication is experimental. Keep matching symbols.
+- **GPU and development.** Background WebGPU pipeline compilation, cached shaders, frame pacing under load and include-file rebuilds. Test cold and warm starts separately. Choose a [GPU](references/embedding/gpu-setup.md) deliberately before comparing performance.
+- **Window details.** [Corner radius](references/window-api/corner.md) is Windows 11 specific. A numeric radius requires a hidden system title bar and transparent or absent backdrop. macOS gains protocol registration and smoother always-on-top changes. SkWindow can report [open failure](references/window-api/sk-window-event-error.md).
+- **Embedders.** [Surface input](references/embedding/surface-input.md) gives native code the input before the page and associates events with presented frames. Windows supports a separate wgpu device and batched surface submissions. [Native frames](references/embedding/native-frames.md) document DeviceReady. Recheck focus, HDR display data, readiness timeouts, feedback per monitor and aligned gpui versions.
+
+[Official 0.15 announcement](https://skathi.land/blog/skathi-0-15/)

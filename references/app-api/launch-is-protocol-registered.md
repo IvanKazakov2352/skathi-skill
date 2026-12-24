@@ -1,12 +1,12 @@
 # appLaunch.isProtocolRegistered()
 
-> Whether a custom scheme is registered to this app for the current user.
+> Whether links with a custom scheme open this app for the current user.
 
 Source: https://skathi.land/app-api/launch-is-protocol-registered/
 
 - Kind: Method (Launch)
 - Status in Skathi: Partial since 0.2.0
-- Platforms: Windows: supported, macOS: planned, Linux: planned
+- Platforms: Windows: supported, macOS: supported, Linux: planned
 - Skathi only: not part of the web platform. A browser does not have it, and code that uses it fails there.
 
 ## Syntax
@@ -20,6 +20,10 @@ appLaunch.isProtocolRegistered(scheme: string): boolean
 | `scheme` | `string` | The scheme to check. |
 
 Returns: `true` only when the scheme opens this app; `false` when it is free, belongs to another app, or is invalid.
+
+## Behavior
+
+- On macOS an app that is the only one to declare the scheme opens its links without `registerProtocol()`, so this can be `true` from the start. `false` also means that links open another copy of the app.
 
 ## Examples
 
@@ -45,7 +49,7 @@ function toggle() {
 
 ## Limitations
 
-- On macOS and Linux, `registerProtocol()` throws an `Error` named `NotSupportedError`, and the other two return `false`: not implemented yet.
+- On Linux, `registerProtocol()` throws an `Error` named `NotSupportedError`, and the other two return `false`: not implemented yet.
 
 ## Related
 

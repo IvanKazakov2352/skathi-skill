@@ -1,0 +1,77 @@
+# Sources
+
+> Read the app's files, stop its JavaScript at a line, step through it and look at the calls and variables, in the inspector.
+
+Source: https://skathi.land/devtools/sources/
+
+New in 0.15
+
+
+The basket shows the wrong total. Open **Sources** (Ctrl+9), click beside the line that adds it up, and press the button in the app: it stops there, and you see every value that went into the sum.
+
+*The app is paused in cart.ts. Beside the code are the breakpoint, four watches with their values, the call stack with checkout and the handler that awaits it, and the scopes.*
+
+## Find a file
+
+The list has the app's own files. Press **Ctrl+P** in any panel to open one by a part of its name. A click on a stack trace in the [Console](console.md) opens its line here. The pencil above the code opens it in your editor, the one chosen in [Settings](overview.md#settings).
+
+In a packaged app, turn on **Debugger** to see its files. They come from the source map that `sk build` and `sk publish` write beside the app; [an installed copy](debugger.md#a-packaged-app) has to be told where that is. Without the map you read the one script the app runs.
+
+## Stop at a line
+
+Click beside a line number to set a breakpoint, and again to remove it. Right-click there for more:
+
+- **Add conditional breakpoint** stops only when an expression is true, for example `item.count > 10`. If the expression throws, the app does not stop, and the breakpoint shows the error.
+- **Add logpoint** prints to the console and never stops. Separate several expressions with commas, as in `console.log`.
+
+A breakpoint on a line without code stops at the next line that has some. A line of a template stops in the handler or where the component renders it; see [Which place a line is](debugger.md#which-place-a-line-is).
+
+To find what changes an element, right-click it in [Elements](elements.md) and choose **Break on child changes**, **Break on attribute changes** or **Break on removal**. The app stops [before the change](debugger.md#stop-before-an-element-changes), and the list has the breakpoint until you close the inspector.
+
+**Exceptions** stops where an error is thrown: every one, or only those nothing catches. **Pause** (F8) stops at the next script that runs.
+
+Breakpoints are saved for each app and return with the next inspector. They follow their lines when a hot update changes the file. The checkbox in the list turns one off and keeps it.
+
+## Look around and go on
+
+While the app is paused, a bar in every panel says where. What the panels show is from before the pause; most of them cannot ask the app anything until it resumes, and say so.
+
+- **Call stack** lists the calls, and below them the functions that wait for this one at an `await`. Select a call to see its line and variables. Calls in packages and the runtime are folded into one row.
+- **Scopes** has the variables. Expand an object to see its properties. What you opened stays open at the next stop.
+- **Watches** are expressions of your own, such as `items.length * price`. They run in the selected call at every stop, and never while the app runs. One that changes something does so each time. One that takes longer than a second is ended.
+- The **Console** runs what you enter in the selected call, with its variables. Press Ctrl+&#96; to have it below the code.
+
+Click a heading to close its section. Watches and closed sections are saved for each app, as breakpoints are.
+
+### Workers and isolates
+
+A worker, or an isolate with a VM of its own, pauses while the window goes on. Sources then shows its code, calls and variables, and the bar names it. A breakpoint works in every worker and isolate that loads the file.
+
+When the app has workers or isolates, a menu at the left of the toolbar says which one you see. The buttons, the keys and the watches are for that one. If two are paused, choose the other in the menu, or resume the first. One that cannot be debugged says why when you choose it.
+
+| Key       | Action                                                  |
+| --------- | ------------------------------------------------------- |
+| F8        | Resume, or pause at the next statement                  |
+| F10       | Step over a call                                        |
+| F11       | Step into a call                                        |
+| Shift+F11 | Step out of the function                                |
+| F9        | Set or remove a breakpoint in the line you last clicked |
+
+## What it costs
+
+Reading files costs the app nothing. The first breakpoint turns **Debugger** on, and removing the last one turns it off. In between, `await` takes about five times as long and a tight loop far longer, so do not measure performance meanwhile. Turn **Debugger** on yourself to stop at `debugger` statements only.
+
+An app with saved breakpoints has the debugger on as soon as the inspector connects. Turn **Debugger** off to keep the breakpoints without it.
+
+## Where it does not work
+
+Debugging works on Windows and macOS. In these, Sources shows the files and nothing stops:
+
+- An app on Linux.
+- An app [embedded in your own executable](../embedding/dev-loop.md), `sk dev --exe` included. Run it with plain `sk dev` to debug it.
+- An app compiled to a [native image](../guides/aot.md#debugging). Start it with the environment variable `SK_APP_ENGINE=jit`, or use `sk dev` if it was published without the JIT.
+- An isolate with `IsolateLevel.Max`, which runs in a process of its own, and an audio worklet.
+
+## See also
+
+- [Debugging JavaScript](debugger.md): the same debugger from a terminal, a script or a coding agent.

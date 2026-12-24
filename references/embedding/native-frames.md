@@ -57,8 +57,9 @@ let info = surface.info();        // width × height in physical px, scale, visi
 let stats = surface.stats();      // frames presented, frames shown
 let _watch = surface.on_change(|surface, event| match event {
     skathi::SurfaceEvent::Changed(info) => resize_render_target(info.width, info.height),
-    skathi::SurfaceEvent::DeviceLost => recreate_gpu_resources(),
     skathi::SurfaceEvent::DisplayChanged(_) => retarget(&surface.info()),
+    skathi::SurfaceEvent::DeviceLost => release_gpu_resources(),
+    skathi::SurfaceEvent::DeviceReady => recreate_gpu_resources(),
 });
 ```
 
@@ -105,6 +106,8 @@ std::thread::spawn(move || {
 
 Nothing waits for the UI. A present stores the frame and returns; the element takes the newest one on its next paint, and only while it is visible: a frame presented under `display: none`, outside a scroll clip or in a hidden window costs no upload. A producer that presents faster than the screen refreshes only loses frames, never time: while the newest GPU frame is still being copied, the element shows the newest frame whose copy has finished, so a producer at or above the refresh rate drops frames instead of freezing. `stats().shown` against `stats().presented` tells how many reach the screen; [`on_frame`](#knowing-when-a-frame-is-on-screen) tells which, and when.
 
+Many small surfaces are fine too, such as material previews or live thumbnails. On Windows, the D3D12 and shared wgpu frames that are ready for one UI frame go to the window in a single GPU submit; a frame that is not ready waits for the next one without holding up the others. In our test on an RTX 5070, going from 1 to 32 surfaces of 256 × 256 at 60 fps added about 0.3 ms of UI-thread time per frame. There is no fixed limit on their number. D3D11 and CPU frames are still one upload each, and so is the 8-bit conversion of a half-float frame in an SDR window, so prefer D3D12 or wgpu and `Bgra8` for a whole wall of them.
+
 A surface can also be the picture of an `<sk-layer>` ([What backdrops see](native-layer.md#what-backdrops-see)). The backdrops over the layer then count as one more place it is shown: `info().visible` is true while an element showing it can be on screen or one of those backdrops read it in the frame last drawn, and the layer's box competes with the elements' for `info()`'s size.
 
 ## GPU frames, Windows and macOS
@@ -114,6 +117,7 @@ On Windows and macOS the frame can stay on the GPU. Pick the path by what the pr
 | Producer                                                         | Path                                                       |
 | ---------------------------------------------------------------- | ---------------------------------------------------------- |
 | wgpu on Windows, using Skathi's device                           | [`WgpuContext` and `WgpuTarget`](#shared-wgpu-on-windows)  |
+| wgpu on Windows, with features or limits of its own              | [`WgpuContext::request_own`](#a-wgpu-device-of-your-own)   |
 | D3D11, can use Skathi's device                                   | `present_d3d11_texture` on `d3d11_device()`                |
 | D3D12, can use Skathi's device                                   | `present_d3d12` on `d3d12_device()`, with a fence          |
 | D3D11 or D3D12 on its own device, or in another process          | `SharedTexture` with a keyed mutex or a fence              |
@@ -165,13 +169,65 @@ fn blue(surface: &SurfaceHandle, gpu: &WgpuContext) -> Result<Option<u64>, Surfa
 }
 ```
 
-For animation, call `WgpuContext::request()?` once and rotate two or three targets. They take straight-alpha, sRGB-encoded BGRA8. If `acquire()` returns `Busy`, try the next target or skip this frame. `rendered()` only tells you the producer has finished. The surface can still hold the image for another paint or a pop-out window.
+The default `create_target` takes straight-alpha, sRGB-encoded `Bgra8Unorm`. For [half-float frames](#half-float-frames), replace the target creation line above with
+
+```rust
+let mut target = gpu.create_target_with_format(info.width, info.height, skathi::SurfaceFormat::Rgba16Float)?;
+surface.set_format(target.format());
+```
+
+Set the surface format once per format change. A mismatch returns `SurfaceError::FormatMismatch` and leaves the previous frame in place. Use a `wgpu::TextureFormat::Rgba16Float` render pipeline and write straight-alpha linear scRGB. A value of 1.0 is SDR white. Highlights can reach [`surface.info().content_headroom()`](#a-video-player).
+
+Both formats take one GPU copy into the window atlas. HDR output uses the original half floats. With HDR output off, the first SDR draw of a half-float frame clamps RGB to 0…1 and encodes sRGB in a shader pass before that copy. SDR windows share the result.
+
+For animation, call `WgpuContext::request()?` once and rotate two or three targets. If `acquire()` returns `Busy`, try the next target or skip this frame. `rendered()` only tells you the producer has finished. The surface can still hold the image for another paint or a pop-out window.
 
 `present` is unsafe because you can keep a copy of the view or its texture. Leave the texture in render attachment state. Don't destroy it or use any alias until you acquire the target again. The returned ID matches [`on_frame`](#knowing-when-a-frame-is-on-screen). A hidden surface reports the frame as dropped and keeps the latest image for when it becomes visible. Call `clear()` to release that image.
 
-Use the physical dimensions in `surface.info()`. Replace your targets when those change, including after a DPI change or a move to another window. Keep the same surface name. On `SurfaceEvent::DeviceLost`, `DeviceChanged` or `gpu.is_lost()`, drop the old targets, pipelines and context. Request the new generation when the renderer is ready. A request can return `NoDevice` during recovery.
+Use the physical dimensions in `surface.info()`. Replace your targets when those change, including after a DPI change or a move to another window. Keep the same surface name. On `SurfaceEvent::DeviceLost`, `DeviceChanged` or `gpu.is_lost()`, drop the old targets, pipelines and context. Request the new generation on `SurfaceEvent::DeviceReady`; until then a request can return `NoDevice`.
 
 Don't destroy the shared device or replace its callbacks. A device removal caused by your work resets the UI too. If you already render on a separate device or in another process, use [shared textures and fences](gpu-frames.md#with-a-fence) to keep that separation.
+
+### A wgpu device of your own
+
+The shared device has WebGPU's default limits and few features, which suits the page. A renderer that needs more asks for its own:
+
+```rust
+use skathi::{WgpuContext, WgpuRequestError, WgpuRequirements};
+use wgpu::Features;
+
+fn renderer_device() -> Result<WgpuContext, String> {
+    let needs = WgpuRequirements {
+        label: Some("viewport".into()),
+        features: Features::TEXTURE_COMPRESSION_BC | Features::DEPTH_CLIP_CONTROL,
+        optional_features: Features::TIMESTAMP_QUERY | Features::INDIRECT_FIRST_INSTANCE,
+        limits: wgpu::Limits {
+            max_storage_buffers_per_shader_stage: 16,
+            max_sampled_textures_per_shader_stage: 32,
+            ..Default::default()
+        },
+        ..Default::default()
+    };
+    WgpuContext::request_own(&needs).map_err(|error| match error {
+        // This GPU will never do. The window goes on without your renderer.
+        WgpuRequestError::Unsupported(lacks) => format!("{lacks}"),
+        // No device yet, or it is being replaced: ask again on `SurfaceEvent::DeviceReady`.
+        other => format!("not now: {other}"),
+    })
+}
+```
+
+The rest works as above: `create_target`, `acquire`, `present`. It is a second wgpu device with its own queue on the window's Direct3D 12 device, so frames still reach the page with one GPU copy. WebGPU in the page keeps the shared device whatever you ask for. Neither side sees the other's validation errors, and destroying your wgpu device leaves the page's alone.
+
+- **What you got**: `features()` and `limits()`. Limits are granted as asked, never higher.
+- **What is missing**: `WgpuShortfall` has the adapter with its driver, every missing feature, and each limit with the wanted and the available value, all at once. Its `Display` is one line you can show the user.
+- **Experimental features** such as ray queries need wgpu's token in `experimental_features`. Without it a required one is reported in `features_without_consent`, and an optional one is left out.
+- **Errors**: set `device().on_uncaptured_error(...)`. wgpu's default panics. Leave the device lost callback alone, `is_lost()` uses it.
+- **Device loss**: as with the shared context, drop everything and call `request_own` again with the same requirements. A GPU hang caused by your work still resets the whole window.
+
+Ask on a worker thread and keep the context: every call makes a new device. In a debug build on an RTX 5070, the first wgpu device of the process took about 0.7 s, most of it wgpu looking at every GPU of the machine, and the next one 0.1 s. Each took 46 MB of video memory with the default `MemoryUsage` hint and 226 MB with `Performance`, which reserves larger blocks for a renderer that allocates a lot.
+
+To choose the GPU, or to turn on the debug layer or a capture tool, see [GPU setup](gpu-setup.md).
 
 ## Half-float frames
 
@@ -189,6 +245,7 @@ From then on the surface takes half-float RGBA and refuses 8-bit frames, and the
 | Path                         | Half-float frame                                                                        |
 | ---------------------------- | --------------------------------------------------------------------------------------- |
 | CPU                          | `present_rgba16f(halves, w, h, stride)`: `&[u16]` of IEEE half bits, `stride` in values |
+| Shared wgpu on Windows       | `create_target_with_format(w, h, SurfaceFormat::Rgba16Float)`                           |
 | D3D11, D3D12, shared, Vulkan | `R16G16B16A16_FLOAT` (or `_TYPELESS`) textures, resources and shared handles            |
 | Metal, IOSurface             | `RGBA16Float` textures; IOSurfaces with pixel format `'RGhA'`                           |
 | CVPixelBuffer                | `kCVPixelFormatType_64RGBAHalf` (`'RGhA'`)                                              |
@@ -215,7 +272,7 @@ Everything else in the window looks as it did. The page is still blended in sRGB
 
 An HDR window preserves negative channels from half-float surfaces. These encode colors outside BT.709 and follow the sign-preserving extended sRGB curve. Tint, grayscale, and translucent elements over the surface operate on the signed, encoded values.
 
-SVG color matrices clamp their output to 0…1. Backdrop blur and `--shading: frost()` clamp the filtered backdrop to the SDR range. `glow()` and `noise()` composite their own colors over the surface. CSS `brightness()`, `contrast()`, `saturate()`, and `invert()` are unsupported. The supported forms of CSS `blur()` and `drop-shadow()` draw box effects without sampling surface pixels.
+SVG color matrices clamp their output to 0…1. Backdrop blur and `--shading: frost()` clamp the filtered backdrop to the SDR range. `glow()` and `noise()` composite their own colors over the surface. CSS `brightness()` and `grayscale()` keep light above SDR white, up to the element's `dynamic-range-limit`. The supported forms of CSS `blur()` and `drop-shadow()` draw box effects without sampling surface pixels.
 
 A switch recreates the swap chain or reconfigures the layer, once each way; on macOS a new headroom tag only retags the layer. On macOS 14 and later the frame that switches was handed a drawable of the old format; it is drawn in that format, so neither side of a switch shows a black or garbled frame. In HDR a window keeps a half-float copy of the page, and its swap chain is half float too, so it takes about three times the memory of an 8-bit one. At 3840×2160 with 96 full-window translucent layers, a Direct3D 12 frame took 23.4 ms in HDR against 23.2 ms standard on an RTX 5070.
 
@@ -243,6 +300,30 @@ On macOS a screen's `headroom` stays 1.0 until some window on it asks for EDR, s
 
 macOS raises a screen's headroom above 1.0 only while a window on it asks for EDR, and decides how far. On macOS 26 and later the window sets its layer's `preferredDynamicRange` to high and tags the layer's `contentsHeadroom` with the most that any such element's `dynamic-range-limit` allows at the screen's `potential_headroom`: 2.0 under `constrained`, the screen's maximum under `no-limit`, and in between for a `dynamic-range-limit-mix()`. The system then raises the headroom no further than that tag, so a window that only needs 2.0 does not push the screen to its maximum. The tag follows the elements while the window stays in HDR, and when the window goes back to standard output it sets the layer to standard range and clears the tag. Before macOS 26 the window sets `wantsExtendedDynamicRangeContent` instead, and the system may then raise the headroom up to the screen's maximum whatever the limit is. The element is still clamped to its limit. Which of the two the window uses is decided when the app runs, so one build covers both.
 
+## Colour, alpha and white
+
+What a compositor needs to know to match the page exactly:
+
+|                | `Bgra8` frames                            | `Rgba16Float` frames                                      |
+| -------------- | ----------------------------------------- | --------------------------------------------------------- |
+| Primaries      | sRGB (BT.709), D65                        | the same; negative values reach colours outside it in HDR |
+| Transfer curve | sRGB-encoded                              | none, linear light                                        |
+| 1.0 means      | SDR white (code value 255)                | SDR white; more is brighter                               |
+| Alpha          | straight: don't multiply the colour by it | straight                                                  |
+
+- **An `_SRGB` texture format changes nothing here.** Skathi reads its bytes as they are stored, already encoded.
+- **The page blends encoded values**, not light, as browsers do: `out = frame × alpha + page × (1 − alpha)` on sRGB-encoded colours, with the element's `opacity` multiplied into `alpha`. A half-float frame is encoded first, and an HDR window blends the same way with the sRGB curve continued above 1.0. So a half-transparent frame looks a little different from the same blend done in linear light. To get your own blend, do it in your renderer and present an opaque frame.
+- **White in the page is SDR white, never the screen's peak.** On an SDR window, `#ffffff` and a frame's 1.0 are both code value 255. On an HDR window they both land at the SDR white level: `sdr_white_nits` on Windows, which the user picks with the "SDR content brightness" slider, and EDR's 1.0 on macOS. This is the reference, or paper, white to put your own UI at.
+
+Skathi doesn't know your scene's exposure or working colour space. Apply exposure, tone mapping and the conversion to BT.709 before you present. A renderer that works in nits divides by `sdr_white_nits` to get surface values:
+
+```rust
+let white = info.display.sdr_white_nits.unwrap_or(80.0); // SDR: 1.0 is all there is
+let surface_value = scene_nits / white; // tone-mapped to at most info.content_headroom()
+```
+
+Skathi doesn't hand out its own UI as a texture. For labels that belong inside your scene, draw them in your renderer; for UI over the scene, put elements over the `<sk-surface>`, and they blend as above, after your exposure.
+
 ## The display
 
 `info().display` is a `SurfaceDisplay`: the screen the largest element showing the surface is on. `on_change` hears `SurfaceEvent::DisplayChanged` when it is first known, when it changes, and when that element moves to another screen; each element fires `surfacedisplaychange` for its own. While no element shows the surface, the last one known stays.
@@ -256,16 +337,23 @@ Brightness is in the surface's unit, where 1.0 is SDR white (paper white), on ev
 | `output_headroom`              | the brightest a frame reaches the screen with: `headroom` where the window can draw HDR, else 1.0                                                                                                                                  |
 | `output_hdr`                   | whether the element's window draws HDR now (half-float swap chain or layer); see [HDR windows](#hdr-windows)                                                                                                                       |
 | `sdr_white_nits`               | SDR white in nits, on Windows in HDR mode (the "SDR content brightness" slider); `None` elsewhere                                                                                                                                  |
-| `peak_nits`, `full_frame_nits` | the screen's luminance, where Windows knows it                                                                                                                                                                                     |
+| `peak_nits`, `full_frame_nits` | the screen's peak and full-screen luminance, where Windows knows it                                                                                                                                                                |
+| `min_nits`                     | the darkest the screen shows, where Windows knows it; 0 on many OLED screens                                                                                                                                                       |
+| `primaries`, `white_point`     | the screen's red, green and blue, and its white, as CIE 1931 xy, where Windows knows them                                                                                                                                          |
 | `hdr`                          | Windows' HDR mode is on, or the macOS screen has EDR headroom                                                                                                                                                                      |
 | `hdr_capable`                  | whether the display supports HDR, even when disabled. `None` if unknown                                                                                                                                                            |
 | `refresh_hz`                   | Windows: the current mode's rate; macOS: the screen's maximum (`maximumFramesPerSecond`)                                                                                                                                           |
 | `variable_refresh`             | macOS: whether the screen's refresh interval has a range (ProMotion, Adaptive-Sync); `None` on Windows                                                                                                                             |
 | `refresh_period`               | the refresh period: on Windows, measured from Skathi's own vblank waits on the window's display; elsewhere, and until then, the nominal one from `refresh_hz`                                                                      |
 | `last_vblank`                  | when the latest vblank was, in [`monotonic_ns`](#the-clock)'s clock, read as `info()` is called: never ahead of that moment, and at most `refresh_period` before it. It stays known once it was, through a refresh-rate change too |
+| `revision`                     | how many times this surface's display was reported: compare it to see whether anything changed. 0 until `known`                                                                                                                    |
 | `known`                        | `false` on Linux, and before the window first draws                                                                                                                                                                                |
 
 1.0 as SDR white is what macOS EDR values already are, and how Windows composes SDR content in HDR mode: at the white level the user picked. On macOS `headroom` is 1.0 until a window on the screen asks for EDR, then what the system grants, which follows the brightness and, from macOS 26, goes no higher than the window's tag unless something else on the screen asks for more (see [HDR windows](#hdr-windows)). On Windows, `headroom` is the screen's peak over that white (`MaxLuminance` / SDR white), and a scRGB value, where 1.0 is 80 nits, is a surface value times `sdr_white_nits / 80`. In SDR mode it is 1.0.
+
+The luminance range, the primaries and the white point describe the screen, not what reaches it. While `output_hdr` is `false` the window is 8-bit sRGB: a frame is cut at 1.0 and at BT.709, however bright and wide the screen is, so tone-map to `content_headroom()`, which is 1.0 when the window can't draw HDR. Windows fills these fields in with HDR switched off too, often with generic values such as 270 and 0.5 nits. Use them for tone and gamut mapping only when `hdr` is `true`. macOS doesn't report them.
+
+`revision` goes up by one with every `SurfaceEvent::DisplayChanged`, and at no other time. Build your output LUT on the event, or keep the revision you built it for and compare it as you render. Moving a window to another monitor, switching HDR and dragging the brightness slider all count; a window that stays put reports nothing. Two surfaces count separately, and in `ui.display()` and `on_display_change` the number counts the window's own reports.
 
 macOS sends nothing when the EDR headroom moves with the brightness, and Windows nothing when the SDR slider moves, so Skathi reads the display as it draws: on macOS every frame, on Windows the monitor and DXGI's state every frame and the display configuration once a second (at once on a move to another monitor or a display change). While a surface is visible and nothing else draws, it looks four times a second. A change smaller than 1 % is not reported. A level that keeps moving, as macOS's headroom does for a second or two after a window enters or leaves EDR, is reported at most every 200 ms and once more where it settles, so a producer that re-derives its tone mapping on each event is not run on every frame of the ramp. Only the reports are spaced: the clamp an HDR window paints a surface with follows the headroom every frame, while `content_headroom()`, like `info().display`, moves with the reports. `known`, `hdr`, `hdr_capable` and `output_hdr` are reported at once, and a `variable_refresh` change once it has held for 100 ms: macOS's refresh range can blink for a few milliseconds. Windows does not say whether a screen refreshes at a variable rate, and Linux reports nothing yet.
 
@@ -358,18 +446,18 @@ With `SK_LOG=sk_tree::surface::feedback=debug`, each `Superseded` frame logs its
 
 `precision` says how `shown_at` was known:
 
-| Platform               | `Exact`                                                                                                     | `Estimated`                                                                                                                                                                                                                                                                                               |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Windows                | the swap chain's frame statistics named the window present that showed it, and the refresh, at its QPC time | the statistics lagged (DWM refreshes a composed window's only now and then) or a poll was missed: placed as many refreshes after the first vblank following its GPU work as the last `Exact` frames took (one before, and until there are any), ±1 refresh; `refresh_interval` is then the nominal period |
-| Windows, no statistics |                                                                                                             | a swap chain whose statistics stay empty: every frame, the same way                                                                                                                                                                                                                                       |
-| macOS                  | the drawable's `presentedTime`; `refresh_interval` is the nominal period                                    | a drawable macOS hands back without a `presentedTime`, as it can at sparse presents and during a live resize, that no later present was aimed at the same refresh: placed on the refresh it was aimed at, the display link's target or, while the window is resized, a refresh after its present          |
-| Linux                  |                                                                                                             | about a refresh after the window's tick                                                                                                                                                                                                                                                                   |
+| Platform                                                   | `Exact`                                                                                                                  | `Estimated`                                                                                                                                                                                                                                                                                                                    |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Windows 11                                                 | DWM's own frame that carried the window present, and the vblank of the window's display it was shown on, at its QPC time | the present was ready within half a millisecond of a frame's start and nothing tells whether that frame or the next took it, or DWM noted the vblank only after a later frame's: placed on the refresh DWM composed it for                                                                                                     |
+| Windows 10, or a window that flips straight to its display | the swap chain's frame statistics named the window present that showed it, and the refresh, at its QPC time              | the statistics lagged (DWM updates a composed window's only when it composes for the primary display) or stayed empty: placed as many refreshes after the first vblank following its GPU work as the last `Exact` frames took (one before, and until there are any), ±1 refresh; `refresh_interval` is then the nominal period |
+| macOS                                                      | the drawable's `presentedTime`; `refresh_interval` is the nominal period                                                 | a drawable macOS hands back without a `presentedTime`, as it can at sparse presents and during a live resize, that no later present was aimed at the same refresh: placed on the refresh it was aimed at, the display link's target or, while the window is resized, a refresh after its present                               |
+| Linux                                                      |                                                                                                                          | about a refresh after the window's tick                                                                                                                                                                                                                                                                                        |
 
-On Windows, gpui presents with `Present(0)` on a flip-model swap chain. Its vsync thread waited for each refresh in `DwmFlush`, which returns when DWM is done composing, anywhere in the refresh; it waits on the vblank of the display showing the first shown window (`IDXGIOutput::WaitForVBlank`), with `DwmFlush` as the fallback, so the tick keeps its place in the refresh, about 0.05 to 0.15 of it after the vblank, at low present rates too. DWM silently discards a present that a newer one replaced before its vblank. Skathi records which frame of each surface every window present carries, and its vsync thread reads `GetFrameStatistics` (`PresentCount`, `PresentRefreshCount`, `SyncQPCTime`) every refresh while any frame waits, and once more after each present. A frame is `Presented` by the first window present the display showed that carried it; a present the statistics skipped over was discarded, unless a refresh was free for it between its neighbours, in which case it is placed there as `Estimated`. While no frame waits, the vsync thread sleeps as before, so an idle window costs nothing.
+On Windows, gpui presents with `Present(0)` on a flip-model swap chain. Its vsync thread waited for each refresh in `DwmFlush`, which returns when DWM is done composing, anywhere in the refresh; it waits on the vblank of the display showing the first shown window (`IDXGIOutput::WaitForVBlank`), with `DwmFlush` as the fallback, so the tick keeps its place in the refresh, about 0.05 to 0.15 of it after the vblank, at low present rates too. DWM silently discards a present that a newer one replaced before its vblank. Skathi records which frame of each surface every window present carries, and its vsync thread reads the outcome every refresh while any frame waits, and once more after each present. On Windows 11 it reads DirectComposition's frame statistics (`DCompositionGetStatistics`, `DCompositionGetTargetStatistics`), which say when DWM started each of its frames and when each display showed it; Windows keeps the last 300, so a late read loses nothing. On Windows 10, and while Windows flips a window straight to its display on a hardware plane without DWM, it reads the swap chain's `GetFrameStatistics` (`PresentCount`, `PresentRefreshCount`, `SyncQPCTime`). DWM stamps those of a composed window with the primary display's refreshes, whichever display the window is on. A frame is `Presented` by the first window present the display showed that carried it; a present whose place in a DWM frame a newer one took was discarded. With the swap chain's statistics alone, so was one they skipped over, unless a refresh was free for it between its neighbours, in which case it is placed there as `Estimated`. While no frame waits, the vsync thread sleeps as before, so an idle window costs nothing.
 
 ### Threading
 
-The callback runs on Skathi's vsync thread on Windows and on a thread of Skathi's own on macOS and Linux, never on the UI thread, and the UI's queue is never in the way: it comes at most a refresh after the frame was shown. The vsync thread calls it after it has asked the windows to paint, and with [exact frame feedback](#exact-frame-feedback-on-windows) a thread of its own calls it. The vsync thread paces every window, so keep the callback short: record, signal, return. It may present, or drop its own watch. `Closed` events at quit are delivered on the thread that quits.
+The callback runs on Skathi's vsync thread on Windows and on a thread of Skathi's own on macOS and Linux, never on the UI thread, and the UI's queue is never in the way: it comes about a refresh after the frame was shown. On Windows 11 DWM can note that only with its next frame: nearly all events came within three refreshes in our tests, and a frame DWM says nothing about is reported `Estimated` about eight refreshes after its window present. The vsync thread calls it after it has asked the windows to paint, and with [exact frame feedback](#exact-frame-feedback-on-windows) a thread of its own calls it. The vsync thread paces every window, so keep the callback short: record, signal, return. It may present, or drop its own watch. `Closed` events at quit are delivered on the thread that quits.
 
 ### The clock
 
@@ -477,15 +565,15 @@ To compare modes on your display, run the macOS surface example test in `package
 
 ### Exact frame feedback on Windows
 
-On Windows, a frame presented in time can still reach the screen a refresh late. DWM starts composing a refresh when the first update for it arrives; when another application's window updated first, a window present that comes later in the same refresh waits for the next one. One user measured 1.7–4.1 % of frames late at 240 Hz, with another application animating at 25 Hz on the same desktop. Those frames are reported `Estimated`, and on the refresh they missed: the vsync thread reads the swap chain's statistics as the vblank wait returns, before DWM has published them for that refresh.
+On Windows, a frame presented in time can still reach the screen a refresh late. DWM starts composing a refresh when the first update for it arrives; when another application's window updated first, a window present that comes later in the same refresh waits for the next one. One user measured 1.7–4.1 % of frames late at 240 Hz, with another application animating at 25 Hz on the same desktop. On Windows 11 those frames are reported on the refresh that showed them. On Windows 10 they are reported `Estimated`, and on the refresh they missed: the vsync thread reads the swap chain's statistics as the vblank wait returns, before DWM has published them for that refresh.
 
 `Builder::exact_frame_feedback(true)` has a thread of its own read each refresh's statistics once DWM has composed it (`DwmFlush`). Then:
 
-- every `Presented` is `Exact`, late frames included;
+- more `Presented` events are `Exact`, on Windows 10 by far, late frames included. This is best effort: a frame whose statistics do not come in time is still `Estimated`, so read each event's `precision`;
 - no frame misses its refresh to another application's update;
 - every window present reaches the screen one refresh later: 4.2 ms at 240 Hz, 16.7 ms at 60 Hz. A player can make up for it with `audio-delay`.
 
-Measured by one user with mpv at 240 Hz, on one display:
+Measured by one user with mpv on a single 240 Hz display, with the swap chain's statistics alone:
 
 |                                    | Default        | `exact_frame_feedback` |
 | ---------------------------------- | -------------- | ---------------------- |
@@ -495,13 +583,26 @@ Measured by one user with mpv at 240 Hz, on one display:
 | Event after `shown_at`             | 4.2 ms         | 0.15 ms                |
 | Present to the desktop frame       | 0.65 refreshes | 1.55 refreshes         |
 
-DWM keeps time by one display. With several displays that are not in step, a window on another display gained nothing in our tests at 165 Hz: `Estimated` frames stayed at 35–98 % with the option on or off, and no frame came later.
+With several displays, each window's events are timed by the display it is on. The `Exact` share we measured on Windows 11 with the primary display and a second one at 165 Hz and a third at 60 Hz, for a surface at 24 fps, 60 fps and every refresh, on an idle machine and on a busy one:
+
+| Window on           | Default   | `exact_frame_feedback` |
+| ------------------- | --------- | ---------------------- |
+| The primary, 165 Hz | 47–99.9 % | 88–100 %               |
+| Another at 165 Hz   | 43–100 %  | 18–100 %               |
+| Another at 60 Hz    | 63–91 %   | 71–97 %                |
+
+DWM starts its frames on the primary display's vblanks, also those for other displays. The low shares are stretches where a window's presents kept finishing just as DWM started a frame, with nothing changing on the primary display: the frame a present reached cannot be told then, and those events are `Estimated`, at most a refresh off. A window on a hardware plane is timed by its own flips instead: 97–99.6 % at 60 fps and every refresh, on either 165 Hz display. On Windows 10 a window on another display than the primary gets mostly `Estimated` events, with the option on or off.
 
 The option is off by default and applies to the whole process. It costs nothing while no frame waits for its event, and macOS and Linux ignore it.
 
 ## Device loss
 
-When the GPU driver resets on Windows, Skathi recreates its device; on macOS the same happens if a window comes up on another GPU. Every surface drops its GPU frame, the elements fire `surfacelost` with `reason: "device"`, `on_change` hears `SurfaceEvent::DeviceLost`, and a present with an old texture returns `SurfaceError::DeviceChanged`. Get the device again, recreate your textures (or reopen shared ones), and present. CPU frames are not affected.
+When the GPU driver resets on Windows, Skathi recreates its device; on macOS the same happens if a window comes up on another GPU. Every surface drops its GPU frame, the elements fire `surfacelost` with `reason: "device"`, and a present with an old texture returns `SurfaceError::DeviceChanged`. CPU frames are not affected. For each replacement, `on_change` hears two events, in this order:
+
+- **`SurfaceEvent::DeviceLost`: release.** Drop the device, fences and textures you have from the old one.
+- **`SurfaceEvent::DeviceReady`: rebuild.** Get the device again, recreate your textures (or reopen shared ones), and present.
+
+Key recovery on the device's `generation()`. It changes once per replacement and is final when `DeviceReady` arrives, so a producer that already rebuilt, for example after `DeviceChanged`, can compare generations and skip the work.
 
 ### A removed device on Windows
 
@@ -510,7 +611,7 @@ A driver reset (TDR), a driver update or a GPU that goes away removes the render
 1. At the next refresh, or the next GPU present if the app is idle, `on_change` hears `SurfaceEvent::DeviceLost`, the elements fire `surfacelost`, and every frame still waiting drops as `DeviceLost`. Those `Dropped` events can come some tens of milliseconds after `SurfaceEvent::DeviceLost`.
 2. Until there is a new device, a GPU present returns `SurfaceError::DeviceChanged`, and `d3d11_device()`, `d3d12_device()`, `release_fence()` and opening a `SharedTexture` return `SurfaceError::NoDevice`. CPU frames still present.
 3. Drop everything you have from the old device: `D3D11Device`, `D3D12Device`, `D3D12Fence`, and the textures and fences you made on it. Each `SharedTexture` already let go of what Skathi opened, so a present with it returns `DeviceChanged`; open it again later.
-4. When the new device is ready, `on_change` hears `SurfaceEvent::DeviceLost` a second time. Get the device again and present as after any device loss.
+4. When there is a new device, `on_change` hears `SurfaceEvent::DeviceReady`. Get the device again and present as after any device loss.
 
 A producer with a device of its own (libmpv, another process) keeps its device, but makes new shared fences, and opens each `SharedTexture` again with them. On some systems a fence the removed device had opened reads `u64::MAX` from the removal on, whatever is signalled after, and presents behind it come back `Busy`. A release fence value returned for a frame that dropped is never signalled: wait on it with a timeout.
 
@@ -518,18 +619,18 @@ Skathi keeps trying for about a minute. If no device can be made by then, the ap
 
 ## Errors
 
-| `SurfaceError`   | Means                                                                                                                                                                          |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `NotSupported`   | This platform or renderer has no such path; the message says which one to use                                                                                                  |
-| `NoDevice`       | No window has drawn yet, so there is no GPU device; try again after the first frame. Also while a removed device is being replaced; try again after `SurfaceEvent::DeviceLost` |
-| `DeviceChanged`  | The device was recreated; recreate your GPU resources. Also for a GPU present while the device is removed                                                                      |
-| `WrongDevice`    | The texture is from another device; share it instead                                                                                                                           |
-| `Format`, `Size` | The frame's format is not one a surface takes, it is zero or oversized, or the buffer is too short                                                                             |
-| `FormatMismatch` | The frame is BGRA8 and the surface is set to `Rgba16Float`, or the other way round                                                                                             |
-| `Timeout`        | A keyed mutex or fence was not released in time; nothing was presented                                                                                                         |
-| `Busy`           | Every texture of this surface is still in flight; drop the frame or wait                                                                                                       |
-| `Closed`         | The app has closed. Stop presenting and release the producer's resources                                                                                                       |
-| `Platform`       | A system call failed; the message carries its error                                                                                                                            |
+| `SurfaceError`   | Means                                                                                                                                                                        |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NotSupported`   | This platform or renderer has no such path; the message says which one to use                                                                                                |
+| `NoDevice`       | No window has drawn yet, so there is no GPU device; try again after the first frame. Also while a removed device is being replaced; try again on `SurfaceEvent::DeviceReady` |
+| `DeviceChanged`  | The device was recreated; recreate your GPU resources. Also for a GPU present while the device is removed                                                                    |
+| `WrongDevice`    | The texture is from another device; share it instead                                                                                                                         |
+| `Format`, `Size` | The frame's format is not one a surface takes, it is zero or oversized, or the buffer is too short                                                                           |
+| `FormatMismatch` | The frame is BGRA8 and the surface is set to `Rgba16Float`, or the other way round                                                                                           |
+| `Timeout`        | A keyed mutex or fence was not released in time; nothing was presented                                                                                                       |
+| `Busy`           | Every texture of this surface is still in flight; drop the frame or wait                                                                                                     |
+| `Closed`         | The app has closed. Stop presenting and release the producer's resources                                                                                                     |
+| `Platform`       | A system call failed; the message carries its error                                                                                                                          |
 
 ## Platform support
 

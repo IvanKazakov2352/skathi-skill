@@ -59,7 +59,7 @@ export function handleDeepLinks(go: (url: URL) => void): void {
     try {
       appLaunch.registerProtocol(SCHEME);
     } catch {
-      // Not on this platform yet: the app works without links.
+      // Linux, or a macOS bundle that does not declare the scheme: the app works without links.
     }
   }
   route(appLaunch.url, go);
@@ -70,8 +70,10 @@ export function handleDeepLinks(go: (url: URL) => void): void {
 }
 ```
 
-Custom schemes work on Windows. On macOS and Linux `registerProtocol()` throws, which the recipe
-ignores, and no link arrives. A link is input too: route only the paths the app knows.
+Custom schemes work on Windows and macOS. On macOS the app must also declare the scheme: list it in
+[`"protocols"`](../../sk-config.md#protocols) in sk.config.json, which `sk build` writes into the bundle. On Linux
+`registerProtocol()` throws, which the recipe ignores, and no link arrives. A link is input too: route
+only the paths the app knows.
 
 ## Open and save a text file
 

@@ -19,6 +19,9 @@ Source: https://skathi.land/css/transition-timing-function/
 | --- | --- | --- | --- |
 | `ease` | Supported | 0.2.0 |  |
 | `linear` | Supported | 0.2.0 |  |
+| `spring(1 170 26)` | Supported | 0.2.0 |  |
+| `linear(0, 1)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
+| `spring(1 170)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

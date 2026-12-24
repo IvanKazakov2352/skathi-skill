@@ -16,6 +16,7 @@ Source: https://skathi.land/css/easing-functions/
 | `keywords (ease, linear, ease-in, …)` | Supported | 0.2.0 |  |
 | `cubic-bezier()` | Supported | 0.2.0 |  |
 | `steps()` | Supported | 0.2.0 |  |
+| `spring()` | Supported | 0.15.0 | A damped spring that keeps its speed when it is interrupted; see `spring()`. |
 | `linear(…)` | Not planned | 0.2.0 |  |
 
 ## Examples
@@ -57,5 +58,6 @@ sheet.animate([{ transform: "translateY(100%)" }, { transform: "translateY(0px)"
 
 ## Related
 
+- [spring()](function-spring.md)
 - [transition-timing-function](transition-timing-function.md)
 - [animation-timing-function](animation-timing-function.md)

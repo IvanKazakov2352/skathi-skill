@@ -10,11 +10,29 @@ Source: https://skathi.land/web-platform/form-data/
 - MDN: https://developer.mozilla.org/docs/Web/API/FormData
 - [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/formdata.rs)
 
-## Instance members
+## Syntax
 
-| Kind | Members |
-| --- | --- |
-| Methods | `append`, `set`, `get`, `getAll`, `has`, `delete`, `forEach`, `entries`, `keys`, `values` |
+```ts
+interface FormData extends Iterable<[
+    string,
+    string | File
+]> {
+    append(name: string, value: string | Blob, fileName?: string): void;
+    delete(name: string): void;
+    get(name: string): string | File | null;
+    getAll(name: string): (string | File)[];
+    has(name: string): boolean;
+    set(name: string, value: string | Blob, fileName?: string): void;
+    forEach(callbackfn: (value: string | File, key: string, parent: FormData) => void, thisArg?: unknown): void;
+    entries(): IterableIterator<[
+        string,
+        string | File
+    ]>;
+    keys(): IterableIterator<string>;
+    values(): IterableIterator<string | File>;
+}
+new FormData(): FormData
+```
 
 ## Examples
 

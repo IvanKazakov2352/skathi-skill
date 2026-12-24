@@ -10,7 +10,32 @@ Source: https://skathi.land/web-platform/dom-matrix/
 - MDN: https://developer.mozilla.org/docs/Web/API/DOMMatrix
 - [Rust source](https://github.com/argon-chat/redjs/blob/master/redjs/src/webapi/geometry.rs)
 
-## Instance members
+## Syntax
+
+```ts
+interface DOMMatrix {
+    a: number;
+    b: number;
+    c: number;
+    d: number;
+    e: number;
+    f: number;
+    m11: number;
+    m12: number;
+    m21: number;
+    m22: number;
+    m41: number;
+    m42: number;
+    readonly is2D: boolean;
+    readonly isIdentity: boolean;
+    inverse(): DOMMatrix;
+    toFloat32Array(): Float32Array;
+    toFloat64Array(): Float64Array;
+}
+new DOMMatrix(init?: DOMMatrix2DInit | ArrayLike<number>): DOMMatrix
+```
+
+## Additional instance members
 
 | Kind | Members |
 | --- | --- |
@@ -47,6 +72,28 @@ function toScene(x: number, y: number): DOMPoint {
 ## Limitations
 
 - `new DOMMatrix("rotate(45deg)")` and `setMatrixValue()` throw a `TypeError`: CSS transform strings are not parsed. Pass 6 or 16 numbers, or chain `translate`, `rotate` and `scale`.
+
+## Types
+
+### DOMMatrix2DInit
+
+```ts
+type DOMMatrix2DInit = {
+    a: number;
+    b?: number;
+    c?: number;
+    d?: number;
+    e?: number;
+    f?: number;
+} | {
+    m11: number;
+    m12?: number;
+    m21?: number;
+    m22?: number;
+    m41?: number;
+    m42?: number;
+};
+```
 
 ## Related
 

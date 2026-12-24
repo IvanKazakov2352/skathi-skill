@@ -20,6 +20,7 @@ Source: https://skathi.land/css/mask-image/
 | `none` | Supported | 0.2.0 |  |
 | `url(a.png)` | Supported | 0.2.0 |  |
 | `linear-gradient(#000, transparent)` | Supported | 0.2.0 |  |
+| `mesh-gradient(2 2, #000, #000, #0000, #0000)` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -52,6 +53,7 @@ Source: https://skathi.land/css/mask-image/
 
 - A masked SVG stays sharp under `transform: scale()`.
 - A gradient mask tiles only when `mask-size` gives both axes; otherwise it covers the box once.
+- The layers of a mask with a `mesh-gradient()` add up in one `mask-mode` inside the box. Another `mask-composite`, mixed modes and `mask-clip: no-clip` give an advisory.
 
 ## Limitations
 

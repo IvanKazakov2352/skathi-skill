@@ -1,6 +1,6 @@
-# Skathi 0.14 · 91 entry points
+# Skathi 0.15 · 98 entry points
 
-[Task routes](WORKFLOWS.md) · [Diagnostics](DIAGNOSTICS.md) · [All pages](CATALOG.md) · [Upgrade](MIGRATION.md)
+[What changed in 0.14 and 0.15](WHATS-NEW.md) · [Task routes](WORKFLOWS.md) · [Diagnostics](DIAGNOSTICS.md) · [All pages](CATALOG.md) · [Upgrade](MIGRATION.md)
 
 ## Start here
 
@@ -23,6 +23,7 @@
 
 - [Components](references/devtools/components.md)
 - [Console](references/devtools/console.md)
+- [Debugging JavaScript](references/devtools/debugger.md)
 - [Effects](references/devtools/effects.md)
 - [Elements and styles](references/devtools/elements.md)
 - [Issues](references/devtools/issues.md)
@@ -31,6 +32,7 @@
 - [Performance and memory](references/devtools/performance.md)
 - [Turning devtools off and release builds](references/devtools/release-builds.md)
 - [Scripting the app from outside](references/devtools/scripting.md)
+- [Sources](references/devtools/sources.md)
 
 ## elements
 
@@ -62,6 +64,7 @@
 - [Your first embedder](references/embedding/first-embedder.md)
 - [GPU frames on Windows](references/embedding/gpu-frames.md)
 - [GPU frames on macOS](references/embedding/gpu-frames-macos.md)
+- [GPU setup](references/embedding/gpu-setup.md)
 - [Native APIs in the setup hook](references/embedding/native-api.md)
 - [Native frames: &lt;sk-surface&gt;](references/embedding/native-frames.md)
 - [A native layer under the page: &lt;sk-layer&gt;](references/embedding/native-layer.md)
@@ -73,15 +76,18 @@
 - [Values and types](references/embedding/native-modules/values.md)
 - [Embedding Skathi in a Rust program](references/embedding/overview.md)
 - [Shipping an embedded app](references/embedding/shipping.md)
+- [Surface input: keys and pointer for native code](references/embedding/surface-input.md)
 - [Troubleshooting embedding](references/embedding/troubleshooting.md)
 
 ## guides
 
 - [Adaptive effects](references/guides/adaptive-effects.md)
+- [Menus and tooltips with CSS anchors](references/guides/anchor-positioning.md)
 - [Ahead-of-time compilation](references/guides/aot.md)
 - [Audio worklets](references/guides/audio-worklets.md)
 - [Best practices](references/guides/best-practices.md)
 - [Closing, hiding and quitting](references/guides/closing-and-background.md)
+- [Crash reports](references/guides/crash-reports.md)
 - [Custom title bars](references/guides/custom-title-bar.md)
 - [Editions](references/guides/editions.md)
 - [Drop files into a window](references/guides/file-drop.md)
@@ -89,6 +95,7 @@
 - [Writing window.gpu shaders in Slang](references/guides/gpu-shaders.md)
 - [Isolates](references/guides/isolates.md)
 - [Memory use](references/guides/memory.md)
+- [Springs, moving lists and scroll effects](references/guides/motion.md)
 - [Packaging an app for installation](references/guides/packaging.md)
 - [Drawing with a pen](references/guides/pen-input.md)
 - [Performance advisories](references/guides/performance-advisories.md)

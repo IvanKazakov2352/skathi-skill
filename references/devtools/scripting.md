@@ -39,6 +39,8 @@ bunx sk ctl logs                           # anything new in the console?
 bunx sk ctl screenshot shot.png            # what does it look like now?
 ```
 
+`key` and the MCP tool `sk_key` send a press (down then up) with a US physical code by default. To hold a key on another layout, send `{"key":"ц","code":"KeyW","action":"down"}`. Send the same down with `"repeat":true` for each repeat, then use `"action":"up"` to release it. The CLI accepts `--code KeyW`, `--action down` or `--action up`, and `--repeat`.
+
 `screenshot` captures the window's client area without raising or focusing it; pass `--backend print_window` for the whole window with its backdrop composited in. `logs` returns a cursor, `next`; pass it back as `--since` to get only the lines after it.
 
 When a check fails, the same script finds out why, the way you would in the inspector:
@@ -50,6 +52,8 @@ bunx sk ctl eval "localStorage.getItem('note')"
 bunx sk ctl net                            # the requests, as in the Network tab
 ```
 
+When that is not enough, [`debug`](debugger.md) stops the app at a line and shows its variables there.
+
 ## What it can do
 
 | Area                    | Commands                                                                                    |
@@ -59,15 +63,39 @@ bunx sk ctl net                            # the requests, as in the Network tab
 | Components and issues   | `components`, `issues`                                                                      |
 | Input                   | `click`, `focus`, `type`, `ime`, `key`, `mouse`, `pen`, `touch`, `pinch`, `scroll`, `wheel` |
 | Drag and drop           | `drag-files`, `drag-document`                                                               |
-| JavaScript              | `eval`, `complete`, `logs`, `isolates`                                                      |
-| Network                 | `net`, `net_detail`, `net_cache`                                                            |
-| Storage                 | `storage`, `indexeddb`                                                                      |
-| Performance and memory  | `perf`, `trace`, `mem`, `allocations`                                                       |
+| JavaScript              | `eval`, [`debug`](debugger.md), `complete`, `logs`, `stack`, `sources`, `isolates`  |
+| Network                 | `net`, `net_detail`, `net_frames`, `net_conditions`, `net_har`, `net_cache`                 |
+| Storage                 | `storage`, `indexeddb`, `idb-edit`, `clear-data`                                            |
+| Performance and memory  | `perf`, `trace`, `mem`, `allocations`, `heap`                                               |
 | Windows                 | `windows`, `screenshot`, `raise`                                                            |
-| Rendering and emulation | `effects`, `emulate`, `media`                                                               |
+| Rendering and emulation | `effects`, `emulate`, `media`, `rendering`                                                  |
 | Runtime                 | `ping`, `dialog`, `permissions`, `power`, `awake`                                           |
 
-Run `bunx sk ctl --help` for the arguments and options. The `power` command lists system power holds. The `awake` command reports what keeps the app drawing. An `awake` hold belongs to the connection that requested it, so use a persistent connection to keep it active.
+Run `bunx sk ctl --help` for the arguments and options. The `power` command lists system power holds. The `awake` command reports what keeps the app drawing. What `awake`, `emulate`, `rendering` and `net_conditions` set belongs to the connection that requested it. Add `--hold` to keep `sk ctl` connected, and what it set in place, until you press Ctrl+C:
+
+```sh
+bunx sk ctl emulate --dpr 2 --hold
+bunx sk ctl rendering paint meter --hold
+```
+
+## Find a leak from a script
+
+`heap` takes the [heap snapshots](performance.md#heap-snapshots-what-is-holding-javascript-objects) of the Memory panel. Each command prints JSON:
+
+```bash
+bunx sk ctl heap take                      # {"id":1, "pauseMs":98, ...}
+bunx sk ctl click "button.open-chat"       # use the feature
+bunx sk ctl heap take                      # {"id":2, ...}
+bunx sk ctl heap summary --base 1          # what changed since snapshot 1, by constructor
+bunx sk ctl heap objects ChatMessage --base 1   # the new instances, each with its node id
+bunx sk ctl heap retainers 44763           # the paths that keep one of them alive
+bunx sk ctl heap summary --detached        # elements in no window, by tag
+bunx sk ctl heap clear
+```
+
+`take` also accepts a worker or isolate, such as `worker:1`; `sk ctl sources` lists them. The other commands read the newest snapshot unless you pass `--snapshot`. The app holds up to eight snapshots until `clear`, and they take memory in the app while they are there.
+
+The output names property keys and the string keys of a `Map`, which can be tokens or addresses. Read it before you paste it into an issue or a build log.
 
 ## Follow updates over TCP
 
@@ -79,7 +107,7 @@ For a live feed, read `port` and `token` from the app's `devtools.json` in its s
 
 The reply echoes `id` and reports the protocol version and features. Lines with `"event":"logs"` or `"event":"perf"` arrive on the same connection. Keep the log batch's `next` cursor to resume with `since`. Sending another `sub` replaces the list of streams. Send an empty list to stop them all.
 
-Protocol 2 also supports `tree`, `windows`, `net`, `status`, `pick`, `components` and `issues`. The tree starts with a snapshot followed by changes. The `components` and `issues` events tell you when to request fresh data with the corresponding command. If you receive `"event":"resync"`, subscribe again to get a fresh snapshot.
+Protocol 2 also supports `tree`, `windows`, `net`, `status`, `pick`, `components` and `issues`. The tree starts with a snapshot followed by changes. The `components` and `issues` events tell you when to request fresh data with the corresponding command. An app that lists the feature `debug` also has a stream of that name, for [pauses and breakpoints](debugger.md#for-your-own-client). If you receive `"event":"resync"`, subscribe again to get a fresh snapshot.
 
 ## Running beside someone at work
 

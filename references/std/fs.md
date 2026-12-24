@@ -1,6 +1,6 @@
 # fs
 
-> Files and folders by path: read, write, list, copy, move and remove, inside the app's folders and the ones sk.config.json allows.
+> Files and folders by path: read, write, list, copy, move and remove, inside the app's folders, picked folders and paths sk.config.json allows.
 
 Source: https://skathi.land/std/fs/
 
@@ -15,6 +15,7 @@ Source: https://skathi.land/std/fs/
 ```ts
 import { fs } from "skathi:fs";
 
+fs.pathOf(handle: FileSystemHandle): string
 fs.readBytes(path: string): Promise<Uint8Array>
 fs.readText(path: string, options?: { encoding?: string; fatal?: boolean }): Promise<string>
 fs.write(path: string, data: Data, options?: WriteOptions): Promise<void>
@@ -40,7 +41,8 @@ fs.watch(path: string, options?: { recursive?: boolean }): Promise<FileWatcher>
 
 ## Behavior
 
-- The app's own folders, [`dirs.data`, `dirs.config`, `dirs.cache`, `dirs.logs` and `dirs.temp`](fs-dirs.md), need no permission; the first write makes them. Any other path must be under an entry of [`"permissions.fs"`](../sk-config.md#permissions) in sk.config.json: `"read"` for reading, `"write"` for both. An entry is an absolute path or starts with `$HOME`, `$DOCUMENTS`, `$DOWNLOADS` or `$DESKTOP`; an object `{ "windows": …, "macos": …, "linux": … }` gives one per platform. The folders the host writes itself (storage, the HTTP and bytecode caches, the WebView profile) are refused even when an entry covers them. An app embedded in another program reaches what that program allows with `Builder::allow_fs_read()` and `Builder::allow_fs_write()`, and the `fs` feature of the `skathi` crate must be on.
+- The app's own folders, [`dirs.data`, `dirs.config`, `dirs.cache`, `dirs.logs` and `dirs.temp`](fs-dirs.md), need no permission; the first write makes them. For paths outside those folders, use `fs.pathOf()` or add an entry to [`"permissions.fs"`](../sk-config.md#permissions) in sk.config.json: `"read"` for reading, `"write"` for both. An entry is an absolute path or starts with `$HOME`, `$DOCUMENTS`, `$DOWNLOADS` or `$DESKTOP`; an object `{ "windows": …, "macos": …, "linux": … }` gives one per platform. The folders the host writes itself (storage, the HTTP and bytecode caches, the WebView profile) are refused even when an entry covers them. An app embedded in another program reaches what that program allows with `Builder::allow_fs_read()` and `Builder::allow_fs_write()`, and the `fs` feature of the `skathi` crate must be on.
+- Call `fs.pathOf(handle)` to use a picked file or folder for this session. It returns the absolute path and grants the same access to that file or the folder and its contents, including `fs.watch()`. Choose `{ mode: "readwrite" }` to edit a folder. After a restart, call `await handle.requestPermission()` during a user gesture on the handle restored from IndexedDB, then call `fs.pathOf()` again.
 - A path is checked as the file it reaches: links are followed, `..` is applied after them, so a link inside an allowed folder that points out of it is refused. On Windows and macOS the part that does not exist yet is compared without regard to case. On Windows a short name is compared as the long one; device names (`CON`, `NUL`), `file:stream`, trailing dots and the `\\?\` and `\\.\` forms are refused; and a network share is reached only through an entry on that share, so no server is contacted for a path the app may not use. The file is opened without following a last link and its real path is checked again, so a link swapped in between does not lead out.
 - Whole-file calls hold the file in memory. A large file goes through [`fs.readable()`](fs-readable.md) and [`fs.writable()`](fs-writable.md), reads and writes at an offset through [`fs.open()`](fs-open.md), and a file handed to `fetch` or a decoder through [`fs.file()`](fs-file.md). [`fs.walk()`](fs-walk.md) goes through a whole tree, and [`fs.watch()`](fs-watch.md) hears what changes in one.
 - Every path is absolute. Build one from [`dirs`](fs-dirs.md) with [`Path.join()`](fs-path.md); a relative path is a `TypeError`.
@@ -48,10 +50,23 @@ fs.watch(path: string, options?: { recursive?: boolean }): Promise<FileWatcher>
 - `rename` and `copy` refuse to replace what is there unless `overwrite` is `true`. `rename` moves a link, not what it points at, and rejects with `EXDEV` across volumes. `copy` of a folder needs `recursive` and stops with `ENOTSUP` at a link inside the source or, with `overwrite`, inside the target. `remove` of a folder needs `recursive`, which never follows a link. A folder that holds one of the host's folders cannot be renamed, removed or copied whole.
 - `createTemp` makes a file, or a folder with `directory`, under `dirs.temp` with a name no one else has, and answers its path. The host does not clear `dirs.temp`: remove what you make.
 - A call rejects with an `Error` whose `code` says what happened: `"ENOENT"`, `"EEXIST"`, `"EACCES"`, `"ENOTDIR"`, `"EISDIR"`, `"ENOTEMPTY"`, `"EXDEV"`, `"ENOSPC"`, `"EBUSY"`, `"ENOTSUP"` and the rest, the same names on every platform. `osError` is the system's own number and `path` the path. A path outside the folders above is `"EFORBIDDEN"`, a `NotAllowedError` whose message names the entry to add.
-- Every call runs on one of four worker threads and settles the next time the window or worker that made it takes its results (in a window, on the next frame); the JS thread never waits on the disk. Only the path check that needs no disk runs before the call returns.
+- Disk work runs on one of four worker threads and settles the next time the window or worker that made it takes its results (in a window, on the next frame); the JS thread never waits on the disk. Only the path check that needs no disk runs before the call returns.
 - `sk check` compares a literal absolute path with the literal entries of `"permissions.fs"` (SK6008), warns about an entry that opens a whole home folder or disk (SK6009), and warns about a package in node_modules that imports `skathi:fs` (SK6005).
 
 ## Examples
+
+### Watch a folder from a button click
+
+```ts
+import { fs } from "skathi:fs";
+
+async function watchProject() {
+  const folder = await showDirectoryPicker();
+  const watcher = await fs.watch(fs.pathOf(folder), { recursive: true });
+  watcher.onchange = (event) => console.log(event.changes);
+  return watcher;
+}
+```
 
 ### Keep a list of recent files
 

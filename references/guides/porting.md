@@ -19,10 +19,9 @@ Before any work, three questions decide whether the port is worth starting:
 
 - **The UI is Vue 3 or Svelte 5.** Skathi renders these two. An app in React, Angular or Solid is a
   rewrite of its UI, not a port.
-- **The app does not need a browser.** There is no HTML parser, no `innerHTML`, and no inline text
-  layout that mixes boxes inside a line the way a document does. A rich-text editor built on
-  `contenteditable`, or a page that renders HTML it downloads, has to live in an
-  [`<iframe>`](../elements/iframe.md), which is the system webview.
+- **The app does not need a browser.** There is no HTML parser, no `innerHTML` and no
+  `contenteditable`. A rich-text editor built on it, or a page that renders HTML it downloads, has to
+  live in an [`<iframe>`](../elements/iframe.md), which is the system webview.
 - **Its libraries do not need one either.** A library that measures and draws with the DOM it is
   given usually works. One that needs WebRTC, service workers, `SharedWorker` or WebGL does not.
 
@@ -54,7 +53,7 @@ report from one package is a reason to look for another package. [Web platform](
 | `frame: false`, `titleBarStyle`            | [`titleBarStyle`](custom-title-bar.md) and `app-region: drag` in CSS                                            |
 | `app.quit()`, `app.relaunch()`             | `app.quit()` and `app.restart()` from [`skathi:app`](../std.md)                                                           |
 | `app.requestSingleInstanceLock()`          | [`"singleInstance": true`](../sk-config.md) and the `launch` event of [`appLaunch`](../app-api/app-launch.md)                 |
-| `app.setAsDefaultProtocolClient()`         | [`appLaunch.registerProtocol()`](../app-api/launch-register-protocol.md), on Windows                                      |
+| `app.setAsDefaultProtocolClient()`         | [`appLaunch.registerProtocol()`](../app-api/launch-register-protocol.md), on Windows and macOS                            |
 | `Tray` and its `Menu`                      | [`appTray`](../app-api/app-tray.md), on Windows and macOS                                                                 |
 | `globalShortcut`                           | [`appHotkeys`](../app-api/app-hotkeys.md), on Windows and macOS                                                           |
 | `shell.openExternal`, `showItemInFolder`   | [`appShell`](../app-api/app-shell.md)                                                                                     |
@@ -161,8 +160,7 @@ Things a web page takes for granted that a Skathi app does not have. `sk check` 
 
 - **HTML strings.** There is no HTML parser, so `innerHTML`, `v-html` and `{@html}` insert nothing.
   Render data with components.
-- **Inline formatting.** Text wraps inside its own box. Boxes do not flow inside a line of text, and
-  there is no `float`.
+- **Floats and tables.** There is no `float` and no table layout. Use flexbox and grid.
 - **Shared state with workers.** [Web Workers](workers.md) work, written as for Vite, but
   each has a VM of its own: there is no `SharedWorker`, no `SharedArrayBuffer` between threads, and
   a worker has no DOM, no native modules and only
@@ -173,8 +171,6 @@ Things a web page takes for granted that a Skathi app does not have. `sk check` 
 - **CSS.** Flexbox, grid, transitions, animations and most of what a modern stylesheet uses work.
   `filter` beyond the supported functions, `float` and right-to-left layout do not. [CSS](../css.md) has
   every property.
-- **A breakpoint debugger.** The [inspector](../devtools/overview.md) has elements, styles, the console,
-  network, storage and a frame profiler, and no stepping through code.
 
 ## Keep the web build
 

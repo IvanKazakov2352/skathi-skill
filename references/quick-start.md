@@ -94,7 +94,7 @@ Add this to the stylesheet loaded by your entry module.
 
 Try `class="grid gap-4 bg-trail p-4 text-white sm:grid-cols-2 dark:bg-slate-900"`. Resize the window past 640 pixels to see the second column. Apps using Tailwind 3 can keep their existing config.
 
-On native elements, filters support blur and drop shadow. Float and clear, columns, tables, resize handles, blend modes, `rtl:` and 3D transforms are unavailable. Use `sk check` to find these utilities.
+On native elements, filters support blur, drop shadow, grayscale and brightness. Float and clear, columns, tables, resize handles, blend modes, `rtl:` and 3D transforms are unavailable. Use `sk check` to find these utilities.
 
 In the Tailwind 4.3.0 fixture, 36 CSS properties have at least one value that Skathi does not apply. The audit groups utilities by property so a whole palette of shades counts once.
 
@@ -232,7 +232,7 @@ Skathi renders both frameworks into one element tree with the same renderer, so 
 
 - **The `app*` objects are the same.** `appWindow`, `appTray`, `appHotkeys`, `appStorage` and the rest come from `skathi:app` in every framework, and `appWindow` reads are reactive in markup, `$derived` and `$effect`.
 - **Mount with `mount(App)`.** Pass `props` as in Svelte's own `mount`. The target defaults to the document root. A later `mount(Component, { target })`, for example into a pop-out window, is unmounted together with the app when the dev host reloads the app.
-- **`<SkWindow>` takes callback props and bindings.** Events are `onopen`, `onclose`, `onfocus`, `onblur`, `onresize`, `onshow` and `onhide`. `bind:el`, `bind:windowId`, `bind:width`, `bind:height` and `bind:scale` read its values, and `bind:this` gives `mapFromMain()`. The [pop-out guide](guides/pop-out-windows.md) has both versions of every example.
+- **`<SkWindow>` takes callback props and bindings.** Events are `onopen`, `onclose`, `onerror`, `onfocus`, `onblur`, `onresize`, `onshow` and `onhide`. `bind:el`, `bind:windowId`, `bind:width`, `bind:height` and `bind:scale` read its values, and `bind:this` gives `mapFromMain()`. The [pop-out guide](guides/pop-out-windows.md) has both versions of every example.
 - **There is no `<Teleport>`.** Put a pop-out's content in the `<SkWindow>` children, or `mount` a component into the element `bind:el` gives you.
 - **Transitions are Svelte's.** Svelte runs `transition:`, `in:` and `out:` through `element.animate()`, which the host supports. Vue's `<Transition>` and `<TransitionGroup>` are part of the Vue entry only.
 - **Type checking uses `svelte-check`** instead of `vue-tsc`, through `bun run typecheck`.

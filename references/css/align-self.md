@@ -17,6 +17,7 @@ Source: https://skathi.land/css/align-self/
 | `normal` | Supported | 0.2.0 |  |
 | `center` | Supported | 0.2.0 |  |
 | `stretch` | Supported | 0.2.0 |  |
+| `anchor-center` | Supported | 0.2.0 |  |
 
 ## Examples
 

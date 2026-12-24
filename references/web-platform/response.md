@@ -19,24 +19,24 @@ interface Response {
     readonly statusText: string;
     readonly url: string;
     readonly redirected: boolean;
+    readonly type: string;
     readonly headers: Headers;
+    readonly body: ReadableStream<Uint8Array<ArrayBuffer>> | null;
+    readonly bodyUsed: boolean;
     json(): Promise<unknown>;
     text(): Promise<string>;
     arrayBuffer(): Promise<ArrayBuffer>;
+    bytes(): Promise<Uint8Array<ArrayBuffer>>;
     blob(): Promise<Blob>;
+    formData(): Promise<FormData>;
+    clone(): Response;
 }
 ```
-
-## Additional instance members
-
-| Kind | Members |
-| --- | --- |
-| Methods | `bytes`, `clone` |
-| Read-only properties | `bodyUsed`, `body`, `type` |
 
 ## Behavior
 
 - HTTP/1.1 and HTTP/2, with an HTTP cache and a cookie jar.
+- Its body streams from the network, and can be a `ReadableStream` of your own.
 
 ## Examples
 
@@ -47,6 +47,21 @@ const res = await fetch("https://api.example.com/v1/inbox?page=2");
 const total = Number(res.headers.get("X-Total-Count") ?? 0);
 const items = await res.json();
 inbox.value = { items, total };
+```
+
+### Show the progress of a download
+
+```ts
+const res = await fetch("https://example.com/assets/map-tiles.bin");
+const size = Number(res.headers.get("Content-Length"));
+const parts: Uint8Array[] = [];
+let read = 0;
+for await (const chunk of res.body!) {
+  parts.push(chunk);
+  read += chunk.length;
+  progress.value = size ? read / size : undefined;
+}
+const tiles = new Blob(parts);
 ```
 
 ### Answer requests from a test double
@@ -61,15 +76,14 @@ globalThis.fetch = async (input) => {
 
 ## Edge cases
 
+- A connection that breaks, a body shorter than its `Content-Length` and damaged compressed data fail the read with a `TypeError`. You never get part of a body as if it were all of it.
+- A body you do not read holds its connection and at most 1 MiB of memory, until the response is garbage collected. A request that waits for such a connection starts a collection, so responses you have dropped do not hold it up. `res.body.cancel()` closes the connection at once.
+- If you keep the responses of more than 70 requests to one HTTP/1.1 host and read none of them, or as many as an HTTP/2 server allows streams, the next request to it rejects with a `TypeError` after 15 seconds.
+- `text()`, `json()`, `arrayBuffer()`, `bytes()`, `blob()` and `formData()` reject with a `TypeError` for a body over 512 MiB, counted after decompression. Read a larger one piece by piece from `res.body`.
+- After `clone()`, what one copy has read waits in memory until the other reads it too.
 - A `204`, `205` or `304` response has `body === null`, and `text()` resolves to `""`.
 - `new Response(body, { status })` throws a `TypeError` for a status outside 200–599.
 - `Response.error()` is the only response with `status` 0, and its `type` is `"error"`.
-
-## Limitations
-
-- Response bodies are buffered: `res.body` streams a body that has already arrived in full.
-- A `ReadableStream` body is refused with a `TypeError` by `fetch`, `new Request()` and `new Response()`. Collect the chunks into a `Blob` and send that.
-- Reading `res.body` marks the body used at once, so a later `res.text()` or `res.json()` rejects.
 
 ## Related
 

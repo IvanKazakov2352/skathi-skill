@@ -7,7 +7,6 @@ Source: https://skathi.land/std/power/
 - Kind: Object (skathi:power)
 - Status in Skathi: Supported since 0.14.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.14: Arrived in 0.14.0.
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
 - In workers: A worker can import it. [Workers](../guides/workers.md)
 - [Rust source](https://github.com/argon-chat/skathi/blob/master/crates/sk-app/src/stdlib/power.rs)

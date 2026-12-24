@@ -182,9 +182,9 @@ The table is for the desktop edition. The [iot edition](guides/editions.md) has 
 | [`appLaunch.url`](app-api/launch-url.md) | Partial | Windows, macOS | 0.2.0 | On Linux, no scheme is registered. |
 | [`appLaunch.singleInstance`](app-api/launch-single-instance.md) | Supported | all | 0.2.0; macOS 0.3.0 |  |
 | [`appLaunch launch event`](app-api/launch-event.md) | Supported | all | 0.2.0; macOS 0.3.0 | Fires for a second launch only with `"singleInstance": true`: otherwise each launch is its own process. On macOS files and links the system opens the app with arrive without it, since macOS keeps one instance of a bundle. |
-| [`appLaunch.registerProtocol()`](app-api/launch-register-protocol.md) | Partial | Windows | 0.2.0 | On macOS and Linux, `registerProtocol()` throws an `Error` named `NotSupportedError`, and the other two return `false`: not implemented yet. |
-| [`appLaunch.unregisterProtocol()`](app-api/launch-unregister-protocol.md) | Partial | Windows | 0.2.0 | On macOS and Linux, `registerProtocol()` throws an `Error` named `NotSupportedError`, and the other two return `false`: not implemented yet. |
-| [`appLaunch.isProtocolRegistered()`](app-api/launch-is-protocol-registered.md) | Partial | Windows | 0.2.0 | On macOS and Linux, `registerProtocol()` throws an `Error` named `NotSupportedError`, and the other two return `false`: not implemented yet. |
+| [`appLaunch.registerProtocol()`](app-api/launch-register-protocol.md) | Partial | Windows, macOS | 0.2.0 | On Linux, `registerProtocol()` throws an `Error` named `NotSupportedError`, and the other two return `false`: not implemented yet. |
+| [`appLaunch.unregisterProtocol()`](app-api/launch-unregister-protocol.md) | Partial | Windows, macOS | 0.2.0 | On Linux, `registerProtocol()` throws an `Error` named `NotSupportedError`, and the other two return `false`: not implemented yet. |
+| [`appLaunch.isProtocolRegistered()`](app-api/launch-is-protocol-registered.md) | Partial | Windows, macOS | 0.2.0 | On Linux, `registerProtocol()` throws an `Error` named `NotSupportedError`, and the other two return `false`: not implemented yet. |
 
 ## Embedding
 

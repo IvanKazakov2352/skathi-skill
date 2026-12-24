@@ -1,16 +1,18 @@
 # animation-range-end
 
-> The app stylesheet does not apply this property.
+> The app stylesheet applies this property.
 
 Source: https://skathi.land/css/animation-range-end/
 
 - Kind: Property (Additional properties)
-- Status in Skathi: Unsupported
-- Platforms: Windows: unsupported, macOS: unsupported, Linux: unsupported
+- Status in Skathi: Supported
+- Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-range-end
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `normal` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `normal` | Supported |  |  |
+| `exit 50%` | Supported |  |  |
+| `90%` | Supported |  |  |

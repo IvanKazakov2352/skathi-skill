@@ -49,3 +49,4 @@ Source: https://skathi.land/css/function-radial-gradient/
 - [repeating-linear-gradient()](function-repeating-linear-gradient.md)
 - [repeating-radial-gradient()](function-repeating-radial-gradient.md)
 - [repeating-conic-gradient()](function-repeating-conic-gradient.md)
+- [mesh-gradient()](function-mesh-gradient.md)

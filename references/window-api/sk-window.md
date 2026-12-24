@@ -28,7 +28,7 @@ import { SkWindow } from "@skathi-native/runtime";
 - Focus is per window: an `<input>` in the pop-out keeps its focus while the main window keeps its own.
 - All pop-outs close when the main window closes. A pop-out cannot cancel its own close.
 - It follows `appWindow.theme`.
-- In Svelte, the props keep their camelCase names, the events are the callback props `onopen`, `onclose`, `onfocus`, `onblur`, `onresize`, `onmove`, `onshow` and `onhide`, and the exposed values are read with `bind:el`, `bind:windowId`, `bind:width`, `bind:height` and `bind:scale`. `bind:this` gives `focus()`, `getBounds()` and `mapFromMain()`.
+- In Svelte, the props keep their camelCase names, the events are the callback props `onopen`, `onclose`, `onerror`, `onfocus`, `onblur`, `onresize`, `onmove`, `onshow` and `onhide`, and the exposed values are read with `bind:el`, `bind:windowId`, `bind:width`, `bind:height` and `bind:scale`. `bind:this` gives `focus()`, `getBounds()` and `mapFromMain()`.
 
 ## Examples
 

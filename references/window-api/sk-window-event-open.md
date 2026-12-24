@@ -44,3 +44,4 @@ import { SkWindow } from "@skathi-native/runtime";
 
 - [<SkWindow> windowId](sk-window-window-id.md)
 - [<SkWindow @close>](sk-window-event-close.md)
+- [<SkWindow @error>](sk-window-event-error.md)

@@ -78,6 +78,8 @@ differs from a browser, and a link to MDN for the standard behavior.
 | [`matchMedia`](web-platform/match-media.md) | Supported | all | 0.2.0 |  |
 | [`Fullscreen API`](web-platform/fullscreen-api.md) | Supported | all | 0.2.0 |  |
 | [`Web Animations`](web-platform/web-animations.md) | Supported | all | 0.2.0 |  |
+| [`ScrollTimeline`](web-platform/scroll-timeline.md) | Supported | all | 0.15.0 | A box with `overflow: hidden` does not scroll, so its timeline is inactive. |
+| [`ViewTimeline`](web-platform/view-timeline.md) | Supported | all | 0.15.0 | The `offset` of a keyframe takes a number, not a range name such as `entry 0%`. |
 | [`View Transitions`](web-platform/view-transitions.md) | Partial | all | 0.2.0 | Same-document transitions only, in the main window. |
 | [`Smooth scrolling`](web-platform/smooth-scrolling.md) | Supported | all | 0.2.0 |  |
 | [`Pointer Lock`](web-platform/pointer-lock.md) | Partial | Windows, macOS | 0.2.0 | Unavailable on Wayland. |
@@ -96,9 +98,9 @@ differs from a browser, and a link to MDN for the standard behavior.
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
-| [`fetch`](web-platform/fetch.md) | Supported | all | 0.2.0 | Response bodies are buffered: `res.body` streams a body that has already arrived in full. A `ReadableStream` body is refused with a `TypeError` by `fetch`, `new Request()` and `new Response()`. Collect the chunks into a `Blob` and send that. |
-| [`Request`](web-platform/request.md) | Supported | all | 0.2.0 | A `ReadableStream` body is refused with a `TypeError` by `fetch`, `new Request()` and `new Response()`. Collect the chunks into a `Blob` and send that. |
-| [`Response`](web-platform/response.md) | Supported | all | 0.2.0 | Response bodies are buffered: `res.body` streams a body that has already arrived in full. A `ReadableStream` body is refused with a `TypeError` by `fetch`, `new Request()` and `new Response()`. Collect the chunks into a `Blob` and send that. Reading `res.body` marks the body used at once, so a later `res.text()` or `res.json()` rejects. |
+| [`fetch`](web-platform/fetch.md) | Supported | all | 0.2.0 | A `ReadableStream` body is refused with a `TypeError` by `fetch` and `new Request()`. Collect the chunks into a `Blob` and send that. |
+| [`Request`](web-platform/request.md) | Supported | all | 0.2.0 | A `ReadableStream` body is refused with a `TypeError` by `fetch` and `new Request()`. Collect the chunks into a `Blob` and send that. |
+| [`Response`](web-platform/response.md) | Supported | all | 0.2.0 |  |
 | [`Headers`](web-platform/headers.md) | Supported | all | 0.2.0 |  |
 | [`XMLHttpRequest`](web-platform/xml-http-request.md) | Supported | all | 0.2.0 |  |
 | [`WebSocket`](web-platform/web-socket.md) | Supported | all | 0.2.0 |  |
@@ -222,6 +224,9 @@ differs from a browser, and a link to MDN for the standard behavior.
 | [`HTMLElement`](web-platform/interface-html-element.md) | Declared in SDK |  |  |  |
 | [`SVGElement`](web-platform/interface-svg-element.md) | Declared in SDK |  |  |  |
 | [`HTMLImageElement`](web-platform/interface-html-image-element.md) | Declared in SDK |  |  |  |
+| [`CanvasGradient`](web-platform/interface-canvas-gradient.md) | Declared in SDK |  |  |  |
+| [`CanvasPattern`](web-platform/interface-canvas-pattern.md) | Declared in SDK |  |  |  |
+| [`TextMetrics`](web-platform/interface-text-metrics.md) | Declared in SDK |  |  |  |
 | [`GamepadEvent`](web-platform/interface-gamepad-event.md) | Declared in SDK |  |  |  |
 | [`OfflineAudioContext`](web-platform/interface-offline-audio-context.md) | Declared in SDK |  |  |  |
 | [`IDBKeyRange`](web-platform/interface-idb-key-range.md) | Declared in SDK |  |  |  |

@@ -17,14 +17,11 @@ interface ImageData {
     readonly width: number;
     readonly height: number;
     readonly data: Uint8ClampedArray;
+    readonly colorSpace: "srgb";
 }
+new ImageData(width: number, height: number): ImageData
+new ImageData(data: Uint8ClampedArray, width: number, height?: number): ImageData
 ```
-
-## Additional instance members
-
-| Kind | Members |
-| --- | --- |
-| Read-only properties | `colorSpace` |
 
 ## Examples
 

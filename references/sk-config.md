@@ -431,6 +431,25 @@ The window material behind transparent content. blur is acrylic; tabbed is mica-
 }
 ```
 
+#### `window.corner`
+
+The window's corners on Windows 11, as appWindow.corner: "system" (default), "none", "small" and "round" are the corners the system draws, a number is a radius in CSS px. A radius needs a backdrop of "transparent" or "none" and no system title bar.
+
+- Type: `unknown`
+- Default: `"system"`
+- Platforms: Windows: partial, macOS: not planned, Linux: not planned
+- New in 0.15: Arrived in 0.15.0.
+- Windows 11 only. A radius needs a `backdrop` of `transparent` or `none` and a hidden title bar.
+- Windows 10, macOS and Linux keep the system's corners.
+- A radius needs a `backdrop` of `transparent` or `none` and a hidden title bar.
+- Details: [window.corner in the Window API](window-api/config-window-corner.md)
+
+```json
+{
+  "window": { "corner": 20 }
+}
+```
+
 #### `window.theme`
 
 The color scheme the app starts with, as appWindow.theme: "system" (default) follows the OS, "light" and "dark" force one. Set before the window is first shown.
@@ -615,6 +634,19 @@ How input moves the app's own content.
 }
 ```
 
+##### `window.input.smoothWheel`
+
+Animate mouse-wheel steps unless the system requests reduced motion. Touchpad input stays immediate.
+
+- Type: `boolean`
+- Default: `true`
+
+```json
+{
+  "window": { "input": { "smoothWheel": false } }
+}
+```
+
 ##### `window.input.wheelScrollScale`
 
 How far a mouse-wheel notch scrolls scroll containers, text areas and the editor, as a multiple of a browser's distance; kept between 0.1 and 10. WheelEvent deltas and touchpad scrolling are not scaled. Default 1.
@@ -747,6 +779,19 @@ How input moves the app's own content.
 }
 ```
 
+#### `input.smoothWheel`
+
+Animate mouse-wheel steps unless the system requests reduced motion. Touchpad input stays immediate.
+
+- Type: `boolean`
+- Default: `true`
+
+```json
+{
+  "input": { "smoothWheel": false }
+}
+```
+
 #### `input.wheelScrollScale`
 
 How far a mouse-wheel notch scrolls scroll containers, text areas and the editor, as a multiple of a browser's distance; kept between 0.1 and 10. WheelEvent deltas and touchpad scrolling are not scaled. Default 1.
@@ -832,6 +877,33 @@ Which rasterizer draws text. "skathi-mode": glyphs from the font's unhinted outl
 }
 ```
 
+## Graphics
+
+The GPU the whole app draws with. Read once at start; a change needs a restart.
+
+### `gpu`
+
+Which GPU the app draws with on a machine that has more than one. "default": the system's choice. "low-power": the one that uses the least power, the integrated GPU of a laptop. "high-performance": the fastest one. The --sk-adapter launch flag and the SK_ADAPTER environment variable decide over this.
+
+- Type: `"default" | "low-power" | "high-performance"`
+- Default: `"default"`
+- New in 0.15: Arrived in 0.15.0.
+- Platforms: Windows and Linux. macOS draws on the integrated GPU where a Mac has two, and Apple silicon has only one.
+- Allowed values:
+  - `"default"`: On Windows, the first GPU in the order Windows gives this app. The user can change that order for one app in Settings > System > Display > Graphics.
+  - `"low-power"`
+  - `"high-performance"`: For a game, a video editor or a heavy WebGPU app. It costs battery on a laptop.
+- WebGPU uses the same GPU as the window, whatever `powerPreference` asks for.
+- When there is no such GPU, or it cannot make a device, the app starts on the system's choice.
+- On Windows, start the app with `--sk-adapter=1` or `--sk-adapter=nvidia` to try another GPU: an index in the list the host logs with `SK_LOG=info`, or a part of the name. `warp` is the software renderer. `SK_ADAPTER` in the environment does the same; the flag wins. The app does not see the flag in its arguments.
+- A program that embeds Skathi can also [list the GPUs and pick one](embedding/gpu-setup.md).
+
+```json
+{
+  "gpu": "high-performance"
+}
+```
+
 ## Launch
 
 How a second launch and a link to the app's URL scheme reach the running app.
@@ -873,7 +945,7 @@ URL schemes the app registers for ("myapp" for myapp://...). Browser and Windows
 
 - Type: `string[]`
 - Constraints: Each item: matches `/^\s*[A-Za-z][A-Za-z0-9+.-]{0,62}(:/*)?\s*$/`
-- Platforms: Windows: the packaged exe registers each scheme for the current user at start (an MSIX-packaged app declares them in its AppxManifest instead). macOS: written into the bundle's `CFBundleURLTypes`. Linux: not registered yet. A dev host never registers them.
+- Platforms: Windows: the packaged exe registers each scheme for the current user at start (an MSIX-packaged app declares them in its AppxManifest instead). macOS: written into the bundle's `CFBundleURLTypes`, the development one's included; `appLaunch.registerProtocol()` makes the app the default for a scheme that other apps declare too. Linux: not registered yet. On Windows a dev host never registers them.
 - Schemes are lowercased, and a trailing `:` or `://` is dropped.
 
 ```json
@@ -1103,6 +1175,53 @@ true: sk publish writes one exe and nothing beside it. The ICU data and every as
 ```json
 {
   "publishSingleFile": true
+}
+```
+
+### `trim`
+
+Experimental. true: sk publish cuts WebGPU, Web Audio and Lottie out of the exe, each only when it finds no use of it in the app's code, and prints what left and why the rest stays. Windows x64, without publishDevtools; elsewhere every feature stays. Default false. --trim and --no-trim override it.
+
+- Type: `boolean`
+- Default: `false`
+- New in 0.15: Arrived in 0.15.0.
+- Platforms: Windows x64. On other systems `sk publish` keeps every feature and says so.
+- Experimental: what it finds and cuts may still change. Try the published app before you ship it.
+- Read by `sk publish` only; `sk dev` and `sk build` keep every feature. `sk publish --trim` turns it on for one build.
+- Code that can make up a name at run time (`eval`, `window[name]`, `'sk-' + kind`, `import(url)`, a worker loaded by URL, `skathi:isolator`, `skathi:ffi`) keeps every feature that `remove` does not name.
+- [Leave out features the app does not use](guides/best-practices.md#leave-out-features-the-app-does-not-use) has the sizes and what a removed feature does.
+
+```json
+{
+  "trim": true
+}
+```
+
+### `keep`
+
+With trim: features that stay whatever the app's code shows: "webgpu", "webaudio", "lottie".
+
+- Type: `string[]`
+- Default: `[]`
+- New in 0.15: Arrived in 0.15.0.
+
+```json
+{
+  "keep": ["webgpu"]
+}
+```
+
+### `remove`
+
+With trim: features to take out whatever the app's code shows: "webgpu", "webaudio", "lottie". A use of one that is gone reads undefined and logs what to change.
+
+- Type: `string[]`
+- Default: `[]`
+- New in 0.15: Arrived in 0.15.0.
+
+```json
+{
+  "remove": ["lottie"]
 }
 ```
 

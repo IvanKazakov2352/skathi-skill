@@ -28,6 +28,7 @@ Source: https://skathi.land/window-api/config-window/
     "titleBarFallback": boolean,
     "titleBarOverlay": boolean | { "height"?: number, "color"?: string, "symbolColor"?: string },
     "backdrop": string,
+    "corner": "system" | "none" | "small" | "round" | number,
     "theme": "system" | "light" | "dark",
     "resizable": boolean,
     "minimizable": boolean,

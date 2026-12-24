@@ -11,7 +11,8 @@ Source: https://skathi.land/css/vertical-align/
 
 ## Behavior
 
-- Applies to the elements in a line of mixed inline content (text beside `<span>`, `<sup>`, `<img>`, an `inline-block`) and to the atoms of an `<sk-editor>`. The line grows to hold what moves.
+- Applies to the elements in a line of text (`<span>`, `<sup>`, `<img>`, an `inline-block`) and to the atoms of an `<sk-editor>`. The line grows to hold what moves.
+- The baseline of an `inline-block` is its last line's, or its bottom margin edge when it has no text or its `overflow` is `hidden`, `auto` or `scroll`. An `inline-flex` or `inline-grid` box has its first line's.
 - Not inherited. Ignored on block-level, flex and grid items, as in CSS.
 - Places the items of a line of mixed inline content and the atoms of `<sk-editor>`. Ignored where CSS ignores it: on block-level, flex and grid items.
 
@@ -59,12 +60,9 @@ sk-editor .emoji {
 
 - An atom's baseline is its bottom edge, as for an image, even when the atom element holds text.
 - In an editor, a `bottom` atom taller than its row pushes the row's baseline down and a `top` atom the row's bottom. In other lines, the text of a line with a tall `bottom` box stays at the top.
-- `overflow: hidden` on an `inline-block` does not move its baseline to its bottom edge as CSS does; it still aligns by its first line.
+- An `inline-block` with `overflow: hidden`, `auto` or `scroll` has its bottom margin edge for a baseline, so the text beside it drops to its bottom; `overflow: clip` keeps its last line's.
 - Tailwind's preflight sets `vertical-align: middle` together with `display: block` on images, so it changes nothing, as in a browser.
 
 ## Limitations
 
-- A line of mixed inline content is a wrapping row of boxes: text wraps inside each element, not across elements, so a shifted `<span>` that wraps moves all its lines together.
-- A box's baseline is its first line's; an `inline-block` with several lines aligns by its first, not its last.
-- A `bottom` box taller than its line puts the line's text at the top, not the bottom.
 - Table cells: there is no table layout.

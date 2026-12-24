@@ -34,3 +34,4 @@ The pattern tiles because `background-size` gives both axes.
 - [conic-gradient()](function-conic-gradient.md)
 - [repeating-linear-gradient()](function-repeating-linear-gradient.md)
 - [repeating-radial-gradient()](function-repeating-radial-gradient.md)
+- [mesh-gradient()](function-mesh-gradient.md)

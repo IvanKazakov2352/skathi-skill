@@ -11,7 +11,7 @@ Source: https://skathi.land/css/transition/
 
 ## Behavior
 
-- Interrupted transitions retarget from the value on screen.
+- Interrupted transitions retarget from the value on screen. With `spring()` they also keep its speed.
 - `linear()` easing is not parsed.
 
 ## Values
@@ -20,8 +20,10 @@ Source: https://skathi.land/css/transition/
 | --- | --- | --- | --- |
 | `composed with var()` | Supported | 0.6.0 | The shorthand and longhands resolve custom properties on each element. |
 | `opacity 1s ease` | Supported | 0.2.0 |  |
+| `opacity 1s spring()` | Supported | 0.2.0 |  |
 | `display 1s allow-discrete` | Supported | 0.2.0 |  |
 | `none` | Supported | 0.2.0 |  |
+| `opacity 1s linear(0, 1)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

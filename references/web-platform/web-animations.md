@@ -64,4 +64,6 @@ export async function slideOpen(panel: HTMLElement) {
 
 ## Related
 
+- [ScrollTimeline](scroll-timeline.md)
+- [ViewTimeline](view-timeline.md)
 - [View Transitions](view-transitions.md)

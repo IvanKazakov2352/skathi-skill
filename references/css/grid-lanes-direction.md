@@ -7,7 +7,6 @@ Source: https://skathi.land/css/grid-lanes-direction/
 - Kind: Property (Layout)
 - Status in Skathi: Supported since 0.14.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.14: Arrived in 0.14.0.
 - Experimental on the web.
 
 ## Behavior

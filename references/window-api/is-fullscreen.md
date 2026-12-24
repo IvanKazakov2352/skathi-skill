@@ -20,6 +20,7 @@ Returns: `true` while the window is fullscreen.
 ## Behavior
 
 - It covers `setFullscreen()`, element fullscreen in the main window and the macOS green button.
+- On Windows it follows the request: after `setFullscreen()` on a minimized window it has the new value, and the window switches when it is restored.
 - It is reactive.
 
 ## Examples

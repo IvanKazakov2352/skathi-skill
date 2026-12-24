@@ -26,7 +26,7 @@ behavior.
 | [`CSS modules (`<style module>`)`](css/feature-css-modules.md) | Planned | all |  | `useCssModule()` returns `{}`. |
 | [`Preprocessors (`<style lang="scss">`, `less`, `stylus`)`](css/feature-preprocessors.md) | Partial | all | 0.7.0 | The native hot-reload builder and projects without a Vite config read the block as plain CSS. Import precompiled CSS when sharing styles with the hot-reload builder. |
 | [`Tailwind CSS 3.4`](css/feature-tailwind-3.md) | Supported | all | 0.2.0 |  |
-| [`Tailwind CSS 4`](css/feature-tailwind-4.md) | Partial | all | 0.2.0 | Only blur and drop shadow work on the element itself. Backdrop filters support blur and saturation. Float and clear, multi-column layout, tables, resize handles, blend modes, the `rtl:` variant and 3D transforms do not work on native elements. |
+| [`Tailwind CSS 4`](css/feature-tailwind-4.md) | Partial | all | 0.2.0 | On the element itself, `blur-*`, `drop-shadow-*`, `brightness-*` and `grayscale` work. Backdrop filters support blur, brightness, grayscale and saturation. Float and clear, multi-column layout, tables, resize handles, blend modes, the `rtl:` variant and 3D transforms do not work on native elements. |
 
 ## Box model and sizing
 
@@ -90,7 +90,7 @@ behavior.
 | [`grid-auto-flow`](css/grid-auto-flow.md) | Supported | all | 0.2.0 |  |
 | [`grid-auto-rows`](css/grid-auto-rows.md) | Supported | all | 0.2.0 |  |
 | [`grid-auto-columns`](css/grid-auto-columns.md) | Supported | all | 0.2.0 |  |
-| [`position`](css/position.md) | Partial | all | 0.2.0 | Under an ancestor with a `transform` that sits between a `sticky` box and its scroll container, the box is held against the untransformed edges. |
+| [`position`](css/position.md) | Supported | all | 0.2.0 | The app's root element stands for the window: a `transform` or `filter` on it does not contain `fixed` boxes. Nor does a `transform` that only a running animation or transition sets. Under an ancestor with a `transform` that sits between a `sticky` box and its scroll container, the box is held against the untransformed edges. |
 | [`top`](css/top.md) | Supported | all | 0.2.0 |  |
 | [`right`](css/right.md) | Supported | all | 0.2.0 |  |
 | [`bottom`](css/bottom.md) | Supported | all | 0.2.0 |  |
@@ -109,9 +109,15 @@ behavior.
 | [`border-collapse`](css/border-collapse.md) | Not planned | all |  |  |
 | [`border-spacing`](css/border-spacing.md) | Not planned | all |  |  |
 | [`table-layout`](css/table-layout.md) | Not planned | all |  |  |
-| [`anchor-name`](css/anchor-name.md) | Not planned | all |  | Position from script with `getBoundingClientRect()`. |
-| [`position-anchor`](css/position-anchor.md) | Not planned | all |  | Position from script with `getBoundingClientRect()`. |
-| [`anchor()`](css/function-anchor.md) | Not planned | all |  | Position from script with `getBoundingClientRect()`. |
+| [`anchor-name`](css/anchor-name.md) | Supported | all | 0.15.0 | A `::before` or `::after` cannot be an anchor. |
+| [`anchor-scope`](css/anchor-scope.md) | Supported | all | 0.15.0 |  |
+| [`position-anchor`](css/position-anchor.md) | Supported | all | 0.15.0 |  |
+| [`position-area`](css/position-area.md) | Supported | all | 0.15.0 |  |
+| [`position-try-fallbacks`](css/position-try-fallbacks.md) | Supported | all | 0.15.0 |  |
+| [`position-try-order`](css/position-try-order.md) | Supported | all | 0.15.0 |  |
+| [`position-try`](css/position-try.md) | Supported | all | 0.15.0 |  |
+| [`position-visibility`](css/position-visibility.md) | Supported | all | 0.15.0 |  |
+| [`anchor()`](css/function-anchor.md) | Supported | all | 0.15.0 | Not applied in `@keyframes` and `element.animate()`. |
 
 ## Spacing and logical properties
 
@@ -168,6 +174,7 @@ behavior.
 | [`text-justify`](css/text-justify.md) | Not planned | all |  |  |
 | [`text-indent`](css/text-indent.md) | Supported | all | 0.2.0 |  |
 | [`text-transform`](css/text-transform.md) | Supported | all | 0.2.0 |  |
+| [`text-transition`](css/text-transition.md) | Supported | all | 0.15.0 | A text without a matching number, a text that wraps and a text cut with an ellipsis change at once. Digits of different widths move their neighbours. `font-variant-numeric: tabular-nums` keeps them still. It starts no transition events. |
 | [`text-decoration`](css/text-decoration.md) | Supported | all | 0.2.0 |  |
 | [`text-decoration-line`](css/text-decoration-line.md) | Supported | all | 0.2.0 |  |
 | [`text-decoration-style`](css/text-decoration-style.md) | Supported | all | 0.2.0 |  |
@@ -190,7 +197,7 @@ behavior.
 | [`hyphens`](css/hyphens.md) | Partial | all | 0.2.0 | Breaks only at soft hyphens (`&shy;`): there is no dictionary. |
 | [`text-overflow`](css/text-overflow.md) | Partial | all | 0.2.0 |  |
 | [`line-clamp`](css/line-clamp.md) | Partial | all | 0.2.0 | No ellipsis is drawn unless `text-overflow: ellipsis` is set too. Use `none` or `unset` to remove a clamp. A zero line count is invalid. |
-| [`vertical-align`](css/vertical-align.md) | Partial | all | 0.2.0 | A line of mixed inline content is a wrapping row of boxes: text wraps inside each element, not across elements, so a shifted `<span>` that wraps moves all its lines together. A box's baseline is its first line's; an `inline-block` with several lines aligns by its first, not its last. A `bottom` box taller than its line puts the line's text at the top, not the bottom. Table cells: there is no table layout. |
+| [`vertical-align`](css/vertical-align.md) | Partial | all | 0.2.0 | Table cells: there is no table layout. |
 | [`tab-size`](css/tab-size.md) | Supported | all | 0.8.0 | In wrapped text, tab stops are measured from the start of the hard line, not of each wrapped row. |
 | [`-webkit-text-fill-color`](css/webkit-text-fill-color.md) | Supported | all | 0.2.0 |  |
 | [`-webkit-text-stroke`](css/webkit-text-stroke.md) | Not planned | all |  |  |
@@ -229,7 +236,7 @@ behavior.
 | [`color-scheme`](css/color-scheme.md) | Supported | all | 0.4.0 | Scrollbars and text inputs take their colors from the text color, not from the scheme. The window's background and title bar follow `appWindow.theme`, not `color-scheme`. |
 | [`forced-color-adjust`](css/forced-color-adjust.md) | Not planned | all |  |  |
 | [`print-color-adjust`](css/print-color-adjust.md) | Not planned | all |  |  |
-| [`dynamic-range-limit`](css/dynamic-range-limit.md) | Partial | all | 0.4.0 | It has no effect on `<video>` and images, which are SDR. Inline SVG is rasterized in 8 bits and stays at SDR white, its shapes and paths included, unless every shape in it is painted with `currentColor`. Polychrome sprites and shader effects stay at SDR white too. Bounded by the window's live headroom but not by the element's limit: colors passed to a shader effect as parameters, a `filter` that brightens (`brightness(4)` lifts an SDR subtree after the limit), a snapshot of content painted under another element's limit (such as a view transition's), and the middle of an Oklab gradient between two stops within the limit, which can pass it. For page colors a `dynamic-range-limit-mix()` resolves against the most the display can show; for `<sk-surface>` frames, against its current headroom. Linux windows draw SDR, so there only a surface's producer acts on it. Transitions and animations of it snap to the end value. |
+| [`dynamic-range-limit`](css/dynamic-range-limit.md) | Partial | all | 0.4.0 | It has no effect on `<video>` and images, which are SDR. Inline SVG is rasterized in 8 bits and stays at SDR white, its shapes and paths included, unless every shape in it is painted with `currentColor`. Polychrome sprites and shader effects stay at SDR white too. Bounded by the window's live headroom but not by the element's limit: colors passed to a shader effect as parameters, a snapshot of content painted under another element's limit (such as a view transition's), and the middle of an Oklab gradient between two stops within the limit, which can pass it. For page colors a `dynamic-range-limit-mix()` resolves against the most the display can show; for `<sk-surface>` frames, against its current headroom. Linux windows draw SDR, so there only a surface's producer acts on it. Transitions and animations of it snap to the end value. |
 | [`dynamic-range-limit-mix()`](css/function-dynamic-range-limit-mix.md) | Supported | all | 0.4.0 |  |
 
 ## Backgrounds and borders
@@ -245,6 +252,7 @@ behavior.
 | [`repeating-linear-gradient()`](css/function-repeating-linear-gradient.md) | Supported | all | 0.2.0 |  |
 | [`repeating-radial-gradient()`](css/function-repeating-radial-gradient.md) | Supported | all | 0.2.0 |  |
 | [`repeating-conic-gradient()`](css/function-repeating-conic-gradient.md) | Supported | all | 0.2.0 |  |
+| [`mesh-gradient()`](css/function-mesh-gradient.md) | Supported | all | 0.15.0 | A grid has 2 to 16 columns and rows. |
 | [`image-set()`](css/function-image-set.md) | Not planned | all |  | Write one `url()` or a standard gradient. |
 | [`cross-fade()`](css/function-cross-fade.md) | Not planned | all |  | Write one `url()` or a standard gradient. |
 | [`element()`](css/function-element.md) | Not planned | all |  | Write one `url()` or a standard gradient. |
@@ -278,8 +286,8 @@ behavior.
 | --- | --- | --- | --- | --- |
 | [`box-shadow`](css/box-shadow.md) | Partial | all | 0.2.0 | A list of more than six shadows snaps instead of animating. |
 | [`opacity`](css/opacity.md) | Supported | all | 0.2.0 |  |
-| [`filter`](css/filter.md) | Partial | all | 0.2.0 | App stylesheets support `blur()`, `drop-shadow()` and a local `url(#id)` referencing an SVG `feColorMatrix`. Color filters on SVG shapes must be set inside the SVG. |
-| [`backdrop-filter`](css/backdrop-filter.md) | Partial | all | 0.2.0 | Use `blur()` and `saturate()` alone or together in either order. Other functions are dropped. |
+| [`filter`](css/filter.md) | Partial | all | 0.2.0 | App stylesheets support `brightness()`, `grayscale()`, `blur()`, `drop-shadow()` and a local `url(#id)` referencing an SVG `feColorMatrix`. Color filters on SVG shapes must be set inside the SVG. |
+| [`backdrop-filter`](css/backdrop-filter.md) | Partial | all | 0.2.0 | Use `blur()`, `brightness()`, `grayscale()` and `saturate()`, alone or in a list. Other functions are dropped. |
 | [`mix-blend-mode`](css/mix-blend-mode.md) | Not planned | all |  |  |
 | [`isolation`](css/isolation.md) | Supported | all | 0.2.0 |  |
 | [`clip-path`](css/clip-path.md) | Partial | all | 0.2.0 | App stylesheets cannot use a `url()` clip reference, `xywh()` or `rect()`. |
@@ -319,7 +327,7 @@ behavior.
 
 ## Transitions and animations
 
-These properties animate (transitions, `@keyframes`, `element.animate()`): `opacity`, `color`, `background-color`, `border-color`, `text-decoration-color`, `text-shadow`, `box-shadow`, `fill`, `stroke`, `width`, `height`, `min-*`, `max-*`, `padding-*`, `margin-*`, the `border-*-radius` corners, `corner-shape` and its corners, `border-*-width`, `row-gap`, `column-gap`, `font-size`, `object-position`, `aspect-ratio`, `transform` and `--shading`. Transitions and `@keyframes` also interpolate compatible typed custom properties registered with `@property` or `CSS.registerProperty()`. `overflow` animates discretely in `@keyframes` and `element.animate()`. Any other property snaps to its end value.
+These properties animate (transitions, `@keyframes`, `element.animate()`): `opacity`, `color`, `background-color`, the `mesh-gradient()`s of `background-image` and `mask-image`, `border-color`, `text-decoration-color`, `text-shadow`, `box-shadow`, `fill`, `stroke`, `width`, `height`, `min-*`, `max-*`, `padding-*`, `margin-*`, the `border-*-radius` corners, `corner-shape` and its corners, `border-*-width`, `row-gap`, `column-gap`, `font-size`, `object-position`, `aspect-ratio`, `transform`, `filter`, `backdrop-filter` and `--shading`. Transitions and `@keyframes` also interpolate compatible typed custom properties registered with `@property` or `CSS.registerProperty()`. `overflow` animates discretely in `@keyframes` and `element.animate()`. Any other property snaps to its end value.
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
@@ -330,6 +338,7 @@ These properties animate (transitions, `@keyframes`, `element.animate()`): `opac
 | [`transition-delay`](css/transition-delay.md) | Supported | all | 0.2.0 |  |
 | [`transition-behavior`](css/transition-behavior.md) | Partial | all | 0.7.0 | Discrete transitions cover `display`, `content-visibility`, keyword `cursor`, `flex-flow`, and `overflow`. |
 | [`interpolate-size`](css/interpolate-size.md) | Supported | all | 0.4.0 | Only `auto` interpolates: `min-content`, `max-content` and `fit-content` are not sizes Skathi applies. |
+| [`layout-transition`](css/layout-transition.md) | Supported | all | 0.15.0 | An element that appears has no box to come from and does not move, also after `display: none`. One that is removed goes at once. Text and inline boxes inside a line do not move on their own; put the declaration on a block, flex item or grid item. It starts no transition events. |
 | [`animation`](css/animation.md) | Supported | all | 0.2.0 |  |
 | [`animation-name`](css/animation-name.md) | Supported | all | 0.2.0 |  |
 | [`animation-duration`](css/animation-duration.md) | Supported | all | 0.2.0 |  |
@@ -339,10 +348,14 @@ These properties animate (transitions, `@keyframes`, `element.animate()`): `opac
 | [`animation-fill-mode`](css/animation-fill-mode.md) | Supported | all | 0.2.0 |  |
 | [`animation-play-state`](css/animation-play-state.md) | Supported | all | 0.2.0 |  |
 | [`animation-delay`](css/animation-delay.md) | Supported | all | 0.2.0 |  |
-| [`animation-timeline`](css/animation-timeline.md) | Not planned | all |  | Animations run on the document timeline. |
-| [`animation-range`](css/animation-range.md) | Not planned | all |  | Animations run on the document timeline. |
+| [`animation-timeline`](css/animation-timeline.md) | Supported | all | 0.15.0 | A box with `overflow: hidden` does not scroll, so its timeline is inactive. |
+| [`animation-range`](css/animation-range.md) | Supported | all | 0.15.0 |  |
+| [`scroll-timeline`](css/scroll-timeline.md) | Supported | all | 0.15.0 |  |
+| [`view-timeline`](css/view-timeline.md) | Supported | all | 0.15.0 |  |
+| [`timeline-scope`](css/timeline-scope.md) | Supported | all | 0.15.0 |  |
 | [`animation-composition`](css/animation-composition.md) | Not planned | all |  |  |
 | [`Easing functions`](css/easing-functions.md) | Partial | all | 0.2.0 |  |
+| [`spring()`](css/function-spring.md) | Supported | all | 0.15.0 |  |
 | [`Web Animations (`element.animate()`)`](css/feature-web-animations.md) | Supported | all | 0.2.0 |  |
 | [`View transitions`](css/feature-view-transitions.md) | Partial | all | 0.2.0 | Same-document view transitions only; `@view-transition` (cross-document) is not supported. |
 | [`view-transition-name`](css/view-transition-name.md) | Partial | all | 0.2.0 | Same-document view transitions only. |
@@ -561,6 +574,7 @@ App stylesheets use Skathi's cascade. An inline `<svg>` also has its own rendere
 | [`@container`](css/at-container.md) | Supported | all | 0.4.0 | A query that uses an unsupported feature (scroll-state queries, style queries on standard properties, `%` or viewport units) drops its whole block, with an advisory. A query container in a pop-out window settles a frame late after that window's own layout moves it. |
 | [`@layer`](css/at-layer.md) | Supported | all | 0.2.0 |  |
 | [`@haptic-pattern`](css/at-haptic-pattern.md) | Supported | Windows, macOS | 0.6.0 |  |
+| [`@position-try`](css/at-position-try.md) | Supported | all | 0.15.0 |  |
 | [`@keyframes`](css/at-keyframes.md) | Supported | all | 0.2.0 |  |
 | [`@font-face`](css/at-font-face.md) | Supported | all | 0.2.0 |  |
 | [`@import`](css/at-import.md) | Partial | all | 0.2.0 | Remote URLs are not imported. |
@@ -671,7 +685,7 @@ An unknown feature produces an advisory. It stays unknown under `not`. A true al
 | [`revert`](css/keyword-revert.md) | Partial | all | 0.2.0 | On other properties it is not applied, with an advisory. |
 | [`all`](css/all.md) | Not planned | all |  |  |
 | [`calc-size()`](css/function-calc-size.md) | Supported | all | 0.4.0 | The calculation is linear in `size`: `min()`, `max()`, `clamp()` and the stepped functions around `size`, and a percentage multiplied by `size`, make the declaration invalid. A box is measured with every other `calc-size()` box in the same layout at its basis, so a `calc-size()` box inside another sees its parent's basis size. `stretch` is not a basis. |
-| [`anchor-size()`](css/function-anchor-size.md) | Not planned | all |  |  |
+| [`anchor-size()`](css/function-anchor-size.md) | Supported | all | 0.15.0 | Not applied in `@keyframes` and `element.animate()`. |
 
 ## Vendor prefixes
 
@@ -685,8 +699,8 @@ Write unprefixed properties. Skathi reads a set of `-webkit-` spellings as the u
 
 | Name | Status | Platforms | Since | Notes |
 | --- | --- | --- | --- | --- |
-| [`animation-range-end`](css/animation-range-end.md) | Unsupported | all |  |  |
-| [`animation-range-start`](css/animation-range-start.md) | Unsupported | all |  |  |
+| [`animation-range-end`](css/animation-range-end.md) | Supported | all |  |  |
+| [`animation-range-start`](css/animation-range-start.md) | Supported | all |  |  |
 | [`border-block-color`](css/border-block-color.md) | Supported | all |  |  |
 | [`border-block-end`](css/border-block-end.md) | Supported | all |  |  |
 | [`border-block-end-color`](css/border-block-end-color.md) | Supported | all |  |  |
@@ -847,10 +861,15 @@ Write unprefixed properties. Skathi reads a set of `-webkit-` spellings as the u
 | [`scroll-padding-left`](css/scroll-padding-left.md) | Supported | all |  |  |
 | [`scroll-padding-right`](css/scroll-padding-right.md) | Supported | all |  |  |
 | [`scroll-padding-top`](css/scroll-padding-top.md) | Supported | all |  |  |
+| [`scroll-timeline-axis`](css/scroll-timeline-axis.md) | Supported | all |  |  |
+| [`scroll-timeline-name`](css/scroll-timeline-name.md) | Supported | all |  |  |
 | [`text-emphasis-color`](css/text-emphasis-color.md) | Unsupported | all |  |  |
 | [`text-emphasis-position`](css/text-emphasis-position.md) | Unsupported | all |  |  |
 | [`text-emphasis-style`](css/text-emphasis-style.md) | Unsupported | all |  |  |
 | [`text-size-adjust`](css/text-size-adjust.md) | Unsupported | all |  |  |
+| [`view-timeline-axis`](css/view-timeline-axis.md) | Supported | all |  |  |
+| [`view-timeline-inset`](css/view-timeline-inset.md) | Supported | all |  |  |
+| [`view-timeline-name`](css/view-timeline-name.md) | Supported | all |  |  |
 | [`view-transition-group`](css/view-transition-group.md) | Unsupported | all |  |  |
 | [`-webkit-app-region`](css/webkit-app-region.md) | Supported | all |  |  |
 | [`-webkit-line-clamp`](css/webkit-line-clamp.md) | Partial | all |  |  |

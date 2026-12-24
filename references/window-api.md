@@ -53,6 +53,7 @@ arrived in, examples and the edge cases worth knowing.
 | [`appWindow.theme`](window-api/theme.md) | Partial | Windows, macOS, Linux | 0.2.0 | On Linux, only `prefers-color-scheme` follows; nothing the OS draws changes. |
 | [`appWindow.alwaysOnTop`](window-api/always-on-top.md) | Partial | Windows, macOS, Linux | 0.2.0; macOS, Linux 0.3.0 | On Linux under Wayland, setting `true` prints an advisory, and the getter stays `false`. |
 | [`appWindow.hdrOutput`](window-api/hdr-output.md) | Partial | Windows, macOS | 0.12.0 | On Linux the window stays 8-bit. |
+| [`appWindow.corner`](window-api/corner.md) | Partial | Windows | 0.15.0 | Windows 10, macOS and Linux keep the system's corners. A radius needs a `backdrop` of `transparent` or `none` and a hidden title bar: the system draws `mica`, `acrylic` and its own title bar over the whole frame. With those the window keeps the system's round corner and prints an advisory. The shadow stays the system's, which follows a corner of 8 px, and the space up to the radius is filled to match it. That suits the radius of a panel, about 20 to 30 px. With a much larger one, such as a pill, the shadow's square corners show. |
 | [`appWindow.setFinalColorParams()`](window-api/set-final-color-params.md) | Supported | all | 0.14.0 |  |
 | [`appWindow.scaleFactor`](window-api/scale-factor.md) | Supported | all | 0.2.0 |  |
 | [`document.title`](window-api/document-title.md) | Supported | all | 0.2.0 |  |
@@ -119,6 +120,7 @@ The `window` block of `sk.config.json` is read once, before the main window open
 | [`window`](window-api/config-window.md) | Supported | all | 0.2.0 |  |
 | [`window.lowLatencySurface`](window-api/config-window-low-latency-surface.md) | Partial | macOS | 0.6.0 |  |
 | [`window.hdrOutput`](window-api/config-window-hdr-output.md) | Partial | Windows, macOS | 0.12.0 | On Linux the window stays 8-bit. |
+| [`window.corner`](window-api/config-window-corner.md) | Partial | Windows | 0.15.0 | Windows 10, macOS and Linux keep the system's corners. A radius needs a `backdrop` of `transparent` or `none` and a hidden title bar. |
 | [`window.title`](window-api/config-window-title.md) | Supported | all | 0.2.0 |  |
 | [`window.width`](window-api/config-window-width.md) | Supported | all | 0.2.0 |  |
 | [`window.height`](window-api/config-window-height.md) | Supported | all | 0.2.0 |  |
@@ -220,6 +222,7 @@ With the default `titleBarStyle: "hidden"`, the app draws its own title bar unde
 | [`<SkWindow monitor>`](window-api/sk-window-monitor.md) | Partial | Windows | 0.2.0 | On macOS and Linux, it does nothing. |
 | [`<SkWindow @open>`](window-api/sk-window-event-open.md) | Supported | all | 0.2.0 |  |
 | [`<SkWindow @close>`](window-api/sk-window-event-close.md) | Supported | all | 0.2.0 |  |
+| [`<SkWindow @error>`](window-api/sk-window-event-error.md) | Supported | all | 0.2.0 |  |
 | [`<SkWindow @focus>`](window-api/sk-window-event-focus.md) | Supported | all | 0.2.0 |  |
 | [`<SkWindow @blur>`](window-api/sk-window-event-blur.md) | Supported | all | 0.2.0 |  |
 | [`<SkWindow @resize>`](window-api/sk-window-event-resize.md) | Supported | all | 0.2.0 |  |

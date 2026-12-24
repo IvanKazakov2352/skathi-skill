@@ -93,6 +93,8 @@ Start with native modules. Most embedders never need more, and the app stays eas
 - [Native modules](native-modules.md): typed functions, worker tasks and events the app imports from `native:<name>`, and the TypeScript generated for them.
 - [Native APIs](native-api.md): the `setup` hook, native namespaces, posting from worker threads, cookies and secrets.
 - [Native frames](native-frames.md), [GPU frames on Windows](gpu-frames.md) and [GPU frames on macOS](gpu-frames-macos.md): `<sk-surface>` and the producer's side of it.
+- [GPU setup](gpu-setup.md): which GPU the window draws with, the debug layer, RenderDoc and PIX.
+- [Surface input](surface-input.md): the keys and pointer of an `<sk-surface>` in Rust, ahead of the page.
 - [Window, tray and hotkeys](desktop.md): showing, hiding and closing the app from Rust, the tray, global hotkeys, single instance and deep links.
 - [Dev loop and devtools](dev-loop.md): hot reload inside your own exe.
 - [Features and size](features.md): the Cargo features, what each one costs, and feature sets for common programs.

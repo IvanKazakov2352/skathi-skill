@@ -104,7 +104,7 @@ When the active classes run a CSS `animation` instead, it waits for the animatio
 </style>
 ```
 
-A move measures every item with `getBoundingClientRect()` before and after the update, and the read after the update lays out the window at once: one extra layout per update of the group.
+A move measures every item with `getBoundingClientRect()` before and after the update, and the read after the update lays out the window at once: one extra layout per update of the group. [`layout-transition`](../css/layout-transition.md) on the items moves them with no measuring, in a plain keyed `v-for`. Use one or the other, not both.
 
 ## Forms and v-model
 

@@ -19,6 +19,7 @@ Source: https://skathi.land/css/background/
 | --- | --- | --- | --- |
 | `red` | Supported | 0.2.0 |  |
 | `linear-gradient(red, blue)` | Supported | 0.2.0 |  |
+| `mesh-gradient(2 2, red, blue, lime 0% 90%, white)` | Supported | 0.2.0 |  |
 
 ## Examples
 
@@ -51,7 +52,7 @@ The first layer paints on top, so the gradient sits over the image.
 
 ## Edge cases
 
-- `transition: background` animates only the background color; image and gradient layers snap to the new value.
+- `transition: background` animates the background color and `mesh-gradient()` layers; other image and gradient layers snap to the new value.
 - Once any layer is a `url()`, the whole stack is painted by an extra child box under the element's content, so gradient layers keep their place in the stack.
 
 ## Related

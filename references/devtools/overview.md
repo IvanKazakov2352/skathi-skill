@@ -37,18 +37,27 @@ Press **Ctrl+Shift+P**, type part of a panel or command name, then use the arrow
 
 *The command palette lists Light theme, Dark theme and System theme for the search term theme.*
 
-| Key              | Action                                                                                                      |
-| ---------------- | ----------------------------------------------------------------------------------------------------------- |
-| Ctrl+Shift+C     | Pick an element in the app                                                                                  |
-| Ctrl+&#96;       | Toggle the console drawer                                                                                   |
-| Ctrl+Shift+P     | Open the command palette                                                                                    |
-| Ctrl+1 to Ctrl+8 | Switch to Elements, Console, Network, Performance, Memory, Application, Components or Issues, in that order |
-| Ctrl+Z           | Undo the last change to the tree in Elements                                                                |
-| Ctrl+L           | Clear the console                                                                                           |
-| Ctrl+F           | Find in Elements, Console or Network                                                                        |
-| Esc              | Close the innermost open menu, completion list, search or detail view, or cancel a pick                     |
+| Key              | Action                                                                                                               |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Ctrl+Shift+C     | Pick an element in the app                                                                                           |
+| Ctrl+&#96;       | Toggle the console drawer                                                                                            |
+| Ctrl+Shift+P     | Open the command palette                                                                                             |
+| Ctrl+1 to Ctrl+9 | Switch to Elements, Console, Network, Performance, Memory, Application, Components, Issues or Sources, in that order |
+| Ctrl+P           | Open one of the app's files by name in Sources                                                                       |
+| Ctrl+Z           | Undo the last change to the tree in Elements                                                                         |
+| F2               | Edit the selected element as HTML                                                                                    |
+| Ctrl+D           | Duplicate the selected element                                                                                       |
+| Delete           | Delete the selected element                                                                                          |
+| F5               | Load the tree in Elements again                                                                                      |
+| Ctrl+L           | Clear the console                                                                                                    |
+| Ctrl+F           | Find in Elements, Console or Network                                                                                 |
+| Ctrl+C           | Copy the selected text, or the markup of the element selected in Elements                                            |
+| Ctrl+A           | Select all text in the list or pane you last clicked                                                                 |
+| Esc              | Close the innermost open menu, completion list, search or detail view, or cancel a pick                              |
 
 On macOS, Cmd works wherever Ctrl is listed.
+
+Drag over text to select it, as in a browser: a message and its stack, a few response headers, an issue with its fix. Copy it with Ctrl+C or from the right-click menu. Right-click without a selection to copy the text under the pointer. Every list and pane keeps its scroll position while you switch tabs.
 
 ## Choose a panel
 
@@ -58,10 +67,11 @@ On macOS, Cmd works wherever Ctrl is listed.
 | [Console](console.md)                             | Read logs and run JavaScript in the app, a worker or an isolate.                      |
 | [Network](network-and-storage.md#network)         | Compare request timings and inspect a response.                                       |
 | [Performance](performance.md)                     | Watch live charts or record an interaction on the timeline.                           |
-| [Memory](performance.md#memory)                   | Inspect heaps and compare native allocation snapshots.                                |
+| [Memory](performance.md#memory)                   | Find what keeps JavaScript objects alive and compare native allocations.              |
 | [Application](network-and-storage.md#application) | Edit storage, inspect runtime resources and try [shader effects](effects.md). |
 | [Components](components.md)                       | Inspect Vue or Svelte components and edit Vue state and Pinia stores.                 |
 | [Issues](issues.md)                               | Trace a warning to the affected elements and their CSS.                               |
+| [Sources](sources.md)                             | Read the app's files, stop at a line and step through the code.                       |
 
 You can also [drive the app from a script](scripting.md).
 
@@ -71,9 +81,23 @@ Choose **System** to follow the operating system’s theme, or pin the inspector
 
 **Show internal nodes** reveals whitespace-only text and Vue’s comment anchors for conditional content, fragments and teleports. They appear dimmed in Elements.
 
+**Show timestamps**, **Preserve log** and **Editor** belong to the [Console](console.md). Editor chooses what opens a file when you click a stack trace with Ctrl held, or press the pencil in [Sources](sources.md).
+
 **Keep the app awake** keeps the app drawing at full speed while the inspector is connected, even if the window is covered or minimised. Leave it off to observe normal idle behaviour. A timeline recording keeps the app awake until you stop recording.
 
 *Settings with Dark selected, internal nodes hidden and Keep the app awake enabled.*
+
+## See what a frame does on screen
+
+The switches under **Rendering** in Settings draw over the app's window:
+
+- **Paint flashing** flashes in green what a frame drew differently from the frame before.
+- **Layout shift regions** flashes in violet the elements layout moved within their parent. Scrolling, CSS transforms and resizing the window do not count.
+- **Layer borders** outlines what is composited apart from the rest: layers prerendered together in orange, layers with a pass of their own in pink, `backdrop-filter` and other backdrop readers in cyan, and shader effects in lime.
+- **Hit-test boxes** outlines in blue the boxes that take the pointer for elements with mouse, pointer, touch or wheel listeners.
+- **Frame meter** shows, in the bottom right corner, how many frames the app drew in the last second and how long each took. The line across the bars is the display's refresh interval; a bar above it is red.
+
+The overlays are added as a frame is presented. They cause no layout and no frames of the app, so an idle app stays idle, and they are not in the hit test or the element tree. They follow the window you inspect and go when the inspector disconnects.
 
 ## Emulate a device or a preference
 
@@ -81,11 +105,12 @@ Scroll to **Emulation** in Settings to try a different environment while the app
 
 - `prefers-color-scheme`, `prefers-reduced-motion`, `prefers-contrast` and the other media features reach the app's stylesheets and `matchMedia`, with its `change` events.
 - **Window size** resizes the app's content to a phone, tablet or desktop size, or one you type.
+- **Device pixel ratio** draws the window at 1, 1.5, 2 or 3 device pixels per CSS pixel, or a ratio you type from 0.25 to 5. `devicePixelRatio` and `resolution` media queries follow, and the window keeps its size: the result is scaled to fit the display. A ratio above the display's costs more GPU time and memory. Not available on Linux.
 - **CPU throttling** makes the app's script and frame work take 2, 4 or 6 times as long, to find what drops frames on a slower machine.
 
 *Emulation overrides the app’s colour scheme to dark and slows script and frame work by a factor of four.*
 
-Use **system** to clear a media override, **Original** to restore the window size and **Off** to remove CPU throttling. The device pixel ratio follows the display the window is on. All emulation ends when the inspector disconnects.
+Use **system** to clear a media override, **Original** to restore the window size, **Display** to go back to the display's pixel ratio and **Off** to remove CPU throttling. All emulation ends when the inspector disconnects.
 
 ## More than one app or window
 

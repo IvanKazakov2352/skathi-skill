@@ -1,29 +1,36 @@
-# Upgrade from 0.13 to 0.14.0 · 19 December 2026
+# Migration and regression gates · 0.14 → 0.15
 
-[Release announcement](https://skathi.land/blog/skathi-0-14/) · [Local reference delta](CHANGES.md) · [Task tests](WORKFLOWS.md)
+Read [what changed](WHATS-NEW.md) for intent. If starting on 0.13 or older, include the [0.14 regression gates](MIGRATION-0.14.md) as well. You do not need to install an intermediate version merely to read its checklist. For fixes on a pinned version, stop before upgrading.
 
 ## Before editing
 
-Capture runtime, CLI, build tool, host, edition, OS, enabled features and lockfile. Reproduce the current workflow on disposable data. Keep the old binary and matching payload together. Do not overwrite local edits. Dependency downloads are not offline lookups.
+Record the lockfile, resolved CLI and runtime, host, edition, OS, CPU, GPU and package mode. Capture a small reproduction, a known-good release artifact and its symbols. Back up persistent data before tests that write it. Do not mix hosts, payloads and symbols from separate builds.
 
-## Align versions only on an explicit upgrade
+## Upgrade only when requested
 
-For the [Bun setup](references/quick-start.md), from the project directory:
+For an existing Bun app using the standard packages, on its own branch:
 
 ```sh
-bun add @skathi-native/runtime@^0.14.0
-bun add -d @skathi-native/cli@^0.14.0
+bun add @skathi-native/runtime@^0.15.0
+bun add -d @skathi-native/cli@^0.15.0
 bunx sk check
 bunx sk build
 ```
 
-Use the existing project scripts where applicable. Align a Rust host's `skathi` crate or [.NET host](references/embedding/dotnet.md) `Skathi.Hosting` with 0.14.0, preserving selected features. Regenerate declarations as needed. For direct gpui dependencies remove `webgl`, `webgpu`, `gles`; `runtime-shaders` is a no-op. This does not mean WebGPU canvas is removed from application code.
+Keep the project's package manager and scripts. Align the Rust skathi crate, direct gpui dependencies or Skathi.Hosting as applicable. Preserve feature selection. Regenerate native declarations and check them against the real host. Keep a baseline without experimental trimming. Do not assume a dev build tests a packaged one.
 
-## Regression gates
+## What can break without a type error
 
-1. Rebuild the payload. A 0.13 payload on the 0.14 host loses application effects. Compare a release frame with the expected effects, not only a dev window. Check shipped Vite assets and package exports.
-2. Verify Wayland and a working Vulkan driver for Linux desktop; Mesa lavapipe is a software option. Test on the actual deployment environment.
-3. Revisit [cascade layers](references/css/at-layer.md) and unlayered overrides. Compare actual appearance in both themes and at narrow width. [Tailwind 4](references/css/feature-tailwind-4.md) remains partial. Do not assume subgrid, columns, float, blend modes or 3D transforms. Tailwind 3 projects can retain their config.
-4. [Forms](references/elements/form-controls.md) block invalid submission. Test keyboard submit, focus, cancellation and corrected resubmission. Use `novalidate` only for intentional independent validation.
-5. [Lottie](references/elements/lottie.md) expressions share an 8 ms budget per animation at load and a fresh 8 ms per frame. Handle `error`, simplify costly expressions or bake keyframes.
-6. Review new checks [SK0008](references/sk-check/sk0008.md), [SK6015](references/sk-check/sk6015.md) and [SK6016](references/sk-check/sk6016.md). SK4007 was retired. Re-run type checks, project tests and one packaged workflow outside the checkout. If rolling back, restore matching manifests, lockfile, host and payload together; protect user data separately.
+| Area | Probe | Pass condition |
+| --- | --- | --- |
+| Inline content | Compare narrow and wide text with a badge, link, hyphen, bracket and localized text | Correct wraps and hit targets. Inline padding does not force the old height. Pin a specific family only where typography demands it. |
+| Fixed overlays | Scroll nested panels with and without a transformed or filtered ancestor | The overlay tracks the intended containing block; no duplicate correction via JavaScript. |
+| Paint | Check fractional DPI, pixel stops, chained filters, mask edges | CSS pixels scale correctly, written filter order is intentional and there are no negative amounts invalidating the declaration. |
+| Network | Simulate a normal response, HTTP error and disconnection after headers | The consumer catches failed reads; no false success, stale spinner or partial file promoted as complete. |
+| Surfaces | Click a viewport, type, then move focus away during a press | Keyboard routing matches intent. Use nofocus only if previous non-focusing behavior is required. |
+| GPU recovery | Review exhaustive event matches and simulate recovery where possible | Release stale objects on loss, rebuild on DeviceReady, and account for on_frame reporting only frames presented after registration. |
+| Release | Compare equivalent application journeys in baseline and optimized artifacts | Critical and lazy paths both run. Save the exact symbols and build identifiers. |
+
+## Decision and rollback
+
+Record baseline → result → evidence → remaining platform gaps. If a new flag is the only failing variable, revert it and repeat the same test. If reverting the upgrade, restore the pinned packages, matching host and rebuilt payload together. Restore data only from an approved snapshot, never by deleting a profile. Do not claim a native pass when only static checks ran.

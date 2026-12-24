@@ -5,41 +5,54 @@
 Source: https://skathi.land/css/anchor-name/
 
 - Kind: Property (Layout)
-- Status in Skathi: Not planned
-- Platforms: Windows: not planned, macOS: not planned, Linux: not planned
+- Status in Skathi: Supported since 0.15.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
+- New in 0.15: Arrived in 0.15.0.
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/anchor-name
+
+## Behavior
+
+- When several elements have the name, a box takes its nearest ancestor with it, or else the last one in the document.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `--a` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `--a` | Supported | 0.15.0 |  |
+| `--a, --b` | Supported | 0.15.0 |  |
+| `none` | Supported | 0.15.0 |  |
 
 ## Examples
 
-### Instead: place a tooltip under its button from script
+### Open a menu under its button
 
-Call it again from a `ResizeObserver` or a `scroll` listener when the button can move.
+[Menus and tooltips with CSS anchors](../guides/anchor-positioning.md) builds on this one.
 
-```ts
-function placeTooltip(button: HTMLElement, tooltip: HTMLElement) {
-  const box = button.getBoundingClientRect();
-  tooltip.style.position = "fixed";
-  tooltip.style.left = box.left + box.width / 2 + "px";
-  tooltip.style.top = box.bottom + 8 + "px";
-  tooltip.style.transform = "translateX(-50%)";
+```css
+.trigger {
+  anchor-name: --trigger;
+}
+.menu {
+  position: fixed;
+  position-anchor: --trigger;
+  position-area: bottom span-right;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  min-width: anchor-size(width);
 }
 ```
 
 ## Edge cases
 
-- A declaration prints an advisory in `sk dev` and changes nothing, and `CSS.supports()` answers `false` for it.
+- An element with `display: none` is no anchor. A box that looks for it is placed by its other properties.
+- An `absolute` or `fixed` anchor must come before the box in the document, and a box's own containing block is never its anchor.
 
-## Instead
+## Limitations
 
-Position from script with `getBoundingClientRect()`.
+- A `::before` or `::after` cannot be an anchor.
 
 ## Related
 
 - [position-anchor](position-anchor.md)
+- [anchor-scope](anchor-scope.md)
+- [position-area](position-area.md)
 - [anchor()](function-anchor.md)

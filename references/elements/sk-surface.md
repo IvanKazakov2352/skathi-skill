@@ -114,7 +114,7 @@ function resized(e: SkSurfaceEvent) {
 ```
 
 - `surfaceresize` reports the painted size in physical pixels. The producer sees the same size from Rust, in `info()`, so it can render 1:1 with the screen without the app passing anything.
-- Clicks on the surface go to the element and your listeners, never to the producer. Buttons that play, pause or seek call your program through a [native module](../embedding/native-modules.md).
+- Clicks on the surface go to the element and your listeners. A producer that wants them too [asks for the surface's input](../embedding/surface-input.md). Buttons that play, pause or seek call your program through a [native module](../embedding/native-modules.md).
 - Vue compiles every `sk-*` tag as a custom element, so there is nothing to register. In Vue the events are typed as the global `SkSurfaceEvent` and `SkSurfaceDisplayEvent`; in Svelte, the element's `name` and its four events are typed too.
 
 ## One stream, two sizes
@@ -202,8 +202,9 @@ Changing `name` binds the element to the other surface at once. A CPU frame is u
 | ----------------- | -------------------------------------------------------------------------------------------------------------- |
 | `name`            | The surface to show, trimmed. Changing it binds the element to the other surface. An empty name shows nothing. |
 | `width`, `height` | Size hints in CSS pixels, unitless, as on `<img>`. CSS wins.                                                   |
+| `nofocus`         | Present: a press does not focus the surface. See [Input and focus](#input-and-focus).                          |
 
-That is all the element reads. The pixel format, the color space and the frames themselves are set from Rust.
+The global attributes work as on any element. The pixel format, the color space and the frames themselves are set from Rust.
 
 ## Events
 
@@ -246,7 +247,21 @@ Each element that names a surface shows the same newest frame at its own size. T
 
 ## Input and focus
 
-The element is an ordinary hit target. Clicks, pointer events and the wheel go to the element and to your listeners, as on a `<div>`; nothing is forwarded to the producer. `pointer-events: none` lets them through to what is under it. With a `tabindex` it takes focus.
+The element is an ordinary hit target. Clicks, pointer events and the wheel go to the element and to your listeners, as on a `<div>`. `pointer-events: none` lets them through to what is under it.
+
+A press on the surface focuses it, and `element.focus()` does too, so keys go to it as they do to a button. It is not in the Tab order; `tabindex="0"` puts it there. `:focus-visible` matches when focus came from the keyboard, so a ring for keyboard users does not flash up on a click:
+
+```css
+sk-surface:focus-visible {
+  outline: 2px solid var(--accent);
+}
+```
+
+With `nofocus`, a press moves focus where it would on a plain `<div>`, and only `element.focus()` or the Tab key (with a `tabindex`) focuses the surface. Use it for a preview that should not take the keyboard. `nofocus="false"` is the same as leaving it out.
+
+`requestPointerLock()` works on the surface as on any element.
+
+The producer can hear the element's keys, pointer and wheel in Rust, ahead of the page and with the system's timestamps: see [Surface input](../embedding/surface-input.md). The page's own listeners are not affected.
 
 ## Platforms
 
@@ -265,6 +280,7 @@ There is no browser element like it. The closest is a `<video>` whose frames com
 ## See also
 
 - [Native frames](../embedding/native-frames.md): presenting frames from Rust.
+- [Surface input](../embedding/surface-input.md): the element's keys and pointer in Rust.
 - [GPU frames on Windows](../embedding/gpu-frames.md) and [on macOS](../embedding/gpu-frames-macos.md).
 - [`<sk-surface>` in the web-platform reference](../web-platform/sk-surface.md).
 - [Native modules](../embedding/native-modules.md): giving the app functions to call the producer, such as play and resize.

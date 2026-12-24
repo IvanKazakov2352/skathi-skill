@@ -1,6 +1,6 @@
 # <SkWindow corner>
 
-> Sets the Windows 11 corner preference for the window frame.
+> Sets the pop-out's corners on Windows 11: one of the system's by name, or a radius in CSS px.
 
 Source: https://skathi.land/window-api/sk-window-corner/
 
@@ -17,4 +17,9 @@ Source: https://skathi.land/window-api/sk-window-corner/
 
 ## Behavior
 
-- Use system (default), none, small or round. DWM selects the radius. Monitor-cover windows keep square corners.
+- Use system (default), none, small or round, and DWM selects the radius. Monitor-cover windows keep square corners.
+- A number, as in `:corner="20"`, cuts the window to that radius, as `appWindow.corner` does. It needs `chrome="hidden"` and a `backdrop` of `transparent` or `none`; without them the pop-out keeps the system's round corner.
+
+## Related
+
+- [appWindow.corner](corner.md)

@@ -29,6 +29,8 @@ multiple of a browser's distance; starts at sk.config.json `input.wheelScrollSca
 between 0.1 and 10; a value that is not a finite number above 0 throws a `TypeError`.
 `WheelEvent` deltas and touchpad scrolling are not scaled. */
 app.wheelScrollScale: number
+/** Animate mouse-wheel steps unless the system requests reduced motion. Defaults to `input.smoothWheel` or true. */
+app.smoothWheel: boolean
 ```
 
 ## Behavior

@@ -492,7 +492,7 @@ panel.animate([{ transform: "translateX(0)" }, { transform: "translateX(240px)" 
 - Motion that follows input, such as a drag, is fine as one `transform` write per event on the element being dragged.
 - Prefer `transform` and `opacity`. Only some properties interpolate (the list is under [Transitions and animations](../css.md#transitions-and-animations) in the CSS reference); any other property snaps to its end value.
 - **Avoid** `getComputedStyle()` in a per-frame loop. Each property read applies pending style changes first, then asks the native tree. It also answers a fixed set of properties (`display`, `position`, `transform`, `opacity`, sizes, margins, paddings, border widths, `color`, `font-size`, the `transition-*` and `animation-*` properties and the like, plus every custom property); others read `""` with an advisory. Read once, or keep the value in your own state.
-- **Avoid** move animations (`<TransitionGroup>` with a `-move` class, Svelte's `animate:flip`) on a list that changes every frame or holds thousands of items. Each update measures every item before and after it, and the second pass forces a layout.
+- **Avoid** move animations (`<TransitionGroup>` with a `-move` class, Svelte's `animate:flip`) on a list that changes every frame or holds thousands of items. Each update measures every item before and after it, and the second pass forces a layout. [`layout-transition`](../css/layout-transition.md) moves the items without either.
 - `v-show` inside `<Transition>` switches `display` without the enter and leave phases. Use `v-if` for an animated show and hide.
 
 ## Pack a gallery into columns
@@ -550,7 +550,7 @@ Stylesheets are compiled by lightningcss, laid out by taffy and painted natively
 
 `sk check` reports unsupported properties, values, selectors and at-rules in your stylesheets before you run anything (codes SK4001 to SK4005), with the file and line. `sk build` and `sk publish` print the same warnings for the CSS they bundle, and `sk dev` prints them at startup and then only the new ones in a file you edit; neither fails on them, and `check.allow` in sk.config.json silences them as it does for `sk check`. Most unsupported declarations also print an advisory while the app runs, in the console and next to the rule in the devtools Styles panel. With a root Vite config, packaged Vue apps use their installed style preprocessors. The native hot-reload builder reports SK5011 for these blocks. For CSS module support and other style diagnostics, see [Vue support](vue-support.md#styles).
 
-CSS warnings use the native stylesheet checker bundled with the CLI. They cover unsupported properties (SK4001), values (SK4002), selectors (SK4003) and at-rules (SK4004). Dependency warnings are grouped under SK4005. SK4006 identifies a conditional rendering difference such as an auto-width inline-flex box among block siblings or a drop shadow on text without an opaque background.
+CSS warnings use the native stylesheet checker bundled with the CLI. They cover unsupported properties (SK4001), values (SK4002), selectors (SK4003) and at-rules (SK4004). Dependency warnings are grouped under SK4005. SK4006 identifies a conditional rendering difference such as a drop shadow on text without an opaque background.
 
 ## Use the platform's APIs
 
@@ -579,6 +579,41 @@ Keep the app's files under [`dirs`](../std/fs-dirs.md) (`dirs.data`, `dirs.confi
 Use [`SQL`](../std/sqlite-sql.md) for scans, large writes and index creation. Each await costs a thread hop and a turn of the message loop. Results can settle between frames without waiting for the next refresh. Read large results with `cursor(size)` to bound the number of rows converted to JavaScript at once.
 
 If a query calls JavaScript functions or the app needs to process many rows in JavaScript, open a separate connection in a [worker](workers.md) and send back the result. The [slow-query advisory](performance-advisories.md#slow-sqlite-query) helps identify work to move.
+
+## Leave out features the app does not use
+
+The executable carries WebGPU, Web Audio and Lottie whether the app uses them or not. With `"trim": true` in [sk.config.json](../sk-config.md#trim), `sk publish` for Windows x64 cuts out the ones it finds no use of. `sk publish --trim` does it for one build:
+
+| Name       | What leaves                                                                               | Smaller by |
+| ---------- | ----------------------------------------------------------------------------------------- | ---------- |
+| `webgpu`   | `navigator.gpu`, the `GPU…` classes, a canvas's `webgpu` context, shaders of `skathi:gpu` | 5.5 MB     |
+| `webaudio` | `AudioContext` and its nodes, `MediaStream`, `navigator.mediaDevices`                     | 4.7 MB     |
+| `lottie`   | `<lottie>` and `<sk-sticker>`                                                             | 2.7 MB     |
+
+**Trimming is experimental.** What it finds and cuts may still change between releases, so try the published app before you ship it.
+
+`<audio>` and `<video>` stay; they do not go through Web Audio.
+
+`sk publish` reads the finished bundle, its workers, and the scripts, pages and JSON among the assets. One of a feature's names anywhere in them, in code or in a string, keeps the feature, and the build prints where it is:
+
+```
+trim: removed WebGPU (5.3 MB), Lottie (2.6 MB); the executable is 8.2 MB smaller
+trim: kept Web Audio: AudioContext in src/sound.ts:18
+```
+
+Code that can make up a name keeps all of them: `eval` and `new Function`, `window[name]`, an element name put together as `` `sk-${kind}` ``, `import(url)`, a worker or `importScripts()` by URL, `Worker`, `Function` or `window` passed to other code, `skathi:isolator`, `skathi:ffi`. The build cannot see a name that comes from outside the app, such as an element name a server sends to `<component :is>`, or one that code outside the bundle reads from `window`. Name the feature in `"keep"` then:
+
+```json
+{
+  "trim": true,
+  "keep": ["lottie"],
+  "remove": ["webgpu"]
+}
+```
+
+`"remove"` takes a feature out even when the build is unsure or finds a use, for example one in a library whose code path the app never takes. The build warns when it finds one.
+
+A removed feature is not there to feature checks either: `"gpu" in navigator` and `"AudioContext" in window` are `false`, `runtime.features` of [`skathi:runtime`](../std/runtime.md) lacks it, and `<lottie>` is an empty box. A library that checks takes its fallback. When code uses the feature anyway and nothing catches the error, the log says what is missing and which setting brings it back; an empty `<lottie>` logs the same. Try the published app once after turning `trim` on, since `sk dev` and `sk build` always have everything.
 
 ## Choose how much locale data to ship
 

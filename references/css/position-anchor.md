@@ -5,41 +5,47 @@
 Source: https://skathi.land/css/position-anchor/
 
 - Kind: Property (Layout)
-- Status in Skathi: Not planned
-- Platforms: Windows: not planned, macOS: not planned, Linux: not planned
+- Status in Skathi: Supported since 0.15.0
+- Platforms: Windows: supported, macOS: supported, Linux: supported
+- New in 0.15: Arrived in 0.15.0.
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-anchor
+
+## Behavior
+
+- The box follows its default anchor through scrolling, in the same frame. An anchor it only names in `anchor()` moves it when the layout changes, not when a scroll container between them scrolls.
 
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
-| `--a` | Unsupported |  | Not applied by the app stylesheet mapper. |
+| `normal` | Supported | 0.15.0 | The implicit anchor when `position-area` is set, or none. |
+| `auto` | Supported | 0.15.0 | The implicit anchor: for `::before` and `::after`, the element they belong to. |
+| `match-parent` | Supported | 0.15.0 | The default anchor of the parent. |
+| `--a` | Supported | 0.15.0 |  |
+| `none` | Supported | 0.15.0 |  |
 
 ## Examples
 
-### Instead: place a tooltip under its button from script
+### Open a menu under its button
 
-Call it again from a `ResizeObserver` or a `scroll` listener when the button can move.
+[Menus and tooltips with CSS anchors](../guides/anchor-positioning.md) builds on this one.
 
-```ts
-function placeTooltip(button: HTMLElement, tooltip: HTMLElement) {
-  const box = button.getBoundingClientRect();
-  tooltip.style.position = "fixed";
-  tooltip.style.left = box.left + box.width / 2 + "px";
-  tooltip.style.top = box.bottom + 8 + "px";
-  tooltip.style.transform = "translateX(-50%)";
+```css
+.trigger {
+  anchor-name: --trigger;
+}
+.menu {
+  position: fixed;
+  position-anchor: --trigger;
+  position-area: bottom span-right;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  min-width: anchor-size(width);
 }
 ```
-
-## Edge cases
-
-- A declaration prints an advisory in `sk dev` and changes nothing, and `CSS.supports()` answers `false` for it.
-
-## Instead
-
-Position from script with `getBoundingClientRect()`.
 
 ## Related
 
 - [anchor-name](anchor-name.md)
+- [position-area](position-area.md)
+- [position-visibility](position-visibility.md)
 - [anchor()](function-anchor.md)

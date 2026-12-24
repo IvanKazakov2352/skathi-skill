@@ -14,7 +14,7 @@ Source: https://skathi.land/window-api/define-window/
 ```ts
 import { defineWindow } from "@skathi-native/runtime";
 
-defineWindow(options: { title?: string; backdrop?: string; theme?: string; alwaysOnTop?: boolean; hdrOutput?: boolean; visibleOnAllWorkspaces?: boolean; opacity?: number; titleBarHeight?: number; titleBarOverlay?: boolean | object }): void
+defineWindow(options: { title?: string; backdrop?: string; theme?: string; alwaysOnTop?: boolean; hdrOutput?: boolean; corner?: string | number; visibleOnAllWorkspaces?: boolean; opacity?: number; titleBarHeight?: number; titleBarOverlay?: boolean | object }): void
 ```
 
 | Parameter | Type | Description |
@@ -24,6 +24,7 @@ defineWindow(options: { title?: string; backdrop?: string; theme?: string; alway
 | `options.theme` (optional) | `string` | Sets `appWindow.theme`. |
 | `options.alwaysOnTop` (optional) | `boolean` | Sets `appWindow.alwaysOnTop`. |
 | `options.hdrOutput` (optional) | `boolean` | Sets `appWindow.hdrOutput`. |
+| `options.corner` (optional) | `string \| number` | Sets `appWindow.corner`. |
 | `options.titleBarHeight` (optional) | `number` | Sets the height of the title bar area and keeps the overlay as it is. |
 | `options.titleBarOverlay` (optional) | `boolean \| { height?, color?, symbolColor? }` | Calls `appWindow.setTitleBarOverlay()`. |
 

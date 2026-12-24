@@ -7,7 +7,6 @@ Source: https://skathi.land/window-api/set-final-color-params/
 - Kind: Method (Main window)
 - Status in Skathi: Supported since 0.14.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.14: Arrived in 0.14.0.
 - Skathi only: not part of the web platform. A browser does not have it, and code that uses it fails there.
 
 ## Syntax

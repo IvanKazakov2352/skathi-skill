@@ -7,7 +7,6 @@ Source: https://skathi.land/std/sqlite-database/
 - Kind: Class (skathi:sqlite)
 - Status in Skathi: Supported since 0.14.0
 - Platforms: Windows: supported, macOS: supported, Linux: supported
-- New in 0.14: Arrived in 0.14.0.
 - Skathi only: not part of the web platform. A browser has no such module, and an import of it fails there.
 - In workers: A worker can import it. Each worker opens its own connections. Terminating it interrupts a running query and rolls back unfinished transactions. [Workers](../guides/workers.md)
 

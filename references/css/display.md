@@ -11,7 +11,9 @@ Source: https://skathi.land/css/display/
 
 ## Behavior
 
-- No line boxes; `contents` and the table values lay out as `block`.
+- Text and inline-level boxes between two blocks share lines: they wrap together at every break opportunity, whichever elements the words are in. The background, border and padding of an inline element continue from line to line, see `box-decoration-break`.
+- `<canvas>`, `<video>`, `<iframe>`, `<lottie>`, `<sk-layer>` and `<sk-surface>` are blocks until `display` says otherwise, unlike the first three in a browser. Give one `display: inline-block` to set it in a line of text.
+- `contents` and the table values lay out as `block`.
 
 ## Values
 
@@ -21,15 +23,15 @@ Source: https://skathi.land/css/display/
 | `flex` | Supported | 0.2.0 |  |
 | `grid` | Supported | 0.2.0 |  |
 | `grid-lanes` | Supported | 0.14.0 | Experimental. Each item stacks in the shortest available lane. |
-| `inline-grid-lanes` | Partial | 0.14.0 | Experimental. No line boxes: a run of inline content flows as a wrapping row, and an inline box among blocks takes its own line. |
+| `inline-grid-lanes` | Supported | 0.14.0 | Experimental. |
 | `block grid-lanes` | Supported | 0.14.0 | Equivalent to grid-lanes. |
-| `inline grid-lanes` | Partial | 0.14.0 | Equivalent to inline-grid-lanes. No line boxes: a run of inline content flows as a wrapping row, and an inline box among blocks takes its own line. |
+| `inline grid-lanes` | Supported | 0.14.0 | Equivalent to inline-grid-lanes. |
 | `none` | Supported | 0.2.0 |  |
 | `flow-root` | Partial | 0.2.0 | Lays out as `block`, so a child's margins still collapse through it; add `padding` or `overflow: hidden`. |
-| `inline` | Partial | 0.2.0 | No line boxes: a run of inline content flows as a wrapping row, and an inline box among blocks takes its own line. |
-| `inline-block` | Partial | 0.2.0 | No line boxes: a run of inline content flows as a wrapping row, and an inline box among blocks takes its own line. |
-| `inline-flex` | Partial | 0.2.0 | No line boxes: a run of inline content flows as a wrapping row, and an inline box among blocks takes its own line. |
-| `inline-grid` | Partial | 0.2.0 | No line boxes: a run of inline content flows as a wrapping row, and an inline box among blocks takes its own line. |
+| `inline` | Partial | 0.2.0 | An inline element with a block inside it is laid out as a block. |
+| `inline-block` | Supported | 0.2.0 |  |
+| `inline-flex` | Supported | 0.2.0 |  |
+| `inline-grid` | Supported | 0.2.0 |  |
 | `list-item` | Partial | 0.2.0 | Laid out as a block; markers are drawn on `<li>` only. |
 | `contents` | Not planned | 0.2.0 | Laid out as `block` without an advisory. |
 | `table and the other table values` | Not planned | 0.2.0 | Laid out as blocks; build tables with grid or flex rows. |

@@ -18,6 +18,7 @@ fetch(input: string | URL, init?: RequestInit): Promise<Response>
 ## Behavior
 
 - HTTP/1.1 and HTTP/2, with an HTTP cache and a cookie jar.
+- Resolves when the headers arrive. `res.body` reads from the network as fast as you take it.
 
 ## Examples
 
@@ -84,11 +85,12 @@ watch(query, async (q) => {
 - Cookies are sent and stored only with `credentials: "include"`. The default, `same-origin`, sends none to any network URL, because the app's origin (`app://redjs`) is opaque. `Set-Cookie` never appears in `res.headers`.
 - `redirect: "manual"`, `mode: "no-cors"`, `integrity` and the methods `CONNECT`, `TRACE` and `TRACK` reject with a `TypeError` that names the option.
 - A connect that takes over 15 seconds, or a request on which no byte moves for 60 seconds, rejects even without a `signal`. An aborted request rejects with `signal.reason`: an `AbortError`, or a `TimeoutError` from `AbortSignal.timeout`.
+- The 60 seconds apply to a body too when it has a `Content-Length` or you read it whole with `text()`, `json()` and the like. A body without a length that you read from `res.body` may be silent for as long as the server likes, as event streams are.
+- Aborting after `fetch` has resolved fails the body with `signal.reason` and closes the connection.
 
 ## Limitations
 
-- Response bodies are buffered: `res.body` streams a body that has already arrived in full.
-- A `ReadableStream` body is refused with a `TypeError` by `fetch`, `new Request()` and `new Response()`. Collect the chunks into a `Blob` and send that.
+- A `ReadableStream` body is refused with a `TypeError` by `fetch` and `new Request()`. Collect the chunks into a `Blob` and send that.
 
 ## Types
 

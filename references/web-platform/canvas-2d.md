@@ -73,26 +73,101 @@ async function tinted(src: string, color: string): Promise<HTMLCanvasElement> {
 
 ## Types
 
-### CanvasGradient
+### Canvas2D
 
 ```ts
-interface CanvasGradient {
-    addColorStop(offset: number, color: string): void;
+interface Canvas2D extends CanvasPath {
+    fillStyle: string | CanvasGradient | CanvasPattern;
+    strokeStyle: string | CanvasGradient | CanvasPattern;
+    lineWidth: number;
+    miterLimit: number;
+    lineDashOffset: number;
+    imageSmoothingEnabled: boolean;
+    imageSmoothingQuality: "low" | "medium" | "high";
+    shadowOffsetX: number;
+    shadowOffsetY: number;
+    filter: string;
+    direction: "ltr" | "rtl" | "inherit";
+    letterSpacing: string;
+    wordSpacing: string;
+    fontKerning: "auto" | "normal" | "none";
+    fontStretch: "ultra-condensed" | "extra-condensed" | "condensed" | "semi-condensed" | "normal" | "semi-expanded" | "expanded" | "extra-expanded" | "ultra-expanded";
+    fontVariantCaps: "normal" | "small-caps" | "all-small-caps" | "petite-caps" | "all-petite-caps" | "unicase" | "titling-caps";
+    textRendering: "auto" | "optimizeSpeed" | "optimizeLegibility" | "geometricPrecision";
+    lang: string;
+    lineCap: "butt" | "round" | "square";
+    lineJoin: "miter" | "round" | "bevel";
+    globalAlpha: number;
+    globalCompositeOperation: "source-over" | "source-in" | "source-out" | "source-atop" | "destination-over" | "destination-in" | "destination-out" | "destination-atop" | "lighter" | "copy" | "xor" | "multiply" | "screen" | "overlay" | "darken" | "lighten" | "color-dodge" | "color-burn" | "hard-light" | "soft-light" | "difference" | "exclusion" | "hue" | "saturation" | "color" | "luminosity";
+    shadowBlur: number;
+    shadowColor: string;
+    font: string;
+    textAlign: "start" | "end" | "left" | "right" | "center";
+    textBaseline: "top" | "hanging" | "middle" | "alphabetic" | "ideographic" | "bottom";
+    getContextAttributes(): {
+        alpha: boolean;
+        colorSpace: "srgb";
+        desynchronized: false;
+        willReadFrequently: boolean;
+    };
+    isContextLost(): boolean;
+    reset(): void;
+    save(): void;
+    restore(): void;
+    scale(x: number, y: number): void;
+    rotate(angle: number): void;
+    translate(x: number, y: number): void;
+    transform(a: number, b: number, c: number, d: number, e: number, f: number): void;
+    getTransform(): DOMMatrix;
+    setTransform(transform?: DOMMatrix2DInit): void;
+    setTransform(a: number, b: number, c: number, d: number, e: number, f: number): void;
+    resetTransform(): void;
+    createConicGradient(startAngle: number, x: number, y: number): CanvasGradient;
+    createPattern(image: CanvasImageSource, repetition: "" | "repeat" | "repeat-x" | "repeat-y" | "no-repeat" | null): CanvasPattern | null;
+    createLinearGradient(x0: number, y0: number, x1: number, y1: number): CanvasGradient;
+    createRadialGradient(x0: number, y0: number, r0: number, x1: number, y1: number, r1: number): CanvasGradient;
+    clearRect(x: number, y: number, w: number, h: number): void;
+    fillRect(x: number, y: number, w: number, h: number): void;
+    strokeRect(x: number, y: number, w: number, h: number): void;
+    beginPath(): void;
+    fill(fillRule?: CanvasFillRule): void;
+    fill(path: Path2D, fillRule?: CanvasFillRule): void;
+    stroke(path?: Path2D): void;
+    clip(fillRule?: CanvasFillRule): void;
+    clip(path: Path2D, fillRule?: CanvasFillRule): void;
+    isPointInPath(x: number, y: number, fillRule?: CanvasFillRule): boolean;
+    isPointInPath(path: Path2D, x: number, y: number, fillRule?: CanvasFillRule): boolean;
+    isPointInStroke(x: number, y: number): boolean;
+    isPointInStroke(path: Path2D, x: number, y: number): boolean;
+    fillText(text: string, x: number, y: number, maxWidth?: number): void;
+    strokeText(text: string, x: number, y: number, maxWidth?: number): void;
+    measureText(text: string): TextMetrics;
+    setLineDash(segments: ArrayLike<number>): void;
+    getLineDash(): number[];
+    createImageData(imageData: ImageData): ImageData;
+    createImageData(sw: number, sh: number): ImageData;
+    getImageData(sx: number, sy: number, sw: number, sh: number): ImageData;
+    putImageData(imageData: ImageData, dx: number, dy: number): void;
+    putImageData(imageData: ImageData, dx: number, dy: number, dirtyX: number, dirtyY: number, dirtyWidth: number, dirtyHeight: number): void;
+    drawImage(image: CanvasImageSource, dx: number, dy: number): void;
+    drawImage(image: CanvasImageSource, dx: number, dy: number, dw: number, dh: number): void;
+    drawImage(image: CanvasImageSource, sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number): void;
 }
 ```
 
-### CanvasImageSource
+### HTMLCanvasElement
 
 ```ts
-type CanvasImageSource = HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas;
-```
-
-### TextMetrics
-
-```ts
-interface TextMetrics {
-    readonly width: number;
+// Stronger typing for getContext()
+interface HTMLCanvasElement {
+    getContext(contextId: "webgpu"): GPUCanvasContext | null;
 }
+interface HTMLCanvasElement extends HTMLElement {
+    width: number;
+    height: number;
+    getContext(contextId: "2d", options?: CanvasRenderingContext2DSettings): CanvasRenderingContext2D | null;
+}
+new HTMLCanvasElement(): HTMLCanvasElement
 ```
 
 ## Related

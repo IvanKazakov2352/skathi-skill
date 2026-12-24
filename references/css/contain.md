@@ -17,6 +17,7 @@ Source: https://skathi.land/css/contain/
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
+| `layout` | Supported | 0.2.0 | Contains `position: fixed` descendants. |
 | `paint` | Supported | 0.2.0 | Clips. |
 | `content` | Supported | 0.2.0 | Clips. |
 | `strict` | Supported | 0.4.0 | Clips, and sizes the box as if it were empty. |

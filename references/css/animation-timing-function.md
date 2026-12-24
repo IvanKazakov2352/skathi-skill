@@ -19,6 +19,8 @@ Source: https://skathi.land/css/animation-timing-function/
 | --- | --- | --- | --- |
 | `ease` | Supported | 0.2.0 |  |
 | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Supported | 0.2.0 |  |
+| `spring(0.3)` | Supported | 0.2.0 |  |
+| `spring(1)` | Unsupported | 0.2.0 | Not applied by the app stylesheet mapper. |
 
 ## Examples
 

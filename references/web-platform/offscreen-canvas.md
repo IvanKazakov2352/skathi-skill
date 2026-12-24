@@ -89,7 +89,7 @@ interface ImageEncodeOptions {
 ### OffscreenCanvasRenderingContext2D
 
 ```ts
-interface OffscreenCanvasRenderingContext2D extends CanvasRenderingContext2D {
+interface OffscreenCanvasRenderingContext2D extends Canvas2D {
     readonly canvas: OffscreenCanvas;
 }
 ```

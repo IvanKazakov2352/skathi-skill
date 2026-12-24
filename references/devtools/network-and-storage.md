@@ -23,9 +23,27 @@ Select a request to see its details. A 404 may be as simple as a spelling mistak
 
 The footer shows transfer and cache totals. Use **Refresh cache figures** to update the totals or **Clear the HTTP cache** to empty the cache. Press Esc to close the request details.
 
+### What goes over a WebSocket?
+
+Select a WebSocket and open **Messages**. The list shows what the app sent and received, with the size and time of each message, and grows while the connection is open. Choose **Sent** or **Received** to see one direction. Select a message to read it as JSON, text or hex.
+
+The app keeps the newest 500 messages of a connection and the first 16 KB of each. **Headers** counts all of them.
+
+### Does the app cope with a bad network?
+
+Open **No throttling** in the toolbar and choose **Slow 3G** or **Fast 3G**, or **Custom…** to enter a latency in milliseconds and the download and upload speed in kbit/s. **Offline** fails every request, closes open WebSockets and makes `navigator.onLine` false.
+
+Use **Block URLs** next to it to make single requests fail, for example to see the app without its analytics or with a broken endpoint. Choose **Add pattern** and enter a part of the URL. `*` stands for any text: `/api/*/avatar` or `*.png`. You can also right-click a request and choose **Block this URL** or **Block this host**.
+
+Throttling and blocking apply to `fetch`, `XMLHttpRequest`, `EventSource`, `WebSocket` and the images and fonts the app loads, its workers included. An isolate in a process of its own keeps the real network. Network shows a warning sign on its tab while anything is set, and all of it ends when the inspector disconnects.
+
 ### Take a request elsewhere
 
-Use **Copy as cURL** to repeat an HTTP request from a terminal. Check the URL, headers and body before sharing the command.
+Right-click a request and choose **Copy URL** for its address. Use **Copy as cURL** to repeat an HTTP request from a terminal. Check the URL, headers and body before sharing the command.
+
+To hand over everything Network recorded, open **HAR** and choose **Export as HAR…**. The file is an HTTP Archive, which browsers and other tools open too, and it includes bodies, timing and WebSocket messages. The values of cookies and of headers and URL parameters that carry credentials, such as `Authorization` or `access_token`, are left out, also where one URL is part of another. **Export as HAR with cookies and credentials…** includes them. Bodies and messages are always written as they are, so read through a file before you share it.
+
+**Import HAR…** shows the requests of such a file in place of the app's. Choose **Back to the app** to return. The file can be up to 64 MB. The list shows its first 1000 requests, with up to 500 messages per WebSocket and 256 KB per body, and says what it left out.
 
 ## Application
 
@@ -37,9 +55,20 @@ Choose **Local storage** or **Session storage** to inspect `localStorage` or `se
 
 *Application lists the keys and values in Local storage, including the note read in Console.*
 
-In **IndexedDB**, open a database to see its object stores, key paths and indexes. Choose a store to inspect its records and **Load more** to fetch another page. Right-click a record to delete it or choose **Edit JSON** when the inspector can write the value back as JSON.
+In **IndexedDB**, open a database to see its object stores, key paths and indexes. Choose a store to inspect its records and **Load more** to fetch another page. Right-click a record to delete it or choose **Edit JSON** when the inspector can write the value back as JSON. **Clear store…** deletes every record of a store and **Delete database…** the whole database; both are also in the right-click menus of the lists. If the app keeps the database open, the inspector says so: the delete waits until the app closes it, and until then the app cannot open it again.
 
 **No databases** means the app hasn’t opened one yet. **IndexedDB is off in this build** means the host needs the `indexeddb` feature.
+
+#### Clear site data
+
+To start the app from a clean state, choose **Clear site data…** in a storage section, or type it in the command palette. Tick what to delete and choose **Clear**:
+
+- **Local and session storage**: every `localStorage` and `sessionStorage` entry.
+- **IndexedDB**: every database. One that the app has open is emptied and stays, so the app can go on using it.
+- **Caches**: the HTTP cache.
+- **Permissions**: the answers given to the app's permission prompts, so it asks again.
+
+Only the inspected app's own data is touched, and it cannot be brought back. Values the app still holds in memory stay until you restart it.
 
 ### Runtime
 

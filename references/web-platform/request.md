@@ -14,7 +14,7 @@ Source: https://skathi.land/web-platform/request/
 
 | Kind | Members |
 | --- | --- |
-| Methods | `clone`, `text`, `json`, `arrayBuffer`, `bytes` |
+| Methods | `clone`, `text`, `json`, `arrayBuffer`, `blob`, `formData`, `bytes` |
 | Read-only properties | `method`, `url`, `headers`, `redirect`, `credentials`, `mode`, `cache`, `integrity`, `keepalive`, `signal`, `bodyUsed` |
 
 ## Behavior
@@ -54,7 +54,7 @@ async function send(req: Request): Promise<Response> {
 
 ## Limitations
 
-- A `ReadableStream` body is refused with a `TypeError` by `fetch`, `new Request()` and `new Response()`. Collect the chunks into a `Blob` and send that.
+- A `ReadableStream` body is refused with a `TypeError` by `fetch` and `new Request()`. Collect the chunks into a `Blob` and send that.
 
 ## Related
 

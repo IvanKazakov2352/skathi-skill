@@ -47,3 +47,4 @@ const detached = ref(false);
 
 - [<SkWindow>](sk-window.md)
 - [<SkWindow @open>](sk-window-event-open.md)
+- [<SkWindow @error>](sk-window-event-error.md)

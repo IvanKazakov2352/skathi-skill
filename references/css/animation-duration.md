@@ -9,11 +9,16 @@ Source: https://skathi.land/css/animation-duration/
 - Platforms: Windows: supported, macOS: supported, Linux: supported
 - MDN: https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-duration
 
+## Behavior
+
+- On a scroll or view timeline an animation spans its `animation-range`, whatever its duration.
+
 ## Values
 
 | Value | Status | Since | Notes |
 | --- | --- | --- | --- |
 | `1s` | Supported | 0.2.0 |  |
+| `auto` | Supported | 0.2.0 |  |
 
 ## Examples
 
